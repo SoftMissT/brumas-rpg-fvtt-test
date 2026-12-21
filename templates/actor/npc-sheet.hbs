@@ -1,0 +1,177 @@
+<section class="brumas-sheet-body brumas-npc">
+  <header class="brumas-hero brumas-hero--npc">
+    <div class="brumas-portrait-frame">
+      <img class="brumas-portrait" src="{{actor.img}}" alt="{{actor.name}}" width="96" height="96"
+           data-action="editImage" data-edit="img" title="{{localize 'BRUMAS.Sheet.editPortrait'}}">
+    </div>
+    <div class="brumas-hero-main">
+      <input class="brumas-name" type="text" name="name" value="{{actor.name}}"
+             aria-label="{{localize 'BRUMAS.Field.name'}}" placeholder="{{localize 'BRUMAS.Field.name'}}"
+             spellcheck="false" autocomplete="off">
+      <div class="brumas-hero-fields">
+        <label class="brumas-field brumas-field--concept">
+          <span class="brumas-label">{{localize "BRUMAS.Npc.type"}}</span>
+          <input type="text" name="system.npcType" value="{{system.npcType}}">
+        </label>
+        <label class="brumas-field brumas-field--trade">
+          <span class="brumas-label">{{localize "BRUMAS.Npc.lifeModifier"}}</span>
+          <input type="number" name="system.lifeModifier" value="{{system.lifeModifier}}" min="0.5" max="8" step="0.5">
+        </label>
+        <label class="brumas-field brumas-field--trade">
+          <span class="brumas-label">{{localize "BRUMAS.Npc.absorption"}}</span>
+          <input type="number" name="system.absorption" value="{{system.absorption}}" min="0" step="1">
+        </label>
+      </div>
+    </div>
+    <div class="brumas-hero-aside">
+      <span class="brumas-condition brumas-condition--{{conditionKey}}" title="{{localize 'BRUMAS.Npc.condition'}}">
+        <span class="brumas-condition-dot" aria-hidden="true"></span>
+        <span>{{localize conditionLabel}}</span>
+        {{#if incapacitated}}
+        <span class="brumas-chip brumas-chip--danger">{{localize "BRUMAS.Npc.incapacitated"}}</span>
+        {{else if conditionPenalty}}
+        <span class="brumas-chip brumas-chip--warn">-{{conditionPenalty}} {{localize "BRUMAS.Npc.pressureAndResistance"}}</span>
+        {{/if}}
+      </span>
+    </div>
+  </header>
+
+  {{#if warnings.length}}
+  <ul class="brumas-warnings" role="status">
+    {{#each warnings}}<li>{{this}}</li>{{/each}}
+  </ul>
+  {{/if}}
+
+  <div class="brumas-layout">
+    <div class="brumas-col brumas-col--main">
+
+      <section class="brumas-panel">
+        <header class="brumas-panel-head">
+          <h2>{{localize "BRUMAS.Section.attributes"}}</h2>
+          <span class="brumas-rule" aria-hidden="true"></span>
+        </header>
+        <div class="brumas-attrs brumas-attrs--npc">
+          {{#each attributes}}
+          <label class="brumas-attr">
+            <input class="brumas-attr-input" type="number" name="{{path}}" value="{{value}}" min="0" step="1"
+                   aria-label="{{localize label}}">
+            <span class="brumas-attr-abbr">{{localize abbr}}</span>
+            <span class="brumas-attr-label">{{localize label}}</span>
+          </label>
+          {{/each}}
+          <div class="brumas-res brumas-res--pv brumas-res--npc-pv brumas-res--barred">
+            <div class="brumas-res-head">
+              <label class="brumas-res-label" for="brumas-npc-pv">{{localize "BRUMAS.Resource.pv.label"}} <b>{{localize "BRUMAS.Resource.pv.abbr"}}</b></label>
+              <span class="brumas-res-pool">
+                <input id="brumas-npc-pv" type="number" name="system.resources.pv.value" value="{{pvBar.value}}" step="1">
+                <span class="brumas-res-max">/ {{pvBar.max}}</span>
+              </span>
+            </div>
+            <div class="brumas-bar brumas-bar--pv" role="progressbar"
+                 aria-label="{{localize 'BRUMAS.Resource.pv.label'}}" aria-valuemin="0" aria-valuemax="{{pvBar.max}}"
+                 aria-valuenow="{{pvBar.ariaValue}}" aria-valuetext="{{pvBar.valueText}}"
+                 data-state="{{pvBar.state}}" style="--br-fill: {{pvBar.percent}}%">
+              <span class="brumas-bar-fill"></span>
+              <span class="brumas-bar-gloss" aria-hidden="true"></span>
+            </div>
+            <span class="brumas-derived">{{localize "BRUMAS.Resource.base"}}: {{system.resources.pv.base}}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="brumas-panel brumas-panel--opposition">
+        <header class="brumas-panel-head">
+          <h2>{{localize "BRUMAS.Npc.opposition"}}</h2>
+          <span class="brumas-rule" aria-hidden="true"></span>
+        </header>
+        <table class="brumas-npc-table">
+          <thead>
+            <tr>
+              <th scope="col">{{localize "BRUMAS.Section.talents"}}</th>
+              <th scope="col">{{localize "BRUMAS.Npc.pressure"}}</th>
+              <th scope="col">{{localize "BRUMAS.Npc.effectivePressure"}}</th>
+              <th scope="col">{{localize "BRUMAS.Npc.resistance"}}</th>
+              <th scope="col">{{localize "BRUMAS.Npc.effectiveResistance"}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each talents}}
+            <tr>
+              <th scope="row">{{localize label}}</th>
+              <td><input type="number" name="{{pressurePath}}" value="{{pressure}}" min="1" max="12" step="1" placeholder="—" aria-label="{{localize label}} — {{localize 'BRUMAS.Npc.pressure'}}"></td>
+              <td class="brumas-npc-effective">{{#if effectivePressure}}{{effectivePressure}}{{else}}—{{/if}}</td>
+              <td><input type="number" name="{{resistancePath}}" value="{{resistance}}" min="1" max="12" step="1" placeholder="—" aria-label="{{localize label}} — {{localize 'BRUMAS.Npc.resistance'}}"></td>
+              <td class="brumas-npc-effective">{{#if effectiveResistance}}{{effectiveResistance}}{{else}}—{{/if}}</td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="brumas-panel brumas-panel--attacks">
+        <header class="brumas-panel-head">
+          <h2>{{localize "BRUMAS.Npc.attacks"}} <span class="brumas-panel-count">{{attacks.length}}/{{maxAttacks}}</span></h2>
+          <span class="brumas-rule" aria-hidden="true"></span>
+          {{#if canAddAttack}}
+          <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="addAttack">{{localize "BRUMAS.Item.create"}}</button>
+          {{/if}}
+        </header>
+        <ol class="brumas-npc-attacks">
+          {{#each attacks as |attack|}}
+          <li class="brumas-npc-attack">
+            <div class="brumas-npc-attack-grid">
+              <label class="brumas-field brumas-field--growth">
+                <span class="brumas-label">{{localize "BRUMAS.Field.name"}}</span>
+                <input type="text" name="system.attacks.{{attack.index}}.name" value="{{attack.name}}">
+              </label>
+              <label class="brumas-field">
+                <span class="brumas-label">{{localize "BRUMAS.Npc.attackTalent"}}</span>
+                <select name="system.attacks.{{attack.index}}.talent">
+                  {{selectOptions ../talentChoices selected=attack.talent valueAttr="key" labelAttr="label"}}
+                </select>
+              </label>
+              <label class="brumas-field brumas-field--num">
+                <span class="brumas-label">{{localize "BRUMAS.Npc.fullDamage"}}</span>
+                <input type="number" name="system.attacks.{{attack.index}}.fullDamage" value="{{attack.fullDamage}}" min="0" step="1">
+              </label>
+              <label class="brumas-field brumas-field--num">
+                <span class="brumas-label">{{localize "BRUMAS.Npc.partialDamage"}}</span>
+                <input type="number" name="system.attacks.{{attack.index}}.partialDamage" value="{{attack.partialDamage}}" min="0" step="1">
+              </label>
+            </div>
+            <div class="brumas-npc-attack-footer">
+              <label class="brumas-field brumas-field--growth">
+                <span class="brumas-label">{{localize "BRUMAS.Field.description"}}</span>
+                <input type="text" name="system.attacks.{{attack.index}}.description" value="{{attack.description}}">
+              </label>
+              <div class="brumas-row-actions">
+                <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--sm" data-action="postAttack" data-index="{{attack.index}}">{{localize "BRUMAS.Npc.useAttack"}}</button>
+                <button type="button" class="brumas-icon-btn brumas-icon-btn--danger" data-action="deleteAttack" data-index="{{attack.index}}" aria-label="{{localize 'BRUMAS.Item.delete'}}" title="{{localize 'BRUMAS.Item.delete'}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </li>
+          {{else}}
+          <li class="brumas-empty">{{localize "BRUMAS.Item.empty"}}</li>
+          {{/each}}
+        </ol>
+      </section>
+    </div>
+
+    <aside class="brumas-col brumas-col--side">
+      <section class="brumas-panel brumas-panel--notes">
+        <header class="brumas-panel-head">
+          <h2>{{localize "BRUMAS.Section.details"}}</h2>
+          <span class="brumas-rule" aria-hidden="true"></span>
+        </header>
+        <label class="brumas-field brumas-field--notes">
+          <span class="brumas-label">{{localize "BRUMAS.Field.description"}}</span>
+          <textarea name="system.description" rows="6">{{system.description}}</textarea>
+        </label>
+        <label class="brumas-field brumas-field--notes">
+          <span class="brumas-label">{{localize "BRUMAS.Field.notes"}}</span>
+          <textarea name="system.notes" rows="6">{{system.notes}}</textarea>
+        </label>
+      </section>
+    </aside>
+  </div>
+</section>

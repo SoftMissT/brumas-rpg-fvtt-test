@@ -1,0 +1,620 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Personagem",
+      "npc": "NPC"
+    },
+    "Item": {
+      "knowledge": "Conhecimento",
+      "peculiarity": "Peculiaridade",
+      "equipment": "Equipamento",
+      "power": "Poder",
+      "talent": "Talento"
+    }
+  },
+  "BRUMAS": {
+    "Sheet": {
+      "character": "Ficha de personagem Brumas RPG",
+      "npc": "Ficha de NPC Brumas RPG",
+      "item": "Ficha de item Brumas RPG",
+      "editPortrait": "Alterar retrato",
+      "portraitUrl": "Definir foto por link (Imgur)",
+      "portraitUrlShort": "Link da foto",
+      "portraitUrlTitle": "Foto do personagem por link",
+      "portraitUrlField": "URL da imagem",
+      "portraitUrlPlaceholder": "https://i.imgur.com/...",
+      "portraitUrlHint": "Aceita links do Imgur (página ou i.imgur.com) e URLs diretas de imagem. Você também pode clicar na foto para escolher um arquivo.",
+      "portraitUrlApply": "Usar foto",
+      "portraitUpdated": "Foto do personagem atualizada.",
+      "editModeOn": "Modo Edição",
+      "inactive": "Inativo",
+      "inactiveBanner": "Personagem inativo — aguardando ativação do Mestre para realizar testes e ações.",
+      "gmPanel": "Painel GM"
+    },
+    "Section": {
+      "attributes": "Atributos",
+      "talents": "Talentos",
+      "skills": "Perícias",
+      "resources": "Recursos",
+      "coins": "Moedas do Destino",
+      "knowledge": "Conhecimentos",
+      "peculiarities": "Peculiaridades",
+      "equipment": "Equipamentos",
+      "details": "Detalhes",
+      "powers": "Poderes",
+      "talentsHint": "Arraste Talentos do compêndio para a ficha"
+    },
+    "Attribute": {
+      "cor": {
+        "label": "Corpo",
+        "abbr": "COR"
+      },
+      "md": {
+        "label": "Mente/Destreza",
+        "abbr": "MD"
+      },
+      "esp": {
+        "label": "Espírito",
+        "abbr": "ESP"
+      },
+      "none": "Nenhum",
+      "label": "Atributo",
+      "or": "ou"
+    },
+    "Talent": {
+      "combat": "Combate",
+      "movement": "Movimento",
+      "survival": "Sobrevivência",
+      "social": "Social",
+      "occult": "Oculto",
+      "diceCount": "{count} d12",
+      "increase": "Aumentar {talent}",
+      "decrease": "Diminuir {talent}",
+      "skillsToggle": "Perícias ({count})",
+      "emptyHint": "Arraste o Talento para cá ou crie-o.",
+      "createDefault": "Criar Talento",
+      "gmOnlyHint": "Somente o Mestre pode adicionar este Talento à ficha."
+    },
+    "Skill": {
+      "fight": "Luta",
+      "parryBlock": "Aparar / Bloqueio",
+      "weaponTwoHanded": "Arma (Duas Mãos)",
+      "trickery": "Artimanha",
+      "dodge": "Esquiva",
+      "weaponOneHanded": "Arma (Uma Mão)",
+      "aimPrecision": "Mira / Precisão",
+      "breakFree": "Desvencilhar",
+      "climbing": "Escalada",
+      "swimming": "Natação",
+      "leapAcrobatics": "Salto / Acrobacia",
+      "runPursuit": "Deslocamento / Corrida",
+      "drag": "Arrasto",
+      "driveRide": "Condução / Montaria",
+      "stealth": "Furtividade",
+      "initiative": "Iniciativa",
+      "forage": "Caça / Coletar Recursos",
+      "orientation": "Localização / Reconhecimento",
+      "shelterCamp": "Abrigo / Acampamento",
+      "driveRideWild": "Condução / Montaria",
+      "tracking": "Rastrear / Seguir Pistas",
+      "firstAid": "Primeiros Socorros",
+      "ingenuity": "Engenhosidade",
+      "camouflage": "Camuflagem",
+      "keenSenses": "Sentidos Aguçados",
+      "provoke": "Provocar / Amedrontar",
+      "intimidate": "Inibir / Intimidar",
+      "stealObjects": "Roubar / Ocultar Objetos",
+      "silverTongue": "Lábia",
+      "disguiseActing": "Disfarce / Atuação",
+      "charmReadIntent": "Carisma / Analisar Intenção",
+      "diplomacyPolitics": "Diplomacia / Política",
+      "motivateLead": "Motivar / Liderar",
+      "persistence": "Persistência",
+      "willResistControl": "Vontade / Resistir Controle",
+      "faith": "Confiança / Fé",
+      "sanity": "Sanidade",
+      "conjuration": "Conjuração",
+      "premonition": "Pressentimento"
+    },
+    "Resource": {
+      "pv": {
+        "label": "Pontos de Vitalidade",
+        "abbr": "PV"
+      },
+      "pb": {
+        "label": "Pontos de Bônus",
+        "abbr": "PB"
+      },
+      "pc": {
+        "label": "Pontos de Conhecimento",
+        "abbr": "PC"
+      },
+      "max": "Máx.",
+      "base": "Inicial",
+      "pcBase": "Inicial {base}"
+    },
+    "Coin": {
+      "chaos": "Moedas do Caos",
+      "inspiration": "Moedas da Inspiração",
+      "triggerChaos": "Ativar Evento Caótico (-3)",
+      "triggerInspiration": "Ativar Evento Inspirador (-3)",
+      "chaoticEvent": "Evento Caótico Ativado",
+      "chaoticEventDesc": "3 Moedas do Caos foram descartadas. O Narrador introduz uma complicação narrativa ligada às tensões da cena.",
+      "inspiringEvent": "Evento Inspirador Ativado",
+      "inspiringEventDesc": "3 Moedas da Inspiração foram descartadas. O jogador barganha com o Narrador um acontecimento alinhado às motivações do personagem.",
+      "capHint": "Máximo de 3 de cada tipo; 3 iguais ativam o evento"
+    },
+    "Field": {
+      "name": "Nome",
+      "concept": "Conceito",
+      "trade": "Ofício",
+      "notes": "Anotações",
+      "xp": "XP",
+      "level": "Nível",
+      "cost": "Custo",
+      "kind": "Tipo",
+      "description": "Descrição",
+      "dice": "Dados"
+    },
+    "Peculiarity": {
+      "kind": {
+        "advantage": "Vantagem",
+        "disadvantage": "Desvantagem"
+      },
+      "title": "Peculiaridade",
+      "balance": "Equilíbrio de Peculiaridades",
+      "balanceSummary": "Vantagens {advantages} PP · Desvantagens {disadvantages} PP · Diferença {difference} PP",
+      "balanceHint": "O custo das Vantagens deve ser compensado por Desvantagens de valor equivalente (p.18)."
+    },
+    "Item": {
+      "create": "Adicionar",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "empty": "Nada aqui ainda.",
+      "changeImage": "Trocar imagem",
+      "rollAttack": "Rolar Ataque",
+      "emptyDrop": "Nada aqui ainda — arraste um item para a ficha.",
+      "descriptionSaveHint": "Use o botão Salvar (disquete) do editor ou Ctrl+S para gravar a descrição.",
+      "details": "Ver detalhes"
+    },
+    "Warning": {
+      "aboveCreationMax": "{attribute} está em {value}: na criação nenhum Atributo pode passar de 3 (p.15).",
+      "creationTotal": "Os Atributos somam {total}: na criação são distribuídos exatamente 5 pontos (p.15).",
+      "talentAboveCreationMax": "{talent} está em {value}: na criação o máximo é 3 (1 + até 2 pontos, p.16).",
+      "talentCreationTotal": "Os Talentos somam {total}: na criação são 8 (1 em cada + 3 pontos, p.16).",
+      "peculiarityBalance": "Peculiaridades desequilibradas: Vantagens {advantages} PP × Desvantagens {disadvantages} PP (diferença de {difference} PP; p.18)."
+    },
+    "Roll": {
+      "roll": "Rolar",
+      "rollTalent": "Rolar {talent}",
+      "dialogTitle": "Teste de Conflito: {talent}",
+      "skill": "Perícia (Atributo do Ponto de Bônus)",
+      "difficulty": "Dificuldade (sucessos exigidos)",
+      "knowledge": "Conhecimentos aplicáveis",
+      "noKnowledge": "Este personagem não tem Conhecimentos.",
+      "advantageDice": "Dados de Vantagem (0 a 3)",
+      "narratorDice": "Dados extras do Narrador",
+      "bonusPoint": "Gastar 1 Ponto de Bônus",
+      "bonusPointHint": "Soma dados iguais ao Atributo da tag da Perícia. Não é descontado da ficha automaticamente.",
+      "pool": "Dados rolados por fonte",
+      "successes": "Sucessos",
+      "diceCount": "Dados rolados",
+      "tier": "Desafio",
+      "coinLine": "{coin}: rolou {rolled}, pode receber {gained}.",
+      "coinsNotApplied": "As moedas não são aplicadas ao personagem automaticamente.",
+      "extraCard": "Pode sacar uma Carta de Ação Extra (p.13).",
+      "bonusSpent": "Ponto de Bônus gasto ({attribute}): atualize o PB na ficha."
+    },
+    "Result": {
+      "criticalFailure": "Falha Crítica",
+      "extraordinary": "Sucesso Extraordinário",
+      "success": "Sucesso com Êxito",
+      "partial": "Sucesso Parcial",
+      "failure": "Falha"
+    },
+    "Difficulty": {
+      "basic": "Básico",
+      "elevated": "Elevado",
+      "epic": "Épico",
+      "divine": "Divino"
+    },
+    "DiceSource": {
+      "talent": "Talento",
+      "knowledge": "Conhecimento",
+      "advantage": "Vantagem",
+      "narrator": "Narrador",
+      "bonus": "Bônus"
+    },
+    "DiceSoNice": {
+      "category": "Brumas RPG",
+      "systemDark": "Brumas RPG (Símbolos Escuros)",
+      "systemLight": "Brumas RPG (Símbolos Claros)",
+      "talent": "Brumas Talentos (Roxo)",
+      "knowledge": "Brumas Conhecimentos (Preto)",
+      "advantage": "Brumas Vantagens (Verde)",
+      "bonus": "Brumas Bônus (Amarelo)"
+    },
+    "Npc": {
+      "type": "Tipo / Natureza",
+      "lifeModifier": "Mod. de Vida",
+      "absorption": "Absorção",
+      "condition": "Condição de Vitalidade",
+      "incapacitated": "Incapacitado não executa ações voluntárias",
+      "pressureAndResistance": "Pressão e Resistência",
+      "opposition": "Pressão e Resistência",
+      "pressure": "Pressão",
+      "effectivePressure": "Pressão Efetiva",
+      "resistance": "Resistência",
+      "effectiveResistance": "Resistência Efetiva",
+      "attacks": "Ataques",
+      "attackTalent": "Talento",
+      "fullDamage": "Dano Completo",
+      "partialDamage": "Dano Parcial",
+      "useAttack": "Usar Ataque",
+      "unnamedAttack": "Ataque sem nome",
+      "damageOnFailure": "Dano Bruto (Falha na reação)",
+      "damageOnPartial": "Dano Bruto (Sucesso Parcial)",
+      "noPressureDefined": "Pressão não definida para este Talento.",
+      "incapacitatedAttackWarning": "Este NPC está incapacitado e não pode executar ações voluntárias.",
+      "damageNotApplied": "O dano não é descontado da Vitalidade automaticamente (subtraia a Absorção antes de aplicar).",
+      "Condition": {
+        "healthy": "Saudável",
+        "bruised": "Escoriado",
+        "injured": "Ferido",
+        "stunned": "Atordoado",
+        "unconscious": "Inconsciente",
+        "severe": "Grave",
+        "critical": "Crítico",
+        "dead": "Morto"
+      }
+    },
+    "Error": {
+      "unknownTalent": "Talento desconhecido: {talent}.",
+      "skillRequired": "Escolha uma Perícia para o Teste de Conflito (p.16).",
+      "skillTalentMismatch": "A Perícia {skill} não pertence ao Talento {talent}.",
+      "unknownKnowledge": "Conhecimento não encontrado neste personagem: {id}.",
+      "npcOnly": "Esta ação só está disponível para atores do tipo NPC.",
+      "unknownAttack": "Ataque não encontrado neste NPC (índice {index}).",
+      "characterOnly": "Esta ação só está disponível para Personagens de Jogadores.",
+      "incapacitatedCannotRoll": "Personagem incapacitado não pode executar Testes de Conflito voluntários.",
+      "armorOnly": "Este item não é uma Armadura.",
+      "armorBroken": "Esta Armadura está quebrada (Durabilidade 0) e precisa ser reparada.",
+      "cardHandFull": "Limite de 3 Cartas de Ações Extras na mão atingido. Descarte uma carta antes de sacar outra.",
+      "unknownCard": "Carta não encontrada na mão (índice {index}).",
+      "deadCannotPlayCard": "Um personagem Morto (-10 PV ou menos) não pode utilizar Cartas de Ações Extras.",
+      "incapacitatedCannotPlayCard": "Personagens incapacitados só podem utilizar a carta DETERMINAÇÃO.",
+      "notEnoughCoins": "São necessárias 3 Moedas do mesmo tipo para ativar este Evento.",
+      "notEnoughXp": "XP insuficiente para esta evolução.",
+      "talentItemMissing": "O Talento {talent} não está na ficha. Arraste o item de Talento para a ficha.",
+      "notAttackItem": "Este item não é uma Arma nem um Poder.",
+      "knowledgeOnly": "Este item não é um Conhecimento.",
+      "notEnoughPc": "PC insuficiente para subir o Conhecimento.",
+      "knowledgeMaxLevel": "Este Conhecimento já está no nível máximo (Mestre).",
+      "portraitUrlInvalid": "Link inválido. Use um link direto de imagem ou do Imgur (álbuns não são aceitos).",
+      "portraitLoadFailed": "Não foi possível carregar a imagem nesse link.",
+      "gmOnlyTalent": "Somente o Mestre (GM) pode criar ou alterar Talentos diretamente.",
+      "gmOnlyAction": "Esta ação é exclusiva do Mestre (GM).",
+      "characterInactive": "Este personagem está inativo. Peça ao Mestre para ativá-lo.",
+      "insufficientPb": "Pontos de Bônus (PB) insuficientes para reforçar esta rolagem.",
+      "noPendingCardDraw": "Você não possui saque pendente de Carta para este Talento (obtenha 3+ sucessos e ≥50% em um Teste de Conflito).",
+      "gmOnlyChaos": "Somente o Mestre (Narrador) pode ativar um Evento Caótico.",
+      "notCardOwner": "Somente o dono deste personagem (ou o Mestre) pode revelar e guardar esta carta."
+    },
+    "Equipment": {
+      "category": "Categoria",
+      "quantity": "Qtd.",
+      "durability": "Durabilidade",
+      "dnReducer": "Redutor de DN",
+      "knowledgeRequired": "Conhecimento exigido",
+      "effect": "Efeito",
+      "armorResistance": "Resistência da Armadura",
+      "Category": {
+        "item": "Item",
+        "consumable": "Consumível",
+        "weapon": "Arma",
+        "armor": "Armadura",
+        "shield": "Escudo",
+        "tool": "Ferramenta"
+      },
+      "title": "Equipamento",
+      "skill": "Perícia",
+      "damageDice": "Dano (dados)",
+      "damageDiceHint": "Fórmula de dados do Dano pleno, ex.: 2d6+1. Rolar Ataque usa esta fórmula; se vazia, usa o Dano Completo fixo.",
+      "fullDamage": "Dano Completo (fixo)",
+      "partialDamage": "Dano Parcial",
+      "parryDifficulty": "Bloquear/Aparar (+DN)",
+      "absorption": "Absorção",
+      "maxDurability": "Durabilidade Máxima",
+      "blockBonus": "Bônus de Bloqueio",
+      "requirement": "Requisito",
+      "resist": "Resistir",
+      "equipped": "Empunhado / Vestido",
+      "broken": "Quebrada",
+      "wear": "Desgastar (-1 D)",
+      "repair": "Reparar",
+      "CategoryPlural": {
+        "item": "Itens",
+        "consumable": "Consumíveis",
+        "weapon": "Armas",
+        "armor": "Armaduras",
+        "shield": "Escudos",
+        "tool": "Ferramentas"
+      }
+    },
+    "Power": {
+      "Kind": {
+        "magic": "Magia",
+        "special": "Habilidade Especial"
+      },
+      "title": "Poder"
+    },
+    "Xp": {
+      "buyPc": "Comprar +1 PC",
+      "Award": {
+        "participated": "Participou da sessão (20 XP)",
+        "stayedFocused": "Manteve foco na proposta (40 XP)",
+        "helpedSafely": "Ajudou em situação difícil sem risco (50 XP)",
+        "riskedToSave": "Assumiu risco para salvar outro (60 XP)",
+        "epicAction": "Realizou ação épica ou memorável (60 XP)",
+        "bestRoleplay": "Melhor interpretação da sessão (40 XP)"
+      },
+      "upgradeTalent": "+1 ({cost} XP)",
+      "upgradeKnowledge": "+1 nível ({cost} PC)",
+      "buyPcCost": "Comprar +1 PC ({cost} XP)"
+    },
+    "Cards": {
+      "title": "Cartas de Ações Extras",
+      "talent": "Talento",
+      "play": "Usar",
+      "discard": "Descartar",
+      "pbRecovered": "Pontos de Bônus atualizados: {value}/{max}.",
+      "List": {
+        "desestabilizar": {
+          "name": "DESESTABILIZAR",
+          "effect": "Derrube o alvo, que perde um turno. No próximo turno, o alvo precisará obter 3 Sucessos para se defender. Não reutilizável no mesmo inimigo."
+        },
+        "reflexo": {
+          "name": "REFLEXO",
+          "effect": "Receba 2 Sucessos garantidos na próxima esquiva."
+        },
+        "adrenalina": {
+          "name": "ADRENALINA",
+          "effect": "Recupere 1 Ponto de Bônus imediatamente."
+        },
+        "derrubarObjeto": {
+          "name": "DERRUBAR OBJETO",
+          "effect": "Derrube a arma ou objeto que o inimigo esteja segurando. Não causa dano. Não reutilizável no mesmo inimigo."
+        },
+        "danoConcentrado": {
+          "name": "DANO CONCENTRADO",
+          "effect": "Cada Sucesso obtido no ataque gera +1 dado de dano adicional, conforme o tipo de dano."
+        },
+        "agilidade": {
+          "name": "AGILIDADE",
+          "effect": "Receba 1 Sucesso garantido no próximo Teste de Movimento."
+        },
+        "folegoExtra": {
+          "name": "FÔLEGO EXTRA",
+          "effect": "Realize uma segunda ação, independente do Talento. Não reutilizável consecutivamente."
+        },
+        "arrancada": {
+          "name": "ARRANCADA",
+          "effect": "Faça um deslocamento rápido sem rolagem, para perseguir ou fugir."
+        },
+        "sombra": {
+          "name": "SOMBRA",
+          "effect": "Passe despercebido ao seguir um alvo ou entrar em um ambiente. Não funciona se já foi percebido."
+        },
+        "acaoInstantanea": {
+          "name": "AÇÃO INSTANTÂNEA",
+          "effect": "Seja o primeiro a agir na cena, sem rolar Iniciativa."
+        },
+        "engenhoso": {
+          "name": "ENGENHOSO",
+          "effect": "Receba 1 Sucesso garantido no próximo Teste de Sobrevivência ou desenvolva algo útil com acordo do Narrador."
+        },
+        "percepcaoTotal": {
+          "name": "PERCEPÇÃO TOTAL",
+          "effect": "Durante os próximos turnos, foque em sons, odores ou detalhes para obter informações extras. Não funciona se mudar de ambiente."
+        },
+        "cacaRecursos": {
+          "name": "CAÇA RECURSOS",
+          "effect": "Encontre suprimentos ou materiais úteis. Não funciona se mudar de ambiente."
+        },
+        "camuflado": {
+          "name": "CAMUFLADO",
+          "effect": "Encontre um esconderijo. Dificuldade 3 para ser encontrado. Perde efeito se se mover após usar."
+        },
+        "tratamentoTotal": {
+          "name": "TRATAMENTO TOTAL",
+          "effect": "Cada Sucesso no teste de cura gera +1D4 PV adicionais e remove efeitos negativos de um alvo."
+        },
+        "sobPressao": {
+          "name": "SOB PRESSÃO",
+          "effect": "Obrigue o alvo a conseguir 3 Sucessos contra sua intimidação. Até conseguir, terá +1 de Dificuldade para reagir. Não reutilizável no mesmo personagem."
+        },
+        "chamarAtencao": {
+          "name": "CHAMAR A ATENÇÃO",
+          "effect": "Atraia o foco de inimigos ou aliados, desviando o foco de outro personagem. Não reutilizável no mesmo inimigo."
+        },
+        "decifrarIntencao": {
+          "name": "DECIFRAR INTENÇÃO",
+          "effect": "Identifique as intenções do alvo; o Narrador revelará informações conforme o tópico escolhido."
+        },
+        "motivacao": {
+          "name": "MOTIVAÇÃO",
+          "effect": "Doe 1 Sucesso garantido a outro personagem, Jogador ou NPC, para um Teste de Talento."
+        },
+        "trapaca": {
+          "name": "TRAPAÇA",
+          "effect": "Roube uma carta aleatória das mãos de outro jogador e adicione ao seu baralho (limite de 3 cartas na mão)."
+        },
+        "determinacao": {
+          "name": "DETERMINAÇÃO",
+          "effect": "Negue penalidades por dor ou confusão. Converta Sucessos de Oculto em Pontos de Vitalidade positivos. Não utilizável com -10 PV ou menos."
+        },
+        "vontadeSoberana": {
+          "name": "VONTADE SOBERANA",
+          "effect": "Anule qualquer influência: nada poderá obrigá-lo a agir contra sua vontade até o fim da cena."
+        },
+        "sorte": {
+          "name": "SORTE",
+          "effect": "Repita um Teste falho, sem recuperar Pontos de Bônus."
+        },
+        "revelacao": {
+          "name": "REVELAÇÃO",
+          "effect": "Detecte um fenômeno sobrenatural que afeta o ambiente ou controla alguém. Não utilizável sob controle mental."
+        },
+        "revigorar": {
+          "name": "REVIGORAR",
+          "effect": "Recupere todos os seus Pontos de Bônus."
+        }
+      },
+      "draw": "Sacar do Talento:",
+      "slotEmpty": "Espaço livre",
+      "card": "Carta",
+      "played": "Carta usada",
+      "guaranteedNote": "{count} Sucesso(s) garantido(s) para o próximo teste aplicável.",
+      "pendingDrawHint": "Direito a Carta de Ação Extra conquistado! Clique para sacar:",
+      "drawGm": "Conceder carta (Mestre)",
+      "earnRuleHint": "Obtenha 3+ sucessos e ≥50% de aproveitamento em um Teste de Conflito para liberar o saque de uma Carta de Ação Extra.",
+      "surpriseTitle": "Carta Secreta de {talent}!",
+      "surpriseKicker": "Carta de Ação Extra",
+      "surpriseSub": "Conquistou uma carta secreta",
+      "earnedTitle": "Carta de Ação Extra Conquistada!",
+      "earnedPrompt": "Você ganhou uma carta! Deseja guardar na sua mão?",
+      "handFullReplace": "Sua mão já está cheia (3/3 cartas). Escolha qual carta atual substituir ou descarte a nova:",
+      "keepCard": "Guardar na Mão",
+      "replaceAndKeep": "Substituir e Guardar",
+      "discardNew": "Descartar Nova Carta",
+      "keptNotice": "Carta guardada na mão: {card}.",
+      "claimFromChat": "Revelar e Guardar Carta"
+    },
+    "Vitality": {
+      "incapacitated": "Incapacitado"
+    },
+    "TalentDesc": {
+      "combat": "Ataques, defesas, armas, luta e conflitos físicos diretos.",
+      "movement": "Corrida, escalada, natação, furtividade, iniciativa e deslocamento.",
+      "survival": "Rastreamento, coleta de recursos, abrigo, percepção e adaptação ao ambiente.",
+      "social": "Persuasão, intimidação, diplomacia, disfarce, liderança e interação social.",
+      "occult": "Vontade, fé, sanidade, conjuração, pressentimento e resistência mental ou mística."
+    },
+    "TalentItem": {
+      "key": "Talento"
+    },
+    "Knowledge": {
+      "title": "Conhecimento",
+      "Rank": {
+        "1": "Iniciante",
+        "2": "Praticante",
+        "3": "Experiente",
+        "4": "Especialista",
+        "5": "Mestre"
+      },
+      "bonusDice": "+{dice} dados",
+      "nt": "NT (Tecnologia)",
+      "nf": "NF (Fantasia)",
+      "ns": "NS (Sociedade)",
+      "highFantasy": "Alta Fantasia",
+      "noAttribute": "Sem atributo"
+    },
+    "Drop": {
+      "hint": "Solte o item para adicioná-lo à ficha",
+      "added": "{item} adicionado à ficha.",
+      "duplicateTalent": "A ficha já tem o Talento {talent}.",
+      "unknownTalent": "Talento desconhecido: {key}."
+    },
+    "Attack": {
+      "rawDamage": "Dano Bruto",
+      "fullBase": "Dano base",
+      "partialDamage": "Dano parcial",
+      "damageDice": "Dados de dano",
+      "partialMin": "Sucesso Parcial desde",
+      "note": "Dano bruto: subtraia a Absorção e aplique a Vitalidade manualmente."
+    },
+    "Macro": {
+      "create": "Criar",
+      "cancel": "Cancelar",
+      "custom": "Personalizado…",
+      "customHint": "Escolha um modelo do catálogo ou Personalizado para preencher os campos abaixo.",
+      "model": "Modelo",
+      "created": "{item} criado no mundo (aba Itens).",
+      "nameRequired": "Informe um nome para o item.",
+      "talent": "Talento",
+      "talentTitle": "Criar Talento",
+      "talentHint": "Cria um Item de Talento na aba Itens do mundo; arraste-o para a ficha de qualquer personagem. Nível de 1 a 5.",
+      "peculiarityTitle": "Criar Peculiaridade (Vantagem ou Desvantagem)",
+      "knowledgeTitle": "Criar Conhecimento",
+      "equipmentTitle": "Criar Item (Equipamento)",
+      "powerTitle": "Criar Poder",
+      "gmPanelTitle": "Painel do Mestre — Gestão de Personagem",
+      "selectCharacter": "Personagem",
+      "noCharacters": "Nenhum personagem de jogador encontrado no mundo.",
+      "enableEditMode": "Habilitar modo edição da ficha",
+      "enableEditModeHint": "Destrava atributos, conceito, ofício, foto e edição/criação de itens na ficha.",
+      "activateCharacter": "Ativar personagem",
+      "activateCharacterHint": "Libera rolagens, cartas e ações em jogo para o jogador.",
+      "addXp": "Adicionar XP",
+      "addPc": "Adicionar Pontos de Conhecimento (PC)",
+      "apply": "Aplicar alterações",
+      "gmPanelApplied": "{actor} atualizado — Edição: {editMode}, Ativo: {active}, XP: {xp}, PC: {pc}."
+    },
+    "Detail": {
+      "yes": "Sim",
+      "no": "Não",
+      "openSheet": "Abrir ficha",
+      "close": "Fechar",
+      "facts": "Detalhes",
+      "howItWorks": "Como funciona",
+      "noDescription": "Sem descrição registrada.",
+      "skillsTitle": "Perícias do Talento",
+      "talent": "Talento",
+      "level": "Nível",
+      "dice": "Dados de bônus",
+      "attribute": "Atributo",
+      "ntnfns": "NT / NF / NS",
+      "highFantasy": "Alta Fantasia",
+      "kind": "Categoria",
+      "cost": "Custo",
+      "knowledgeRequired": "Conhecimento exigido",
+      "damageDice": "Dados de dano",
+      "fullDamage": "Dano Completo (fixo)",
+      "partialDamage": "Dano Parcial",
+      "parryDifficulty": "Bloquear/Aparar (+DN)",
+      "absorption": "Absorção",
+      "effectiveAbsorption": "Absorção efetiva",
+      "durability": "Durabilidade",
+      "blockBonus": "Bônus de Bloqueio",
+      "dnReducer": "Redutor de DN",
+      "quantity": "Quantidade",
+      "requirement": "Requisito",
+      "effect": "Efeito",
+      "resist": "Resistir",
+      "equipped": "Empunhado / Vestido",
+      "hint": {
+        "generic": "Consulte a descrição completa e os campos acima durante a mesa.",
+        "knowledge": "Cada nível de Conhecimento adiciona +1 dado d12 aos testes em que ele for aplicável. Subir de nível custa 1 PC por nível (até o nível 5).",
+        "talent": "O nível do Talento é a quantidade de d12 rolados no Teste de Conflito. Cada Perícia pertence ao Talento e mostra qual Atributo pode ser convertido em dados gastando Pontos de Bônus.",
+        "peculiarity": "Peculiaridades se dividem em Vantagens e Desvantagens, com custo em PP. O total de Vantagens deve ser compensado por Desvantagens de valor equivalente.",
+        "equipment": "Armas e Poderes usam Rolar Ataque com o Talento e a Perícia indicados. Armaduras absorvem dano e perdem 1 D quando o dano bruto atinge metade ou mais da Absorção; com D 0 a Absorção efetiva é 0.",
+        "power": "Poderes usam o Talento e a Perícia indicados, exigem o Conhecimento listado e resistem conforme o campo Resistir. O dano bruto é calculado na rolagem de ataque."
+      },
+      "skill": "Perícia"
+    },
+    "Popup": {
+      "title": "Acervo do Personagem",
+      "dockLabel": "Expandir em Pop-up",
+      "expand": "Expandir em pop-up",
+      "searchPlaceholder": "Buscar por nome, nível ou categoria..."
+    },
+    "Tab": {
+      "navLabel": "Abas da ficha",
+      "talents": "Talentos",
+      "combat": "Equip. & Poderes",
+      "traits": "Conhec. & Peculiar.",
+      "cards": "Cartas",
+      "notes": "Diário"
+    }
+  }
+}

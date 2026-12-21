@@ -1,0 +1,56 @@
+<div class="brumas-roll-dialog brumas-item-modal">
+  <header class="brumas-detail-head">
+    <img class="brumas-detail-icon" src="{{img}}" alt="" width="52" height="52">
+    <div class="brumas-detail-title">
+      <span class="brumas-detail-type">{{typeLabel}}</span>
+      <h3>{{name}}</h3>
+      {{#if subtitle}}<p class="brumas-detail-sub">{{subtitle}}</p>{{/if}}
+    </div>
+  </header>
+
+  {{#if facts.length}}
+  <details class="brumas-detail-section" open>
+    <summary>{{localize "BRUMAS.Detail.facts"}}</summary>
+    <dl class="brumas-detail-facts">
+      {{#each facts}}
+      <div class="brumas-detail-fact">
+        <dt>{{label}}</dt>
+        <dd>{{value}}</dd>
+      </div>
+      {{/each}}
+    </dl>
+  </details>
+  {{/if}}
+
+  <details class="brumas-detail-section" open>
+    <summary>{{localize "BRUMAS.Field.description"}}</summary>
+    <div class="brumas-detail-description">
+      {{#if hasDescription}}{{{description}}}{{else}}
+      <p class="brumas-detail-empty">{{localize "BRUMAS.Detail.noDescription"}}</p>
+      {{/if}}
+    </div>
+  </details>
+
+  {{#if hint}}
+  <details class="brumas-detail-section" open>
+    <summary>{{localize "BRUMAS.Detail.howItWorks"}}</summary>
+    <p class="brumas-detail-hint">{{hint}}</p>
+  </details>
+  {{/if}}
+
+  {{#if skillGroups.length}}
+  <details class="brumas-detail-section" open>
+    <summary>{{localize "BRUMAS.Detail.skillsTitle"}}</summary>
+    <div class="brumas-detail-skills">
+      {{#each skillGroups}}
+      <section class="brumas-detail-skill-group">
+        <h4>{{label}}</h4>
+        <ul>
+          {{#each skills}}<li>{{localize label}}</li>{{/each}}
+        </ul>
+      </section>
+      {{/each}}
+    </div>
+  </details>
+  {{/if}}
+</div>

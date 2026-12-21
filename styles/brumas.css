@@ -1,0 +1,4609 @@
+/* ==========================================================================
+   Brumas RPG — "Grimório de Brumas"
+   Design tokens, sheets (Character / NPC / Item), roll dialog and chat cards.
+   Fonts: Modesto Condensed (display), Amiri (serif), Signika (UI) — bundled by
+   Foundry VTT (no external font requests). Original artwork/icons: assets/.
+   ========================================================================== */
+
+:root {
+    /* Core palette: obsidian, ink-violet and antique brass over warm bone text. */
+    --br-ink: #09080f;
+    --br-ink-2: #0d0b17;
+    --br-panel: #14121f;
+    --br-panel-2: #1a1729;
+    --br-gold: #e2bd6c;
+    --br-gold-light: #f6dfa4;
+    --br-gold-dim: #a98a4e;
+    --br-text: #f4ecdf;
+    --br-text-dim: #c9bfda;
+    --br-text-faint: #a9a1b8;
+    --br-line: rgba(226, 189, 108, 0.22);
+    --br-focus: #ffe08a;
+
+    /* Official dice palette (Dados Customizados). */
+    --br-talent: #ba35f2;
+    --br-talent-soft: #d9a8f7;
+    --br-knowledge: #d9d2c3;
+    --br-advantage: #79f281;
+    --br-bonus: #ffcc3a;
+    --br-danger: #ff6b7d;
+    --br-pv: #e04a5f;
+    --br-pb: #ffd257;
+    --br-pc: #c3d0ff;
+
+    /* Typography (Foundry-bundled families, system fallbacks). */
+    --br-font-display: 'Modesto Condensed', 'Amiri', 'Palatino Linotype', Georgia, serif;
+    --br-font-serif: 'Amiri', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --br-font-ui: 'Signika', 'Segoe UI', system-ui, sans-serif;
+
+    --br-radius: 12px;
+    --br-radius-sm: 7px;
+}
+
+/* --------------------------------------------------------------------------
+   Window shells
+   -------------------------------------------------------------------------- */
+
+.brumas .window-content {
+    padding: 0;
+    color: var(--br-text);
+    font-family: var(--br-font-ui);
+    background:
+        radial-gradient(120% 55% at 10% 0%, rgba(186, 53, 242, 0.16), transparent 62%),
+        radial-gradient(90% 50% at 100% 6%, rgba(255, 204, 58, 0.09), transparent 58%),
+        linear-gradient(180deg, var(--br-ink-2) 0%, #0a0812 100%);
+}
+
+/* Only sheets take over the whole window content (dialogs keep their own auto size). */
+.brumas.sheet .window-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.brumas .brumas-sheet-body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem 1.35rem;
+    font-family: var(--br-font-ui);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--br-text);
+    scrollbar-width: thin;
+    scrollbar-color: var(--br-gold-dim) transparent;
+}
+
+.brumas .brumas-sheet-body *,
+.brumas .brumas-sheet-body *::before,
+.brumas .brumas-sheet-body *::after {
+    box-sizing: border-box;
+}
+
+/* The scrolling flex column must never squash its sections to fit the window. */
+.brumas .brumas-sheet-body > * {
+    flex-shrink: 0;
+}
+
+/* Drag & drop affordance */
+.brumas .brumas-drop-banner {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    margin: -0.15rem 0 0;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-family: var(--br-font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-transform: uppercase;
+    color: #1a1206;
+    background: linear-gradient(90deg, #d9b45b, #fff1c4 50%, #d9b45b);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.brumas.brumas-drop-active .brumas-drop-banner {
+    display: block;
+}
+
+.brumas.brumas-drop-active .brumas-sheet-body {
+    box-shadow: inset 0 0 0 2px var(--br-gold);
+    border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Focus, inputs and buttons (keyboard first)
+   -------------------------------------------------------------------------- */
+
+.brumas
+    .brumas-sheet-body
+    :is(input, select, textarea, button, summary, img[data-action]):focus-visible,
+.brumas-roll-dialog :is(input, select, textarea, button, summary):focus-visible {
+    outline: 2px solid var(--br-focus);
+    outline-offset: 2px;
+}
+
+.brumas .brumas-sheet-body input[type='text'],
+.brumas .brumas-sheet-body input[type='number'],
+.brumas .brumas-sheet-body select,
+.brumas .brumas-sheet-body textarea {
+    height: auto;
+    min-height: 28px;
+    padding: 0.28rem 0.5rem;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: var(--br-radius-sm);
+    color: var(--br-text);
+    font-family: var(--br-font-ui);
+    font-size: 0.9rem;
+    line-height: 1.3;
+    background: rgba(9, 8, 15, 0.72);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+    transition:
+        border-color 130ms ease,
+        box-shadow 130ms ease,
+        background-color 130ms ease;
+}
+
+.brumas .brumas-sheet-body input[type='number'] {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.brumas .brumas-sheet-body select {
+    color-scheme: dark;
+    color: var(--br-text);
+    background-color: #100e1b;
+}
+
+.brumas .brumas-sheet-body select option {
+    color: var(--br-text);
+    background-color: #100e1b;
+}
+
+.brumas .brumas-sheet-body textarea {
+    width: 100%;
+    min-height: 6rem;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.brumas .brumas-sheet-body input:hover,
+.brumas .brumas-sheet-body select:hover,
+.brumas .brumas-sheet-body textarea:hover {
+    border-color: rgba(226, 189, 108, 0.5);
+}
+
+.brumas .brumas-sheet-body input:focus-visible,
+.brumas .brumas-sheet-body select:focus-visible,
+.brumas .brumas-sheet-body textarea:focus-visible {
+    outline: 2px solid var(--br-focus);
+    outline-offset: 1px;
+    border-color: var(--br-focus);
+    box-shadow: 0 0 0 3px rgba(255, 224, 138, 0.14);
+}
+
+.brumas .brumas-sheet-body input[type='checkbox'] {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    accent-color: var(--br-gold);
+}
+
+.brumas .brumas-sheet-body ::placeholder {
+    color: var(--br-text-faint);
+    opacity: 0.8;
+}
+
+/* Buttons */
+.brumas .brumas-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 28px;
+    margin: 0;
+    padding: 0.26rem 0.65rem;
+    border: 1px solid transparent;
+    border-radius: var(--br-radius-sm);
+    font-family: var(--br-font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color 130ms ease,
+        border-color 130ms ease,
+        color 130ms ease,
+        box-shadow 130ms ease;
+}
+
+.brumas .brumas-btn--sm {
+    min-height: 26px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.74rem;
+}
+
+.brumas .brumas-btn--xs {
+    min-height: 24px;
+    padding: 0.12rem 0.45rem;
+    font-size: 0.68rem;
+}
+
+.brumas .brumas-btn--primary {
+    color: #fbf5ff;
+    border-color: rgba(226, 180, 255, 0.55);
+    background: linear-gradient(180deg, #8a2fc4, #6b1f9e);
+    box-shadow:
+        0 4px 12px rgba(60, 14, 92, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.brumas .brumas-btn--primary:hover {
+    background: linear-gradient(180deg, #9d40dc, #7a27b4);
+}
+
+.brumas .brumas-btn--gold {
+    color: #1c1305;
+    border-color: #f8e3b0;
+    background: linear-gradient(180deg, #f0cf7e, #cfa24a);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.brumas .brumas-btn--gold:hover {
+    background: linear-gradient(180deg, #f9de97, #ddb056);
+}
+
+.brumas .brumas-btn--danger {
+    color: #fff4f5;
+    border-color: rgba(255, 170, 182, 0.6);
+    background: linear-gradient(180deg, #c8324a, #9c2136);
+}
+
+.brumas .brumas-btn--danger:hover {
+    background: linear-gradient(180deg, #d9405a, #ad263c);
+}
+
+.brumas .brumas-btn--ghost {
+    color: var(--br-text-dim);
+    border-color: rgba(226, 189, 108, 0.3);
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.brumas .brumas-btn--ghost:hover {
+    color: var(--br-text);
+    border-color: rgba(226, 189, 108, 0.62);
+    background: rgba(226, 189, 108, 0.12);
+}
+
+.brumas .brumas-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.brumas .brumas-icon-btn {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    min-height: 26px;
+    padding: 0;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 6px;
+    color: var(--br-text-dim);
+    font-size: 0.72rem;
+    background: rgba(9, 8, 15, 0.55);
+    cursor: pointer;
+    transition:
+        color 130ms ease,
+        border-color 130ms ease,
+        background-color 130ms ease;
+}
+
+.brumas .brumas-icon-btn:hover {
+    color: var(--br-gold-light);
+    border-color: rgba(226, 189, 108, 0.6);
+    background: rgba(226, 189, 108, 0.1);
+}
+
+.brumas .brumas-icon-btn--danger:hover {
+    color: #ffc1c9;
+    border-color: rgba(255, 107, 125, 0.65);
+    background: rgba(255, 107, 125, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   Hero header (portrait, name, identity, condition / XP)
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.8rem 0.9rem;
+    overflow: hidden;
+    border: 1px solid rgba(226, 189, 108, 0.3);
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        rgba(186, 53, 242, 0.16),
+        rgba(20, 18, 31, 0.94) 42%,
+        rgba(255, 204, 58, 0.08)
+    );
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 14px 30px rgba(0, 0, 0, 0.4);
+}
+
+.brumas .brumas-hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    opacity: 0.75;
+    background: linear-gradient(90deg, transparent, var(--br-gold), transparent);
+}
+
+.brumas .brumas-portrait-frame {
+    width: 104px;
+    height: 104px;
+    padding: 4px;
+    border-radius: 18px;
+    background: conic-gradient(from 210deg, #6b4e1f, #f1d48a, #8a6a2f, #f6e2a8, #6b4e1f);
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.65),
+        0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.brumas .brumas-portrait {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid #0b0a12;
+    border-radius: 14px;
+    background: #0b0a12;
+    cursor: pointer;
+}
+
+.brumas .brumas-portrait:hover {
+    filter: brightness(1.08);
+}
+
+.brumas .brumas-hero-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.brumas .brumas-sheet-body input.brumas-name {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0 0 0.12rem;
+    border: none;
+    border-bottom: 1px solid rgba(226, 189, 108, 0.3);
+    border-radius: 0;
+    color: var(--br-text);
+    font-family: var(--br-font-display);
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.brumas .brumas-sheet-body input.brumas-name:hover {
+    border-bottom-color: rgba(226, 189, 108, 0.65);
+}
+
+.brumas .brumas-sheet-body input.brumas-name:focus-visible {
+    outline: 2px solid var(--br-focus);
+    outline-offset: 3px;
+    border-bottom-color: transparent;
+    box-shadow: none;
+}
+
+.brumas .brumas-hero-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.brumas .brumas-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1 1 8rem;
+    min-width: 0;
+}
+
+.brumas .brumas-field--concept {
+    flex: 1.3 1 10rem;
+}
+
+.brumas .brumas-field--trade {
+    flex: 0.7 1 6rem;
+}
+
+.brumas .brumas-label {
+    font-size: 0.7rem;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-hero-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+}
+
+.brumas .brumas-hero--item {
+    grid-template-columns: auto minmax(0, 1fr);
+}
+
+.brumas .brumas-hero--item .brumas-hero-aside {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 0.15rem;
+}
+
+.brumas .brumas-xp {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgba(226, 189, 108, 0.38);
+    border-radius: 999px;
+    background: rgba(9, 8, 15, 0.55);
+}
+
+.brumas .brumas-xp .brumas-label {
+    white-space: nowrap;
+    color: var(--br-gold);
+}
+
+.brumas .brumas-xp input {
+    width: 4rem;
+    min-height: 26px;
+    padding: 0.05rem 0.3rem;
+    font-weight: 600;
+}
+
+.brumas .brumas-condition {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid rgba(226, 189, 108, 0.3);
+    border-radius: 999px;
+    font-size: 0.76rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--br-text);
+    background: rgba(9, 8, 15, 0.6);
+}
+
+.brumas .brumas-condition-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--br-condition, var(--br-advantage));
+    box-shadow: 0 0 8px var(--br-condition, var(--br-advantage));
+}
+
+.brumas .brumas-condition--healthy {
+    --br-condition: #79f281;
+}
+.brumas .brumas-condition--bruised {
+    --br-condition: #ffd257;
+}
+.brumas .brumas-condition--injured {
+    --br-condition: #ff9d45;
+}
+.brumas .brumas-condition--stunned {
+    --br-condition: #ffc14d;
+}
+.brumas .brumas-condition--unconscious {
+    --br-condition: #c4a0ff;
+}
+.brumas .brumas-condition--severe {
+    --br-condition: #ff8a70;
+}
+.brumas .brumas-condition--critical {
+    --br-condition: #ff5c7a;
+}
+.brumas .brumas-condition--dead {
+    --br-condition: #9ca3af;
+}
+
+/* --------------------------------------------------------------------------
+   Panels, headings and layout
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 0.85rem;
+    align-items: start;
+}
+
+.brumas .brumas-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.brumas .brumas-panel {
+    position: relative;
+    padding: 0.75rem 0.82rem 0.85rem;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: var(--br-radius);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 28%),
+        var(--br-panel);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 10px 26px rgba(0, 0, 0, 0.32);
+}
+
+.brumas .brumas-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    margin: 0 0 0.6rem;
+}
+
+.brumas .brumas-panel-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    border: none;
+    font-family: var(--br-font-display);
+    font-size: 1.16rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--br-gold);
+    text-shadow: 0 1px 0 #000;
+}
+
+.brumas .brumas-rule {
+    flex: 1 1 2rem;
+    height: 1px;
+    min-width: 1.5rem;
+    background: linear-gradient(90deg, rgba(226, 189, 108, 0.5), rgba(226, 189, 108, 0.04));
+}
+
+.brumas .brumas-panel-hint {
+    font-size: 0.7rem;
+    letter-spacing: 0.01em;
+    color: var(--br-text-faint);
+    white-space: nowrap;
+}
+
+.brumas .brumas-panel-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    padding: 0 0.3rem;
+    border: 1px solid rgba(226, 189, 108, 0.4);
+    border-radius: 999px;
+    font-family: var(--br-font-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--br-gold-light);
+    background: rgba(9, 8, 15, 0.6);
+}
+
+/* Chips & tags */
+.brumas .brumas-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.06rem 0.42rem;
+    border: 1px solid rgba(226, 189, 108, 0.22);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: var(--br-text-dim);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.brumas .brumas-chip--knowledge {
+    color: #ece5d4;
+    border-color: rgba(217, 210, 195, 0.45);
+    background: rgba(217, 210, 195, 0.09);
+}
+
+.brumas .brumas-chip--gold {
+    color: #ffe08a;
+    border-color: rgba(255, 204, 58, 0.45);
+    background: rgba(255, 204, 58, 0.08);
+}
+
+.brumas .brumas-chip--adv {
+    color: #b3f7bb;
+    border-color: rgba(121, 242, 129, 0.42);
+    background: rgba(121, 242, 129, 0.08);
+}
+
+.brumas .brumas-chip--dis,
+.brumas .brumas-chip--danger {
+    color: #ffc1c9;
+    border-color: rgba(255, 107, 125, 0.48);
+    background: rgba(255, 107, 125, 0.11);
+}
+
+.brumas .brumas-chip--power {
+    color: #e2c8ff;
+    border-color: rgba(186, 53, 242, 0.55);
+    background: rgba(186, 53, 242, 0.15);
+}
+
+.brumas .brumas-chip--warn {
+    color: #ffe08a;
+    border-color: rgba(255, 204, 58, 0.5);
+    background: rgba(255, 204, 58, 0.1);
+}
+
+.brumas .brumas-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-derived,
+.brumas .brumas-hint,
+.brumas .brumas-talent-empty-hint {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-hint {
+    margin: 0.4rem 0 0;
+}
+
+.brumas .brumas-warnings {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0.45rem 0.65rem;
+    list-style: none;
+    border: 1px solid rgba(255, 204, 58, 0.42);
+    border-radius: 9px;
+    font-size: 0.78rem;
+    color: #ffe4a0;
+    background: rgba(255, 204, 58, 0.08);
+}
+
+.brumas .brumas-warnings li::before {
+    content: '◆ ';
+    font-size: 0.7em;
+    color: var(--br-bonus);
+}
+
+.brumas .brumas-empty {
+    padding: 0.45rem 0.3rem;
+    list-style: none;
+    font-family: var(--br-font-serif);
+    font-size: 0.84rem;
+    font-style: italic;
+    color: var(--br-text-faint);
+}
+
+/* --------------------------------------------------------------------------
+   Attributes & resources
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-attrs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.brumas .brumas-attr {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.12rem;
+    padding: 0.5rem 0.35rem 0.42rem;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 10px;
+    text-align: center;
+    background: radial-gradient(
+        120% 100% at 50% 0%,
+        rgba(186, 53, 242, 0.16),
+        rgba(20, 18, 31, 0.88) 72%
+    );
+}
+
+.brumas .brumas-sheet-body input.brumas-attr-input {
+    width: 4rem;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    border: none;
+    border-bottom: 1px solid rgba(226, 189, 108, 0.32);
+    border-radius: 0;
+    font-family: var(--br-font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--br-gold-light);
+    text-align: center;
+    background: transparent;
+    box-shadow: none;
+}
+
+.brumas .brumas-attr-abbr {
+    font-family: var(--br-font-display);
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    color: var(--br-gold);
+}
+
+.brumas .brumas-attr-label {
+    font-size: 0.68rem;
+    line-height: 1.25;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.55rem;
+    margin-top: 0.65rem;
+}
+
+.brumas .brumas-res {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.34rem;
+    min-width: 0;
+    padding: 0.48rem 0.55rem 0.52rem;
+    overflow: hidden;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: 12px;
+    background: rgba(9, 8, 15, 0.58);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.brumas .brumas-res::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    opacity: 0.85;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--br-res-accent, var(--br-gold)),
+        transparent
+    );
+}
+
+.brumas .brumas-res--pv {
+    --br-res-accent: #ff6b7d;
+    border-color: rgba(224, 74, 95, 0.42);
+    background:
+        radial-gradient(110% 80% at 50% 0%, rgba(224, 74, 95, 0.2), transparent 68%),
+        linear-gradient(180deg, rgba(36, 15, 23, 0.92), rgba(9, 8, 15, 0.72));
+}
+
+.brumas .brumas-res--pb {
+    --br-res-accent: #ffcc3a;
+    border-color: rgba(255, 204, 58, 0.36);
+    background:
+        radial-gradient(110% 80% at 50% 0%, rgba(255, 204, 58, 0.16), transparent 68%),
+        linear-gradient(180deg, rgba(31, 25, 12, 0.92), rgba(9, 8, 15, 0.72));
+}
+
+.brumas .brumas-res--pc {
+    --br-res-accent: #b7c7ff;
+    border-color: rgba(183, 199, 255, 0.34);
+    background:
+        radial-gradient(110% 80% at 50% 0%, rgba(132, 154, 255, 0.16), transparent 68%),
+        linear-gradient(180deg, rgba(16, 19, 38, 0.92), rgba(9, 8, 15, 0.72));
+}
+
+.brumas .brumas-res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.brumas .brumas-res-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    flex-wrap: wrap;
+    min-width: 0;
+    font-size: 0.64rem;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--br-text-dim);
+}
+
+.brumas .brumas-res-icon {
+    font-size: 0.76rem;
+    color: var(--br-res-accent, var(--br-gold));
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.5));
+}
+
+.brumas .brumas-res-label b {
+    font-weight: 700;
+    color: var(--br-res-accent, var(--br-gold));
+}
+
+.brumas .brumas-res-pool {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+    margin-left: auto;
+}
+
+.brumas .brumas-res-pool input {
+    width: 3.1rem;
+    height: 28px;
+    min-height: 28px;
+    padding: 0.05rem 0.2rem;
+    border: 1px solid rgba(226, 189, 108, 0.3);
+    border-radius: 7px;
+    font-family: var(--br-font-display);
+    font-size: 1.16rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    color: var(--br-text);
+    background: rgba(6, 5, 10, 0.72);
+    font-variant-numeric: tabular-nums;
+}
+
+.brumas .brumas-res-max {
+    font-size: 0.7rem;
+    white-space: nowrap;
+    color: var(--br-text-faint);
+    font-variant-numeric: tabular-nums;
+}
+
+.brumas .brumas-res-foot {
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+    color: var(--br-text-faint);
+}
+
+/* Game-style resource bars (PV / PB / PC) */
+.brumas .brumas-bar {
+    position: relative;
+    height: 12px;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 999px;
+    background: #07060c;
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.brumas .brumas-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(10% - 1px),
+        rgba(4, 3, 8, 0.6) calc(10% - 1px),
+        rgba(4, 3, 8, 0.6) 10%
+    );
+}
+
+.brumas .brumas-bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--br-fill, 0%);
+    border-radius: inherit;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.34), transparent 46%),
+        linear-gradient(90deg, var(--br-bar-start, #4a2a12), var(--br-bar-end, var(--br-gold)));
+    box-shadow: 0 0 12px var(--br-bar-glow, rgba(226, 189, 108, 0.35));
+    transition:
+        width 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 180ms ease;
+}
+
+.brumas .brumas-bar-gloss {
+    position: absolute;
+    inset: 1px 1px auto 1px;
+    height: 42%;
+    border-radius: 999px;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent);
+}
+
+.brumas .brumas-bar--pv {
+    --br-bar-start: #7d1626;
+    --br-bar-end: #ff6179;
+    --br-bar-glow: rgba(255, 97, 121, 0.55);
+}
+
+.brumas .brumas-bar--pb {
+    --br-bar-start: #8a570c;
+    --br-bar-end: #ffd866;
+    --br-bar-glow: rgba(255, 204, 58, 0.45);
+}
+
+.brumas .brumas-bar--pc {
+    --br-bar-start: #3b2a8f;
+    --br-bar-end: #9fb5ff;
+    --br-bar-glow: rgba(159, 181, 255, 0.45);
+}
+
+.brumas .brumas-res--pv .brumas-bar[data-state='low'] .brumas-bar-fill,
+.brumas .brumas-res--pv .brumas-bar[data-state='empty'] .brumas-bar-fill {
+    filter: saturate(1.35) brightness(1.08);
+}
+
+.brumas .brumas-res--pv .brumas-bar[data-state='empty'] {
+    border-color: rgba(255, 107, 125, 0.7);
+    animation: brumas-bar-warning 1.7s ease-in-out infinite;
+}
+
+@keyframes brumas-bar-warning {
+    0%,
+    100% {
+        box-shadow:
+            inset 0 2px 5px rgba(0, 0, 0, 0.85),
+            0 0 0 1px rgba(255, 107, 125, 0.15);
+    }
+    50% {
+        box-shadow:
+            inset 0 2px 5px rgba(0, 0, 0, 0.85),
+            0 0 10px rgba(255, 107, 125, 0.55);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Talents (cards)
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-talents {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.brumas .brumas-talent {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.5rem 0.55rem;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: 11px;
+    background: linear-gradient(100deg, rgba(186, 53, 242, 0.14), rgba(20, 18, 31, 0.86) 46%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    cursor: grab;
+    transition:
+        border-color 130ms ease,
+        background-color 130ms ease;
+}
+
+.brumas .brumas-talent:hover {
+    border-color: rgba(226, 189, 108, 0.48);
+}
+
+.brumas .brumas-talent:active {
+    cursor: grabbing;
+}
+
+.brumas .brumas-talent--empty {
+    border-style: dashed;
+    background: rgba(20, 18, 31, 0.5);
+    cursor: default;
+}
+
+.brumas .brumas-talent-crest {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(186, 53, 242, 0.5);
+    border-radius: 10px;
+    background: rgba(9, 8, 15, 0.72);
+    box-shadow: 0 0 14px rgba(186, 53, 242, 0.18);
+}
+
+.brumas .brumas-talent--empty .brumas-talent-crest {
+    opacity: 0.55;
+    border-color: rgba(226, 189, 108, 0.32);
+    box-shadow: none;
+}
+
+.brumas .brumas-talent-crest img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.brumas .brumas-talent-main {
+    min-width: 0;
+}
+
+.brumas .brumas-talent-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.brumas .brumas-talent-title h3 {
+    margin: 0;
+    border: none;
+    font-family: var(--br-font-display);
+    font-size: 1.22rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--br-text);
+}
+
+.brumas .brumas-talent-dice {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--br-talent-soft);
+}
+
+.brumas .brumas-talent-levelrow {
+    display: flex;
+    align-items: center;
+    gap: 0.28rem;
+    margin-top: 0.12rem;
+}
+
+.brumas .brumas-step {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    min-height: 24px;
+    padding: 0;
+    border: 1px solid rgba(226, 189, 108, 0.34);
+    border-radius: 6px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--br-gold-light);
+    background: rgba(9, 8, 15, 0.65);
+    cursor: pointer;
+}
+
+.brumas .brumas-step:hover:not(:disabled) {
+    background: rgba(226, 189, 108, 0.18);
+}
+
+.brumas .brumas-step:disabled {
+    opacity: 0.34;
+    cursor: default;
+}
+
+.brumas .brumas-talent-level {
+    min-width: 1.4rem;
+    font-family: var(--br-font-display);
+    font-size: 1.32rem;
+    text-align: center;
+    color: var(--br-gold-light);
+    font-variant-numeric: tabular-nums;
+}
+
+.brumas .brumas-pips {
+    display: inline-flex;
+    gap: 3px;
+    margin-left: 0.3rem;
+}
+
+.brumas .brumas-pip {
+    width: 7px;
+    height: 7px;
+    border: 1px solid rgba(226, 189, 108, 0.5);
+    border-radius: 50%;
+    background: transparent;
+}
+
+.brumas .brumas-pip--on {
+    border-color: var(--br-talent-soft);
+    background: var(--br-talent);
+    box-shadow: 0 0 6px rgba(186, 53, 242, 0.7);
+}
+
+.brumas .brumas-talent-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.28rem;
+}
+
+.brumas .brumas-skills {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+    color: var(--br-text-dim);
+}
+
+.brumas .brumas-skills summary {
+    padding: 0.1rem 0;
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-skills summary::-webkit-details-marker {
+    display: none;
+}
+
+.brumas .brumas-skills summary::before {
+    content: '▸ ';
+    color: var(--br-gold);
+}
+
+.brumas .brumas-skills[open] summary::before {
+    content: '▾ ';
+}
+
+.brumas .brumas-skills summary:hover {
+    color: var(--br-gold-light);
+}
+
+.brumas .brumas-skill-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-top: 0.38rem;
+}
+
+.brumas .brumas-skill-group {
+    padding: 0.22rem 0.42rem 0.28rem;
+    border: 1px solid rgba(226, 189, 108, 0.13);
+    border-left: 2px solid var(--br-gold);
+    border-radius: 7px;
+    background: rgba(9, 8, 15, 0.34);
+}
+
+.brumas .brumas-skill-group-title {
+    margin: 0 0 0.08rem;
+    font-family: var(--br-font-ui);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--br-gold);
+}
+
+.brumas .brumas-skill-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.05rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.brumas .brumas-skill {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.1rem 0;
+    border-bottom: 1px dashed rgba(226, 189, 108, 0.12);
+    font-size: 0.76rem;
+    line-height: 1.3;
+    color: var(--br-text-dim);
+}
+
+/* --------------------------------------------------------------------------
+   Destiny Coins (Blender 3D flip sprite sheets rendered from tools/blender-destiny-coins.py)
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-coins {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.6rem;
+}
+
+.brumas .brumas-coin {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.6rem;
+    overflow: hidden;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: 13px;
+    background: rgba(9, 8, 15, 0.5);
+}
+
+.brumas .brumas-coin--chaos {
+    border-color: rgba(186, 53, 242, 0.4);
+    background: linear-gradient(120deg, rgba(98, 27, 148, 0.28), rgba(9, 8, 15, 0.72) 58%);
+}
+
+.brumas .brumas-coin--inspiration {
+    border-color: rgba(255, 204, 58, 0.38);
+    background: linear-gradient(120deg, rgba(120, 84, 16, 0.28), rgba(9, 8, 15, 0.72) 58%);
+}
+
+.brumas .brumas-coin-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 76px;
+    height: 76px;
+}
+
+.brumas .brumas-coin-glow {
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(7px);
+    background: radial-gradient(circle, rgba(186, 53, 242, 0.55), transparent 70%);
+}
+
+.brumas .brumas-coin--inspiration .brumas-coin-glow {
+    background: radial-gradient(circle, rgba(255, 204, 58, 0.45), transparent 70%);
+}
+
+.brumas .brumas-coin-3d {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 76px;
+    height: 76px;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    /* 20-frame 3840x192 sprite sheet: percentage stepping maps 0..100% across the 19 offsets. */
+    background-size: 2000% 100%;
+    animation: brumas-coin-flip 3.2s steps(20, jump-none) infinite;
+    will-change: background-position;
+}
+
+.brumas .brumas-coin-3d--chaos {
+    background-image: url('../assets/coins/chaos-coin-sheet.png');
+    filter: drop-shadow(0 0 8px rgba(186, 53, 242, 0.55));
+}
+
+.brumas .brumas-coin-3d--inspiration {
+    background-image: url('../assets/coins/inspiration-coin-sheet.png');
+    filter: drop-shadow(0 0 8px rgba(255, 204, 58, 0.5));
+}
+
+@keyframes brumas-coin-flip {
+    from {
+        background-position: 0% 0;
+    }
+    to {
+        background-position: 100% 0;
+    }
+}
+
+.brumas .brumas-coin-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.brumas .brumas-coin-head {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.brumas .brumas-coin-label {
+    flex: 1 1 100%;
+    min-width: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--br-text);
+}
+
+.brumas .brumas-coin--chaos .brumas-coin-label {
+    color: #ecd6ff;
+}
+.brumas .brumas-coin--inspiration .brumas-coin-label {
+    color: #ffe8a8;
+}
+
+.brumas .brumas-coin-pips {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.brumas .brumas-coin-pip {
+    width: 9px;
+    height: 9px;
+    border: 1px solid rgba(226, 189, 108, 0.38);
+    border-radius: 50%;
+    background: rgba(5, 4, 10, 0.75);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.brumas .brumas-coin--chaos .brumas-coin-pip--on {
+    border-color: #ff9ab4;
+    background: radial-gradient(circle at 35% 30%, #ffd7e2, #ff4c7a 46%, #7a1237 100%);
+    box-shadow: 0 0 7px rgba(255, 76, 122, 0.7);
+}
+
+.brumas .brumas-coin--inspiration .brumas-coin-pip--on {
+    border-color: #ffe08a;
+    background: radial-gradient(circle at 35% 30%, #fff4c4, #ffcc3a 46%, #8a5a0f 100%);
+    box-shadow: 0 0 7px rgba(255, 204, 58, 0.65);
+}
+
+.brumas .brumas-coin-input {
+    width: 2.7rem;
+    height: 30px;
+    min-height: 30px;
+    margin-left: auto;
+    padding: 0 0.2rem;
+    border: 1px solid rgba(226, 189, 108, 0.3);
+    border-radius: 8px;
+    font-family: var(--br-font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    color: var(--br-text);
+    background: rgba(6, 5, 10, 0.72);
+    font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Extra Action Cards hand + card faces (shared talent themes with the chat card)
+   -------------------------------------------------------------------------- */
+
+.brumas-card-theme--combat {
+    --card-accent: #ff6f85;
+    --card-accent-soft: rgba(255, 111, 133, 0.24);
+}
+
+.brumas-card-theme--movement {
+    --card-accent: #63d8d0;
+    --card-accent-soft: rgba(99, 216, 208, 0.22);
+}
+
+.brumas-card-theme--survival {
+    --card-accent: #8be28b;
+    --card-accent-soft: rgba(139, 226, 139, 0.22);
+}
+
+.brumas-card-theme--social {
+    --card-accent: #ffcf5c;
+    --card-accent-soft: rgba(255, 207, 92, 0.22);
+}
+
+.brumas-card-theme--occult {
+    --card-accent: #d18bff;
+    --card-accent-soft: rgba(209, 139, 255, 0.24);
+}
+
+.brumas .brumas-draw-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.32rem;
+    margin-bottom: 0.55rem;
+}
+
+.brumas .brumas-draw-row .brumas-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+}
+
+.brumas .brumas-draw-row .brumas-btn img {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.brumas .brumas-hand {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    align-items: stretch;
+}
+
+.brumas .brumas-hand-slot {
+    position: relative;
+    min-width: 0;
+    min-height: 11.4rem;
+    perspective: 900px;
+}
+
+.brumas .brumas-card {
+    height: 100%;
+    padding: 2px;
+    border-radius: 13px;
+    background: linear-gradient(
+        155deg,
+        var(--card-accent, var(--br-gold)),
+        rgba(226, 189, 108, 0.18) 44%,
+        rgba(9, 8, 15, 0.85)
+    );
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.brumas .brumas-hand-slot--filled .brumas-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+.brumas .brumas-card-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.26rem;
+    height: 100%;
+    padding: 0.5rem 0.56rem 0.55rem;
+    overflow: hidden;
+    border: 1px solid rgba(9, 8, 15, 0.8);
+    border-radius: 10px;
+    background: radial-gradient(
+        120% 80% at 50% 0%,
+        var(--card-accent-soft, rgba(186, 53, 242, 0.18)),
+        #15111f 58%,
+        #0b0912
+    );
+}
+
+.brumas .brumas-card-inner::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(226, 189, 108, 0.18);
+    border-radius: 7px;
+    pointer-events: none;
+}
+
+.brumas .brumas-card-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+}
+
+.brumas .brumas-card-talent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.26rem;
+    min-width: 0;
+    font-family: var(--br-font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--card-accent, var(--br-gold-light));
+}
+
+.brumas .brumas-card-talent-icon {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.brumas .brumas-card-kicker {
+    flex: 0 0 auto;
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-card-name {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: var(--br-font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--br-gold-light);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+    overflow-wrap: anywhere;
+}
+
+.brumas .brumas-card-sigil {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    height: 0.42rem;
+}
+
+.brumas .brumas-card-sigil::before,
+.brumas .brumas-card-sigil::after {
+    content: '';
+    flex: 1 1 auto;
+    height: 1px;
+    opacity: 0.78;
+}
+
+.brumas .brumas-card-sigil::before {
+    background: linear-gradient(90deg, transparent, var(--card-accent, var(--br-gold)));
+}
+
+.brumas .brumas-card-sigil::after {
+    background: linear-gradient(90deg, var(--card-accent, var(--br-gold)), transparent);
+}
+
+.brumas .brumas-card-effect {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    margin: 0.08rem 0 0.12rem;
+    font-family: var(--br-font-serif);
+    font-size: 0.8rem;
+    line-height: 1.38;
+    color: var(--br-text);
+}
+
+.brumas .brumas-card-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+}
+
+.brumas .brumas-hand-slot--empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem;
+    border: 1px dashed rgba(226, 189, 108, 0.24);
+    border-radius: 13px;
+    background: rgba(9, 8, 15, 0.3);
+}
+
+.brumas .brumas-card-back {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 6.6rem;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 9px;
+    background:
+        repeating-linear-gradient(45deg, rgba(186, 53, 242, 0.09) 0 5px, transparent 5px 10px),
+        radial-gradient(circle at 50% 50%, rgba(186, 53, 242, 0.22), #0d0a16 68%);
+    box-shadow:
+        inset 0 0 0 3px rgba(9, 8, 15, 0.75),
+        inset 0 0 0 4px rgba(226, 189, 108, 0.18);
+}
+
+.brumas .brumas-card-back-mark {
+    width: 24px;
+    height: 24px;
+    border: 1px solid rgba(226, 189, 108, 0.55);
+    border-radius: 5px;
+    transform: rotate(45deg);
+    background: radial-gradient(circle, rgba(186, 53, 242, 0.8), transparent 72%);
+    box-shadow: 0 0 12px rgba(186, 53, 242, 0.5);
+}
+
+.brumas .brumas-card-empty {
+    font-family: var(--br-font-serif);
+    font-size: 0.74rem;
+    font-style: italic;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-hand-slot--fresh .brumas-card-inner {
+    transform-origin: 50% 50%;
+    backface-visibility: hidden;
+    animation: brumas-card-flip-in 640ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes brumas-card-flip-in {
+    0% {
+        transform: rotateY(180deg) scale(0.92);
+        filter: brightness(1.7);
+        opacity: 0.25;
+    }
+    55% {
+        transform: rotateY(18deg) scale(1.03);
+        filter: brightness(1.15);
+        opacity: 1;
+    }
+    100% {
+        transform: rotateY(0deg) scale(1);
+        filter: brightness(1);
+        opacity: 1;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Rosters (Knowledge, Peculiarities, Equipment, Powers) grouped by system category
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-category {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    margin-bottom: 0.62rem;
+}
+
+.brumas .brumas-category:last-child {
+    margin-bottom: 0;
+}
+
+.brumas .brumas-category-title {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    margin: 0;
+    padding: 0 0 0.16rem;
+    border-bottom: 1px solid rgba(226, 189, 108, 0.18);
+    font-family: var(--br-font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--br-gold);
+}
+
+.brumas .brumas-category-title > span:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.brumas .brumas-category-title::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    border: 1px solid currentColor;
+    border-radius: 1px;
+    transform: rotate(45deg);
+    opacity: 0.85;
+}
+
+.brumas .brumas-category-meta {
+    flex: 0 0 auto;
+    font-family: var(--br-font-ui);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    color: var(--br-text-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.brumas .brumas-category-count {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    min-width: 1.35rem;
+    padding: 0 0.24rem;
+    border: 1px solid rgba(226, 189, 108, 0.28);
+    border-radius: 999px;
+    font-family: var(--br-font-ui);
+    font-size: 0.62rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--br-text-dim);
+    background: rgba(9, 8, 15, 0.55);
+    font-variant-numeric: tabular-nums;
+}
+
+.brumas .brumas-category[data-category='cor'] .brumas-category-title {
+    color: #ffb3bd;
+    border-bottom-color: rgba(255, 107, 125, 0.26);
+}
+.brumas .brumas-category[data-category='md'] .brumas-category-title {
+    color: #c7d3ff;
+    border-bottom-color: rgba(183, 199, 255, 0.26);
+}
+.brumas .brumas-category[data-category='esp'] .brumas-category-title {
+    color: #e2c8ff;
+    border-bottom-color: rgba(186, 53, 242, 0.3);
+}
+
+.brumas .brumas-category--adv .brumas-category-title {
+    color: #b3f7bb;
+    border-bottom-color: rgba(121, 242, 129, 0.24);
+}
+.brumas .brumas-category--dis .brumas-category-title {
+    color: #ffc1c9;
+    border-bottom-color: rgba(255, 107, 125, 0.24);
+}
+
+.brumas .brumas-roster {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.brumas .brumas-row-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.28rem 0.5rem;
+    padding: 0.34rem 0.4rem;
+    border: 1px solid rgba(226, 189, 108, 0.16);
+    border-radius: 9px;
+    background: rgba(9, 8, 15, 0.5);
+    cursor: grab;
+    transition:
+        border-color 130ms ease,
+        background-color 130ms ease;
+}
+
+.brumas .brumas-row-item:hover {
+    border-color: rgba(226, 189, 108, 0.44);
+    background: rgba(9, 8, 15, 0.74);
+}
+
+.brumas .brumas-row-item:active {
+    cursor: grabbing;
+}
+
+.brumas .brumas-row-icon {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    width: 26px;
+    height: 26px;
+    margin-top: 1px;
+    padding: 2px;
+    object-fit: contain;
+    border: 1px solid rgba(226, 189, 108, 0.18);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.brumas .brumas-row-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+    flex: 1 1 9.5rem;
+    min-width: 0;
+}
+
+.brumas .brumas-row-title {
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--br-text);
+    overflow-wrap: anywhere;
+}
+
+.brumas .brumas-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+}
+
+.brumas .brumas-row-actions {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.24rem;
+    max-width: 100%;
+    margin-left: auto;
+}
+
+.brumas .brumas-balance {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-bottom: 0.5rem;
+    padding: 0.38rem 0.5rem;
+    border: 1px solid rgba(226, 189, 108, 0.22);
+    border-radius: 8px;
+    font-size: 0.72rem;
+    background: rgba(9, 8, 15, 0.45);
+}
+
+.brumas .brumas-balance--ok {
+    border-color: rgba(121, 242, 129, 0.38);
+}
+
+.brumas .brumas-balance--warn {
+    border-color: rgba(255, 204, 58, 0.48);
+}
+
+.brumas .brumas-balance-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-balance--ok .brumas-balance-values {
+    color: #b3f7bb;
+}
+
+.brumas .brumas-balance--warn .brumas-balance-values {
+    color: #ffe08a;
+}
+
+/* --------------------------------------------------------------------------
+   NPC sheet
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-hero--npc {
+    grid-template-columns: auto minmax(0, 1fr);
+    background: linear-gradient(
+        135deg,
+        rgba(224, 74, 95, 0.16),
+        rgba(20, 18, 31, 0.94) 44%,
+        rgba(226, 189, 108, 0.07)
+    );
+}
+
+.brumas .brumas-hero--npc .brumas-hero-aside {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.brumas .brumas-attrs--npc {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.brumas .brumas-res--npc-pv {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.34rem;
+    margin-top: 0.1rem;
+}
+
+.brumas .brumas-res--npc-pv .brumas-res-pool {
+    align-items: center;
+}
+
+.brumas .brumas-derived {
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-npc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.brumas .brumas-npc-table th,
+.brumas .brumas-npc-table td {
+    padding: 0.3rem 0.4rem;
+    border-bottom: 1px solid rgba(226, 189, 108, 0.14);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.brumas .brumas-npc-table thead th {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+    white-space: normal;
+}
+
+.brumas .brumas-npc-table tbody th {
+    font-family: var(--br-font-display);
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--br-gold);
+    white-space: nowrap;
+}
+
+.brumas .brumas-npc-table input {
+    width: 3.4rem;
+    min-height: 26px;
+    padding: 0.08rem 0.2rem;
+}
+
+.brumas .brumas-npc-effective {
+    font-weight: 700;
+    color: var(--br-gold-light);
+    font-variant-numeric: tabular-nums;
+}
+
+.brumas .brumas-npc-attacks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.brumas .brumas-npc-attack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    padding: 0.55rem 0.6rem;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: 10px;
+    background: rgba(9, 8, 15, 0.48);
+}
+
+.brumas .brumas-npc-attack-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) repeat(2, minmax(0, 0.8fr));
+    gap: 0.45rem 0.55rem;
+    align-items: end;
+}
+
+.brumas .brumas-npc-attack-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.brumas .brumas-npc-attack-footer .brumas-field--growth {
+    flex: 1 1 10rem;
+}
+
+.brumas .brumas-field--num {
+    flex: 0 1 6rem;
+}
+
+.brumas .brumas-npc-warning {
+    font-weight: 600;
+    color: #ffd4da;
+}
+
+/* --------------------------------------------------------------------------
+   Item sheet
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.brumas .brumas-item-type {
+    font-family: var(--br-font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--br-gold);
+}
+
+.brumas .brumas-portrait-frame--item {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    padding: 4px;
+}
+
+.brumas .brumas-item-portrait {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0.3rem;
+    object-fit: contain;
+    border: 2px solid #0b0a12;
+    border-radius: 14px;
+    background: rgba(9, 8, 15, 0.82);
+}
+
+.brumas .brumas-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.5rem 0.65rem;
+    align-items: end;
+}
+
+.brumas .brumas-form-grid + .brumas-form-grid,
+.brumas .brumas-form-grid + .brumas-hint,
+.brumas .brumas-armor-readout,
+.brumas .brumas-form-grid--wide {
+    margin-top: 0.55rem;
+}
+
+.brumas .brumas-stat-readout {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    justify-self: start;
+    padding: 0.28rem 0.55rem;
+    border: 1px solid rgba(186, 53, 242, 0.4);
+    border-radius: 8px;
+    background: rgba(186, 53, 242, 0.12);
+}
+
+.brumas .brumas-stat-readout-value {
+    font-family: var(--br-font-display);
+    font-size: 1.55rem;
+    line-height: 1;
+    color: #ecd6ff;
+}
+
+.brumas .brumas-stat-readout-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--br-text-dim);
+}
+
+.brumas .brumas-rank-readout {
+    align-self: center;
+    font-family: var(--br-font-serif);
+    font-size: 1.02rem;
+    font-style: italic;
+    color: var(--br-gold-light);
+}
+
+.brumas .brumas-armor-readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+}
+
+.brumas .brumas-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: center;
+    font-size: 0.8rem;
+    color: var(--br-text-dim);
+    cursor: pointer;
+}
+
+.brumas .brumas-check input {
+    width: auto;
+    min-height: 0;
+}
+
+/* Rich text editor (Foundry prose-mirror) inside the dark sheets: theme its CSS variables
+   without overriding Foundry's flex / absolute layout. */
+.brumas prose-mirror {
+    --min-height: 11rem;
+    --menu-background: rgba(255, 255, 255, 0.035);
+    --dropdown-background: #14121f;
+    --dropdown-border: rgba(226, 189, 108, 0.3);
+    --dialog-background: #14121f;
+    --dialog-border: rgba(226, 189, 108, 0.3);
+    --color-control-hover: rgba(226, 189, 108, 0.16);
+    --color-form-label-hover: var(--br-text);
+    --button-text-color: var(--br-text-dim);
+    color: var(--br-text);
+    background: rgba(9, 8, 15, 0.62);
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: var(--br-radius-sm);
+    padding-inline: 0.3rem;
+}
+
+.brumas prose-mirror .editor-content {
+    padding-inline: 0.3rem;
+    color: var(--br-text);
+    font-family: var(--br-font-ui);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.brumas prose-mirror .editor-menu {
+    color: var(--br-text-dim);
+}
+
+/* --------------------------------------------------------------------------
+   Roll dialog (DialogV2 with classes ["brumas","brumas-dialog"])
+   -------------------------------------------------------------------------- */
+
+.brumas-dialog .window-content {
+    color: var(--br-text);
+    background:
+        radial-gradient(110% 60% at 10% 0%, rgba(186, 53, 242, 0.16), transparent 60%),
+        linear-gradient(180deg, #0f0d1a, #09080f);
+}
+
+.brumas-roll-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.1rem 0;
+    font-family: var(--br-font-ui);
+    font-size: 0.86rem;
+    color: var(--br-text);
+}
+
+.brumas-dialog .window-content {
+    padding: 0.55rem 0.65rem 0.35rem;
+}
+
+/* Foundry's standard-form stretches children; the roll dialog is content-sized. */
+.brumas-dialog .brumas-roll-dialog > * {
+    flex: 0 0 auto;
+}
+
+.brumas-roll-dialog .brumas-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+}
+
+.brumas-roll-dialog .brumas-field > span {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas-roll-dialog input[type='number'],
+.brumas-roll-dialog input[type='text'],
+.brumas-roll-dialog select,
+.brumas-roll-dialog textarea {
+    width: 100%;
+    min-height: 32px;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid rgba(226, 189, 108, 0.26);
+    border-radius: var(--br-radius-sm);
+    color: var(--br-text);
+    font-family: var(--br-font-ui);
+    font-size: 0.88rem;
+    background: rgba(9, 8, 15, 0.75);
+    color-scheme: dark;
+}
+
+.brumas-roll-dialog textarea {
+    resize: vertical;
+    line-height: 1.35;
+}
+
+.brumas-roll-dialog select option {
+    color: var(--br-text);
+    background-color: #100e1b;
+}
+
+.brumas-roll-dialog fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 8px;
+}
+
+.brumas-roll-dialog legend {
+    padding: 0 0.25rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas-roll-dialog fieldset label,
+.brumas-roll-dialog .brumas-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    justify-content: flex-start;
+}
+
+.brumas-roll-dialog .brumas-checkbox {
+    align-items: flex-start;
+    color: var(--br-text-dim);
+    font-size: 0.84rem;
+}
+
+.brumas-roll-dialog input[type='checkbox'] {
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin-top: 0.15rem;
+    accent-color: var(--br-gold);
+}
+
+.brumas-roll-dialog .hint {
+    margin: 0.1rem 0 0;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    color: var(--br-text-faint);
+}
+
+/* --------------------------------------------------------------------------
+   Chat cards (Conflict Test, Attack, NPC Attack, Extra Card, Destiny Event)
+   -------------------------------------------------------------------------- */
+
+.brumas-chat {
+    padding: 0.5rem 0.58rem;
+    border: 1px solid rgba(226, 189, 108, 0.32);
+    border-radius: 10px;
+    font-family: var(--br-font-ui);
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: var(--br-text);
+    background: linear-gradient(165deg, rgba(186, 53, 242, 0.14), #14121f 46%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.brumas-chat p {
+    margin: 0.15rem 0;
+    color: var(--br-text);
+}
+
+.brumas-chat .hint {
+    font-size: 0.74rem;
+    color: var(--br-text-faint);
+}
+
+.brumas-chat .brumas-chat-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.brumas-chat .brumas-chat-head > div {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.brumas-chat .brumas-chat-icon {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    padding: 2px;
+    object-fit: contain;
+    border: 1px solid rgba(226, 189, 108, 0.3);
+    border-radius: 6px;
+    background: rgba(9, 8, 15, 0.55);
+}
+
+.brumas-chat .brumas-chat-result {
+    margin: 0;
+    border: none;
+    font-family: var(--br-font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--br-gold-light);
+}
+
+.brumas-chat .brumas-chat-sub {
+    margin: 0.05rem 0 0;
+    font-size: 0.74rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-chat .brumas-chat-line {
+    margin: 0.15rem 0;
+    font-size: 0.8rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-chat .brumas-chat-line strong {
+    color: var(--br-text);
+}
+
+.brumas-chat .brumas-chat-source {
+    display: inline-block;
+    margin-right: 0.25rem;
+    padding: 0.02rem 0.36rem;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 999px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    color: var(--br-text);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.brumas-chat .brumas-chat-coins {
+    margin-top: 0.32rem;
+    padding: 0.3rem 0.45rem;
+    border-left: 2px solid var(--br-gold);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.78rem;
+    background: rgba(255, 204, 58, 0.06);
+}
+
+.brumas-chat .brumas-chat-card {
+    margin: 0.35rem 0;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid rgba(186, 53, 242, 0.45);
+    border-radius: 6px;
+    font-size: 0.78rem;
+    color: #ecd6ff;
+    background: rgba(186, 53, 242, 0.14);
+}
+
+.brumas-chat .brumas-chat-description {
+    font-size: 0.82rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-chat .brumas-chat-roll {
+    margin-top: 0.35rem;
+}
+
+.brumas-chat.brumas-result-success {
+    border-color: rgba(121, 242, 129, 0.5);
+}
+.brumas-chat.brumas-result-partial {
+    border-color: rgba(255, 204, 58, 0.5);
+}
+.brumas-chat.brumas-result-failure {
+    border-color: rgba(255, 107, 125, 0.48);
+}
+.brumas-chat.brumas-result-criticalFailure {
+    border-color: #ff5c7a;
+    box-shadow:
+        0 0 0 1px rgba(255, 92, 122, 0.32),
+        0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.brumas-chat.brumas-result-extraordinary {
+    border-color: #ffe08a;
+    box-shadow:
+        0 0 0 1px rgba(255, 224, 138, 0.35),
+        0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+/* Foundry chat bubbles that hold a Brumas card follow the dark theme too. */
+.chat-message:has(.brumas-chat) {
+    border-color: rgba(226, 189, 108, 0.3);
+    background-color: #0f0d19;
+    background-image: linear-gradient(180deg, #14121f, #0b0a12);
+    color: var(--br-text-dim);
+}
+
+.chat-message:has(.brumas-chat) .message-header :is(h4, time, .flavor-text) {
+    color: var(--br-text-dim);
+}
+
+.chat-message:has(.brumas-chat) .flavor-text {
+    color: var(--br-text-faint);
+}
+
+.chat-message:has(.brumas-chat) .message-content {
+    color: var(--br-text);
+}
+
+/* Played Extra Action Card in chat: renders as the same ornate card face as the sheet hand. */
+.brumas-chat.brumas-card-chat {
+    padding: 0;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.brumas-card-chat .brumas-card-face--chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.26rem;
+    padding: 0.55rem 0.62rem 0.6rem;
+    border: 1px solid var(--card-accent, var(--br-gold));
+    border-radius: 12px;
+    background: radial-gradient(
+        120% 85% at 50% 0%,
+        var(--card-accent-soft, rgba(186, 53, 242, 0.2)),
+        #15111f 58%,
+        #0b0912
+    );
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.brumas-card-chat .brumas-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+}
+
+.brumas-card-chat .brumas-card-talent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    font-family: var(--br-font-display);
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--card-accent, var(--br-gold-light));
+}
+
+.brumas-card-chat .brumas-card-talent-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.brumas-card-chat .brumas-card-kicker {
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas-card-chat .brumas-card-name {
+    margin: 0;
+    border: none;
+    font-family: var(--br-font-display);
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--br-gold-light);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.brumas-card-chat .brumas-card-sigil {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    height: 0.42rem;
+}
+
+.brumas-card-chat .brumas-card-sigil::before,
+.brumas-card-chat .brumas-card-sigil::after {
+    content: '';
+    flex: 1 1 auto;
+    height: 1px;
+    opacity: 0.78;
+}
+
+.brumas-card-chat .brumas-card-sigil::before {
+    background: linear-gradient(90deg, transparent, var(--card-accent, var(--br-gold)));
+}
+
+.brumas-card-chat .brumas-card-sigil::after {
+    background: linear-gradient(90deg, var(--card-accent, var(--br-gold)), transparent);
+}
+
+.brumas-card-chat .brumas-card-effect {
+    margin: 0.06rem 0 0;
+    font-family: var(--br-font-serif);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: var(--br-text);
+}
+
+.brumas-card-chat .brumas-card-note {
+    margin: 0.12rem 0 0;
+    padding: 0.24rem 0.4rem;
+    border-left: 2px solid var(--card-accent, var(--br-gold));
+    border-radius: 0 6px 6px 0;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--br-text-dim);
+    background: rgba(9, 8, 15, 0.45);
+}
+
+.brumas-attack-damage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.4rem 0;
+    padding: 0.42rem 0.55rem;
+    border: 1px solid rgba(255, 204, 58, 0.32);
+    border-radius: 9px;
+    background: rgba(255, 204, 58, 0.07);
+}
+
+.brumas-attack-damage-main {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+}
+
+.brumas-attack-damage-value {
+    font-family: var(--br-font-display);
+    font-size: 1.9rem;
+    line-height: 1;
+    color: #ffe08a;
+}
+
+.brumas-attack-damage-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--br-text-dim);
+}
+
+.brumas-attack-damage-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: 0.74rem;
+    color: var(--br-text-dim);
+}
+
+/* --------------------------------------------------------------------------
+   Horizontal character sheet (open spread, not boxed) + portrait + detail modal
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-sheet--horizontal {
+    container-type: inline-size;
+    gap: 0.75rem;
+    padding: 0.8rem 0.95rem 1.1rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-spread {
+    display: grid;
+    grid-template-columns: minmax(10rem, 11.25rem) minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: start;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+    padding-right: 1.05rem;
+    border-right: 1px solid rgba(226, 189, 108, 0.2);
+}
+
+.brumas .brumas-portrait-frame--tall {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    padding: 4px;
+    border-radius: 16px;
+    background: conic-gradient(from 210deg, #6b4e1f, #f1d48a, #8a6a2f, #f6e2a8, #6b4e1f);
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.65),
+        0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.brumas .brumas-portrait-frame--tall .brumas-portrait {
+    border-radius: 12px;
+}
+
+.brumas .brumas-portrait-link {
+    align-self: stretch;
+    justify-content: center;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-identity input.brumas-name {
+    width: 100%;
+    padding: 0.08rem 0 0.14rem;
+    font-size: 1.55rem;
+    line-height: 1.05;
+}
+
+.brumas .brumas-identity-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.34rem;
+}
+
+.brumas .brumas-identity-fields .brumas-field {
+    flex: 0 0 auto;
+}
+
+.brumas .brumas-identity-fields input {
+    width: 100%;
+}
+
+.brumas .brumas-identity-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.34rem;
+}
+
+.brumas .brumas-identity-meta .brumas-condition {
+    white-space: normal;
+    flex-wrap: wrap;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-warnings {
+    gap: 0.16rem;
+    margin: 0;
+    padding: 0.05rem 0 0.05rem 0.45rem;
+    border: none;
+    border-left: 2px solid #ffcc3a;
+    border-radius: 0;
+    background: transparent;
+    font-size: 0.68rem;
+    line-height: 1.35;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-board {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    min-width: 0;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-hud-band {
+    display: grid;
+    grid-template-columns: minmax(9.5rem, 0.8fr) minmax(15rem, 1.35fr) minmax(15rem, 1.15fr);
+    column-gap: 1rem;
+    align-items: start;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-hud-band > .brumas-panel {
+    min-width: 0;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-hud-band > .brumas-panel + .brumas-panel {
+    padding-left: 1rem;
+    border-left: 1px solid rgba(226, 189, 108, 0.2);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-columns {
+    display: grid;
+    grid-template-columns: minmax(15.5rem, 1.12fr) minmax(0, 0.95fr) minmax(0, 0.95fr) minmax(
+            0,
+            1fr
+        );
+    column-gap: 1rem;
+    align-items: start;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-columns > * {
+    min-width: 0;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-columns > * + * {
+    padding-left: 1rem;
+    border-left: 1px solid rgba(226, 189, 108, 0.2);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-board-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(13rem, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-board-bottom > * {
+    min-width: 0;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-board-bottom > * + * {
+    padding-left: 1rem;
+    border-left: 1px solid rgba(226, 189, 108, 0.2);
+}
+
+/* No boxes: sections become open typographic columns separated by hairlines. */
+.brumas .brumas-sheet--horizontal .brumas-panel {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-panel-head {
+    gap: 0.42rem;
+    margin-bottom: 0.42rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-panel-head h2 {
+    font-size: 1.05rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-panel-hint {
+    white-space: normal;
+    text-align: right;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-panel-count {
+    min-width: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    font-size: 0.72rem;
+    color: var(--br-gold-light);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-attrs {
+    gap: 0;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-attr {
+    padding: 0.12rem 0.35rem;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-attr + .brumas-attr {
+    border-left: 1px solid rgba(226, 189, 108, 0.18);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-resources {
+    grid-template-columns: 1fr;
+    gap: 0.36rem;
+    margin-top: 0;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-res {
+    gap: 0.18rem;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-res::before {
+    display: none;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-res-head {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-res-label {
+    font-size: 0.62rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-res-pool {
+    flex: 0 0 auto;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-res-foot {
+    font-size: 0.62rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-res--pc .brumas-btn {
+    align-self: flex-start;
+    margin-top: 0.08rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-coins {
+    grid-template-columns: 1fr;
+    gap: 0.28rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-coin {
+    gap: 0.5rem;
+    padding: 0.08rem 0;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-coin + .brumas-coin {
+    padding-top: 0.3rem;
+    border-top: 1px solid rgba(226, 189, 108, 0.14);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-coin-visual,
+.brumas .brumas-sheet--horizontal .brumas-coin-3d {
+    width: 64px;
+    height: 64px;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-coin-body {
+    gap: 0.2rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-coin-head {
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-coin-label {
+    flex: 1 1 auto;
+    font-size: 0.64rem;
+}
+
+/* Talent rows as flat open rows, not cards/boxes. */
+.brumas .brumas-sheet--horizontal .brumas-talents {
+    gap: 0;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-talent {
+    gap: 0.26rem 0.5rem;
+    padding: 0.38rem 0.06rem;
+    border: none;
+    border-bottom: 1px solid rgba(226, 189, 108, 0.14);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transition:
+        background-color 130ms ease,
+        border-color 130ms ease;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-talent:hover {
+    border-bottom-color: rgba(226, 189, 108, 0.4);
+    background: rgba(226, 189, 108, 0.05);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-talent--empty {
+    background: transparent;
+    border-bottom-style: dashed;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-talent-crest {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-talent-crest img {
+    width: 30px;
+    height: 30px;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-talent-title {
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-talent-title h3 {
+    font-size: 1.06rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-talent-info {
+    width: 22px;
+    height: 22px;
+    min-height: 22px;
+    margin-left: auto;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-talent-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.24rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-step {
+    width: 22px;
+    height: 22px;
+    min-height: 22px;
+    border-color: transparent;
+    background: transparent;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-step:hover:not(:disabled) {
+    border-color: rgba(226, 189, 108, 0.45);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-skill-groups {
+    gap: 0.24rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-skill-group {
+    padding: 0 0 0 0.45rem;
+    border: none;
+    border-left: 2px solid rgba(226, 189, 108, 0.5);
+    border-radius: 0;
+    background: transparent;
+}
+
+/* Rosters as open lists; metadata as inline text instead of chips/boxes. */
+.brumas .brumas-sheet--horizontal .brumas-category {
+    gap: 0.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-category-title {
+    gap: 0.35rem;
+    padding-bottom: 0.12rem;
+    font-size: 0.82rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-category-count {
+    min-width: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-roster {
+    gap: 0;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-row-item {
+    gap: 0.22rem 0.45rem;
+    padding: 0.28rem 0.06rem;
+    border: none;
+    border-bottom: 1px solid rgba(226, 189, 108, 0.11);
+    border-radius: 0;
+    background: transparent;
+    transition:
+        background-color 130ms ease,
+        border-color 130ms ease;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-row-item:hover {
+    border-bottom-color: rgba(226, 189, 108, 0.32);
+    background: rgba(226, 189, 108, 0.055);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-row-icon {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-row-title {
+    font-size: 0.82rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-row-meta {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-chip {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    font-size: 0.67rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-chip + .brumas-chip::before {
+    content: '·';
+    margin: 0 0.26rem;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-icon-btn {
+    width: 24px;
+    height: 24px;
+    min-height: 24px;
+    border-color: transparent;
+    background: transparent;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-icon-btn:hover {
+    border-color: rgba(226, 189, 108, 0.4);
+    background: rgba(226, 189, 108, 0.1);
+}
+
+.brumas .brumas-sheet--horizontal .brumas-balance {
+    gap: 0.08rem;
+    margin-bottom: 0.4rem;
+    padding: 0.05rem 0 0.05rem 0.5rem;
+    border: none;
+    border-left: 2px solid var(--br-gold);
+    border-radius: 0;
+    background: transparent;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-balance--ok {
+    border-left-color: #79f281;
+}
+.brumas .brumas-sheet--horizontal .brumas-balance--warn {
+    border-left-color: #ffcc3a;
+}
+
+/* Portrait URL modal content (reuses the roll dialog field theming). */
+.brumas-portrait-dialog {
+    gap: 0.4rem;
+}
+
+/* Expanded Item detail modal */
+.brumas-detail-dialog .window-content {
+    max-height: 82vh;
+    overflow-y: auto;
+}
+
+.brumas-item-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.06rem 0;
+    font-family: var(--br-font-ui);
+    font-size: 0.86rem;
+    color: var(--br-text);
+}
+
+.brumas-item-modal > * {
+    flex: 0 0 auto;
+}
+
+.brumas-detail-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.brumas-detail-icon {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    padding: 3px;
+    object-fit: contain;
+    border: 1px solid rgba(226, 189, 108, 0.4);
+    border-radius: 10px;
+    background: rgba(9, 8, 15, 0.7);
+}
+
+.brumas-detail-title {
+    min-width: 0;
+}
+
+.brumas-detail-type {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--br-gold);
+}
+
+.brumas-detail-title h3 {
+    margin: 0.04rem 0 0;
+    border: none;
+    font-family: var(--br-font-display);
+    font-size: 1.42rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    color: var(--br-gold-light);
+}
+
+.brumas-detail-sub {
+    margin: 0.08rem 0 0;
+    font-size: 0.76rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-detail-section {
+    padding-top: 0.36rem;
+    border-top: 1px solid rgba(226, 189, 108, 0.18);
+}
+
+.brumas-detail-section > summary {
+    font-family: var(--br-font-display);
+    font-size: 0.86rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--br-gold);
+    cursor: pointer;
+}
+
+.brumas-detail-section[open] > summary {
+    margin-bottom: 0.32rem;
+}
+
+.brumas-detail-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.12rem 0.8rem;
+    margin: 0;
+}
+
+.brumas-detail-fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.14rem 0;
+    border-bottom: 1px dashed rgba(226, 189, 108, 0.14);
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+
+.brumas-detail-fact dt {
+    color: var(--br-text-faint);
+}
+
+.brumas-detail-fact dd {
+    margin: 0;
+    text-align: right;
+    color: var(--br-text);
+}
+
+.brumas-detail-description {
+    font-family: var(--br-font-serif);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--br-text);
+}
+
+.brumas-detail-description > :first-child {
+    margin-top: 0;
+}
+
+.brumas-detail-description > :last-child {
+    margin-bottom: 0;
+}
+
+.brumas-detail-empty {
+    font-family: var(--br-font-serif);
+    font-style: italic;
+    color: var(--br-text-faint);
+}
+
+.brumas-detail-hint {
+    margin: 0;
+    padding-left: 0.5rem;
+    border-left: 2px solid var(--br-gold);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--br-text-dim);
+}
+
+.brumas-detail-skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.35rem 0.8rem;
+}
+
+.brumas-detail-skill-group h4 {
+    margin: 0 0 0.1rem;
+    border: none;
+    font-family: var(--br-font-ui);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--br-gold);
+}
+
+.brumas-detail-skill-group ul {
+    display: grid;
+    gap: 0.08rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.78rem;
+    color: var(--br-text-dim);
+}
+
+/* Responsive sheet container (when the window is resized narrower). */
+@container (max-width: 1040px) {
+    .brumas .brumas-sheet--horizontal .brumas-spread {
+        grid-template-columns: 9rem minmax(0, 1fr);
+        gap: 0.8rem;
+    }
+    .brumas .brumas-sheet--horizontal .brumas-hud-band {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        row-gap: 0.7rem;
+    }
+    .brumas .brumas-sheet--horizontal .brumas-panel--coins {
+        grid-column: 1 / -1;
+        padding-top: 0.6rem;
+        padding-left: 0;
+        border-top: 1px solid rgba(226, 189, 108, 0.2);
+        border-left: none;
+    }
+    .brumas .brumas-sheet--horizontal .brumas-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 0.9rem;
+    }
+    .brumas .brumas-sheet--horizontal .brumas-columns > * {
+        padding-left: 0;
+        border-left: none;
+    }
+    .brumas .brumas-sheet--horizontal .brumas-columns > *:nth-child(even) {
+        padding-left: 0.8rem;
+        border-left: 1px solid rgba(226, 189, 108, 0.2);
+    }
+    .brumas .brumas-sheet--horizontal .brumas-board-bottom {
+        grid-template-columns: 1fr;
+        row-gap: 0.7rem;
+    }
+    .brumas .brumas-sheet--horizontal .brumas-board-bottom > * + * {
+        padding-top: 0.6rem;
+        padding-left: 0;
+        border-top: 1px solid rgba(226, 189, 108, 0.2);
+        border-left: none;
+    }
+}
+
+@container (max-width: 680px) {
+    .brumas .brumas-sheet--horizontal .brumas-spread,
+    .brumas .brumas-sheet--horizontal .brumas-columns,
+    .brumas .brumas-sheet--horizontal .brumas-hud-band {
+        grid-template-columns: 1fr;
+    }
+    .brumas .brumas-sheet--horizontal .brumas-identity {
+        padding-right: 0;
+        border-right: none;
+    }
+    .brumas .brumas-portrait-frame--tall {
+        width: min(10rem, 60%);
+    }
+    .brumas .brumas-sheet--horizontal .brumas-columns > *:nth-child(even),
+    .brumas .brumas-sheet--horizontal .brumas-hud-band > .brumas-panel + .brumas-panel {
+        padding-left: 0;
+        padding-top: 0.6rem;
+        border-top: 1px solid rgba(226, 189, 108, 0.2);
+        border-left: none;
+    }
+    .brumas .brumas-sheet--horizontal .brumas-hand {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   High-Craft Editorial Refactor ("Grimório Obsidiana")
+   Double-Bezel architecture, Play vs Edit Mode, Pop-up Vault Dock,
+   2x2 Vault Grid, Collection Pop-up Modal & GM Management Panel.
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-sheet--horizontal {
+    container-type: inline-size;
+    gap: 0.9rem;
+    padding: 1rem 1.15rem 1.45rem;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-spread {
+    display: grid;
+    grid-template-columns: 13.75rem minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: start;
+}
+
+/* Identity spine */
+.brumas .brumas-sheet--horizontal .brumas-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.54rem;
+    padding-right: 0.2rem;
+    border-right: none;
+}
+
+.brumas .brumas-portrait-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 5px;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(9, 8, 15, 0.5));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 16px 34px rgba(0, 0, 0, 0.45);
+}
+
+.brumas .brumas-portrait-frame--tall {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    padding: 3px;
+    border-radius: 15px;
+}
+
+.brumas .brumas-identity-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.brumas .brumas-name--display {
+    margin: 0;
+    border: none;
+    font-family: var(--br-font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    color: var(--br-gold-light);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+    word-break: break-word;
+}
+
+.brumas .brumas-identity-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.brumas .brumas-mode-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.brumas .brumas-mode-pill--edit {
+    color: #ffe4a0;
+    border: 1px solid rgba(255, 204, 58, 0.55);
+    background: rgba(255, 204, 58, 0.14);
+}
+
+.brumas .brumas-mode-pill--inactive {
+    color: #ffc1c9;
+    border: 1px solid rgba(255, 107, 125, 0.55);
+    background: rgba(255, 107, 125, 0.16);
+}
+
+.brumas .brumas-identity-readout {
+    display: grid;
+    gap: 0.32rem;
+    margin: 0;
+    padding: 0.5rem 0.62rem;
+    border: 1px solid rgba(226, 189, 108, 0.16);
+    border-radius: 12px;
+    background: rgba(15, 13, 24, 0.65);
+}
+
+.brumas .brumas-identity-readout > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.04rem;
+}
+
+.brumas .brumas-identity-readout dt {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas .brumas-identity-readout dd {
+    margin: 0;
+    font-family: var(--br-font-serif);
+    font-size: 0.9rem;
+    color: var(--br-text);
+}
+
+.brumas .brumas-identity-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.brumas .brumas-xp--readonly {
+    padding: 0.26rem 0.65rem;
+}
+
+.brumas .brumas-xp-value {
+    font-family: var(--br-font-display);
+    font-size: 1.08rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--br-gold-light);
+}
+
+.brumas .brumas-gm-panel-btn {
+    border-radius: 999px;
+    padding: 0.22rem 0.62rem;
+}
+
+/* Pop-up Vault Dock (Button-in-Button kinetic pills) */
+.brumas .brumas-eyebrow {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--br-gold-dim);
+}
+
+.brumas .brumas-vault-dock {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(226, 189, 108, 0.16);
+}
+
+.brumas .brumas-vault-dock-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.34rem;
+}
+
+.brumas .brumas-vault-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0.34rem 0.34rem 0.34rem 0.68rem;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: 999px;
+    color: var(--br-text);
+    font-family: var(--br-font-ui);
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, rgba(26, 22, 42, 0.86), rgba(14, 12, 24, 0.92));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brumas .brumas-vault-pill:hover {
+    border-color: rgba(226, 189, 108, 0.55);
+    background: linear-gradient(135deg, rgba(44, 32, 68, 0.92), rgba(20, 16, 36, 0.96));
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.brumas .brumas-vault-pill:active {
+    transform: scale(0.98);
+}
+
+.brumas .brumas-vault-pill-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-width: 0;
+}
+
+.brumas .brumas-vault-pill-left i {
+    color: var(--br-gold);
+    font-size: 0.72rem;
+}
+
+.brumas .brumas-vault-pill-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.brumas .brumas-vault-pill-count {
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--br-text-dim);
+}
+
+.brumas .brumas-vault-pill-arrow {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.6rem;
+    color: var(--br-gold-light);
+    background: rgba(226, 189, 108, 0.14);
+    transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brumas .brumas-vault-pill:hover .brumas-vault-pill-arrow {
+    transform: translate(2px, -1px) scale(1.06);
+    background: rgba(226, 189, 108, 0.28);
+}
+
+/* Status Banner */
+.brumas .brumas-status-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.52rem 0.85rem;
+    border: 1px solid rgba(255, 107, 125, 0.48);
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: #ffd0d6;
+    background: linear-gradient(90deg, rgba(156, 33, 54, 0.28), rgba(24, 14, 26, 0.88));
+}
+
+/* Double-Bezel Architecture (Outer machined shell + inner obsidian core) */
+.brumas .brumas-bezel-shell {
+    padding: 4px;
+    border: 1px solid rgba(226, 189, 108, 0.18);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(9, 8, 15, 0.45));
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+}
+
+.brumas .brumas-bezel-core {
+    padding: 0.82rem 0.92rem;
+    border-radius: 14px;
+    background:
+        radial-gradient(120% 90% at 0% 0%, rgba(186, 53, 242, 0.08), transparent 55%),
+        linear-gradient(180deg, rgba(23, 20, 36, 0.94), rgba(14, 12, 24, 0.96));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Read-only sculptural attribute readout */
+.brumas .brumas-attr-value {
+    display: inline-block;
+    min-width: 2.6rem;
+    font-family: var(--br-font-display);
+    font-size: 2.15rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--br-gold-light);
+    text-shadow: 0 2px 12px rgba(226, 189, 108, 0.25);
+}
+
+/* Main Play Stage: Asymmetrical 2-zone spread (Talents 43% | 2x2 Vault 57%) */
+.brumas .brumas-sheet--horizontal .brumas-stage {
+    display: grid;
+    grid-template-columns: minmax(17.5rem, 0.92fr) minmax(0, 1.25fr);
+    gap: 0.95rem;
+    align-items: start;
+}
+
+.brumas .brumas-vault-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    align-items: stretch;
+}
+
+.brumas .brumas-vault-card .brumas-bezel-core {
+    height: 100%;
+    padding: 0.68rem 0.76rem;
+}
+
+.brumas .brumas-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-left: auto;
+}
+
+.brumas .brumas-expand-btn {
+    color: var(--br-gold);
+}
+
+.brumas .brumas-expand-btn:hover {
+    transform: scale(1.08);
+    color: var(--br-gold-light);
+}
+
+.brumas .brumas-vault-scroll {
+    max-height: 14.5rem;
+    overflow-y: auto;
+    padding-right: 0.18rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(226, 189, 108, 0.32) transparent;
+}
+
+/* Clickable item title button (opens Item Detail pop-up directly) */
+.brumas .brumas-row-trigger {
+    display: inline-block;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    color: var(--br-text);
+    font-family: var(--br-font-ui);
+    font-size: 0.83rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brumas .brumas-row-trigger:hover {
+    color: var(--br-gold-light);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Bottom Stage (Cards + Notes inside Double-Bezel shells) */
+.brumas .brumas-sheet--horizontal .brumas-board-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 2.15fr) minmax(14rem, 1fr);
+    gap: 0.95rem;
+    align-items: stretch;
+}
+
+.brumas .brumas-sheet--horizontal .brumas-board-bottom > * + * {
+    padding-left: 0;
+    border-left: none;
+}
+
+.brumas .brumas-cards-shell .brumas-bezel-core,
+.brumas .brumas-notes-shell .brumas-bezel-core {
+    height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Expandable Collection Pop-up Modal (ApplicationV2)
+   -------------------------------------------------------------------------- */
+
+.brumas-collection-popup .window-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    padding: 0;
+}
+
+.brumas-popup-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    min-height: 0;
+    padding: 0.95rem 1.05rem 1.1rem;
+}
+
+.brumas-popup-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.28rem;
+    padding: 0.28rem;
+    border: 1px solid rgba(226, 189, 108, 0.22);
+    border-radius: 999px;
+    background: rgba(10, 9, 18, 0.82);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    scrollbar-width: none;
+}
+
+.brumas-popup-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    flex: 1 0 auto;
+    justify-content: center;
+    padding: 0.34rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--br-text-dim);
+    font-family: var(--br-font-ui);
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: transparent;
+    cursor: pointer;
+    transition:
+        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brumas-popup-tab:not(.brumas-popup-tab--active):hover {
+    color: var(--br-text);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.brumas .brumas-popup-tab--active,
+.brumas .brumas-popup-tab--active:hover,
+.brumas .brumas-popup-tab--active i,
+.brumas .brumas-popup-tab--active span {
+    color: #1c1305;
+}
+
+.brumas .brumas-popup-tab--active {
+    border-color: #f8e3b0;
+    background: linear-gradient(180deg, #f0cf7e, #cfa24a);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.brumas .brumas-popup-tab--active:hover {
+    border-color: #fff2cc;
+    background: linear-gradient(180deg, #f9de97, #ddb056);
+    box-shadow: 0 4px 16px rgba(226, 189, 108, 0.42);
+}
+
+.brumas-popup-tab-count {
+    padding: 0.04rem 0.38rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    background: rgba(0, 0, 0, 0.24);
+}
+
+.brumas-popup-tab--active .brumas-popup-tab-count {
+    color: #1c1305;
+    background: rgba(255, 255, 255, 0.36);
+}
+
+.brumas-popup-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.brumas-popup-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+}
+
+.brumas-popup-search-wrap i {
+    position: absolute;
+    left: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--br-text-faint);
+    pointer-events: none;
+}
+
+.brumas-popup-search {
+    width: 100%;
+    padding: 0.42rem 0.75rem 0.42rem 2.1rem;
+    border: 1px solid rgba(226, 189, 108, 0.26);
+    border-radius: 999px;
+    color: var(--br-text);
+    font-family: var(--br-font-ui);
+    font-size: 0.84rem;
+    background: rgba(11, 10, 20, 0.85);
+}
+
+.brumas-popup-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-right: 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--br-gold-dim) transparent;
+}
+
+.brumas-popup-cat-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.42rem;
+    padding-bottom: 0.24rem;
+    border-bottom: 1px solid rgba(226, 189, 108, 0.22);
+}
+
+.brumas-popup-cat-head h3 {
+    margin: 0;
+    border: none;
+    font-family: var(--br-font-display);
+    font-size: 1.02rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--br-gold);
+}
+
+.brumas-popup-cat-meta,
+.brumas-popup-cat-count {
+    font-size: 0.72rem;
+    color: var(--br-text-faint);
+}
+
+.brumas-popup-cat-count {
+    margin-left: auto;
+}
+
+.brumas-popup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.brumas-popup-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.62rem 0.72rem;
+    border: 1px solid rgba(226, 189, 108, 0.18);
+    border-radius: 13px;
+    background: linear-gradient(180deg, rgba(28, 24, 44, 0.88), rgba(16, 14, 28, 0.92));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition:
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brumas-popup-item:hover {
+    transform: translateY(-1px);
+    border-color: rgba(226, 189, 108, 0.48);
+}
+
+.brumas-popup-item-main {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.brumas-popup-item-icon {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    padding: 3px;
+    border: 1px solid rgba(226, 189, 108, 0.3);
+    border-radius: 9px;
+    background: rgba(9, 8, 15, 0.75);
+}
+
+.brumas-popup-item-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+}
+
+.brumas-popup-item-title {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--br-gold-light);
+    font-family: var(--br-font-display);
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: left;
+    cursor: pointer;
+}
+
+.brumas-popup-item-title:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.brumas-popup-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+}
+
+.brumas-popup-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.28rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid rgba(226, 189, 108, 0.12);
+}
+
+.brumas-popup-empty {
+    margin: 1rem 0;
+    text-align: center;
+    font-family: var(--br-font-serif);
+    font-style: italic;
+    color: var(--br-text-faint);
+}
+
+/* GM Management Panel Dialog */
+.brumas-gm-toggles {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0.35rem 0;
+}
+
+.brumas-gm-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.52rem 0.65rem;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 10px;
+    background: rgba(15, 13, 25, 0.75);
+    cursor: pointer;
+}
+
+.brumas-gm-toggle span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+}
+
+.brumas-gm-toggle strong {
+    font-size: 0.84rem;
+    color: var(--br-gold-light);
+}
+
+.brumas-gm-toggle small {
+    font-size: 0.72rem;
+    color: var(--br-text-faint);
+}
+
+.brumas-gm-grant {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.34rem;
+}
+
+.brumas-gm-grant .brumas-field {
+    flex: 0 0 auto;
+}
+
+.brumas-gm-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+}
+
+/* Responsive overrides for the new 2-zone stage & 2x2 vault */
+@container (max-width: 1040px) {
+    .brumas .brumas-sheet--horizontal .brumas-stage {
+        grid-template-columns: 1fr;
+    }
+    .brumas .brumas-vault-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 680px) {
+    .brumas .brumas-vault-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Playable 5-Tab Navigation & Read-Only Resource Readouts
+   (Composite-only GPU transitions: transform + opacity only)
+   -------------------------------------------------------------------------- */
+
+.brumas .brumas-res-readout,
+.brumas .brumas-coin-readout {
+  font-family: var(--br-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--br-gold-light);
+}
+
+.brumas .brumas-coin-readout {
+  font-size: 0.92rem;
+  color: var(--br-text);
+}
+
+.brumas .brumas-sheet-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border: 1px solid rgba(226, 189, 108, 0.24);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(18, 15, 30, 0.94), rgba(10, 8, 18, 0.96));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.36);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.brumas .brumas-sheet-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  flex: 1 0 auto;
+  min-height: 32px;
+  padding: 0.36rem 0.72rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--br-text-dim);
+  font-family: var(--br-font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brumas .brumas-sheet-tab:not(.brumas-sheet-tab--active):hover {
+  color: var(--br-text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.brumas .brumas-sheet-tab:active {
+  transform: scale(0.98);
+}
+
+.brumas .brumas-sheet-tab--active,
+.brumas .brumas-sheet-tab--active:hover,
+.brumas .brumas-sheet-tab--active i,
+.brumas .brumas-sheet-tab--active span {
+  color: #1c1305;
+}
+
+.brumas .brumas-sheet-tab--active {
+  border-color: #f8e3b0;
+  background: linear-gradient(180deg, #f0cf7e, #cfa24a);
+  box-shadow: 0 4px 14px rgba(226, 189, 108, 0.28);
+}
+
+.brumas .brumas-sheet-tab--active:hover {
+  border-color: #fff2cc;
+  background: linear-gradient(180deg, #f9de97, #ddb056);
+  box-shadow: 0 4px 18px rgba(226, 189, 108, 0.45);
+}
+
+.brumas .brumas-sheet-tab-badge {
+  padding: 0.04rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--br-gold-light);
+}
+
+.brumas .brumas-sheet-tab--active .brumas-sheet-tab-badge {
+  color: #1c1305;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.brumas .brumas-sheet-tab--alert:not(.brumas-sheet-tab--active) {
+  border-color: rgba(255, 204, 58, 0.55);
+  color: #ffe4a0;
+}
+
+.brumas .brumas-sheet-tab--alert:not(.brumas-sheet-tab--active) .brumas-sheet-tab-badge {
+  background: rgba(255, 204, 58, 0.24);
+  color: #ffe4a0;
+}
+
+.brumas .brumas-tab-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brumas .brumas-tab-pane[hidden] {
+  display: none;
+}
+
+@keyframes brumas-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brumas .brumas-tab-pane--enter {
+  animation: brumas-tab-enter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brumas .brumas-tab-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+  align-items: stretch;
+}
+
+.brumas .brumas-tab-scroll {
+  max-height: 27rem;
+  overflow-y: auto;
+  padding-right: 0.22rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 189, 108, 0.32) transparent;
+}
+
+.brumas .brumas-talents--spacious .brumas-talent {
+  padding: 0.58rem 0.25rem;
+}
+
+.brumas .brumas-pending-draws {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+  padding: 0.62rem 0.78rem;
+  border: 1px solid rgba(255, 204, 58, 0.5);
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(255, 204, 58, 0.14), rgba(24, 18, 36, 0.88));
+}
+
+.brumas .brumas-pending-draws .brumas-label {
+  color: #ffe4a0;
+  font-weight: 600;
+}
+
+@container (max-width: 820px) {
+  .brumas .brumas-tab-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tabletop FX Overlay (Coin Drop for ALL players & Embossed Card-Back Surprise)
+   Composite-only GPU animations (transform + opacity) · pointer-events: none
+   -------------------------------------------------------------------------- */
+
+.brumas-tabletop-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.brumas-fx-coin-drop,
+.brumas-fx-card-surprise {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  pointer-events: none;
+  animation: brumas-fx-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brumas-fx-exit {
+  animation: brumas-fx-leave 440ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes brumas-fx-enter {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes brumas-fx-leave {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-18px) scale(0.94); }
+}
+
+/* 3D Coin Drop onto the tabletop */
+.brumas-fx-shockwave {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border-radius: 50%;
+  border: 2px solid var(--br-fx-ring, #ffcc3a);
+  opacity: 0;
+  animation: brumas-fx-ring 1100ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+.brumas-fx-coin-drop--chaos { --br-fx-ring: #ba35f2; --br-fx-glow: rgba(186, 53, 242, 0.52); }
+.brumas-fx-coin-drop--inspiration { --br-fx-ring: #ffcc3a; --br-fx-glow: rgba(255, 204, 58, 0.52); }
+
+@keyframes brumas-fx-ring {
+  0% { opacity: 0.9; transform: scale(0.25); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+
+.brumas-fx-coin-trio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+.brumas-fx-coin {
+  display: inline-grid;
+  place-items: center;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 20px var(--br-fx-glow, rgba(255, 204, 58, 0.45)));
+}
+
+.brumas-fx-coin .brumas-coin-3d {
+  width: 112px;
+  height: 112px;
+}
+
+.brumas-fx-coin--1 { animation: brumas-coin-fall 920ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
+.brumas-fx-coin--2 { animation: brumas-coin-fall 960ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both; }
+.brumas-fx-coin--3 { animation: brumas-coin-fall 920ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both; }
+
+@keyframes brumas-coin-fall {
+  0% { opacity: 0; transform: translateY(-280px) scale(0.55) rotate(-18deg); }
+  58% { opacity: 1; transform: translateY(14px) scale(1.06) rotate(4deg); }
+  76% { transform: translateY(-14px) scale(0.98) rotate(-2deg); }
+  90% { transform: translateY(4px) scale(1.01) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+.brumas-fx-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.16rem;
+  padding: 0.55rem 1.4rem;
+  border: 1px solid rgba(226, 189, 108, 0.48);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(20, 16, 34, 0.94), rgba(10, 8, 18, 0.96));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.brumas-fx-kicker {
+  font-family: var(--br-font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--br-gold-light);
+}
+
+.brumas-fx-actor {
+  font-family: var(--br-font-serif);
+  font-size: 0.92rem;
+  color: var(--br-text-dim);
+}
+
+/* 3D Embossed Official Card-Back (Tabletop Surprise & Public Chat) */
+.brumas-embossed-card {
+  position: relative;
+  width: 186px;
+  aspect-ratio: 303 / 462;
+  border-radius: 16px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  border: 2px solid rgba(246, 223, 164, 0.65);
+  background: #0d0b17;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.78),
+    0 6px 14px rgba(0, 0, 0, 0.6),
+    inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.75);
+  animation: brumas-card-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brumas-embossed-card--chat {
+  width: 74px;
+  border-radius: 10px;
+  animation: none;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes brumas-card-rise {
+  0% { opacity: 0; transform: perspective(900px) translateY(90px) rotateX(22deg) rotateY(-14deg) scale(0.76); }
+  65% { opacity: 1; transform: perspective(900px) translateY(-6px) rotateX(-4deg) rotateY(4deg) scale(1.03); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) rotateX(2deg) rotateY(-2deg) scale(1); }
+}
+
+.brumas-embossed-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brumas-embossed-rim {
+  position: absolute;
+  inset: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 240, 198, 0.36);
+  box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.25), inset 0 -2px 6px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.brumas-embossed-sheen {
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.28) 50%, transparent 64%);
+  transform: translateX(-60%);
+  animation: brumas-sheen-sweep 1600ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+  pointer-events: none;
+}
+
+@keyframes brumas-sheen-sweep {
+  from { transform: translateX(-65%); }
+  to { transform: translateX(65%); }
+}
+
+/* Public Chat Surprise Card */
+.brumas-chat--surprise .brumas-surprise-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brumas-surprise-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.brumas-surprise-kicker {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--br-gold);
+}
+
+.brumas-surprise-title {
+  font-family: var(--br-font-display);
+  font-size: 1.24rem;
+  color: var(--br-gold-light);
+}
+
+.brumas-surprise-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--br-text-dim);
+}
+
+.brumas-chat-card-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.35rem 0;
+}
+
+/* Earned Card Pop-up (3D Flip Reveal + Keep / Replace / Discard) */
+.brumas-earned-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.35rem 0.2rem;
+}
+
+.brumas-earned-stage {
+  perspective: 1100px;
+}
+
+.brumas-earned-card-flip {
+  position: relative;
+  width: 240px;
+  min-height: 310px;
+  transform-style: preserve-3d;
+  animation: brumas-earned-flip 880ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+}
+
+@keyframes brumas-earned-flip {
+  0% { transform: rotateY(180deg) scale(0.88); }
+  100% { transform: rotateY(0deg) scale(1); }
+}
+
+.brumas-earned-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(226, 189, 108, 0.55);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65);
+}
+
+.brumas-earned-face--back {
+  transform: rotateY(180deg);
+}
+
+.brumas-earned-face--front {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.9rem;
+  background: linear-gradient(180deg, rgba(30, 24, 50, 0.96), rgba(14, 11, 24, 0.98));
+}
+
+.brumas-earned-prompt {
+  margin: 0;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--br-gold-light);
+}
+
+.brumas-earned-replace {
+  width: 100%;
+  padding: 0.6rem 0.72rem;
+  border: 1px solid rgba(255, 204, 58, 0.42);
+  border-radius: 12px;
+  background: rgba(255, 204, 58, 0.08);
+}
+
+.brumas-earned-limit {
+  margin: 0 0 0.45rem;
+  font-size: 0.76rem;
+  color: #ffe4a0;
+}
+
+.brumas-replace-list {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.brumas-replace-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.55rem;
+  border: 1px solid rgba(226, 189, 108, 0.24);
+  border-radius: 8px;
+  background: rgba(12, 10, 22, 0.72);
+  font-size: 0.8rem;
+  color: var(--br-text);
+  cursor: pointer;
+}
+
+.brumas-embossed-card--slot {
+    width: 100%;
+    max-width: 148px;
+    margin: 0 auto;
+    border-radius: 12px;
+    animation: none;
+}
+
+.brumas-card--secret {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(20, 16, 34, 0.88), rgba(10, 8, 18, 0.94));
+}
+
+.brumas-card-secret-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--br-gold);
+}
+
+/* Blender 3D Animated Embossed Card Spritesheets (20 frames, 220x320) */
+@keyframes brumas-card-3d-loop {
+    from {
+        background-position: 0% 0%;
+    }
+    to {
+        background-position: 100% 0%;
+    }
+}
+
+.brumas-fx-card-3d-wrap {
+    display: grid;
+    place-items: center;
+    animation: brumas-card-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.78));
+}
+
+.brumas-card-3d {
+    display: block;
+    width: 220px;
+    height: 320px;
+    background-repeat: no-repeat;
+    background-size: 2000% 100%;
+    background-position: 0% 0%;
+    animation: brumas-card-3d-loop 2.4s steps(20, jump-none) infinite;
+}
+
+.brumas-card-3d--slot {
+    width: 148px;
+    height: 215px;
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.58));
+}
+
+.brumas-card-3d--combat {
+    background-image: url('../assets/cards/card-3d-combat-sheet.png');
+}
+
+.brumas-card-3d--movement {
+    background-image: url('../assets/cards/card-3d-movement-sheet.png');
+}
+
+.brumas-card-3d--survival {
+    background-image: url('../assets/cards/card-3d-survival-sheet.png');
+}
+
+.brumas-card-3d--social {
+    background-image: url('../assets/cards/card-3d-social-sheet.png');
+}
+
+.brumas-card-3d--occult {
+    background-image: url('../assets/cards/card-3d-occult-sheet.png');
+}
+
+/* --------------------------------------------------------------------------
+   Motion preferences
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .brumas *,
+    .brumas-chat *,
+    .brumas-roll-dialog * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

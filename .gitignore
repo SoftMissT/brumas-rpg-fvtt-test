@@ -1,0 +1,18 @@
+# Local AI / tooling indexes
+/.claude
+/.gitnexus
+.ai-memory.toml
+AGENTS.md
+CLAUDE.md
+
+# Official rules dumps / raw PDFs (do not commit — see LICENSE & docs/licenciamento-brumas.md)
+**/brpg.pdf
+regras.json
+
+# Build / packaging / QA / OS artifacts
+node_modules/
+dist/
+.playwright-mcp/
+*.zip
+.DS_Store
+Thumbs.db

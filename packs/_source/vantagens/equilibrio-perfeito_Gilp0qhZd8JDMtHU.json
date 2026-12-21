@@ -1,0 +1,31 @@
+{
+  "name": "Equilíbrio Perfeito",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 25,
+    "description": "<p>O personagem mantém-se firme em quase qualquer superfície, mesmo estreita, sem a necessidade de testes. Em terrenos úmidos, escorregadios ou instáveis, recebe +2 dados em testes de Movimento (Salto/Acrobacia) para manter o equilíbrio. Em combate, ao usar Combate (Esquiva) para evitar ser derrubado, recebe +1 dado.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "Gilp0qhZd8JDMtHU",
+  "_key": "!items!Gilp0qhZd8JDMtHU"
+}

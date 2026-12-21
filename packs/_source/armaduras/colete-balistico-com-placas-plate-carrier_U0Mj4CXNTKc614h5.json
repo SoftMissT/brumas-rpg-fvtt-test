@@ -1,0 +1,46 @@
+{
+  "name": "Colete Balístico com Placas (plate carrier)",
+  "type": "equipment",
+  "img": "systems/brumas-rpg/assets/icons/armor.svg",
+  "system": {
+    "category": "armor",
+    "talent": "",
+    "skill": "",
+    "knowledgeRequired": "",
+    "knowledgeLevel": 0,
+    "damageDice": "",
+    "fullDamage": 0,
+    "partialDamage": 0,
+    "parryDifficulty": 0,
+    "absorption": 8,
+    "durability": 10,
+    "maxDurability": 10,
+    "blockBonus": 0,
+    "dnReducer": 0,
+    "quantity": 1,
+    "equipped": false,
+    "requirement": "COR 2+ recomendado. +1 de dificuldade em testes de Movimento (Corrida/Salto/Acrobacia) e Furtividade devido ao peso/rigidez",
+    "effect": "",
+    "description": "<p>Colete modular com placas cerâmicas/compostas no tórax e dorso (às vezes laterais). Excelente contra calibres intermediários e impactos no tronco; volume e peso aumentam</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "U0Mj4CXNTKc614h5",
+  "_key": "!items!U0Mj4CXNTKc614h5"
+}

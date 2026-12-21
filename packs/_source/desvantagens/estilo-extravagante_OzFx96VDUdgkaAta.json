@@ -1,0 +1,31 @@
+{
+  "name": "Estilo Extravagante",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "esp",
+    "cost": 25,
+    "description": "<p>O personagem precisa ser o centro das atenções, sentindo-se inquieto quando ignorado. Sempre que estiver em um ambiente social sem receber atenção, a situação exigirá +1 sucesso além do definido pelo Narrador em testes de interação. Para resistir ao impulso de se destacar, pode fazer um teste de Oculto (Vontade) Dificuldade 2.</p>"
+  },
+  "effects": [],
+  "folder": "686CVwnC8gv00G40",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "OzFx96VDUdgkaAta",
+  "_key": "!items!OzFx96VDUdgkaAta"
+}

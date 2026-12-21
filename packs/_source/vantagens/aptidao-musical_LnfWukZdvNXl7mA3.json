@@ -1,0 +1,31 @@
+{
+  "name": "Aptidão Musical",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "md",
+    "cost": 20,
+    "description": "<p>O personagem possui um talento inato para a música e o domínio de instrumentos. Recebe +1 dado em testes de Sobrevivência (Engenhosidade) ao estudar canto ou aprender um novo instrumento e +1 dado em testes de Social (Atuação) ao tocar ou cantar.</p>"
+  },
+  "effects": [],
+  "folder": "BcI6AGseRBTdB7k6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "LnfWukZdvNXl7mA3",
+  "_key": "!items!LnfWukZdvNXl7mA3"
+}

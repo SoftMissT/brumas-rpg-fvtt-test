@@ -1,0 +1,23 @@
+{
+  "name": "Espírito",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 30000,
+  "color": "#7a35c9",
+  "_id": "VngSlbJG1M8zMfg7",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_key": "!folders!VngSlbJG1M8zMfg7"
+}

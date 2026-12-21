@@ -1,0 +1,23 @@
+{
+  "name": "Corpo",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 10000,
+  "color": "#a83246",
+  "_id": "O2P8qbobFaH5SkrV",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_key": "!folders!O2P8qbobFaH5SkrV"
+}

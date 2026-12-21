@@ -1,0 +1,31 @@
+{
+  "name": "Atrapalhado",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "cor",
+    "cost": 35,
+    "description": "<p>O personagem tem coordenação motora deficiente, dificultando tarefas delicadas. Sempre que fizer um teste de Movimento (Iniciativa, Escalada, etc.) que exija precisão, a situação exigirá +1 sucesso além do definido pelo Narrador. Se cair, deve fazer um teste de Movimento (Iniciativa) Dificuldade 2 para evitar deixar algo cair. Falhas podem resultar na perda de itens importantes, e um erro crítico espalha todos os pertences no chão.</p>"
+  },
+  "effects": [],
+  "folder": "oIiQWS2PfstMxWLS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "0xDCd4cpGIBFGJu8",
+  "_key": "!items!0xDCd4cpGIBFGJu8"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Hemofilia",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "cor",
+    "cost": 35,
+    "description": "<p>Ferimentos do personagem não cicatrizam sozinhos, resultando em sangramento contínuo. Sempre que sofrer dano cortante ou perfurante, a situação exigirá +2 sucessos além do definido pelo Narrador em testes de Sobrevivência (Primeiros Socorros) para estancar o sangramento. Ferimentos no tronco causam hemorragia interna, exigindo um cirurgião ou curandeiro para evitar a morte.</p>"
+  },
+  "effects": [],
+  "folder": "oIiQWS2PfstMxWLS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "1SVHpaL4ua5fm1Po",
+  "_key": "!items!1SVHpaL4ua5fm1Po"
+}

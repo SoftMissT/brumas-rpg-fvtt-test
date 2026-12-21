@@ -1,0 +1,24 @@
+<div class="brumas-chat brumas-npc-attack-card">
+  <header class="brumas-chat-head">
+    <div>
+      <h3 class="brumas-chat-result">{{attackName}}</h3>
+      <p class="brumas-chat-sub">{{localize "BRUMAS.Npc.attackTalent"}}: <strong>{{talentLabel}}</strong> &middot; {{localize "BRUMAS.Npc.condition"}}: <strong>{{conditionLabel}}</strong></p>
+    </div>
+  </header>
+  <div class="brumas-chat-body">
+    {{#if incapacitated}}
+    <p class="brumas-npc-warning">{{localize "BRUMAS.Npc.incapacitatedAttackWarning"}}</p>
+    {{else if effectivePressure}}
+    <p>{{localize "BRUMAS.Npc.effectivePressure"}}: <strong>{{effectivePressure}}</strong></p>
+    <p>{{localize "BRUMAS.Npc.damageOnFailure"}}: <strong>{{failureDamage}}</strong> ({{fullDamage}} + {{effectivePressure}})</p>
+    <p>{{localize "BRUMAS.Npc.damageOnPartial"}}: <strong>{{partialDamage}}</strong></p>
+    {{else}}
+    <p class="hint">{{localize "BRUMAS.Npc.noPressureDefined"}}</p>
+    <p>{{localize "BRUMAS.Npc.fullDamage"}}: <strong>{{fullDamage}}</strong> &middot; {{localize "BRUMAS.Npc.partialDamage"}}: <strong>{{partialDamage}}</strong></p>
+    {{/if}}
+  </div>
+  {{#if description}}
+  <p class="brumas-chat-description">{{description}}</p>
+  {{/if}}
+  <p class="hint">{{localize "BRUMAS.Npc.damageNotApplied"}}</p>
+</div>

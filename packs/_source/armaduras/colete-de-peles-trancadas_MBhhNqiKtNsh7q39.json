@@ -1,0 +1,46 @@
+{
+  "name": "Colete de Peles Trançadas",
+  "type": "equipment",
+  "img": "systems/brumas-rpg/assets/icons/armor.svg",
+  "system": {
+    "category": "armor",
+    "talent": "",
+    "skill": "",
+    "knowledgeRequired": "",
+    "knowledgeLevel": 0,
+    "damageDice": "",
+    "fullDamage": 0,
+    "partialDamage": 0,
+    "parryDifficulty": 0,
+    "absorption": 4,
+    "durability": 3,
+    "maxDurability": 3,
+    "blockBonus": 0,
+    "dnReducer": 0,
+    "quantity": 1,
+    "equipped": false,
+    "requirement": "",
+    "effect": "",
+    "description": "<p>Feito a partir de peles de animais e trançados de fibras naturais, esse colete oferece proteção limitada contra cortes e perfurações leves. Usado por tribos e caçadores em ambientes selvagens</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "MBhhNqiKtNsh7q39",
+  "_key": "!items!MBhhNqiKtNsh7q39"
+}

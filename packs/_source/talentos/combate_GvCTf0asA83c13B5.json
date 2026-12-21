@@ -1,0 +1,30 @@
+{
+  "name": "Combate",
+  "type": "talent",
+  "img": "systems/brumas-rpg/assets/icons/talent-combat.svg",
+  "system": {
+    "key": "combat",
+    "level": 1,
+    "description": "<p>Ataques, defesas, armas, luta e conflitos físicos diretos</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "GvCTf0asA83c13B5",
+  "_key": "!items!GvCTf0asA83c13B5"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Lança Gélida",
+  "type": "power",
+  "img": "systems/brumas-rpg/assets/icons/power.svg",
+  "system": {
+    "kind": "magic",
+    "talent": "occult",
+    "skill": "Conjuração",
+    "knowledgeRequired": "Runas e Talismãs ou Manipulação de Magia",
+    "knowledgeLevel": 2,
+    "damageDice": "1d6",
+    "fullDamage": 0,
+    "partialDamage": 0,
+    "resist": "Combate \\ Esquiva ou Oculto \\ Vontade (resistir ao entorpecimento)",
+    "effect": "Em acerto bem-sucedido, imponha leve lentidão (ex.: +1 de dificuldade em testes de Movimento por uma cena), a critério do Narrador",
+    "description": "<p>Projétil de gelo/entorpecimento, menos explosivo, mas com impacto tático.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "Tg5nSe7DxbUkAABj",
+  "_key": "!items!Tg5nSe7DxbUkAABj"
+}

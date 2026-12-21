@@ -1,0 +1,31 @@
+{
+  "name": "Barulhento",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "cor",
+    "cost": 20,
+    "description": "<p>O personagem emite ruídos constantes, mesmo sem perceber, tornando-se um problema em situações que exigem silêncio. Sempre que fizer um teste de Movimento (Furtividade), a situação exigirá +1 sucesso além do definido pelo Narrador. Para se controlar, pode fazer um teste de Movimento (Sutileza) Dificuldade 2.</p>"
+  },
+  "effects": [],
+  "folder": "oIiQWS2PfstMxWLS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "LYEvyWSkU6y81Mcj",
+  "_key": "!items!LYEvyWSkU6y81Mcj"
+}

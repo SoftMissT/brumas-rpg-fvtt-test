@@ -1,0 +1,31 @@
+{
+  "name": "Aliado Simples",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "esp",
+    "cost": 20,
+    "description": "<p>Personagens podem ter companheiros leais, como camaradas fiéis ou parceiros animais. Cada aliado simples pode possuir no máximo 1 Conhecimento relevante. Seu desempenho em testes será definido pelo Mestre conforme a narrativa.</p>"
+  },
+  "effects": [],
+  "folder": "7wRQLX8tKpc2vWOT",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "my2dvS1ehcXIt9Rl",
+  "_key": "!items!my2dvS1ehcXIt9Rl"
+}

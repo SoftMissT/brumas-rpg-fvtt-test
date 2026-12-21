@@ -1,0 +1,853 @@
+/**
+ * Actor document class of Brumas RPG (supports `character` and `npc`).
+ * Talents are embedded `talent` Items on characters (one Item per Talent key).
+ */
+import { BrumasRoll } from '../rolls/brumas-roll.mjs';
+import { broadcastCardSurprise, broadcastCoinDrop, promptEarnedCard } from '../fx/tabletop-fx.mjs';
+import {
+    CARD_HAND_MAX,
+    COIN_CAP,
+    EXTRA_ACTION_CARDS,
+    TALENT_KEYS,
+    TALENT_LEVEL_MAX,
+    TALENT_LEVEL_MIN,
+    armorWearTrigger,
+    bonusDiceFromPoints,
+    buildPool,
+    canBuyPc,
+    canPlayCard,
+    canUpgradeKnowledge,
+    canUpgradeTalent,
+    difficultyTier,
+    drawRandomCard,
+    damageFormulaFor,
+    effectiveDifficulty,
+    isTalentKey,
+    npcAttackRawDamage,
+    pickTagAttribute,
+    resolveAttackRoll,
+    wearArmor as wearArmorRule,
+} from '../rules/index.mjs';
+
+const CHAT_TEMPLATE = 'systems/brumas-rpg/templates/chat/conflict-roll.hbs';
+const ATTACK_TEMPLATE = 'systems/brumas-rpg/templates/chat/attack-roll.hbs';
+const NPC_ATTACK_TEMPLATE = 'systems/brumas-rpg/templates/chat/npc-attack.hbs';
+const EXTRA_CARD_TEMPLATE = 'systems/brumas-rpg/templates/chat/extra-card.hbs';
+const DESTINY_EVENT_TEMPLATE = 'systems/brumas-rpg/templates/chat/destiny-event.hbs';
+
+/** Embedded Item source of a default Talent (level 1, localized name and description). */
+function defaultTalentItemData(key) {
+    const i18n = game.i18n;
+    return {
+        type: 'talent',
+        name: i18n.localize(`BRUMAS.Talent.${key}`),
+        img: CONFIG.BRUMAS.icons.talents[key],
+        system: {
+            key,
+            level: TALENT_LEVEL_MIN,
+            description: `<p>${i18n.localize(`BRUMAS.TalentDesc.${key}`)}</p>`,
+        },
+    };
+}
+
+/** Whether the Item can be used for an attack test (weapon or power). */
+export function isAttackItem(item) {
+    return (
+        item?.type === 'power' || (item?.type === 'equipment' && item.system?.category === 'weapon')
+    );
+}
+
+export class BrumasActor extends foundry.documents.Actor {
+    /** @override */
+    async _preCreate(data, options, user) {
+        await super._preCreate(data, options, user);
+        // p.16: all 5 Talents start at level 1; they live on the sheet as draggable Items.
+        if (
+            this.type === 'character' &&
+            !(this._source.items ?? []).some((item) => item.type === 'talent')
+        ) {
+            this.updateSource({ items: TALENT_KEYS.map((key) => defaultTalentItemData(key)) });
+        }
+    }
+
+    /* -------------------------------------------- */
+    /*  Talents (embedded Items)                    */
+    /* -------------------------------------------- */
+
+    /**
+     * The embedded Talent Item for a key, if present.
+     * @param {string} key
+     * @returns {Item|null}
+     */
+    getTalentItem(key) {
+        for (const item of this.items) {
+            if (item.type === 'talent' && item.system.key === key) return item;
+        }
+        return null;
+    }
+
+    /**
+     * Level (number of d12) of a Talent Item; throws a localized error when the sheet has no such Item.
+     * @param {string} key
+     * @returns {number}
+     */
+    getTalentLevel(key) {
+        const item = this.getTalentItem(key);
+        if (!item) {
+            throw new Error(
+                game.i18n.format('BRUMAS.Error.talentItemMissing', {
+                    talent: game.i18n.localize(`BRUMAS.Talent.${key}`),
+                })
+            );
+        }
+        return item.system.level;
+    }
+
+    /**
+     * Create the default Talent Item (level 1) when it is missing from the sheet.
+     * @param {string} key
+     * @returns {Promise<Item>}
+     */
+    /**
+     * Create the default Talent Item (level 1) when it is missing from the sheet.
+     * GM-only: only the GM creates or alters Talents directly.
+     * @param {string} key
+     * @returns {Promise<Item>}
+     */
+    async ensureTalent(key) {
+        if (this.type !== 'character')
+            throw new Error(game.i18n.localize('BRUMAS.Error.characterOnly'));
+        if (game.user && !game.user.isGM)
+            throw new Error(game.i18n.localize('BRUMAS.Error.gmOnlyTalent'));
+        if (!isTalentKey(key)) throw new RangeError(`unknown talent: ${key}`);
+        const existing = this.getTalentItem(key);
+        if (existing) return existing;
+        const [created] = await this.createEmbeddedDocuments('Item', [defaultTalentItemData(key)]);
+        return created;
+    }
+
+    /**
+     * Manually adjust a Talent level by -1/+1 (clamped to 1..5) without spending XP.
+     * GM-only: players evolve Talents via XP (`upgradeTalentWithXp`).
+     * @param {string} key
+     * @param {number} delta
+     */
+    async adjustTalentLevel(key, delta) {
+        if (game.user && !game.user.isGM)
+            throw new Error(game.i18n.localize('BRUMAS.Error.gmOnlyTalent'));
+        const item = this.getTalentItem(key);
+        if (!item) {
+            throw new Error(
+                game.i18n.format('BRUMAS.Error.talentItemMissing', {
+                    talent: game.i18n.localize(`BRUMAS.Talent.${key}`),
+                })
+            );
+        }
+        const next = Math.min(
+            TALENT_LEVEL_MAX,
+            Math.max(TALENT_LEVEL_MIN, item.system.level + delta)
+        );
+        if (next !== item.system.level) await item.update({ 'system.level': next });
+    }
+
+    /**
+     * Apply GM management updates (editMode, active, XP delta, PC delta) atomically.
+     * @param {{ editMode?: boolean, active?: boolean, xpDelta?: number, pcDelta?: number }} [changes]
+     */
+    async applyGmManagement({ editMode, active, xpDelta = 0, pcDelta = 0 } = {}) {
+        if (this.type !== 'character')
+            throw new Error(game.i18n.localize('BRUMAS.Error.characterOnly'));
+        if (game.user && !game.user.isGM)
+            throw new Error(game.i18n.localize('BRUMAS.Error.gmOnlyAction'));
+        const patch = {};
+        if (typeof editMode === 'boolean') patch['system.editMode'] = editMode;
+        if (typeof active === 'boolean') patch['system.active'] = active;
+        const dXp = Math.trunc(Number(xpDelta) || 0);
+        if (dXp !== 0) patch['system.xp'] = Math.max(0, (this.system.xp ?? 0) + dXp);
+        const dPc = Math.trunc(Number(pcDelta) || 0);
+        if (dPc !== 0)
+            patch['system.resources.pc.value'] = Math.max(
+                0,
+                (this.system.resources.pc?.value ?? 0) + dPc
+            );
+        if (Object.keys(patch).length > 0) await this.update(patch);
+        return patch;
+    }
+
+    /* -------------------------------------------- */
+    /*  Conflict Tests                              */
+    /* -------------------------------------------- */
+
+    /**
+     * Validate options, build the dice pool and the (unevaluated) BrumasRoll shared by
+     * Conflict Tests and Weapon/Power attack tests.
+     */
+    #buildConflictRoll({
+        talent,
+        skill,
+        attribute = null,
+        knowledgeIds = [],
+        advantageDice = [],
+        narratorDice = 0,
+        bonusPoints = 0,
+        difficulty = 1,
+        applyVitalityPenalty = true,
+    } = {}) {
+        const config = CONFIG.BRUMAS;
+        const i18n = game.i18n;
+
+        if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
+        if (this.system.active === false && game.user && !game.user.isGM) {
+            throw new Error(i18n.localize('BRUMAS.Error.characterInactive'));
+        }
+        if (this.system.vitalityCondition?.incapacitated) {
+            throw new Error(i18n.localize('BRUMAS.Error.incapacitatedCannotRoll'));
+        }
+
+        if (!(talent in config.talents))
+            throw new Error(i18n.format('BRUMAS.Error.unknownTalent', { talent: String(talent) }));
+        if (!skill) throw new Error(i18n.localize('BRUMAS.Error.skillRequired'));
+        const skillConfig = config.skills[skill];
+        if (skillConfig?.talent !== talent) {
+            throw new Error(
+                i18n.format('BRUMAS.Error.skillTalentMismatch', {
+                    skill: String(skill),
+                    talent: i18n.localize(config.talents[talent].label),
+                })
+            );
+        }
+        if (attribute) pickTagAttribute(skillConfig.tags, attribute);
+
+        const talentLevel = this.getTalentLevel(talent);
+        const dnModifier = applyVitalityPenalty
+            ? (this.system.vitalityCondition?.dnModifier ?? 0)
+            : 0;
+        const finalDifficulty = effectiveDifficulty({
+            baseDifficulty: difficulty,
+            vitalityDnModifier: dnModifier,
+        });
+        difficultyTier(finalDifficulty);
+
+        const knowledgeLevels = knowledgeIds.map((id) => {
+            const item = this.items.get(id);
+            if (item?.type !== 'knowledge')
+                throw new Error(i18n.format('BRUMAS.Error.unknownKnowledge', { id: String(id) }));
+            return item.system.level;
+        });
+
+        let bonusAttribute = null;
+        let bonusDice = 0;
+        if (bonusPoints) {
+            if ((this.system.resources.pb?.value ?? 0) < bonusPoints) {
+                throw new Error(i18n.localize('BRUMAS.Error.insufficientPb'));
+            }
+            bonusAttribute = pickTagAttribute(skillConfig.tags, attribute);
+            bonusDice = bonusDiceFromPoints({
+                points: bonusPoints,
+                attributeValue: this.system.attributes[bonusAttribute].value,
+            });
+        }
+
+        const pool = buildPool({
+            talentLevel,
+            knowledgeLevels,
+            advantageDice,
+            narratorDice,
+            bonusDice,
+        });
+        const roll = BrumasRoll.fromPool(pool, {
+            difficulty: finalDifficulty,
+            talent,
+            skill,
+            bonusAttribute,
+            bonusPoints,
+        });
+        return {
+            roll,
+            pool,
+            skillConfig,
+            finalDifficulty,
+            bonusAttribute,
+            bonusPoints,
+            talentLevel,
+        };
+    }
+
+    /** Pool lines and coin lines shared by the chat cards. */
+    #formatOutcome(outcome, pool) {
+        const config = CONFIG.BRUMAS;
+        const i18n = game.i18n;
+        const coinLines = ['chaos', 'inspiration']
+            .filter((type) => outcome.coins[type].rolled > 0)
+            .map((type) =>
+                i18n.format('BRUMAS.Roll.coinLine', {
+                    coin: i18n.localize(config.coins[type].label),
+                    rolled: outcome.coins[type].rolled,
+                    gained: outcome.coins[type].gained,
+                })
+            );
+        return {
+            coinLines,
+            poolLines: pool.sources.map(({ source, dice }) => ({
+                label: i18n.localize(config.diceSources[source].label),
+                dice,
+            })),
+        };
+    }
+
+    #bonusLine(bonusAttribute) {
+        if (!bonusAttribute) return null;
+        return game.i18n.format('BRUMAS.Roll.bonusSpent', {
+            attribute: game.i18n.localize(CONFIG.BRUMAS.attributes[bonusAttribute].abbr),
+        });
+    }
+
+    /**
+     * Automatically apply mechanical side effects of a Conflict/Attack roll to the character:
+     * spend PB (if used), grant Destiny Coins (1 -> Chaos, 12 -> Inspiration, cap 3),
+     * and record earned Extra Action Card draws (3+ successes & >=50%).
+     */
+    async #applyRollOutcome(outcome, { bonusPoints = 0, talent = null } = {}) {
+        const patch = {};
+        if (bonusPoints > 0) {
+            patch['system.resources.pb.value'] = Math.max(
+                0,
+                (this.system.resources.pb?.value ?? 0) - bonusPoints
+            );
+        }
+        const chaosGain = outcome.coins?.chaos?.gained ?? 0;
+        if (chaosGain > 0) {
+            patch['system.coins.chaos'] = Math.min(
+                COIN_CAP,
+                (this.system.coins?.chaos ?? 0) + chaosGain
+            );
+        }
+        const inspGain = outcome.coins?.inspiration?.gained ?? 0;
+        if (inspGain > 0) {
+            patch['system.coins.inspiration'] = Math.min(
+                COIN_CAP,
+                (this.system.coins?.inspiration ?? 0) + inspGain
+            );
+        }
+        if (outcome.drawsCard && talent && isTalentKey(talent)) {
+            const pending = [...(this.system.pendingCardDraws ?? []), talent];
+            patch['system.pendingCardDraws'] = pending;
+        }
+        if (Object.keys(patch).length > 0) {
+            await this.update(patch);
+        }
+    }
+
+    /**
+     * Roll a Conflict Test and post it to chat (brpg.pdf p.8, p.10-13).
+     * Applies PJ vitality DN modifier (+1 Ferido, +2 Atordoado) when `applyVitalityPenalty` is true.
+     */
+    async rollConflict(options = {}) {
+        const config = CONFIG.BRUMAS;
+        const i18n = game.i18n;
+        const { roll, pool, finalDifficulty, bonusAttribute, bonusPoints } =
+            this.#buildConflictRoll(options);
+        await roll.evaluate();
+        const outcome = roll.getOutcome({
+            held: { chaos: this.system.coins.chaos, inspiration: this.system.coins.inspiration },
+        });
+        await this.#applyRollOutcome(outcome, { bonusPoints, talent: options.talent });
+
+        const { coinLines, poolLines } = this.#formatOutcome(outcome, pool);
+        const { talent, skill } = options;
+        const content = await foundry.applications.handlebars.renderTemplate(CHAT_TEMPLATE, {
+            talentLabel: i18n.localize(config.talents[talent].label),
+            skillLabel: i18n.localize(config.skills[skill].label),
+            resultType: outcome.type,
+            resultLabel: i18n.localize(config.resultTypes[outcome.type].label),
+            successes: outcome.successes,
+            diceCount: outcome.diceCount,
+            difficulty: outcome.difficulty,
+            tierLabel: outcome.tier
+                ? i18n.localize(config.difficultyTiers[outcome.tier].label)
+                : null,
+            pool: poolLines,
+            coinLines,
+            drawsCard: outcome.drawsCard,
+            actorId: this.id,
+            talentKey: talent,
+            bonusLine: bonusPoints ? this.#bonusLine(bonusAttribute) : null,
+            rollHTML: await roll.render(),
+        });
+
+        const msg = await roll.toMessage({
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            flavor: `${i18n.localize(config.talents[talent].label)}: ${i18n.localize(config.skills[skill].label)}`,
+            content,
+        });
+        if (outcome.drawsCard) {
+            queueMicrotask(() => promptEarnedCard(this, talent));
+        }
+        return msg;
+    }
+
+    /**
+     * Roll an attack with a Weapon or Power ("Ofício ou Classe"; brpg.pdf p.8, p.10).
+     * Uses the same Conflict Test pool, classifies with `resolveAttackRoll` and rolls the weapon/power
+     * damage dice (`damageDice`) when present. Raw damage only: Absorption and Vitality are manual.
+     * @param {string} itemId
+     * @param {object} options   Conflict dialog options; `talent` comes from the Item.
+     */
+    async rollItemAttack(itemId, options = {}) {
+        const config = CONFIG.BRUMAS;
+        const i18n = game.i18n;
+        const item = this.items.get(itemId);
+        if (!isAttackItem(item)) throw new Error(i18n.localize('BRUMAS.Error.notAttackItem'));
+
+        const built = this.#buildConflictRoll({ ...options, talent: item.system.talent });
+        const { roll, pool, finalDifficulty, bonusAttribute, bonusPoints } = built;
+        await roll.evaluate();
+        const outcome = roll.getOutcome({
+            held: { chaos: this.system.coins.chaos, inspiration: this.system.coins.inspiration },
+        });
+        await this.#applyRollOutcome(outcome, { bonusPoints, talent: item.system.talent });
+
+        // Full damage: roll the catalog damage dice when the text has dice notation, else the numeric field.
+        let fullBase = item.system.fullDamage;
+        let damageRoll = null;
+        const damageFormula = damageFormulaFor(item.system.damageDice, {
+            cor: this.system.attributes.cor.value,
+        });
+        if (damageFormula) {
+            try {
+                damageRoll = new foundry.dice.Roll(damageFormula);
+                await damageRoll.evaluate();
+                fullBase = damageRoll.total;
+            } catch (err) {
+                damageRoll = null;
+                console.warn(
+                    `Brumas RPG | invalid damageDice "${damageFormula}" on ${item.name}`,
+                    err
+                );
+            }
+        }
+
+        const attack = resolveAttackRoll({
+            dice: roll.faces,
+            difficulty: finalDifficulty,
+            fullDamage: fullBase,
+            partialDamage: item.system.partialDamage,
+        });
+
+        const { coinLines, poolLines } = this.#formatOutcome(outcome, pool);
+        const kindLabel =
+            item.type === 'power'
+                ? i18n.localize(`BRUMAS.Power.Kind.${item.system.kind}`)
+                : i18n.localize(config.equipmentCategories[item.system.category].label);
+        const content = await foundry.applications.handlebars.renderTemplate(ATTACK_TEMPLATE, {
+            itemName: item.name,
+            itemImg: item.img,
+            itemKindLabel: kindLabel,
+            talentLabel: i18n.localize(config.talents[item.system.talent].label),
+            skillLabel: i18n.localize(config.skills[options.skill].label),
+            resultType: attack.type,
+            resultLabel: i18n.localize(config.resultTypes[attack.type].label),
+            successes: attack.successes,
+            diceCount: outcome.diceCount,
+            difficulty: finalDifficulty,
+            tierLabel: outcome.tier
+                ? i18n.localize(config.difficultyTiers[outcome.tier].label)
+                : null,
+            pool: poolLines,
+            coinLines,
+            drawsCard: outcome.drawsCard,
+            actorId: this.id,
+            talentKey: item.system.talent,
+            bonusLine: bonusPoints ? this.#bonusLine(bonusAttribute) : null,
+            rawDamage: attack.rawDamage,
+            fullBase,
+            partialMin: attack.partialMin,
+            damageFormula: damageFormula || null,
+            damageTotal: damageRoll ? damageRoll.total : null,
+            damageRollHTML: damageRoll ? await damageRoll.render() : null,
+            partialDamage: item.system.partialDamage,
+            rollHTML: await roll.render(),
+        });
+
+        const msg = await roll.toMessage({
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            flavor: `${item.name}: ${i18n.localize(config.skills[options.skill].label)}`,
+            content,
+        });
+        if (outcome.drawsCard) {
+            queueMicrotask(() => promptEarnedCard(this, item.system.talent));
+        }
+        return msg;
+    }
+
+    /**
+     * Roll Armor Resistance using custom d12 dice ("Dados Customizados" — Resistência da Armadura).
+     * Rolls `durability` dice as a custom BrumasRoll and posts the result to chat.
+     * @param {string} itemId
+     */
+    async rollArmorResistance(itemId) {
+        const i18n = game.i18n;
+        const item = this.items.get(itemId);
+        if (item?.type !== 'equipment' || item.system.category !== 'armor') {
+            throw new Error(i18n.localize('BRUMAS.Error.armorOnly'));
+        }
+        const diceCount = item.system.durability;
+        if (diceCount < 1) throw new Error(i18n.localize('BRUMAS.Error.armorBroken'));
+
+        const pool = { sources: [{ source: 'talent', dice: diceCount }], total: diceCount };
+        const roll = BrumasRoll.fromPool(pool, { difficulty: 1, armorResistance: true, itemId });
+        await roll.evaluate();
+        const outcome = roll.getOutcome({ held: { chaos: 0, inspiration: 0 } });
+
+        const content = await foundry.applications.handlebars.renderTemplate(CHAT_TEMPLATE, {
+            talentLabel: item.name,
+            skillLabel: i18n.localize('BRUMAS.Equipment.armorResistance'),
+            resultType: outcome.type,
+            resultLabel: i18n.localize(CONFIG.BRUMAS.resultTypes[outcome.type].label),
+            successes: outcome.successes,
+            diceCount: outcome.diceCount,
+            difficulty: 1,
+            tierLabel: null,
+            pool: [{ label: i18n.localize('BRUMAS.Equipment.durability'), dice: diceCount }],
+            coinLines: [],
+            drawsCard: false,
+            bonusLine: null,
+            rollHTML: await roll.render(),
+        });
+
+        return roll.toMessage({
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            flavor: `${item.name} — ${i18n.localize('BRUMAS.Equipment.armorResistance')}`,
+            content,
+        });
+    }
+
+    /* -------------------------------------------- */
+    /*  Equipment: armor wear & repair              */
+    /* -------------------------------------------- */
+
+    /**
+     * Wear 1 point of Durability (or `wear`) from an Armor Item. Absorption drops to 0 when D reaches 0.
+     * @param {string} itemId
+     * @param {number} [wear=1]
+     */
+    async wearArmorItem(itemId, wear = 1) {
+        const i18n = game.i18n;
+        const item = this.items.get(itemId);
+        if (item?.type !== 'equipment' || item.system.category !== 'armor') {
+            throw new Error(i18n.localize('BRUMAS.Error.armorOnly'));
+        }
+        const result = wearArmorRule({ durability: item.system.durability, wear });
+        await item.update({ 'system.durability': result.durability });
+        return result;
+    }
+
+    /**
+     * Apply the armor wear rule ("Ofício ou Classe"): raw damage >= 50% of Absorption costs 1 Durability.
+     * @param {string} itemId
+     * @param {number} rawDamage
+     */
+    async applyArmorDamage(itemId, rawDamage) {
+        const item = this.items.get(itemId);
+        if (item?.type !== 'equipment' || item.system.category !== 'armor') {
+            throw new Error(game.i18n.localize('BRUMAS.Error.armorOnly'));
+        }
+        if (!armorWearTrigger({ absorption: item.system.absorption, rawDamage })) return null;
+        return this.wearArmorItem(itemId, 1);
+    }
+
+    /** Restore an Armor Item Durability to its maximum. */
+    async repairArmor(itemId) {
+        const i18n = game.i18n;
+        const item = this.items.get(itemId);
+        if (item?.type !== 'equipment' || item.system.category !== 'armor') {
+            throw new Error(i18n.localize('BRUMAS.Error.armorOnly'));
+        }
+        await item.update({ 'system.durability': item.system.maxDurability });
+        return item.system.maxDurability;
+    }
+
+    /* -------------------------------------------- */
+    /*  Extra Action Cards                          */
+    /* -------------------------------------------- */
+
+    /**
+     * Draw a random Extra Action Card from a Talent's deck into this character's hand (max 3).
+     * @param {string} talent
+     */
+    async drawExtraCard(talent) {
+        const i18n = game.i18n;
+        if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
+        const hand = [...(this.system.cards ?? [])];
+        if (hand.length >= CARD_HAND_MAX) {
+            throw new Error(i18n.localize('BRUMAS.Error.cardHandFull'));
+        }
+        const pending = [...(this.system.pendingCardDraws ?? [])];
+        const pendingIdx = pending.indexOf(talent);
+        if (game.user && !game.user.isGM && pendingIdx === -1) {
+            throw new Error(i18n.localize('BRUMAS.Error.noPendingCardDraw'));
+        }
+        const card = drawRandomCard(talent);
+        hand.push(card.id);
+        const patch = { 'system.cards': hand };
+        if (pendingIdx !== -1) {
+            pending.splice(pendingIdx, 1);
+            patch['system.pendingCardDraws'] = pending;
+        }
+        await this.update(patch);
+        broadcastCardSurprise({ talent, actorName: this.name });
+        return card;
+    }
+
+    /**
+     * Play an Extra Action Card from hand by index, respecting Vitality & Death rules.
+     * @param {number} index
+     */
+    async playExtraCard(index) {
+        const i18n = game.i18n;
+        const config = CONFIG.BRUMAS;
+        if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
+        const hand = [...(this.system.cards ?? [])];
+        const cardId = hand[index];
+        if (!cardId || !EXTRA_ACTION_CARDS[cardId]) {
+            throw new Error(i18n.format('BRUMAS.Error.unknownCard', { index: String(index) }));
+        }
+
+        const check = canPlayCard({ cardId, condition: this.system.vitalityCondition });
+        if (!check.allowed) {
+            throw new Error(
+                i18n.localize(
+                    check.reason === 'dead'
+                        ? 'BRUMAS.Error.deadCannotPlayCard'
+                        : 'BRUMAS.Error.incapacitatedCannotPlayCard'
+                )
+            );
+        }
+
+        const card = EXTRA_ACTION_CARDS[cardId];
+        const cardConfig = config.extraActionCards[cardId];
+        hand.splice(index, 1);
+
+        const updateData = { 'system.cards': hand };
+        let pbNote = null;
+        if (card.pbRecovery === 1) {
+            const nextPb = Math.min(
+                this.system.resources.pb.max,
+                this.system.resources.pb.value + 1
+            );
+            updateData['system.resources.pb.value'] = nextPb;
+            pbNote = i18n.format('BRUMAS.Cards.pbRecovered', {
+                value: nextPb,
+                max: this.system.resources.pb.max,
+            });
+        } else if (card.pbRecovery === 'all') {
+            updateData['system.resources.pb.value'] = this.system.resources.pb.max;
+            pbNote = i18n.format('BRUMAS.Cards.pbRecovered', {
+                value: this.system.resources.pb.max,
+                max: this.system.resources.pb.max,
+            });
+        }
+        await this.update(updateData);
+
+        const content = await foundry.applications.handlebars.renderTemplate(EXTRA_CARD_TEMPLATE, {
+            talentKey: card.talent,
+            talentIcon: config.icons.talents[card.talent],
+            cardName: i18n.localize(cardConfig.label),
+            talentLabel: i18n.localize(config.talents[card.talent].label),
+            cardEffect: i18n.localize(cardConfig.effect),
+            pbNote,
+            guaranteedNote:
+                card.guaranteedSuccesses > 0
+                    ? i18n.format('BRUMAS.Cards.guaranteedNote', {
+                          count: card.guaranteedSuccesses,
+                      })
+                    : null,
+        });
+
+        return foundry.documents.ChatMessage.implementation.create({
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            flavor: `${i18n.localize('BRUMAS.Cards.title')}: ${i18n.localize(cardConfig.label)}`,
+            content,
+        });
+    }
+
+    /**
+     * Discard an Extra Action Card from hand by index.
+     * @param {number} index
+     */
+    async discardExtraCard(index) {
+        const hand = [...(this.system.cards ?? [])];
+        if (index < 0 || index >= hand.length) return;
+        hand.splice(index, 1);
+        await this.update({ 'system.cards': hand });
+    }
+
+    /* -------------------------------------------- */
+    /*  Destiny Coins                               */
+    /* -------------------------------------------- */
+
+    /**
+     * Trigger a Chaotic or Inspiring Event when 3 Destiny Coins of that type are held (brpg.pdf p.12).
+     * Discards all 3 coins and posts the event to chat.
+     * @param {"chaos"|"inspiration"} type
+     */
+    async triggerDestinyEvent(type) {
+        const i18n = game.i18n;
+        if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
+        if (type !== 'chaos' && type !== 'inspiration')
+            throw new RangeError(`unknown coin type: ${type}`);
+        if (type === 'chaos' && game.user && !game.user.isGM) {
+            throw new Error(i18n.localize('BRUMAS.Error.gmOnlyChaos'));
+        }
+        if ((this.system.coins?.[type] ?? 0) < COIN_CAP) {
+            throw new Error(i18n.localize('BRUMAS.Error.notEnoughCoins'));
+        }
+
+        await this.update({ [`system.coins.${type}`]: 0 });
+        broadcastCoinDrop({ coinType: type, actorName: this.name });
+
+        const eventTitle = i18n.localize(
+            type === 'chaos' ? 'BRUMAS.Coin.chaoticEvent' : 'BRUMAS.Coin.inspiringEvent'
+        );
+        const eventDescription = i18n.localize(
+            type === 'chaos' ? 'BRUMAS.Coin.chaoticEventDesc' : 'BRUMAS.Coin.inspiringEventDesc'
+        );
+        const content = await foundry.applications.handlebars.renderTemplate(
+            DESTINY_EVENT_TEMPLATE,
+            {
+                eventTitle,
+                eventDescription,
+            }
+        );
+
+        return foundry.documents.ChatMessage.implementation.create({
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            flavor: eventTitle,
+            content,
+        });
+    }
+
+    /* -------------------------------------------- */
+    /*  XP Evolution                                */
+    /* -------------------------------------------- */
+
+    /**
+     * Spend XP to upgrade a Talent Item by +1 level (brpg.pdf p.20).
+     * @param {string} talent
+     */
+    async upgradeTalentWithXp(talent) {
+        const i18n = game.i18n;
+        if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
+        const item = this.getTalentItem(talent);
+        if (!item) {
+            throw new Error(
+                i18n.format('BRUMAS.Error.talentItemMissing', {
+                    talent: i18n.localize(`BRUMAS.Talent.${talent}`),
+                })
+            );
+        }
+        const currentLevel = item.system.level;
+        const check = canUpgradeTalent({ currentLevel, xp: this.system.xp });
+        if (!check.allowed) throw new Error(i18n.localize('BRUMAS.Error.notEnoughXp'));
+
+        await this.update({ 'system.xp': check.remainingXp });
+        await item.update({ 'system.level': currentLevel + 1 });
+    }
+
+    /**
+     * Spend 300 XP to buy +1 Knowledge Point (PC) (brpg.pdf p.20).
+     */
+    async buyPcWithXp() {
+        const i18n = game.i18n;
+        if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
+        const check = canBuyPc({ xp: this.system.xp });
+        if (!check.allowed) throw new Error(i18n.localize('BRUMAS.Error.notEnoughXp'));
+
+        await this.update({
+            'system.resources.pc.value': this.system.resources.pc.value + 1,
+            'system.xp': check.remainingXp,
+        });
+    }
+
+    /**
+     * Spend 1 PC to raise a Knowledge Item by +1 level ("Conhecimentos": 1 PC per level).
+     * @param {string} itemId
+     */
+    async upgradeKnowledgeWithPc(itemId) {
+        const i18n = game.i18n;
+        if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
+        const item = this.items.get(itemId);
+        if (item?.type !== 'knowledge')
+            throw new Error(i18n.localize('BRUMAS.Error.knowledgeOnly'));
+
+        const check = canUpgradeKnowledge({
+            currentLevel: item.system.level,
+            pc: this.system.resources.pc.value,
+        });
+        if (!check.allowed) {
+            throw new Error(
+                i18n.localize(
+                    check.cost === null
+                        ? 'BRUMAS.Error.knowledgeMaxLevel'
+                        : 'BRUMAS.Error.notEnoughPc'
+                )
+            );
+        }
+
+        await this.update({ 'system.resources.pc.value': check.remainingPc });
+        await item.update({ 'system.level': item.system.level + 1 });
+    }
+
+    /* -------------------------------------------- */
+    /*  NPC attacks                                 */
+    /* -------------------------------------------- */
+
+    /**
+     * Publish a registered NPC attack to chat ("Criando NPCs" §9 & §12).
+     * Does not deduct Vitality from any target automatically.
+     * @param {number} index   Index inside `this.system.attacks`.
+     * @returns {Promise<ChatMessage|object>}
+     */
+    async postNpcAttack(index) {
+        const i18n = game.i18n;
+        const config = CONFIG.BRUMAS;
+        if (this.type !== 'npc') throw new Error(i18n.localize('BRUMAS.Error.npcOnly'));
+        const attack = this.system.attacks?.[index];
+        if (!attack)
+            throw new Error(i18n.format('BRUMAS.Error.unknownAttack', { index: String(index) }));
+
+        const condition = this.system.vitalityCondition;
+        const talentEntry = this.system.talents[attack.talent];
+        const effectivePressure = talentEntry?.effectivePressure ?? null;
+        const talentLabel = i18n.localize(config.talents[attack.talent].label);
+        const conditionLabel = i18n.localize(config.npcVitalityConditions[condition.key].label);
+
+        const failureDamage =
+            effectivePressure !== null
+                ? npcAttackRawDamage({
+                      reactionOutcome: 'failure',
+                      fullDamage: attack.fullDamage,
+                      partialDamage: attack.partialDamage,
+                      effectivePressure,
+                  })
+                : null;
+
+        const content = await foundry.applications.handlebars.renderTemplate(NPC_ATTACK_TEMPLATE, {
+            attackName: attack.name || i18n.localize('BRUMAS.Npc.unnamedAttack'),
+            talentLabel,
+            conditionLabel,
+            incapacitated: condition.incapacitated,
+            effectivePressure,
+            fullDamage: attack.fullDamage,
+            partialDamage: attack.partialDamage,
+            failureDamage,
+            description: attack.description,
+        });
+
+        return foundry.documents.ChatMessage.implementation.create({
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            flavor: `${this.name}: ${attack.name || i18n.localize('BRUMAS.Npc.unnamedAttack')}`,
+            content,
+        });
+    }
+}

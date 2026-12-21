@@ -1,0 +1,620 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "npc": "NPC"
+    },
+    "Item": {
+      "knowledge": "Knowledge",
+      "peculiarity": "Peculiarity",
+      "equipment": "Equipment",
+      "power": "Power",
+      "talent": "Talent"
+    }
+  },
+  "BRUMAS": {
+    "Sheet": {
+      "character": "Brumas RPG character sheet",
+      "npc": "Brumas RPG NPC sheet",
+      "item": "Brumas RPG item sheet",
+      "editPortrait": "Change portrait",
+      "portraitUrl": "Set portrait from link (Imgur)",
+      "portraitUrlShort": "Portrait link",
+      "portraitUrlTitle": "Character portrait from link",
+      "portraitUrlField": "Image URL",
+      "portraitUrlPlaceholder": "https://i.imgur.com/...",
+      "portraitUrlHint": "Accepts Imgur links (page or i.imgur.com) and direct image URLs. You can also click the portrait to pick a file.",
+      "portraitUrlApply": "Use portrait",
+      "portraitUpdated": "Character portrait updated.",
+      "editModeOn": "Edit Mode",
+      "inactive": "Inactive",
+      "inactiveBanner": "Character inactive — awaiting GM activation to roll tests and take actions.",
+      "gmPanel": "GM Panel"
+    },
+    "Section": {
+      "attributes": "Attributes",
+      "talents": "Talents",
+      "skills": "Skills",
+      "resources": "Resources",
+      "coins": "Destiny Coins",
+      "knowledge": "Knowledge",
+      "peculiarities": "Peculiarities",
+      "equipment": "Equipment",
+      "details": "Details",
+      "powers": "Powers",
+      "talentsHint": "Drag Talents from the compendium onto the sheet"
+    },
+    "Attribute": {
+      "cor": {
+        "label": "Body",
+        "abbr": "COR"
+      },
+      "md": {
+        "label": "Mind/Dexterity",
+        "abbr": "MD"
+      },
+      "esp": {
+        "label": "Spirit",
+        "abbr": "ESP"
+      },
+      "none": "None",
+      "label": "Attribute",
+      "or": "or"
+    },
+    "Talent": {
+      "combat": "Combat",
+      "movement": "Movement",
+      "survival": "Survival",
+      "social": "Social",
+      "occult": "Occult",
+      "diceCount": "{count} d12",
+      "increase": "Increase {talent}",
+      "decrease": "Decrease {talent}",
+      "skillsToggle": "Skills ({count})",
+      "emptyHint": "Drop the Talent here or create it.",
+      "createDefault": "Create Talent",
+      "gmOnlyHint": "Only the GM can add this Talent to the sheet."
+    },
+    "Skill": {
+      "fight": "Fight",
+      "parryBlock": "Parry / Block",
+      "weaponTwoHanded": "Weapon (Two Hands)",
+      "trickery": "Trickery",
+      "dodge": "Dodge",
+      "weaponOneHanded": "Weapon (One Hand)",
+      "aimPrecision": "Aim / Precision",
+      "breakFree": "Break Free",
+      "climbing": "Climbing",
+      "swimming": "Swimming",
+      "leapAcrobatics": "Leap / Acrobatics",
+      "runPursuit": "Travel / Running",
+      "drag": "Dragging",
+      "driveRide": "Driving / Riding",
+      "stealth": "Stealth",
+      "initiative": "Initiative",
+      "forage": "Hunting / Gathering Resources",
+      "orientation": "Location / Reconnaissance",
+      "shelterCamp": "Shelter / Camp",
+      "driveRideWild": "Driving / Riding",
+      "tracking": "Tracking / Following Trails",
+      "firstAid": "First Aid",
+      "ingenuity": "Ingenuity",
+      "camouflage": "Camouflage",
+      "keenSenses": "Keen Senses",
+      "provoke": "Provoke / Frighten",
+      "intimidate": "Inhibit / Intimidate",
+      "stealObjects": "Steal / Hide Objects",
+      "silverTongue": "Silver Tongue",
+      "disguiseActing": "Disguise / Acting",
+      "charmReadIntent": "Charisma / Read Intent",
+      "diplomacyPolitics": "Diplomacy / Politics",
+      "motivateLead": "Motivate / Lead",
+      "persistence": "Persistence",
+      "willResistControl": "Will / Resist Control",
+      "faith": "Confidence / Faith",
+      "sanity": "Sanity",
+      "conjuration": "Conjuration",
+      "premonition": "Premonition"
+    },
+    "Resource": {
+      "pv": {
+        "label": "Vitality Points",
+        "abbr": "PV"
+      },
+      "pb": {
+        "label": "Bonus Points",
+        "abbr": "PB"
+      },
+      "pc": {
+        "label": "Knowledge Points",
+        "abbr": "PC"
+      },
+      "max": "Max",
+      "base": "Initial",
+      "pcBase": "Initial {base}"
+    },
+    "Coin": {
+      "chaos": "Chaos Coins",
+      "inspiration": "Inspiration Coins",
+      "triggerChaos": "Trigger Chaotic Event (-3)",
+      "triggerInspiration": "Trigger Inspiring Event (-3)",
+      "chaoticEvent": "Chaotic Event Triggered",
+      "chaoticEventDesc": "3 Chaos Coins discarded. The Narrator introduces a narrative complication tied to the scene's tensions.",
+      "inspiringEvent": "Inspiring Event Triggered",
+      "inspiringEventDesc": "3 Inspiration Coins discarded. The player bargains with the Narrator for a favorable turn aligned with the character's motivations.",
+      "capHint": "Maximum 3 of each kind; 3 equal coins trigger the event"
+    },
+    "Field": {
+      "name": "Name",
+      "concept": "Concept",
+      "trade": "Trade",
+      "notes": "Notes",
+      "xp": "XP",
+      "level": "Level",
+      "cost": "Cost",
+      "kind": "Type",
+      "description": "Description",
+      "dice": "Dice"
+    },
+    "Peculiarity": {
+      "kind": {
+        "advantage": "Advantage",
+        "disadvantage": "Disadvantage"
+      },
+      "title": "Peculiarity",
+      "balance": "Peculiarity Balance",
+      "balanceSummary": "Advantages {advantages} PP · Disadvantages {disadvantages} PP · Difference {difference} PP",
+      "balanceHint": "Advantages must be offset by Disadvantages of equal value (p.18)."
+    },
+    "Item": {
+      "create": "Add",
+      "edit": "Edit",
+      "delete": "Delete",
+      "empty": "Nothing here yet.",
+      "changeImage": "Change image",
+      "rollAttack": "Roll Attack",
+      "emptyDrop": "Nothing here yet — drop an item onto the sheet.",
+      "descriptionSaveHint": "Use the editor Save (disk) button or Ctrl+S to store the description.",
+      "details": "View details"
+    },
+    "Warning": {
+      "aboveCreationMax": "{attribute} is {value}: at character creation no attribute goes above 3 (p.15).",
+      "creationTotal": "Attributes add up to {total}: character creation distributes exactly 5 points (p.15).",
+      "talentAboveCreationMax": "{talent} is at {value}: at creation the maximum is 3 (1 + up to 2 points, p.16).",
+      "talentCreationTotal": "Talents total {total}: at creation they total 8 (1 in each + 3 points, p.16).",
+      "peculiarityBalance": "Unbalanced Peculiarities: Advantages {advantages} PP × Disadvantages {disadvantages} PP (difference of {difference} PP; p.18)."
+    },
+    "Roll": {
+      "roll": "Roll",
+      "rollTalent": "Roll {talent}",
+      "dialogTitle": "Conflict Test: {talent}",
+      "skill": "Skill (Bonus Point attribute)",
+      "difficulty": "Difficulty (successes required)",
+      "knowledge": "Applicable Knowledge",
+      "noKnowledge": "This character has no Knowledge.",
+      "advantageDice": "Advantage dice (0 to 3)",
+      "narratorDice": "Extra dice from the Narrator",
+      "bonusPoint": "Spend 1 Bonus Point",
+      "bonusPointHint": "Adds dice equal to the attribute of the Skill tag. Not deducted from the sheet automatically.",
+      "pool": "Dice pool",
+      "successes": "Successes",
+      "diceCount": "Dice rolled",
+      "tier": "Challenge",
+      "coinLine": "{coin}: rolled {rolled}, can receive {gained}.",
+      "coinsNotApplied": "Coins are not applied to the character automatically.",
+      "extraCard": "May draw an Extra Action Card (p.13).",
+      "bonusSpent": "Bonus Point spent ({attribute}): update PB on the sheet."
+    },
+    "Result": {
+      "criticalFailure": "Critical Failure",
+      "extraordinary": "Extraordinary Success",
+      "success": "Success",
+      "partial": "Partial Success",
+      "failure": "Failure"
+    },
+    "Difficulty": {
+      "basic": "Basic",
+      "elevated": "Elevated",
+      "epic": "Epic",
+      "divine": "Divine"
+    },
+    "DiceSource": {
+      "talent": "Talent",
+      "knowledge": "Knowledge",
+      "advantage": "Advantage",
+      "narrator": "Narrator",
+      "bonus": "Bonus"
+    },
+    "DiceSoNice": {
+      "category": "Brumas RPG",
+      "systemDark": "Brumas RPG (Dark Symbols)",
+      "systemLight": "Brumas RPG (Light Symbols)",
+      "talent": "Brumas Talents (Purple)",
+      "knowledge": "Brumas Knowledge (Black)",
+      "advantage": "Brumas Advantages (Green)",
+      "bonus": "Brumas Bonus (Yellow)"
+    },
+    "Npc": {
+      "type": "Type / Nature",
+      "lifeModifier": "Life Modifier",
+      "absorption": "Absorption",
+      "condition": "Vitality Condition",
+      "incapacitated": "Incapacitated cannot take voluntary actions",
+      "pressureAndResistance": "Pressure & Resistance",
+      "opposition": "Pressure & Resistance",
+      "pressure": "Pressure",
+      "effectivePressure": "Effective Pressure",
+      "resistance": "Resistance",
+      "effectiveResistance": "Effective Resistance",
+      "attacks": "Attacks",
+      "attackTalent": "Talent",
+      "fullDamage": "Full Damage",
+      "partialDamage": "Partial Damage",
+      "useAttack": "Use Attack",
+      "unnamedAttack": "Unnamed attack",
+      "damageOnFailure": "Raw Damage (Reaction Failure)",
+      "damageOnPartial": "Raw Damage (Partial Success)",
+      "noPressureDefined": "No Pressure defined for this Talent.",
+      "incapacitatedAttackWarning": "This NPC is incapacitated and cannot perform voluntary actions.",
+      "damageNotApplied": "Damage is not deducted from Vitality automatically (subtract Absorption before applying).",
+      "Condition": {
+        "healthy": "Healthy",
+        "bruised": "Bruised",
+        "injured": "Injured",
+        "stunned": "Stunned",
+        "unconscious": "Unconscious",
+        "severe": "Severe",
+        "critical": "Critical",
+        "dead": "Dead"
+      }
+    },
+    "Error": {
+      "unknownTalent": "Unknown Talent: {talent}.",
+      "skillRequired": "Choose a Skill for the Conflict Test (p.16).",
+      "skillTalentMismatch": "The Skill {skill} does not belong to the Talent {talent}.",
+      "unknownKnowledge": "Knowledge not found on this character: {id}.",
+      "npcOnly": "This action is only available for NPC actors.",
+      "unknownAttack": "Attack not found on this NPC (index {index}).",
+      "characterOnly": "This action is only available for Player Characters.",
+      "incapacitatedCannotRoll": "An incapacitated character cannot perform voluntary Conflict Tests.",
+      "armorOnly": "This item is not Armor.",
+      "armorBroken": "This Armor is broken (Durability 0) and must be repaired.",
+      "cardHandFull": "Maximum of 3 Extra Action Cards in hand reached. Discard a card before drawing another.",
+      "unknownCard": "Card not found in hand (index {index}).",
+      "deadCannotPlayCard": "A Dead character (-10 PV or less) cannot play Extra Action Cards.",
+      "incapacitatedCannotPlayCard": "Incapacitated characters may only play the DETERMINATION card.",
+      "notEnoughCoins": "3 Coins of the same type are required to trigger this Event.",
+      "notEnoughXp": "Not enough XP for this upgrade.",
+      "talentItemMissing": "The {talent} Talent is not on the sheet. Drop the Talent item onto the sheet.",
+      "notAttackItem": "This item is not a Weapon or a Power.",
+      "knowledgeOnly": "This item is not a Knowledge.",
+      "notEnoughPc": "Not enough PC to raise the Knowledge.",
+      "knowledgeMaxLevel": "This Knowledge is already at max level (Master).",
+      "portraitUrlInvalid": "Invalid link. Use a direct image or Imgur link (albums are not supported).",
+      "portraitLoadFailed": "Could not load the image from that link.",
+      "gmOnlyTalent": "Only the Gamemaster (GM) can create or modify Talents directly.",
+      "gmOnlyAction": "This action is restricted to the Gamemaster (GM).",
+      "characterInactive": "This character is inactive. Ask the GM to activate it.",
+      "insufficientPb": "Not enough Bonus Points (PB) to boost this roll.",
+      "noPendingCardDraw": "You have no pending Card draw for this Talent (score 3+ successes and >=50% on a Conflict Test).",
+      "gmOnlyChaos": "Only the Gamemaster (Narrator) can trigger a Chaotic Event.",
+      "notCardOwner": "Only this character's owner (or the GM) can reveal and keep this card."
+    },
+    "Equipment": {
+      "category": "Category",
+      "quantity": "Qty",
+      "durability": "Durability",
+      "dnReducer": "DN Reducer",
+      "knowledgeRequired": "Required Knowledge",
+      "effect": "Effect",
+      "armorResistance": "Armor Resistance",
+      "Category": {
+        "item": "Item",
+        "consumable": "Consumable",
+        "weapon": "Weapon",
+        "armor": "Armor",
+        "shield": "Shield",
+        "tool": "Tool"
+      },
+      "title": "Equipment",
+      "skill": "Skill",
+      "damageDice": "Damage (dice)",
+      "damageDiceHint": "Dice formula for full damage, e.g. 2d6+1. Roll Attack uses this formula; if empty, it uses the fixed Full Damage.",
+      "fullDamage": "Full Damage (fixed)",
+      "partialDamage": "Partial Damage",
+      "parryDifficulty": "Parry/Block (+DN)",
+      "absorption": "Absorption",
+      "maxDurability": "Max Durability",
+      "blockBonus": "Block Bonus",
+      "requirement": "Requirement",
+      "resist": "Resist",
+      "equipped": "Equipped",
+      "broken": "Broken",
+      "wear": "Wear (-1 D)",
+      "repair": "Repair",
+      "CategoryPlural": {
+        "item": "Items",
+        "consumable": "Consumables",
+        "weapon": "Weapons",
+        "armor": "Armors",
+        "shield": "Shields",
+        "tool": "Tools"
+      }
+    },
+    "Power": {
+      "Kind": {
+        "magic": "Magic",
+        "special": "Special Ability"
+      },
+      "title": "Power"
+    },
+    "Xp": {
+      "buyPc": "Buy +1 PC",
+      "Award": {
+        "participated": "Participated in the session (20 XP)",
+        "stayedFocused": "Stayed focused on the adventure (40 XP)",
+        "helpedSafely": "Helped in a hard situation without personal risk (50 XP)",
+        "riskedToSave": "Took risk to save another character (60 XP)",
+        "epicAction": "Performed an epic or memorable action (60 XP)",
+        "bestRoleplay": "Best roleplay of the session (40 XP)"
+      },
+      "upgradeTalent": "+1 ({cost} XP)",
+      "upgradeKnowledge": "+1 level ({cost} PC)",
+      "buyPcCost": "Buy +1 PC ({cost} XP)"
+    },
+    "Cards": {
+      "title": "Extra Action Cards",
+      "talent": "Talent",
+      "play": "Play",
+      "discard": "Discard",
+      "pbRecovered": "Bonus Points updated: {value}/{max}.",
+      "List": {
+        "desestabilizar": {
+          "name": "DESTABILIZE",
+          "effect": "Knock the target down; they lose a turn and need 3 Successes to defend next turn. Cannot be reused on the same enemy."
+        },
+        "reflexo": {
+          "name": "REFLEX",
+          "effect": "Gain 2 guaranteed Successes on your next Dodge."
+        },
+        "adrenalina": {
+          "name": "ADRENALINE",
+          "effect": "Recover 1 Bonus Point immediately."
+        },
+        "derrubarObjeto": {
+          "name": "DISARM",
+          "effect": "Knock away the weapon or object held by the enemy. Deals no damage. Cannot be reused on the same enemy."
+        },
+        "danoConcentrado": {
+          "name": "CONCENTRATED DAMAGE",
+          "effect": "Each Success on the attack adds +1 extra damage die, matching the damage type."
+        },
+        "agilidade": {
+          "name": "AGILITY",
+          "effect": "Gain 1 guaranteed Success on your next Movement Test."
+        },
+        "folegoExtra": {
+          "name": "SECOND WIND",
+          "effect": "Take a second action of any Talent. Cannot be used consecutively."
+        },
+        "arrancada": {
+          "name": "BURST",
+          "effect": "Move swiftly without rolling to chase or escape."
+        },
+        "sombra": {
+          "name": "SHADOW",
+          "effect": "Pass unnoticed while tailing a target or entering an area. Fails if already spotted."
+        },
+        "acaoInstantanea": {
+          "name": "INSTANT ACTION",
+          "effect": "Act first in the scene without rolling Initiative."
+        },
+        "engenhoso": {
+          "name": "RESOURCEFUL",
+          "effect": "Gain 1 guaranteed Success on your next Survival Test or improvise something useful with Narrator approval."
+        },
+        "percepcaoTotal": {
+          "name": "TOTAL PERCEPTION",
+          "effect": "Focus on sounds, scents, or details over the next turns for extra information. Ends if you leave the area."
+        },
+        "cacaRecursos": {
+          "name": "FORAGE RESOURCES",
+          "effect": "Find useful supplies or materials. Fails if you change areas."
+        },
+        "camuflado": {
+          "name": "CAMOUFLAGED",
+          "effect": "Find a hiding spot (Difficulty 3 to be spotted). Ends if you move."
+        },
+        "tratamentoTotal": {
+          "name": "TOTAL TREATMENT",
+          "effect": "Each Success on a healing test adds +1d4 Vitality and removes negative effects from the target."
+        },
+        "sobPressao": {
+          "name": "UNDER PRESSURE",
+          "effect": "Force the target to score 3 Successes against your intimidation; until then they suffer +1 Difficulty to react. Cannot be reused on the same character."
+        },
+        "chamarAtencao": {
+          "name": "DRAW ATTENTION",
+          "effect": "Draw the focus of enemies or allies away from another character. Cannot be reused on the same enemy."
+        },
+        "decifrarIntencao": {
+          "name": "READ INTENT",
+          "effect": "Uncover the target's intentions; the Narrator reveals details for the chosen topic."
+        },
+        "motivacao": {
+          "name": "MOTIVATION",
+          "effect": "Grant 1 guaranteed Success to another character (PJ or NPC) for a Talent Test."
+        },
+        "trapaca": {
+          "name": "TRICKERY",
+          "effect": "Steal a random Extra Action Card from another player and add it to your hand (max 3 in hand)."
+        },
+        "determinacao": {
+          "name": "DETERMINATION",
+          "effect": "Negate pain or confusion penalties. Convert Occult Successes into positive Vitality Points. Cannot be used at -10 PV or less."
+        },
+        "vontadeSoberana": {
+          "name": "SOVEREIGN WILL",
+          "effect": "Nullify all influence: nothing can force you to act against your will until the end of the scene."
+        },
+        "sorte": {
+          "name": "LUCK",
+          "effect": "Reroll a failed Test without recovering spent Bonus Points."
+        },
+        "revelacao": {
+          "name": "REVELATION",
+          "effect": "Detect a supernatural phenomenon affecting the area or controlling someone. Cannot be used while mind-controlled."
+        },
+        "revigorar": {
+          "name": "INVIGORATE",
+          "effect": "Recover all of your Bonus Points."
+        }
+      },
+      "draw": "Draw from Talent:",
+      "slotEmpty": "Empty slot",
+      "card": "Card",
+      "played": "Card played",
+      "guaranteedNote": "{count} guaranteed Success(es) for the next applicable test.",
+      "pendingDrawHint": "Extra Action Card draw earned! Click to draw:",
+      "drawGm": "Grant card (GM)",
+      "earnRuleHint": "Score 3+ successes and >=50% success rate on a Conflict Test to unlock an Extra Action Card draw.",
+      "surpriseTitle": "Secret {talent} Card!",
+      "surpriseKicker": "Extra Action Card",
+      "surpriseSub": "Earned a secret card",
+      "earnedTitle": "Extra Action Card Earned!",
+      "earnedPrompt": "You earned a card! Would you like to keep it in your hand?",
+      "handFullReplace": "Your hand is already full (3/3 cards). Choose an existing card to replace or discard the new one:",
+      "keepCard": "Keep in Hand",
+      "replaceAndKeep": "Replace & Keep",
+      "discardNew": "Discard New Card",
+      "keptNotice": "Card kept in hand: {card}.",
+      "claimFromChat": "Reveal & Keep Card"
+    },
+    "Vitality": {
+      "incapacitated": "Incapacitated"
+    },
+    "TalentDesc": {
+      "combat": "Attacks, defenses, weapons, fighting and direct physical conflicts.",
+      "movement": "Running, climbing, swimming, stealth, initiative and movement.",
+      "survival": "Tracking, gathering resources, shelter, perception and adapting to the environment.",
+      "social": "Persuasion, intimidation, diplomacy, disguise, leadership and social interaction.",
+      "occult": "Will, faith, sanity, conjuration, premonition and mental or mystical resistance."
+    },
+    "TalentItem": {
+      "key": "Talent"
+    },
+    "Knowledge": {
+      "title": "Knowledge",
+      "Rank": {
+        "1": "Novice",
+        "2": "Practitioner",
+        "3": "Experienced",
+        "4": "Specialist",
+        "5": "Master"
+      },
+      "bonusDice": "+{dice} dice",
+      "nt": "TL (Technology)",
+      "nf": "FL (Fantasy)",
+      "ns": "SL (Society)",
+      "highFantasy": "High Fantasy",
+      "noAttribute": "No attribute"
+    },
+    "Drop": {
+      "hint": "Drop the item to add it to the sheet",
+      "added": "{item} added to the sheet.",
+      "duplicateTalent": "The sheet already has the {talent} Talent.",
+      "unknownTalent": "Unknown talent: {key}."
+    },
+    "Attack": {
+      "rawDamage": "Raw Damage",
+      "fullBase": "Base damage",
+      "partialDamage": "Partial damage",
+      "damageDice": "Damage dice",
+      "partialMin": "Partial Success from",
+      "note": "Raw damage: subtract Absorption and apply Vitality manually."
+    },
+    "Macro": {
+      "create": "Create",
+      "cancel": "Cancel",
+      "custom": "Custom…",
+      "customHint": "Pick a catalog entry or Custom to fill the fields below.",
+      "model": "Template",
+      "created": "{item} created in the world (Items sidebar).",
+      "nameRequired": "Enter a name for the item.",
+      "talent": "Talent",
+      "talentTitle": "Create Talent",
+      "talentHint": "Creates a Talent Item in the world Items sidebar; drag it onto any character sheet. Level 1 to 5.",
+      "peculiarityTitle": "Create Peculiarity (Advantage or Disadvantage)",
+      "knowledgeTitle": "Create Knowledge",
+      "equipmentTitle": "Create Item (Equipment)",
+      "powerTitle": "Create Power",
+      "gmPanelTitle": "GM Panel — Character Management",
+      "selectCharacter": "Character",
+      "noCharacters": "No player characters found in this world.",
+      "enableEditMode": "Enable sheet edit mode",
+      "enableEditModeHint": "Unlocks attributes, concept, trade, portrait and item creation/editing on the sheet.",
+      "activateCharacter": "Activate character",
+      "activateCharacterHint": "Allows the player to roll tests, play cards and trigger events.",
+      "addXp": "Add XP",
+      "addPc": "Add Knowledge Points (PC)",
+      "apply": "Apply changes",
+      "gmPanelApplied": "{actor} updated — Edit: {editMode}, Active: {active}, XP: {xp}, PC: {pc}."
+    },
+    "Detail": {
+      "yes": "Yes",
+      "no": "No",
+      "openSheet": "Open sheet",
+      "close": "Close",
+      "facts": "Details",
+      "howItWorks": "How it works",
+      "noDescription": "No description recorded.",
+      "skillsTitle": "Talent Skills",
+      "talent": "Talent",
+      "level": "Level",
+      "dice": "Bonus dice",
+      "attribute": "Attribute",
+      "ntnfns": "NT / NF / NS",
+      "highFantasy": "High Fantasy",
+      "kind": "Category",
+      "cost": "Cost",
+      "knowledgeRequired": "Required Knowledge",
+      "damageDice": "Damage dice",
+      "fullDamage": "Full Damage (fixed)",
+      "partialDamage": "Partial Damage",
+      "parryDifficulty": "Parry / Block (+DN)",
+      "absorption": "Absorption",
+      "effectiveAbsorption": "Effective Absorption",
+      "durability": "Durability",
+      "blockBonus": "Block Bonus",
+      "dnReducer": "DN Reducer",
+      "quantity": "Quantity",
+      "requirement": "Requirement",
+      "effect": "Effect",
+      "resist": "Resist",
+      "equipped": "Wielded / Worn",
+      "hint": {
+        "generic": "Check the full description and the fields above during play.",
+        "knowledge": "Each Knowledge level adds +1 d12 to tests where it applies. Raising a level costs 1 PC per level (up to level 5).",
+        "talent": "The Talent level is the number of d12 rolled in a Conflict Test. Each Skill belongs to the Talent and shows which Attribute can be converted to dice by spending Bonus Points.",
+        "peculiarity": "Peculiarities split into Advantages and Disadvantages with a PP cost. The Advantages total must be offset by Disadvantages of equal value.",
+        "equipment": "Weapons and Powers use Roll Attack with the listed Talent and Skill. Armor absorbs damage and loses 1 D when raw damage reaches half or more of Absorption; at D 0 effective Absorption is 0.",
+        "power": "Powers use the listed Talent and Skill, require the listed Knowledge and resist as described. Raw damage is calculated on the attack roll."
+      },
+      "skill": "Skill"
+    },
+    "Popup": {
+      "title": "Character Vault",
+      "dockLabel": "Expand in Pop-up",
+      "expand": "Expand in pop-up",
+      "searchPlaceholder": "Search by name, rank or category..."
+    },
+    "Tab": {
+      "navLabel": "Sheet tabs",
+      "talents": "Talents",
+      "combat": "Gear & Powers",
+      "traits": "Knowledge & Traits",
+      "cards": "Cards",
+      "notes": "Journal"
+    }
+  }
+}

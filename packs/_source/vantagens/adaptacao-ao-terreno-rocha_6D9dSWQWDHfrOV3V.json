@@ -1,0 +1,31 @@
+{
+  "name": "Adaptação ao Terreno Rocha",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 20,
+    "description": "<p>O personagem se adapta bem a terrenos rochosos, como montanhas e cavernas, não sofrendo penalidades. Recebe +1 dado em testes de Movimento e Sobrevivência nesses ambientes, garantindo eficiência na locomoção e exploração em áreas montanhosas e subterrâneas.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "6D9dSWQWDHfrOV3V",
+  "_key": "!items!6D9dSWQWDHfrOV3V"
+}

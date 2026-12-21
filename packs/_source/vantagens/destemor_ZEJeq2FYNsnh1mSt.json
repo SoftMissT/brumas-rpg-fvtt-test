@@ -1,0 +1,31 @@
+{
+  "name": "Destemor",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "esp",
+    "cost": 20,
+    "description": "<p>O personagem é altamente resistente ao medo e intimidação. Recebe +1 dado em testes de Oculto (Vontade) para resistir a pânico, intimidações ou efeitos sobrenaturais que induzem medo.</p>"
+  },
+  "effects": [],
+  "folder": "7wRQLX8tKpc2vWOT",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "ZEJeq2FYNsnh1mSt",
+  "_key": "!items!ZEJeq2FYNsnh1mSt"
+}

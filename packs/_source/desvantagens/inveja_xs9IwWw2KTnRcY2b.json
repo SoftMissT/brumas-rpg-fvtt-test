@@ -1,0 +1,31 @@
+{
+  "name": "Inveja",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "esp",
+    "cost": 20,
+    "description": "<p>O personagem reage mal a quem considera superior, opondo-se a rivais e rejeitando seu sucesso. Sempre que precisar agir de forma cooperativa com alguém que inveja, a situação exigirá +2 sucessos além do definido pelo Narrador.</p>"
+  },
+  "effects": [],
+  "folder": "686CVwnC8gv00G40",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "xs9IwWw2KTnRcY2b",
+  "_key": "!items!xs9IwWw2KTnRcY2b"
+}

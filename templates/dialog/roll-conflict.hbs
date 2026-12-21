@@ -1,0 +1,38 @@
+<div class="brumas-roll-dialog">
+  <label class="brumas-field">
+    <span>{{localize "BRUMAS.Roll.skill"}}</span>
+    <select name="skill">
+      {{#each skillOptions}}<option value="{{value}}">{{label}}</option>{{/each}}
+    </select>
+  </label>
+
+  <label class="brumas-field">
+    <span>{{localize "BRUMAS.Roll.difficulty"}}</span>
+    <input type="number" name="difficulty" value="1" min="1" step="1">
+  </label>
+
+  <fieldset class="brumas-field">
+    <legend>{{localize "BRUMAS.Roll.knowledge"}}</legend>
+    {{#each knowledge}}
+    <label><input type="checkbox" name="knowledge" value="{{id}}"> {{name}} (+{{level}})</label>
+    {{else}}
+    <p class="hint">{{localize "BRUMAS.Roll.noKnowledge"}}</p>
+    {{/each}}
+  </fieldset>
+
+  <label class="brumas-field">
+    <span>{{localize "BRUMAS.Roll.advantageDice"}}</span>
+    <input type="number" name="advantageDice" value="0" min="0" max="3" step="1">
+  </label>
+
+  <label class="brumas-field">
+    <span>{{localize "BRUMAS.Roll.narratorDice"}}</span>
+    <input type="number" name="narratorDice" value="0" min="0" step="1">
+  </label>
+
+  <label class="brumas-checkbox">
+    <input type="checkbox" name="bonusPoint">
+    {{localize "BRUMAS.Roll.bonusPoint"}} ({{localize "BRUMAS.Resource.pb.abbr"}} {{pb.value}} / {{pb.max}})
+  </label>
+  <p class="hint">{{localize "BRUMAS.Roll.bonusPointHint"}}</p>
+</div>

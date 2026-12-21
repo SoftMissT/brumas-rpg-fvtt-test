@@ -1,0 +1,23 @@
+{
+  "name": "Mente",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 20000,
+  "color": "#445ec4",
+  "_id": "tWVXcjgkVYhI80k3",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_key": "!folders!tWVXcjgkVYhI80k3"
+}

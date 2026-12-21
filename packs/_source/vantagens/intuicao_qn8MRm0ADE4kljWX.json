@@ -1,0 +1,31 @@
+{
+  "name": "Intuição",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "esp",
+    "cost": 30,
+    "description": "<p>Permite um teste secreto de Oculto (Pressentimento) para ser guiado a uma escolha vantajosa em situações onde não há lógica evidente.</p>"
+  },
+  "effects": [],
+  "folder": "7wRQLX8tKpc2vWOT",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "qn8MRm0ADE4kljWX",
+  "_key": "!items!qn8MRm0ADE4kljWX"
+}

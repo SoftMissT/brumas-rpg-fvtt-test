@@ -1,0 +1,172 @@
+{
+    "id": "brumas-rpg",
+    "title": "Brumas RPG",
+    "description": "Sistema não oficial para Foundry VTT do Brumas RPG. Este material utiliza as regras e o sistema Brumas RPG, criado por Alex 'Cardhial' Devillart. Este é um material não oficial e não licenciado comercialmente.",
+    "version": "0.0.1",
+    "license": "LICENSE",
+    "readme": "README.md",
+    "url": "https://github.com/SoftMissT/brumas-rpg-fvtt-test",
+    "manifest": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/latest/download/system.json",
+    "download": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/download/v0.0.1/brumas-rpg.zip",
+    "bugs": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/issues",
+    "compatibility": {
+        "minimum": "13.350",
+        "verified": "13.350",
+        "maximum": "14.999"
+    },
+    "relationships": {
+        "recommends": [
+            {
+                "id": "dice-so-nice",
+                "type": "module",
+                "compatibility": {}
+            }
+        ]
+    },
+    "esmodules": ["module/brumas.mjs"],
+    "styles": ["styles/brumas.css"],
+    "socket": true,
+    "languages": [
+        {
+            "lang": "en",
+            "name": "English",
+            "path": "lang/en.json"
+        },
+        {
+            "lang": "pt-BR",
+            "name": "Português (Brasil)",
+            "path": "lang/pt-br.json"
+        }
+    ],
+    "packs": [
+        {
+            "name": "talentos",
+            "label": "Brumas RPG — Talentos",
+            "path": "packs/talentos",
+            "type": "Item",
+            "system": "brumas-rpg",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "conhecimentos",
+            "label": "Brumas RPG — Conhecimentos",
+            "path": "packs/conhecimentos",
+            "type": "Item",
+            "system": "brumas-rpg",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "vantagens",
+            "label": "Brumas RPG — Vantagens",
+            "path": "packs/vantagens",
+            "type": "Item",
+            "system": "brumas-rpg",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "desvantagens",
+            "label": "Brumas RPG — Desvantagens",
+            "path": "packs/desvantagens",
+            "type": "Item",
+            "system": "brumas-rpg",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "armas",
+            "label": "Brumas RPG — Armas",
+            "path": "packs/armas",
+            "type": "Item",
+            "system": "brumas-rpg",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "armaduras",
+            "label": "Brumas RPG — Armaduras",
+            "path": "packs/armaduras",
+            "type": "Item",
+            "system": "brumas-rpg",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "escudos",
+            "label": "Brumas RPG — Escudos",
+            "path": "packs/escudos",
+            "type": "Item",
+            "system": "brumas-rpg",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "poderes",
+            "label": "Brumas RPG — Poderes",
+            "path": "packs/poderes",
+            "type": "Item",
+            "system": "brumas-rpg",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "macros",
+            "label": "Brumas RPG — Macros de Criação",
+            "path": "packs/macros",
+            "type": "Macro",
+            "system": "brumas-rpg",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        }
+    ],
+    "documentTypes": {
+        "Actor": {
+            "character": {
+                "htmlFields": ["notes"]
+            },
+            "npc": {
+                "htmlFields": ["description", "notes"]
+            }
+        },
+        "Item": {
+            "talent": {
+                "htmlFields": ["description"]
+            },
+            "knowledge": {
+                "htmlFields": ["description"]
+            },
+            "peculiarity": {
+                "htmlFields": ["description"]
+            },
+            "equipment": {
+                "htmlFields": ["description"]
+            },
+            "power": {
+                "htmlFields": ["description"]
+            }
+        }
+    },
+    "primaryTokenAttribute": "resources.pv",
+    "url": "https://github.com/SoftMissT/brumas-rpg-fvtt-test",
+    "manifest": "https://raw.githubusercontent.com/SoftMissT/brumas-rpg-fvtt-test/main/system.json"
+}

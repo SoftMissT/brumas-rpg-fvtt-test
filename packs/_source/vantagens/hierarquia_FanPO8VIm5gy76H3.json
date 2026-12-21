@@ -1,0 +1,31 @@
+{
+  "name": "Hierarquia",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "esp",
+    "cost": 50,
+    "description": "<p>O personagem ocupa uma posição de autoridade em uma estrutura social ou militar. Garante acesso a recursos e comando sobre indivíduos de patentes inferiores dentro do grupo.</p>"
+  },
+  "effects": [],
+  "folder": "7wRQLX8tKpc2vWOT",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "FanPO8VIm5gy76H3",
+  "_key": "!items!FanPO8VIm5gy76H3"
+}

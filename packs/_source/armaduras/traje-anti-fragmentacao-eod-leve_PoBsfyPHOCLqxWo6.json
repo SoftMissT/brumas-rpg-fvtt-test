@@ -1,0 +1,46 @@
+{
+  "name": "Traje Anti-Fragmentação (EOD leve)",
+  "type": "equipment",
+  "img": "systems/brumas-rpg/assets/icons/armor.svg",
+  "system": {
+    "category": "armor",
+    "talent": "",
+    "skill": "",
+    "knowledgeRequired": "",
+    "knowledgeLevel": 0,
+    "damageDice": "",
+    "fullDamage": 0,
+    "partialDamage": 0,
+    "parryDifficulty": 0,
+    "absorption": 10,
+    "durability": 12,
+    "maxDurability": 12,
+    "blockBonus": 0,
+    "dnReducer": 0,
+    "quantity": 1,
+    "equipped": false,
+    "requirement": "COR 3 recomendado. Aplique +2 de dificuldade em Movimento (Corrida/Salto/Acrobacia); Furtividade é raramente viável",
+    "effect": "",
+    "description": "<p>Focado em estilhaços e ondas de choque; proteção máxima no tronco e pescoço. Uso muito restrito e pesado; ideal para cenários de alto risco</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "PoBsfyPHOCLqxWo6",
+  "_key": "!items!PoBsfyPHOCLqxWo6"
+}

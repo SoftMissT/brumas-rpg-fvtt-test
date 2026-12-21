@@ -1,0 +1,31 @@
+{
+  "name": "Masoquismo",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "cor",
+    "cost": 35,
+    "description": "<p>O personagem sente prazer físico ou emocional ao sofrer dor, o que o torna propenso a subestimar ameaças e buscar sofrimento. Com 1 a 3 PV, sofre +1 na dificuldade de esquiva, bloqueio ou fuga, podendo hesitar em se proteger. Se estiver debilitado, deve testar Vontade (Oculto), Dif. 2, para resistir a estímulos similares (como confronto, provocação ou autossabotagem). Em relações sociais, tende a se apegar a vínculos tóxicos ou humilhantes, acreditando que isso o fortalece.</p>"
+  },
+  "effects": [],
+  "folder": "oIiQWS2PfstMxWLS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "Vw2YaZUNNkrTsyax",
+  "_key": "!items!Vw2YaZUNNkrTsyax"
+}

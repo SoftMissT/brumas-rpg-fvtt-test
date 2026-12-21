@@ -1,0 +1,31 @@
+{
+  "name": "Escorregadio",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 20,
+    "description": "<p>O personagem possui uma habilidade excepcional para escapar de restrições. Recebe +1 dado em testes de Combate (Desvencilhar) para escapar de agarrões e imobilizações em combate e em testes de Movimento (Deslocamento) para se libertar de amarras ou atravessar espaços estreitos.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "evfvpNVwKG6ciMop",
+  "_key": "!items!evfvpNVwKG6ciMop"
+}

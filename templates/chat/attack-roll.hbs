@@ -1,0 +1,50 @@
+<div class="brumas-chat brumas-attack-card brumas-result-{{resultType}}">
+  <header class="brumas-chat-head">
+    <img class="brumas-chat-icon" src="{{itemImg}}" alt="" width="28" height="28">
+    <div>
+      <h3 class="brumas-chat-result">{{itemName}}</h3>
+      <p class="brumas-chat-sub">{{itemKindLabel}} &middot; {{talentLabel}}: {{skillLabel}}</p>
+    </div>
+  </header>
+  <p class="brumas-chat-line">
+    {{localize "BRUMAS.Roll.successes"}}: <strong>{{successes}}</strong>
+    &middot; {{localize "BRUMAS.Roll.difficulty"}}: {{difficulty}}{{#if tierLabel}} ({{tierLabel}}){{/if}}
+    &middot; {{localize "BRUMAS.Roll.diceCount"}}: {{diceCount}}
+  </p>
+  <p class="brumas-chat-line">{{localize "BRUMAS.Roll.pool"}}:
+    {{#each pool}}<span class="brumas-chat-source">{{label}} {{dice}}</span>{{/each}}
+  </p>
+  <div class="brumas-attack-damage">
+    <div class="brumas-attack-damage-main">
+      <span class="brumas-attack-damage-value">{{rawDamage}}</span>
+      <span class="brumas-attack-damage-label">{{localize "BRUMAS.Attack.rawDamage"}}</span>
+    </div>
+    <div class="brumas-attack-damage-breakdown">
+      {{#if damageFormula}}
+      <span>{{localize "BRUMAS.Attack.damageDice"}}: {{damageFormula}}{{#if damageTotal}} = {{damageTotal}}{{/if}}</span>
+      {{else}}
+      <span>{{localize "BRUMAS.Attack.fullBase"}}: {{fullBase}}</span>
+      {{/if}}
+      <span>{{localize "BRUMAS.Attack.partialDamage"}}: {{partialDamage}} ({{localize "BRUMAS.Attack.partialMin"}} {{partialMin}})</span>
+    </div>
+  </div>
+  {{#if coinLines.length}}
+  <div class="brumas-chat-coins">
+    {{#each coinLines}}<p>{{this}}</p>{{/each}}
+    <p class="hint">{{localize "BRUMAS.Roll.coinsNotApplied"}}</p>
+  </div>
+  {{/if}}
+  {{#if drawsCard}}
+  <div class="brumas-chat-card-banner">
+    <p class="brumas-chat-card">{{localize "BRUMAS.Roll.extraCard"}}</p>
+    <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--xs" data-brumas-claim-card data-actor-id="{{actorId}}" data-talent="{{talentKey}}">
+      <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+      <span>{{localize "BRUMAS.Cards.claimFromChat"}}</span>
+    </button>
+  </div>
+  {{/if}}
+  {{#if bonusLine}}<p class="hint">{{bonusLine}}</p>{{/if}}
+  <p class="hint">{{localize "BRUMAS.Attack.note"}}</p>
+  <div class="brumas-chat-roll">{{{rollHTML}}}</div>
+  {{#if damageRollHTML}}<div class="brumas-chat-roll brumas-chat-roll--damage">{{{damageRollHTML}}}</div>{{/if}}
+</div>

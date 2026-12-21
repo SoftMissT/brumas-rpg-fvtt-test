@@ -1,0 +1,31 @@
+{
+  "name": "Cleptomania",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "md",
+    "cost": 30,
+    "description": "<p>O personagem sente uma compulsão incontrolável por roubar qualquer item de interesse. Sempre que surgir uma oportunidade de furto, a situação exigirá +1 sucesso além do definido pelo Narrador em testes de resistência. Para evitar o roubo, pode fazer um teste de Oculto (Vontade) Dificuldade 2. Objetos furtados devem ser mantidos ou vendidos, nunca devolvidos ou abandonados.</p>"
+  },
+  "effects": [],
+  "folder": "yXg9V7NzUOzmoRLt",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "oDRRznH79o7FxFy5",
+  "_key": "!items!oDRRznH79o7FxFy5"
+}

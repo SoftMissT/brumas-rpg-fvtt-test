@@ -1,0 +1,31 @@
+{
+  "name": "Aparência Feia",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "cor",
+    "cost": 25,
+    "description": "<p>O personagem possui características fora dos padrões de beleza, tornando interações sociais mais desafiadoras. Sempre que fizer um teste social onde sua aparência possa influenciar a reação alheia, a situação exigirá +1 sucesso além do definido pelo Narrador.</p>"
+  },
+  "effects": [],
+  "folder": "oIiQWS2PfstMxWLS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "kakQuT1GolVBl6nu",
+  "_key": "!items!kakQuT1GolVBl6nu"
+}

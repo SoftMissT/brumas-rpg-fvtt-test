@@ -1,0 +1,256 @@
+/**
+ * Extra Action Cards rules & complete 25-card catalog (brpg.pdf p.13-14; Portal "Direito a Ação Extra").
+ * Pure functions and immutable catalog: no Foundry globals.
+ */
+import { assertInteger } from './validate-input.mjs';
+
+/** Minimum successes to draw a card (p.13). */
+export const CARD_MIN_SUCCESSES = 3;
+
+/** Maximum Extra Action Cards a character may hold in hand (p.13). */
+export const CARD_HAND_MAX = 3;
+
+/**
+ * Complete official catalog of 25 Extra Action Cards (5 per Talent).
+ * Only `determinacao` (Oculto) is usable while incapacitated (Inconsciente/Grave/Crítico);
+ * NO card is usable when Dead (pv <= -10).
+ */
+export const EXTRA_ACTION_CARDS = Object.freeze({
+    // Combate
+    desestabilizar: Object.freeze({
+        id: 'desestabilizar',
+        talent: 'combat',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    reflexo: Object.freeze({
+        id: 'reflexo',
+        talent: 'combat',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 2,
+    }),
+    adrenalina: Object.freeze({
+        id: 'adrenalina',
+        talent: 'combat',
+        allowsIncapacitated: false,
+        pbRecovery: 1,
+        guaranteedSuccesses: 0,
+    }),
+    derrubarObjeto: Object.freeze({
+        id: 'derrubarObjeto',
+        talent: 'combat',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    danoConcentrado: Object.freeze({
+        id: 'danoConcentrado',
+        talent: 'combat',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+
+    // Movimento
+    agilidade: Object.freeze({
+        id: 'agilidade',
+        talent: 'movement',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 1,
+    }),
+    folegoExtra: Object.freeze({
+        id: 'folegoExtra',
+        talent: 'movement',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    arrancada: Object.freeze({
+        id: 'arrancada',
+        talent: 'movement',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    sombra: Object.freeze({
+        id: 'sombra',
+        talent: 'movement',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    acaoInstantanea: Object.freeze({
+        id: 'acaoInstantanea',
+        talent: 'movement',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+
+    // Sobrevivência
+    engenhoso: Object.freeze({
+        id: 'engenhoso',
+        talent: 'survival',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 1,
+    }),
+    percepcaoTotal: Object.freeze({
+        id: 'percepcaoTotal',
+        talent: 'survival',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    cacaRecursos: Object.freeze({
+        id: 'cacaRecursos',
+        talent: 'survival',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    camuflado: Object.freeze({
+        id: 'camuflado',
+        talent: 'survival',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    tratamentoTotal: Object.freeze({
+        id: 'tratamentoTotal',
+        talent: 'survival',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+
+    // Social
+    sobPressao: Object.freeze({
+        id: 'sobPressao',
+        talent: 'social',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    chamarAtencao: Object.freeze({
+        id: 'chamarAtencao',
+        talent: 'social',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    decifrarIntencao: Object.freeze({
+        id: 'decifrarIntencao',
+        talent: 'social',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    motivacao: Object.freeze({
+        id: 'motivacao',
+        talent: 'social',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 1,
+    }),
+    trapaca: Object.freeze({
+        id: 'trapaca',
+        talent: 'social',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+
+    // Oculto
+    determinacao: Object.freeze({
+        id: 'determinacao',
+        talent: 'occult',
+        allowsIncapacitated: true,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    vontadeSoberana: Object.freeze({
+        id: 'vontadeSoberana',
+        talent: 'occult',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    sorte: Object.freeze({
+        id: 'sorte',
+        talent: 'occult',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    revelacao: Object.freeze({
+        id: 'revelacao',
+        talent: 'occult',
+        allowsIncapacitated: false,
+        pbRecovery: 0,
+        guaranteedSuccesses: 0,
+    }),
+    revigorar: Object.freeze({
+        id: 'revigorar',
+        talent: 'occult',
+        allowsIncapacitated: false,
+        pbRecovery: 'all',
+        guaranteedSuccesses: 0,
+    }),
+});
+
+/**
+ * Draw trigger: successes >= 3 AND successes / diceCount >= 50%, even on Partial Success.
+ * @param {object} args
+ * @param {number} args.successes   Successes obtained.
+ * @param {number} args.diceCount   Total dice rolled (>= 1).
+ * @returns {boolean}
+ */
+export function drawsExtraCard({ successes, diceCount } = {}) {
+    assertInteger(diceCount, 'diceCount', { min: 1 });
+    assertInteger(successes, 'successes', { min: 0, max: diceCount });
+    return successes >= CARD_MIN_SUCCESSES && successes * 2 >= diceCount;
+}
+
+/**
+ * List all Extra Action Cards belonging to a Talent.
+ * @param {string} talent
+ * @returns {Array<object>}
+ */
+export function cardsForTalent(talent) {
+    const list = Object.values(EXTRA_ACTION_CARDS).filter((card) => card.talent === talent);
+    if (list.length === 0) throw new RangeError(`unknown talent for cards: ${talent}`);
+    return list;
+}
+
+/**
+ * Draw a random Extra Action Card from a Talent's deck.
+ * @param {string} talent
+ * @param {() => number} [rng=Math.random]
+ * @returns {object}
+ */
+export function drawRandomCard(talent, rng = Math.random) {
+    const deck = cardsForTalent(talent);
+    const idx = Math.min(deck.length - 1, Math.floor(rng() * deck.length));
+    return deck[idx];
+}
+
+/**
+ * Check whether a character can play a given Extra Action Card in their current Vitality condition.
+ * Official rule: dead characters (pv <= -10) can NEVER play cards; incapacitated characters
+ * (unconscious/severe/critical) can ONLY play `determinacao`.
+ * @param {{cardId: string, condition: {incapacitated: boolean, dead: boolean}}} args
+ * @returns {{allowed: boolean, reason: string|null}}
+ */
+export function canPlayCard({ cardId, condition } = {}) {
+    const card = EXTRA_ACTION_CARDS[cardId];
+    if (!card) throw new RangeError(`unknown cardId: ${cardId}`);
+    if (condition?.dead) return { allowed: false, reason: 'dead' };
+    if (condition?.incapacitated && !card.allowsIncapacitated) {
+        return { allowed: false, reason: 'incapacitated' };
+    }
+    return { allowed: true, reason: null };
+}

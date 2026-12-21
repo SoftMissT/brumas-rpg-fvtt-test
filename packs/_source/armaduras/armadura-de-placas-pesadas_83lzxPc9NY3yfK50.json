@@ -1,0 +1,46 @@
+{
+  "name": "Armadura de Placas Pesadas",
+  "type": "equipment",
+  "img": "systems/brumas-rpg/assets/icons/armor.svg",
+  "system": {
+    "category": "armor",
+    "talent": "",
+    "skill": "",
+    "knowledgeRequired": "",
+    "knowledgeLevel": 0,
+    "damageDice": "",
+    "fullDamage": 0,
+    "partialDamage": 0,
+    "parryDifficulty": 0,
+    "absorption": 9,
+    "durability": 12,
+    "maxDurability": 12,
+    "blockBonus": 0,
+    "dnReducer": 0,
+    "quantity": 1,
+    "equipped": false,
+    "requirement": "Personagens com COR 2 ou menos sofrem -1 em testes de Agilidade ao usá-la",
+    "effect": "",
+    "description": "<p>Um conjunto robusto de placas metálicas cobrindo todo o corpo, garantindo excelente proteção contra golpes diretos. Sua rigidez, no entanto, limita a mobilidade do usuário</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "83lzxPc9NY3yfK50",
+  "_key": "!items!83lzxPc9NY3yfK50"
+}

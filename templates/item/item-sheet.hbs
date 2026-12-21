@@ -1,0 +1,302 @@
+<section class="brumas-sheet-body brumas-item-sheet brumas-item-sheet--{{item.type}}{{#if isEquipment}} brumas-item-sheet--{{system.category}}{{/if}}">
+  <header class="brumas-hero brumas-hero--item">
+    <div class="brumas-portrait-frame brumas-portrait-frame--item">
+      <img class="brumas-item-portrait" src="{{icon}}" alt="{{item.name}}" width="80" height="80">
+    </div>
+    <div class="brumas-hero-main">
+      <span class="brumas-item-type">{{localize typeLabel}}</span>
+      <input class="brumas-name" type="text" name="name" value="{{item.name}}"
+             aria-label="{{localize 'BRUMAS.Field.name'}}" placeholder="{{localize 'BRUMAS.Field.name'}}"
+             spellcheck="false" autocomplete="off">
+      <div class="brumas-hero-aside">
+        <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="setImage">
+          <i class="fa-solid fa-image" aria-hidden="true"></i> {{localize "BRUMAS.Item.changeImage"}}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="brumas-item-body">
+    {{#if isTalent}}
+    <section class="brumas-panel">
+      <header class="brumas-panel-head">
+        <h2>{{localize "BRUMAS.TalentItem.key"}}</h2>
+        <span class="brumas-rule" aria-hidden="true"></span>
+      </header>
+      <div class="brumas-form-grid">
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.TalentItem.key"}}</span>
+          <select name="system.key">
+            {{#each talentKeyOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Field.level"}}</span>
+          <input type="number" name="system.level" value="{{system.level}}" min="1" max="5" step="1">
+        </label>
+        <div class="brumas-stat-readout">
+          <span class="brumas-stat-readout-value">{{system.dice}}</span>
+          <span class="brumas-stat-readout-label">d12</span>
+        </div>
+      </div>
+    </section>
+    {{/if}}
+
+    {{#if isKnowledge}}
+    <section class="brumas-panel">
+      <header class="brumas-panel-head">
+        <h2>{{localize "BRUMAS.Knowledge.title"}}</h2>
+        <span class="brumas-rule" aria-hidden="true"></span>
+      </header>
+      <div class="brumas-form-grid brumas-form-grid--knowledge">
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Field.level"}}</span>
+          <input type="number" name="system.level" value="{{system.level}}" min="1" max="{{levelMax}}" step="1">
+        </label>
+        <div class="brumas-stat-readout">
+          <span class="brumas-stat-readout-value">+{{system.dice}}</span>
+          <span class="brumas-stat-readout-label">{{localize "BRUMAS.Field.dice"}}</span>
+        </div>
+        <div class="brumas-rank-readout">{{localize rankLabel}}</div>
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Attribute.label"}}</span>
+          <select name="system.attribute">
+            {{#each attributeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+          </select>
+        </label>
+      </div>
+      <div class="brumas-form-grid brumas-form-grid--world">
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Knowledge.nt"}}</span>
+          <input type="number" name="system.nt" value="{{system.nt}}" min="0" max="9" step="1">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Knowledge.nf"}}</span>
+          <input type="number" name="system.nf" value="{{system.nf}}" min="0" max="9" step="1">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Knowledge.ns"}}</span>
+          <input type="number" name="system.ns" value="{{system.ns}}" min="0" max="9" step="1">
+        </label>
+        <label class="brumas-check">
+          <input type="checkbox" name="system.highFantasy" {{checked system.highFantasy}}>
+          <span>{{localize "BRUMAS.Knowledge.highFantasy"}}</span>
+        </label>
+      </div>
+    </section>
+    {{/if}}
+
+    {{#if isPeculiarity}}
+    <section class="brumas-panel">
+      <header class="brumas-panel-head">
+        <h2>{{localize "BRUMAS.Peculiarity.title"}}</h2>
+        <span class="brumas-rule" aria-hidden="true"></span>
+      </header>
+      <div class="brumas-form-grid">
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Field.kind"}}</span>
+          <select name="system.kind">
+            {{#each kindOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Field.cost"}} (PP)</span>
+          <input type="number" name="system.cost" value="{{system.cost}}" min="0" step="1">
+        </label>
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Attribute.label"}}</span>
+          <select name="system.attribute">
+            {{#each attributeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+          </select>
+        </label>
+      </div>
+      <p class="brumas-hint">{{localize "BRUMAS.Peculiarity.balanceHint"}}</p>
+    </section>
+    {{/if}}
+
+    {{#if isEquipment}}
+    <section class="brumas-panel">
+      <header class="brumas-panel-head">
+        <h2>{{localize "BRUMAS.Equipment.title"}}</h2>
+        <span class="brumas-rule" aria-hidden="true"></span>
+      </header>
+      <div class="brumas-form-grid">
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.category"}}</span>
+          <select name="system.category">
+            {{#each categoryOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.quantity"}}</span>
+          <input type="number" name="system.quantity" value="{{system.quantity}}" min="0" step="1">
+        </label>
+        <label class="brumas-check brumas-check--equip">
+          <input type="checkbox" name="system.equipped" {{checked system.equipped}}>
+          <span>{{localize "BRUMAS.Equipment.equipped"}}</span>
+        </label>
+      </div>
+
+      {{#if isWeapon}}
+      <div class="brumas-form-grid brumas-form-grid--weapon">
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Npc.attackTalent"}}</span>
+          <select name="system.talent">
+            {{#each talentOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.skill"}}</span>
+          <input type="text" name="system.skill" value="{{system.skill}}">
+        </label>
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.damageDice"}}</span>
+          <input type="text" name="system.damageDice" value="{{system.damageDice}}" placeholder="2d6+1" spellcheck="false">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.fullDamage"}}</span>
+          <input type="number" name="system.fullDamage" value="{{system.fullDamage}}" min="0" step="1">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.partialDamage"}}</span>
+          <input type="number" name="system.partialDamage" value="{{system.partialDamage}}" min="0" step="1">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.parryDifficulty"}}</span>
+          <input type="number" name="system.parryDifficulty" value="{{system.parryDifficulty}}" min="0" max="9" step="1">
+        </label>
+      </div>
+      <p class="brumas-hint">{{localize damageDiceHint}}</p>
+      {{/if}}
+
+      {{#if isArmor}}
+      <div class="brumas-form-grid">
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.absorption"}} (A)</span>
+          <input type="number" name="system.absorption" value="{{system.absorption}}" min="0" step="1">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.durability"}} (D)</span>
+          <input type="number" name="system.durability" value="{{system.durability}}" min="0" step="1">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.maxDurability"}}</span>
+          <input type="number" name="system.maxDurability" value="{{system.maxDurability}}" min="0" step="1">
+        </label>
+      </div>
+      <div class="brumas-armor-readout">
+        <span class="brumas-chip brumas-chip--knowledge">{{localize "BRUMAS.Equipment.absorption"}}: {{system.effectiveAbsorption}}</span>
+        {{#if system.broken}}<span class="brumas-chip brumas-chip--danger">{{localize "BRUMAS.Equipment.broken"}}</span>{{/if}}
+      </div>
+      {{/if}}
+
+      {{#if isShieldOrTool}}
+      <div class="brumas-form-grid">
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Npc.attackTalent"}}</span>
+          <select name="system.talent">
+            {{#each talentOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+          </select>
+        </label>
+        {{#if isShield}}
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.blockBonus"}}</span>
+          <input type="number" name="system.blockBonus" value="{{system.blockBonus}}" min="0" max="9" step="1">
+        </label>
+        {{/if}}
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.dnReducer"}}</span>
+          <input type="number" name="system.dnReducer" value="{{system.dnReducer}}" min="0" max="3" step="1">
+        </label>
+      </div>
+      {{/if}}
+
+      <div class="brumas-form-grid brumas-form-grid--wide">
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.knowledgeRequired"}}</span>
+          <input type="text" name="system.knowledgeRequired" value="{{system.knowledgeRequired}}">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Field.level"}}</span>
+          <input type="number" name="system.knowledgeLevel" value="{{system.knowledgeLevel}}" min="0" max="5" step="1">
+        </label>
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.requirement"}}</span>
+          <input type="text" name="system.requirement" value="{{system.requirement}}">
+        </label>
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.effect"}}</span>
+          <input type="text" name="system.effect" value="{{system.effect}}">
+        </label>
+      </div>
+    </section>
+    {{/if}}
+
+    {{#if isPower}}
+    <section class="brumas-panel">
+      <header class="brumas-panel-head">
+        <h2>{{localize "BRUMAS.Power.title"}}</h2>
+        <span class="brumas-rule" aria-hidden="true"></span>
+      </header>
+      <div class="brumas-form-grid">
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Field.kind"}}</span>
+          <select name="system.kind">
+            {{#each powerKindOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Npc.attackTalent"}}</span>
+          <select name="system.talent">
+            {{#each talentOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.skill"}}</span>
+          <input type="text" name="system.skill" value="{{system.skill}}">
+        </label>
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.damageDice"}}</span>
+          <input type="text" name="system.damageDice" value="{{system.damageDice}}" placeholder="2d4" spellcheck="false">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.fullDamage"}}</span>
+          <input type="number" name="system.fullDamage" value="{{system.fullDamage}}" min="0" step="1">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.partialDamage"}}</span>
+          <input type="number" name="system.partialDamage" value="{{system.partialDamage}}" min="0" step="1">
+        </label>
+        <label class="brumas-field">
+          <span class="brumas-label">{{localize "BRUMAS.Equipment.knowledgeRequired"}}</span>
+          <input type="text" name="system.knowledgeRequired" value="{{system.knowledgeRequired}}">
+        </label>
+        <label class="brumas-field brumas-field--num">
+          <span class="brumas-label">{{localize "BRUMAS.Field.level"}}</span>
+          <input type="number" name="system.knowledgeLevel" value="{{system.knowledgeLevel}}" min="0" max="5" step="1">
+        </label>
+      </div>
+      <label class="brumas-field">
+        <span class="brumas-label">{{localize "BRUMAS.Equipment.resist"}}</span>
+        <input type="text" name="system.resist" value="{{system.resist}}">
+      </label>
+      <label class="brumas-field">
+        <span class="brumas-label">{{localize "BRUMAS.Equipment.effect"}}</span>
+        <input type="text" name="system.effect" value="{{system.effect}}">
+      </label>
+    </section>
+    {{/if}}
+
+    <section class="brumas-panel">
+      <header class="brumas-panel-head">
+        <h2>{{localize "BRUMAS.Field.description"}}</h2>
+        <span class="brumas-rule" aria-hidden="true"></span>
+      </header>
+      <div class="brumas-field brumas-field--notes">
+        <span class="brumas-label">{{localize "BRUMAS.Field.description"}}</span>
+        <prose-mirror name="system.description" value="{{system.description}}"></prose-mirror>
+      </div>
+      <p class="brumas-hint">{{localize "BRUMAS.Item.descriptionSaveHint"}}</p>
+    </section>
+  </div>
+</section>

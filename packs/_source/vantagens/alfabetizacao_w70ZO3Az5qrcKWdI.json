@@ -1,0 +1,31 @@
+{
+  "name": "Alfabetização",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "md",
+    "cost": 20,
+    "description": "<p>O personagem sabe ler e escrever, uma habilidade rara em certos cenários. Recebe +1 dado em testes de compreensão de textos complexos. Esta vantagem só se aplica caso a alfabetização seja incomum no cenário da aventura.</p>"
+  },
+  "effects": [],
+  "folder": "BcI6AGseRBTdB7k6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "w70ZO3Az5qrcKWdI",
+  "_key": "!items!w70ZO3Az5qrcKWdI"
+}

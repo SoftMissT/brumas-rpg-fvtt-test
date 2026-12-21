@@ -1,0 +1,27 @@
+{
+  "name": "Criar Poder",
+  "type": "script",
+  "img": "systems/brumas-rpg/assets/icons/power.svg",
+  "command": "game.brumas.macros.createPower();",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "IZKFGx4biPg4v33x",
+  "_key": "!macros!IZKFGx4biPg4v33x"
+}

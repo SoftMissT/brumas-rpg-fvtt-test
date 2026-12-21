@@ -1,0 +1,46 @@
+{
+  "name": "Uniforme Tático Pesado (assalto/SWAT)",
+  "type": "equipment",
+  "img": "systems/brumas-rpg/assets/icons/armor.svg",
+  "system": {
+    "category": "armor",
+    "talent": "",
+    "skill": "",
+    "knowledgeRequired": "",
+    "knowledgeLevel": 0,
+    "damageDice": "",
+    "fullDamage": 0,
+    "partialDamage": 0,
+    "parryDifficulty": 0,
+    "absorption": 8,
+    "durability": 11,
+    "maxDurability": 11,
+    "blockBonus": 0,
+    "dnReducer": 0,
+    "quantity": 1,
+    "equipped": false,
+    "requirement": "COR 2+. Aplique +1 de dificuldade em Movimento (Corrida/Salto/Acrobacia) e Furtividade (volume/barulho)",
+    "effect": "",
+    "description": "<p>Versão reforçada com placas frontais/dorsais e insertos laterais, gola de proteção e acolchoamentos articulares. Elevada proteção contra tiros diretos e estilhaços</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "B3vevi2XWs5P5VtV",
+  "_key": "!items!B3vevi2XWs5P5VtV"
+}

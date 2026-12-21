@@ -1,0 +1,31 @@
+{
+  "name": "Clericato",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "esp",
+    "cost": 20,
+    "description": "<p>O personagem é reconhecido como parte de uma ordem religiosa. Recebe +1 dado em testes de Social (Diplomacia) para inspirar confiança ou reforçar a fé naqueles que respeitam sua crença.</p>"
+  },
+  "effects": [],
+  "folder": "7wRQLX8tKpc2vWOT",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "0Bxlung9N5YLrSOp",
+  "_key": "!items!0Bxlung9N5YLrSOp"
+}

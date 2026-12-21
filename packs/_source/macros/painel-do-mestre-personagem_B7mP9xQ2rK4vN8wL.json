@@ -1,0 +1,27 @@
+{
+  "name": "Painel do Mestre — Gestão de Personagem",
+  "type": "script",
+  "img": "systems/brumas-rpg/assets/icons/talent-occult.svg",
+  "command": "game.brumas.macros.manageCharacter();",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "B7mP9xQ2rK4vN8wL",
+  "_key": "!macros!B7mP9xQ2rK4vN8wL"
+}

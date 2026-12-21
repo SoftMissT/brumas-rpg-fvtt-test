@@ -1,0 +1,31 @@
+{
+  "name": "Baixa Autoestima",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "md",
+    "cost": 20,
+    "description": "<p>O personagem duvida de si mesmo e teme o fracasso. Sempre que acreditar que suas chances de sucesso são mínimas ou perceber que outros esperam sua falha, a situação exigirá +1 sucesso além do definido pelo Narrador em testes de habilidade.</p>"
+  },
+  "effects": [],
+  "folder": "yXg9V7NzUOzmoRLt",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "D397TeaAmLZGX6X9",
+  "_key": "!items!D397TeaAmLZGX6X9"
+}

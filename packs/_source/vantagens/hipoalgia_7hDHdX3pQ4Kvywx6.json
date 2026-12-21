@@ -1,0 +1,31 @@
+{
+  "name": "Hipoalgia",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 25,
+    "description": "<p>O personagem possui uma resistência incomum à dor, permitindo-lhe agir eficientemente mesmo quando ferido. Não sofre penalidades ao chegar a 3 PV ou menos. Além disso, enquanto estiver com dor, pode rerrolar um teste falho uma vez para manter o foco e continuar suas ações.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "7hDHdX3pQ4Kvywx6",
+  "_key": "!items!7hDHdX3pQ4Kvywx6"
+}
