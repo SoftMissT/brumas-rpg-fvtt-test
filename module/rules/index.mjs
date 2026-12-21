@@ -6,6 +6,7 @@ export * from './coins.mjs';
 export * from './cards.mjs';
 export * from './derived.mjs';
 export * from './pool.mjs';
+export * from './conflict.mjs';
 export * from './npc.mjs';
 export * from './vitality.mjs';
 export * from './xp.mjs';

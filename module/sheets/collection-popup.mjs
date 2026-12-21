@@ -12,6 +12,8 @@ import {
     POWER_KIND_ORDER,
     TALENT_KEYS,
     canUpgradeKnowledge,
+    cardAccess,
+    cardHandView,
     groupByOrder,
     peculiarityBalance,
 } from '../rules/index.mjs';
@@ -77,7 +79,8 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
         const canEditResources = isGM || editMode;
         const isActive = system.active !== false;
         const canPlay = isGM || isActive;
-        const canRevealCards = !isGM && Boolean(actor.isOwner);
+        // Only a non-GM owner sees card faces; the view model carries no card id/name/effect otherwise.
+        const { canSeeHand: canRevealCards } = cardAccess({ isGM, isOwner: Boolean(actor.isOwner) });
 
         const itemsOf = (type) => actor.items.filter((item) => item.type === type);
         const byName = (left, right) => left.item.name.localeCompare(right.item.name, i18n.lang);
@@ -201,20 +204,10 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             count: group.items.length,
         }));
 
-        const cards = (system.cards ?? []).map((id, index) => {
-            const card = config.extraActionCards[id];
-            return {
-                index,
-                id,
-                name: card ? card.label : id,
-                effect: card ? card.effect : '',
-                talentKey: card?.talent ?? '',
-                talentLabel: card ? config.talents[card.talent].label : '',
-                talentIcon: card ? config.icons.talents[card.talent] : '',
-                backImg: card ? (config.cardBacks?.[card.talent] ?? config.cardBacks?.combat) : '',
-            };
+        const { cards, cardSlots } = cardHandView(system.cards, {
+            config,
+            canSeeHand: canRevealCards,
         });
-        const cardSlots = Array.from({ length: CARD_HAND_MAX }, (_, idx) => cards[idx] ?? null);
         const talents = TALENT_KEYS.map((key) => ({
             key,
             label: config.talents[key].label,

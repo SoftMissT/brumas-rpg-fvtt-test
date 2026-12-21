@@ -1,4 +1,12 @@
 <div class="brumas-roll-dialog">
+  {{!-- 1. Vitalidade: condição atual e penalidade de DN (não tira dados) --}}
+  <div class="brumas-roll-vitality{{#if vitality.penalty}} brumas-roll-vitality--penalty{{/if}}" role="status">
+    <span class="brumas-roll-vitality-label">{{localize "BRUMAS.Roll.vitality"}}</span>
+    <strong class="brumas-roll-vitality-condition">{{vitality.label}}</strong>
+    <span class="brumas-roll-vitality-dn">{{vitality.text}}</span>
+  </div>
+
+  {{!-- 2-3. Talento (dados) e Perícia (abordagem; não dá dados) --}}
   <label class="brumas-field">
     <span>{{localize "BRUMAS.Roll.skill"}}</span>
     <select name="skill">
@@ -11,18 +19,53 @@
     <input type="number" name="difficulty" value="1" min="1" step="1">
   </label>
 
+  {{!-- 4. Conhecimentos: +1 dado por nível --}}
   <fieldset class="brumas-field">
     <legend>{{localize "BRUMAS.Roll.knowledge"}}</legend>
     {{#each knowledge}}
-    <label><input type="checkbox" name="knowledge" value="{{id}}"> {{name}} (+{{level}})</label>
+    <label><input type="checkbox" name="knowledge" value="{{id}}" data-name="{{name}}"> {{name}} <span class="brumas-roll-tag">+{{level}}d12</span></label>
     {{else}}
     <p class="hint">{{localize "BRUMAS.Roll.noKnowledge"}}</p>
     {{/each}}
   </fieldset>
 
+  {{!-- 5. Vantagens (1 a 3 dados cada) e Desvantagens (+DN, a critério do Narrador) --}}
+  <fieldset class="brumas-field">
+    <legend>{{localize "BRUMAS.Roll.advantages"}}</legend>
+    {{#each advantages}}
+    <div class="brumas-roll-row">
+      <label class="brumas-roll-row-name"><input type="checkbox" name="advantage" value="{{id}}" data-name="{{name}}"> {{name}}</label>
+      <label class="brumas-roll-qty">
+        <input type="number" name="advantageDice-{{id}}" value="1" min="1" max="3" step="1" aria-label="{{localize 'BRUMAS.Roll.advantageDice'}}: {{name}}">
+        <span>d12</span>
+      </label>
+    </div>
+    {{else}}
+    <p class="hint">{{localize "BRUMAS.Roll.noAdvantages"}}</p>
+    {{/each}}
+  </fieldset>
+
+  <fieldset class="brumas-field">
+    <legend>{{localize "BRUMAS.Roll.disadvantages"}}</legend>
+    {{#each disadvantages}}
+    <div class="brumas-roll-row">
+      <span class="brumas-roll-row-name">{{name}}</span>
+      <label class="brumas-roll-qty">
+        <span>+</span>
+        <input type="number" name="disadvantageDn-{{id}}" value="0" min="0" max="3" step="1" data-disadvantage-id="{{id}}" data-name="{{name}}" aria-label="{{localize 'BRUMAS.Roll.disadvantageDn'}}: {{name}}">
+        <span>{{localize "BRUMAS.Roll.dnAbbr"}}</span>
+      </label>
+    </div>
+    {{else}}
+    <p class="hint">{{localize "BRUMAS.Roll.noDisadvantages"}}</p>
+    {{/each}}
+  </fieldset>
+
   <label class="brumas-field">
-    <span>{{localize "BRUMAS.Roll.advantageDice"}}</span>
-    <input type="number" name="advantageDice" value="0" min="0" max="3" step="1">
+    <span>{{localize "BRUMAS.Roll.reduction"}}</span>
+    <select name="difficultyReduction">
+      {{#each reductionOptions}}<option value="{{value}}">{{localize label}}</option>{{/each}}
+    </select>
   </label>
 
   <label class="brumas-field">
@@ -30,9 +73,24 @@
     <input type="number" name="narratorDice" value="0" min="0" step="1">
   </label>
 
+  {{!-- 6. Pontos de Bônus --}}
   <label class="brumas-checkbox">
     <input type="checkbox" name="bonusPoint">
     {{localize "BRUMAS.Roll.bonusPoint"}} ({{localize "BRUMAS.Resource.pb.abbr"}} {{pb.value}} / {{pb.max}})
   </label>
   <p class="hint">{{localize "BRUMAS.Roll.bonusPointHint"}}</p>
+
+  {{!-- 7. Dificuldade Final (prévia ao vivo) --}}
+  <div class="brumas-roll-preview" data-brumas-dn-preview aria-live="polite">
+    <span class="brumas-roll-preview-title">{{localize "BRUMAS.Roll.finalDifficulty"}}</span>
+    <p class="brumas-roll-preview-formula">
+      <span data-dn-part="base">{{preview.base}}</span>
+      + <span data-dn-part="disadvantage">{{preview.disadvantage}}</span>
+      + <span data-dn-part="vitality">{{preview.vitality}}</span>
+      &minus; <span data-dn-part="reduction">{{preview.reduction}}</span>
+      = <strong data-dn-part="finalDifficulty">{{preview.finalDifficulty}}</strong>
+      <span class="brumas-roll-preview-tier" data-dn-part="tier">{{preview.tierLabel}}</span>
+    </p>
+    <p class="hint">{{localize "BRUMAS.Roll.finalDifficultyHint"}}</p>
+  </div>
 </div>

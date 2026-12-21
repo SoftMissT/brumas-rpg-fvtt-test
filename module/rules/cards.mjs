@@ -254,3 +254,60 @@ export function canPlayCard({ cardId, condition } = {}) {
     }
     return { allowed: true, reason: null };
 }
+
+/**
+ * Who may see Extra Action Cards in the interface (operator rule: the Narrator never sees the card a
+ * player holds). This is an interface seal: the card ids still live in `actor.system.cards`, which any
+ * client with read access (the GM included) can inspect through the console or an export.
+ *  - `canSeeHand`: hand faces on the sheet / pop-up. Only a non-GM owner.
+ *  - `canClaim`: the chat "claim card" button and the automatic pop-up after a roll. Only a non-GM owner.
+ *  - `canReveal`: guard of the earned-card pop-up itself (also reachable from macros). A non-GM owner, or
+ *    the GM for a character that has no player owner (there is no secret to keep).
+ * @param {{isGM?: boolean, isOwner?: boolean, hasPlayerOwner?: boolean}} args
+ * @returns {{canSeeHand: boolean, canClaim: boolean, canReveal: boolean}}
+ */
+export function cardAccess({ isGM = false, isOwner = false, hasPlayerOwner = false } = {}) {
+    const playerOwner = !isGM && Boolean(isOwner);
+    return {
+        canSeeHand: playerOwner,
+        canClaim: playerOwner,
+        canReveal: playerOwner || (Boolean(isGM) && !hasPlayerOwner),
+    };
+}
+
+/**
+ * View model of a hand of Extra Action Cards for the sheet and the pop-up.
+ * When the viewer cannot see the faces, a slot carries only its index and the Talent theme (already public
+ * through the card back): never the card id, name or effect.
+ * @param {string[]} cardIds                     Ids held in hand (`actor.system.cards`).
+ * @param {object} options
+ * @param {object} options.config                CONFIG.BRUMAS (extraActionCards, talents, icons, cardBacks).
+ * @param {boolean} [options.canSeeHand=false]   See `cardAccess`.
+ * @param {number|null} [options.freshIndex=null]  Slot that plays the flip-in animation.
+ * @returns {{cards: object[], cardSlots: Array<object|null>}}
+ */
+export function cardHandView(cardIds, { config, canSeeHand = false, freshIndex = null } = {}) {
+    const hand = Array.isArray(cardIds) ? cardIds : [];
+    const cards = hand.map((id, index) => {
+        const card = EXTRA_ACTION_CARDS[id];
+        const talentKey = card?.talent ?? '';
+        const slot = {
+            index,
+            talentKey,
+            talentLabel: card ? config.talents[talentKey].label : '',
+            talentIcon: card ? config.icons.talents[talentKey] : '',
+            backImg: card ? (config.cardBacks?.[talentKey] ?? config.cardBacks?.combat ?? '') : '',
+            flip: index === freshIndex,
+        };
+        if (!canSeeHand) return slot;
+        const entry = config.extraActionCards[id];
+        return {
+            ...slot,
+            id,
+            name: entry ? entry.label : id,
+            effect: entry ? entry.effect : '',
+        };
+    });
+    const cardSlots = Array.from({ length: CARD_HAND_MAX }, (_, index) => cards[index] ?? null);
+    return { cards, cardSlots };
+}

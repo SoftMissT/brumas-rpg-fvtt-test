@@ -5,10 +5,10 @@
 **Sistema não oficial para Foundry VTT do [Brumas RPG](https://brumasrpg.com.br/), o RPG narrativo D12 criado por Alex “Cardhial” Devillart.**
 
 [![Foundry VTT](https://img.shields.io/badge/Foundry%20VTT-v13.350%20--%20v14.x-ff6400?style=for-the-badge&logo=foundryvirtualtabletop&logoColor=white)](https://foundryvtt.com/)
-[![Version](https://img.shields.io/badge/Version-0.0.1-ba35f2?style=for-the-badge)](system.json)
+[![Version](https://img.shields.io/badge/Version-0.0.2-ba35f2?style=for-the-badge)](system.json)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-e2bd6c?style=for-the-badge)](LICENSE)
 [![Languages](https://img.shields.io/badge/Idiomas-pt--BR%20%7C%20en-3b82f6?style=for-the-badge)](lang/pt-br.json)
-[![Tests](https://img.shields.io/badge/Tests-106%20passing-22c55e?style=for-the-badge)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-126%20passing-22c55e?style=for-the-badge)](tests/)
 [![Dice So Nice](https://img.shields.io/badge/Dice%20So%20Nice-Custom%203D%20d12-ffcc3a?style=for-the-badge)](docs/dice-faces.md)
 [![Runtime Deps](https://img.shields.io/badge/Runtime%20Deps-Zero%20(ESM)-14121f?style=for-the-badge)](package.json)
 
@@ -110,7 +110,7 @@ lang/                    pt-br.json and en.json (466 keys, 100% parity)
 packs/                   Compiled LevelDB compendiums + packs/_source/ JSON sources
 docs/                    rules-digest, licensing, dice docs, screenshots/
 tools/                   build-catalog.mjs, pack.mjs, validate.mjs, blender-destiny-coins.py, blender-extra-cards.py
-tests/                   node --test suites (106 tests)
+tests/                   node --test suites (126 tests)
 ```
 
 ---

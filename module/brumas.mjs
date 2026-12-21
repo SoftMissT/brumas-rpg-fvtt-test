@@ -28,6 +28,7 @@ const TEMPLATES = [
   "systems/brumas-rpg/templates/item/item-sheet.hbs",
   "systems/brumas-rpg/templates/chat/conflict-roll.hbs",
   "systems/brumas-rpg/templates/chat/attack-roll.hbs",
+  "systems/brumas-rpg/templates/chat/parts/roll-breakdown.hbs",
   "systems/brumas-rpg/templates/chat/npc-attack.hbs",
   "systems/brumas-rpg/templates/chat/extra-card.hbs",
   "systems/brumas-rpg/templates/chat/destiny-event.hbs",
@@ -88,19 +89,33 @@ Hooks.once("ready", () => {
   fx.registerTabletopFx();
 });
 
+/** Whether the current user may claim (and so see) an earned card of this actor: only a non-GM owner. */
+function canClaimCard(actor) {
+  return rules.cardAccess({
+    isGM: Boolean(game.user?.isGM),
+    isOwner: Boolean(actor?.isOwner),
+    hasPlayerOwner: Boolean(actor?.hasPlayerOwner)
+  }).canClaim;
+}
+
 Hooks.on("renderChatMessageHTML", (message, html) => {
   const claimBtn = html.querySelector("[data-brumas-claim-card]");
   if (!claimBtn) return;
+  // The Narrator and other players never get the button: the card face is for the owning player only.
+  if (!canClaimCard(game.actors.get(claimBtn.dataset.actorId))) {
+    claimBtn.remove();
+    return;
+  }
   claimBtn.addEventListener("click", async () => {
     const actor = game.actors.get(claimBtn.dataset.actorId);
     const talent = claimBtn.dataset.talent;
     if (!actor || !talent) return;
-    if (!actor.isOwner && !game.user.isGM) {
+    if (!canClaimCard(actor)) {
       ui.notifications.warn(game.i18n.localize("BRUMAS.Error.notCardOwner"));
       return;
     }
     const pending = actor.system.pendingCardDraws ?? [];
-    if (!game.user.isGM && !pending.includes(talent)) {
+    if (!pending.includes(talent)) {
       ui.notifications.warn(game.i18n.localize("BRUMAS.Error.noPendingCardDraw"));
       return;
     }

@@ -1,0 +1,36 @@
+{{!-- Bot layout: pool summary, Total, Resultado and "Dados Rolados". No roll formula (operator rule). --}}
+<p class="brumas-chat-pool">
+  {{#each summary}}<span class="brumas-chat-source brumas-dice-source--{{source}}">{{label}}: {{dice}}d12</span>{{#unless @last}} <span class="brumas-chat-sep" aria-hidden="true">|</span> {{/unless}}{{/each}}
+</p>
+<p class="brumas-chat-total">{{localize "BRUMAS.Roll.totalDice"}}: <strong>{{totalDice}}d12</strong></p>
+
+<section class="brumas-chat-block brumas-chat-result-block">
+  <h4 class="brumas-chat-block-title">{{localize "BRUMAS.Roll.resultBlock"}}</h4>
+  <p class="brumas-chat-line">
+    <strong class="brumas-chat-result">{{resultLabel}}</strong>
+    &middot; {{localize "BRUMAS.Roll.difficultyShort"}}: {{difficulty}}{{#if tierLabel}} ({{tierLabel}}){{/if}}
+  </p>
+  <p class="brumas-chat-line">
+    {{localize "BRUMAS.Roll.successes"}}: <strong>{{tally.successes}}</strong>
+    <span class="brumas-chat-sep" aria-hidden="true">|</span>
+    {{localize "BRUMAS.Roll.failures"}}: <strong>{{tally.failures}}</strong>
+  </p>
+  <p class="brumas-chat-line">
+    {{localize "BRUMAS.Roll.criticals"}}: <strong>{{tally.criticals}}</strong>
+    <span class="brumas-chat-sep" aria-hidden="true">|</span>
+    {{localize "BRUMAS.Roll.extraordinaries"}}: <strong>{{tally.extraordinaries}}</strong>
+  </p>
+  {{#if difficultyBreakdown}}<p class="hint">{{difficultyBreakdown}}</p>{{/if}}
+</section>
+
+<section class="brumas-chat-block brumas-chat-dice-block">
+  <h4 class="brumas-chat-block-title">{{localize "BRUMAS.Roll.diceRolled"}}</h4>
+  {{#each groups}}
+  <div class="brumas-roll-dice-row brumas-dice-source--{{source}}">
+    <span class="brumas-roll-dice-label">{{label}}</span>
+    <span class="brumas-roll-dice-list">
+      {{#each dice}}<span class="brumas-die brumas-die--{{kind}}">{{#if icon}}<img src="{{icon}}" alt="" width="16" height="16">{{/if}}<span class="brumas-die-value">{{value}}</span></span>{{/each}}
+    </span>
+  </div>
+  {{/each}}
+</section>

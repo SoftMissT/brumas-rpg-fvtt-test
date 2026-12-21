@@ -22,6 +22,8 @@ import {
     canBuyPc,
     canUpgradeKnowledge,
     canUpgradeTalent,
+    cardAccess,
+    cardHandView,
     groupByOrder,
     groupSkillsByTags,
     peculiarityBalance,
@@ -266,24 +268,18 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             },
         ];
 
-        const cards = (system.cards ?? []).map((id, index) => {
-            const card = config.extraActionCards[id];
-            return {
-                index,
-                id,
-                name: card ? card.label : id,
-                effect: card ? card.effect : '',
-                talentKey: card?.talent ?? '',
-                talentLabel: card ? config.talents[card.talent].label : '',
-                talentIcon: card ? config.icons.talents[card.talent] : '',
-                backImg: card ? (config.cardBacks?.[card.talent] ?? config.cardBacks?.combat) : '',
-            };
+        // Cards in hand are secret from the GM and other players: only a non-GM owner sees the faces.
+        // The view model itself carries no card id/name/effect for anyone else (see rules/cards.mjs).
+        const { canSeeHand: canRevealCards } = cardAccess({
+            isGM: Boolean(game.user?.isGM),
+            isOwner: Boolean(actor.isOwner),
         });
         const freshCardIndex = this._freshCardIndex ?? null;
         this._freshCardIndex = null;
-        const cardSlots = Array.from({ length: CARD_HAND_MAX }, (_, index) => {
-            const entry = cards[index];
-            return entry ? { ...entry, flip: index === freshCardIndex } : null;
+        const { cards, cardSlots } = cardHandView(system.cards, {
+            config,
+            canSeeHand: canRevealCards,
+            freshIndex: freshCardIndex,
         });
 
         const knowledge = itemsOf('knowledge')
@@ -377,8 +373,6 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         const canEditFields = editMode;
         const canEditResources = isGM || editMode;
         const canPlay = isGM || isActive;
-        // Cards in hand are secret from the GM and other players: only the owning player sees the face.
-        const canRevealCards = !isGM && Boolean(actor.isOwner);
         const pendingDraws = (system.pendingCardDraws ?? []).map((key, index) => ({
             index,
             key,

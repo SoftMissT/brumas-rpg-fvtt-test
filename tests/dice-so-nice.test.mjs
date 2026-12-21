@@ -36,13 +36,23 @@ test("all referenced dice textures exist on disk", () => {
   }
 });
 
-test("getDiceAppearance maps the four official sources and ignores narrator/unknown", () => {
-  assert.deepEqual(getDiceAppearance("talent"), { colorset: "brumas-talent", system: DSN_SYSTEM_DARK });
-  assert.deepEqual(getDiceAppearance("knowledge"), { colorset: "brumas-knowledge", system: DSN_SYSTEM_LIGHT });
-  assert.deepEqual(getDiceAppearance("advantage"), { colorset: "brumas-advantage", system: DSN_SYSTEM_DARK });
-  assert.deepEqual(getDiceAppearance("bonus"), { colorset: "brumas-bonus", system: DSN_SYSTEM_DARK });
-  assert.equal(getDiceAppearance("narrator"), null);
+/** Full appearance expected for a colorset: every attribute fixed so player settings cannot restyle it. */
+const locked = (key) => {
+  const { id, system, foreground, background, outline, edge } = DSN_COLORSETS[key];
+  return { colorset: id, system, foreground, background, outline, edge, texture: "none", material: "plastic", font: "Signika" };
+};
+
+test("getDiceAppearance locks the four official sources; Narrator reuses Advantage; unknown is ignored", () => {
+  assert.deepEqual(getDiceAppearance("talent"), locked("talent"));
+  assert.equal(getDiceAppearance("talent").system, DSN_SYSTEM_DARK);
+  assert.deepEqual(getDiceAppearance("knowledge"), locked("knowledge"));
+  assert.equal(getDiceAppearance("knowledge").system, DSN_SYSTEM_LIGHT);
+  assert.deepEqual(getDiceAppearance("advantage"), locked("advantage"));
+  assert.deepEqual(getDiceAppearance("bonus"), locked("bonus"));
+  // Narrator color pending the operator's decision: same dice as Advantage for now.
+  assert.deepEqual(getDiceAppearance("narrator"), locked("advantage"));
   assert.equal(getDiceAppearance("unknown"), null);
+  assert.equal(getDiceAppearance(undefined), null);
 });
 
 test("applyDiceAppearance sets appearance on flavored die terms without touching others", () => {
@@ -50,13 +60,25 @@ test("applyDiceAppearance sets appearance on flavored die terms without touching
     { options: { flavor: "talent" } },
     { options: { flavor: "knowledge" } },
     { options: { flavor: "narrator" } },
+    { options: { flavor: "unknown" } },
     { operator: "+" }
   ];
   applyDiceAppearance(terms);
-  assert.deepEqual(terms[0].options.appearance, { colorset: "brumas-talent", system: DSN_SYSTEM_DARK });
-  assert.deepEqual(terms[1].options.appearance, { colorset: "brumas-knowledge", system: DSN_SYSTEM_LIGHT });
-  assert.equal(terms[2].options.appearance, undefined);
-  assert.equal(terms[3].options, undefined);
+  assert.deepEqual(terms[0].options.appearance, locked("talent"));
+  assert.deepEqual(terms[1].options.appearance, locked("knowledge"));
+  assert.deepEqual(terms[2].options.appearance, locked("advantage"));
+  assert.equal(terms[3].options.appearance, undefined);
+  assert.equal(terms[4].options, undefined);
+});
+
+test("conflict, attack and armor rolls all go through fromPool -> applyDiceAppearance", async () => {
+  const { readFileSync } = await import("node:fs");
+  const roll = readFileSync(join(ROOT, "module", "rolls", "brumas-roll.mjs"), "utf8");
+  assert.match(roll, /static fromPool\([\s\S]*?applyDiceAppearance\(roll\.terms\)/);
+  const actor = readFileSync(join(ROOT, "module", "documents", "actor.mjs"), "utf8");
+  // #buildConflictRoll (Conflict Test and Weapon/Power attack) and rollArmorResistance.
+  assert.equal((actor.match(/BrumasRoll\.fromPool\(/g) ?? []).length, 2);
+  assert.match(actor, /rollItemAttack[\s\S]*?this\.#buildConflictRoll\(/);
 });
 
 test("registerDiceSoNice registers both systems, d12 presets and all four colorsets", () => {
@@ -85,4 +107,16 @@ test("registerDiceSoNice registers both systems, d12 presets and all four colors
     colorsets.map(c => c.cs.name),
     ["brumas-talent", "brumas-knowledge", "brumas-advantage", "brumas-bonus"]
   );
+  // Hidden from the players' colorset picker; full look fixed; systems stay visible (no documented option).
+  for (const { cs, mode } of colorsets) {
+    assert.equal(cs.visibility, "hidden", `${cs.name} must be hidden`);
+    assert.equal(mode, "no");
+    for (const field of ["foreground", "background", "outline", "edge", "texture", "material", "font"]) {
+      assert.ok(cs[field], `${cs.name}.${field} must be set`);
+    }
+  }
+  for (const { sys, mode } of systems) {
+    assert.equal(sys.visibility, undefined);
+    assert.equal(mode, "default");
+  }
 });

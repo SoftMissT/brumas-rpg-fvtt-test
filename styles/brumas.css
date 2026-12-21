@@ -2288,6 +2288,100 @@
     color: var(--br-text-faint);
 }
 
+/* Conflict Test pipeline: Vitality header, Advantage/Disadvantage rows and Final Difficulty preview. */
+.brumas-roll-dialog .brumas-roll-vitality {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.5rem;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid rgba(121, 242, 129, 0.35);
+    border-radius: 8px;
+    background: rgba(121, 242, 129, 0.06);
+}
+
+.brumas-roll-dialog .brumas-roll-vitality--penalty {
+    border-color: rgba(255, 107, 125, 0.5);
+    background: rgba(255, 107, 125, 0.08);
+}
+
+.brumas-roll-dialog .brumas-roll-vitality-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas-roll-dialog .brumas-roll-vitality-dn {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-roll-dialog .brumas-roll-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.brumas-roll-dialog .brumas-roll-row-name {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.brumas-roll-dialog .brumas-roll-qty {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-roll-dialog .brumas-roll-qty input[type='number'] {
+    width: 3.4rem;
+    min-height: 28px;
+    text-align: center;
+}
+
+.brumas-roll-dialog .brumas-roll-tag {
+    font-size: 0.74rem;
+    color: var(--br-text-faint);
+}
+
+.brumas-roll-dialog .brumas-roll-preview {
+    padding: 0.4rem 0.55rem;
+    border: 1px solid rgba(226, 189, 108, 0.4);
+    border-radius: 8px;
+    background: rgba(226, 189, 108, 0.07);
+}
+
+.brumas-roll-dialog .brumas-roll-preview-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas-roll-dialog .brumas-roll-preview-formula {
+    margin: 0.15rem 0 0;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--br-text);
+}
+
+.brumas-roll-dialog .brumas-roll-preview-formula strong {
+    font-size: 1.1rem;
+    color: var(--br-gold-light);
+}
+
+.brumas-roll-dialog .brumas-roll-preview-tier {
+    margin-left: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--br-text-dim);
+}
+
 /* --------------------------------------------------------------------------
    Chat cards (Conflict Test, Attack, NPC Attack, Extra Card, Destiny Event)
    -------------------------------------------------------------------------- */
@@ -2424,6 +2518,176 @@
     box-shadow:
         0 0 0 1px rgba(255, 224, 138, 0.35),
         0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+/* Conflict/Attack card in the official bot layout: title, names, portrait, Resultado, Dados Rolados. */
+.brumas-chat:is(.brumas-conflict-card, .brumas-attack-card) .brumas-chat-head {
+    align-items: flex-start;
+}
+
+.brumas-chat .brumas-chat-title {
+    margin: 0;
+    border: none;
+    font-family: var(--br-font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--br-gold-light);
+}
+
+.brumas-chat .brumas-chat-talent {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--br-text);
+}
+
+.brumas-chat .brumas-chat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.1rem 0;
+    font-size: 0.8rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-chat .brumas-chat-item .brumas-chat-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.brumas-chat .brumas-chat-names {
+    margin: 0.05rem 0 0;
+    font-size: 0.76rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-chat .brumas-chat-portrait {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border: 1px solid rgba(226, 189, 108, 0.4);
+    border-radius: 8px;
+    background: rgba(9, 8, 15, 0.55);
+}
+
+.brumas-chat .brumas-chat-pool {
+    margin: 0.2rem 0 0;
+    font-size: 0.76rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-chat .brumas-chat-pool .brumas-chat-source {
+    margin-right: 0;
+}
+
+.brumas-chat .brumas-chat-sep {
+    padding: 0 0.15rem;
+    color: var(--br-text-faint);
+}
+
+.brumas-chat .brumas-chat-total {
+    margin: 0.15rem 0 0.25rem;
+    font-size: 0.8rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-chat .brumas-chat-block {
+    margin-top: 0.3rem;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: 8px;
+    background: rgba(9, 8, 15, 0.4);
+}
+
+.brumas-chat .brumas-chat-block-title {
+    margin: 0 0 0.15rem;
+    border: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--br-text-faint);
+}
+
+.brumas-chat .brumas-chat-result-block .brumas-chat-result {
+    display: inline;
+    font-size: 0.9rem;
+}
+
+.brumas-chat .brumas-roll-dice-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.2rem 0;
+}
+
+.brumas-chat .brumas-roll-dice-label {
+    flex: 0 0 6.4rem;
+    font-size: 0.72rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-chat .brumas-roll-dice-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.22rem;
+}
+
+/* Die chip: source color as background; value always visible; ring marks Critical (1) / Extraordinary (12). */
+.brumas-chat .brumas-die {
+    --brumas-die-bg: #ba35f2;
+    --brumas-die-fg: #0d0d0d;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1rem;
+    min-width: 1.7rem;
+    height: 1.45rem;
+    padding: 0 0.28rem;
+    border: 1px solid rgba(0, 0, 0, 0.45);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    justify-content: center;
+    color: var(--brumas-die-fg);
+    background: var(--brumas-die-bg);
+}
+
+.brumas-chat .brumas-die img {
+    width: 14px;
+    height: 14px;
+    border: 0;
+}
+
+.brumas-chat .brumas-dice-source--knowledge .brumas-die {
+    --brumas-die-bg: #3b3b3b;
+    --brumas-die-fg: #f2f2f2;
+    border-color: rgba(242, 242, 242, 0.25);
+}
+
+.brumas-chat .brumas-dice-source--advantage .brumas-die,
+.brumas-chat .brumas-dice-source--narrator .brumas-die {
+    --brumas-die-bg: #79f281;
+}
+
+.brumas-chat .brumas-dice-source--bonus .brumas-die {
+    --brumas-die-bg: #ffcc3a;
+}
+
+.brumas-chat .brumas-die--failure {
+    opacity: 0.72;
+}
+
+.brumas-chat .brumas-die--critical-failure {
+    box-shadow: 0 0 0 2px #ff5c7a;
+}
+
+.brumas-chat .brumas-die--extraordinary {
+    box-shadow:
+        0 0 0 2px #ffe08a,
+        0 0 8px rgba(255, 224, 138, 0.55);
 }
 
 /* Foundry chat bubbles that hold a Brumas card follow the dark theme too. */

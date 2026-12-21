@@ -1,23 +1,19 @@
 <div class="brumas-chat brumas-conflict-card brumas-result-{{resultType}}">
   <header class="brumas-chat-head">
-    <div>
-      <h3 class="brumas-chat-result">{{resultLabel}}</h3>
-      <p class="brumas-chat-sub">{{talentLabel}}: {{skillLabel}}</p>
+    <div class="brumas-chat-head-text">
+      <h3 class="brumas-chat-title">{{successTitle}}</h3>
+      <p class="brumas-chat-sub"><span class="brumas-chat-talent">{{talentLabel}}</span> / {{skillLabel}}{{#if attributeAbbr}} ({{attributeAbbr}}){{/if}}</p>
+      {{#if knowledgeNames}}<p class="brumas-chat-names">{{localize "BRUMAS.Roll.knowledgeNames"}}: {{knowledgeNames}}</p>{{/if}}
+      {{#if advantageNames}}<p class="brumas-chat-names">{{localize "BRUMAS.Roll.advantageNames"}}: {{advantageNames}}</p>{{/if}}
+      {{#if disadvantageNames}}<p class="brumas-chat-names">{{localize "BRUMAS.Roll.disadvantageNames"}}: {{disadvantageNames}}</p>{{/if}}
     </div>
+    {{#if actorImg}}<img class="brumas-chat-portrait" src="{{actorImg}}" alt="{{actorName}}" width="52" height="52">{{/if}}
   </header>
-  <p class="brumas-chat-line">
-    {{localize "BRUMAS.Roll.successes"}}: <strong>{{successes}}</strong>
-    &middot; {{localize "BRUMAS.Roll.difficulty"}}: {{difficulty}}{{#if tierLabel}} ({{localize "BRUMAS.Roll.tier"}}: {{tierLabel}}){{/if}}
-  </p>
-  <p class="brumas-chat-line">
-    {{localize "BRUMAS.Roll.diceCount"}}: {{diceCount}}
-    &middot; {{localize "BRUMAS.Roll.pool"}}:
-    {{#each pool}}<span class="brumas-chat-source">{{label}} {{dice}}</span>{{/each}}
-  </p>
+  {{> "systems/brumas-rpg/templates/chat/parts/roll-breakdown.hbs"}}
   {{#if coinLines.length}}
   <div class="brumas-chat-coins">
     {{#each coinLines}}<p>{{this}}</p>{{/each}}
-    <p class="hint">{{localize "BRUMAS.Roll.coinsNotApplied"}}</p>
+    <p class="hint">{{localize "BRUMAS.Roll.coinsApplied"}}</p>
   </div>
   {{/if}}
   {{#if drawsCard}}
@@ -30,5 +26,4 @@
   </div>
   {{/if}}
   {{#if bonusLine}}<p class="hint">{{bonusLine}}</p>{{/if}}
-  <div class="brumas-chat-roll">{{{rollHTML}}}</div>
 </div>

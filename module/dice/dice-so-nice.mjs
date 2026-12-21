@@ -12,6 +12,7 @@
  *   knowledge -> black  (#3B3B3B) with light symbols
  *   advantage -> green  (#79F281) with dark symbols
  *   bonus     -> yellow (#FFCC3A) with dark symbols
+ *   narrator  -> reuses the advantage colorset (cor do Narrador pendente de decisão do operador)
  *
  * Used only for Conflict Tests and Armor Resistance. Guarded so the system works
  * normally when Dice So Nice is not installed or inactive.
@@ -78,6 +79,21 @@ export const DSN_COLORSETS = Object.freeze({
 });
 
 /**
+ * Dice sources without a colorset of their own, mapped to the colorset they reuse.
+ * Narrator extra dice use the Advantage colorset: cor do Narrador pendente de decisão do operador.
+ */
+export const DSN_SOURCE_ALIASES = Object.freeze({
+    narrator: 'advantage',
+});
+
+/** Look of the Brumas dice, fixed for every player (players keep their own look for other dice). */
+export const DSN_LOCKED_STYLE = Object.freeze({
+    texture: 'none',
+    material: 'plastic',
+    font: 'Signika',
+});
+
+/**
  * Build the 12 texture paths for a given subdirectory ("labels", "labels-light", "bump", "emissive").
  * @param {string} folder
  * @returns {string[]}
@@ -87,14 +103,25 @@ export function buildFacePaths(folder) {
 }
 
 /**
- * Resolve the Dice So Nice appearance object for a dice source, or null when no custom color applies.
+ * Resolve the Dice So Nice appearance of a dice source, or null when no custom dice apply.
+ * Every attribute is set (colors, system, texture, material, font) so the player's own Dice So Nice
+ * settings never restyle the Brumas dice; Dice So Nice still applies the player's look to other dice.
  * @param {string} source
- * @returns {{colorset: string, system: string}|null}
+ * @returns {{colorset: string, system: string, foreground: string, background: string, outline: string,
+ *   edge: string, texture: string, material: string, font: string}|null}
  */
 export function getDiceAppearance(source) {
-    const entry = DSN_COLORSETS[source];
+    const entry = DSN_COLORSETS[DSN_SOURCE_ALIASES[source] ?? source];
     if (!entry) return null;
-    return { colorset: entry.id, system: entry.system };
+    return {
+        colorset: entry.id,
+        system: entry.system,
+        foreground: entry.foreground,
+        background: entry.background,
+        outline: entry.outline,
+        edge: entry.edge,
+        ...DSN_LOCKED_STYLE,
+    };
 }
 
 /**
@@ -152,6 +179,9 @@ export function registerDiceSoNice(dice3d, localize = (key) => game?.i18n?.local
         system: DSN_SYSTEM_LIGHT,
     });
 
+    // Hidden from the players' Dice So Nice colorset picker: the Brumas dice are fixed and are only
+    // applied by the system to Conflict Tests and Armor Resistance (players edit only their other dice).
+    // The two dice systems stay listed: Dice So Nice documents no visibility option for addSystem.
     for (const colorset of Object.values(DSN_COLORSETS)) {
         dice3d.addColorset(
             {
@@ -162,9 +192,8 @@ export function registerDiceSoNice(dice3d, localize = (key) => game?.i18n?.local
                 background: colorset.background,
                 outline: colorset.outline,
                 edge: colorset.edge,
-                texture: 'none',
-                material: 'plastic',
-                font: 'Signika',
+                ...DSN_LOCKED_STYLE,
+                visibility: 'hidden',
             },
             'no'
         );

@@ -91,6 +91,53 @@ export function difficultyTier(difficulty) {
 }
 
 /**
+ * Reading of one D12 face (p.4, p.10-12, p.21). Keys match the custom dice textures in assets/dice.
+ * @param {number} face   1..12
+ * @returns {"critical-failure"|"failure"|"success"|"extraordinary"}
+ */
+export function faceKind(face) {
+    assertInteger(face, 'face', { min: 1, max: DIE_FACES });
+    if (face === 1) return 'critical-failure';
+    if (face === DIE_FACES) return 'extraordinary';
+    if (face >= SUCCESS_THRESHOLD) return 'success';
+    return 'failure';
+}
+
+/**
+ * Counts shown on the chat card ("Sucessos | Falhas" / "Críticos | Extraordinários").
+ * Successes = faces >= 8 (12 included); Failures = faces 2..7; Criticals = faces 1;
+ * Extraordinaries = faces 12 (a 12 counts as a Success AND as an Extraordinary).
+ * @param {number[]} faces
+ * @returns {{successes: number, failures: number, criticals: number, extraordinaries: number}}
+ */
+export function tallyFaces(faces) {
+    assertIntegerArray(faces, 'faces', { min: 1, max: DIE_FACES });
+    const tally = { successes: 0, failures: 0, criticals: 0, extraordinaries: 0 };
+    for (const face of faces) {
+        if (face >= SUCCESS_THRESHOLD) tally.successes += 1;
+        else if (face === 1) tally.criticals += 1;
+        else tally.failures += 1;
+        if (face === DIE_FACES) tally.extraordinaries += 1;
+    }
+    return tally;
+}
+
+/**
+ * Faces grouped by dice source, read from the flavor of each Foundry die term ("3d12cs>=8[talent]").
+ * @param {Array<{options?: {flavor?: string}, results?: Array<{result: number, active?: boolean, discarded?: boolean}>}>} diceTerms
+ * @returns {Array<{source: string|null, faces: number[]}>}
+ */
+export function diceGroupsFromTerms(diceTerms) {
+    if (!Array.isArray(diceTerms)) throw new TypeError('diceTerms must be an array');
+    return diceTerms
+        .map((term) => ({
+            source: term?.options?.flavor ?? null,
+            faces: facesFromDiceTerms([term]),
+        }))
+        .filter((group) => group.faces.length > 0);
+}
+
+/**
  * Collect the faces of every counted die from Foundry dice terms.
  * Works on plain data shaped like Foundry's DiceTermResult ({result, active, discarded});
  * it does not read `denomination` or any other Foundry API.

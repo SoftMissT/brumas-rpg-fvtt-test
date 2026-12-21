@@ -223,7 +223,7 @@
       <ol class="brumas-hand brumas-hand--popup">
         {{#each cardSlots as |slot|}}
         {{#if slot}}
-        <li class="brumas-hand-slot brumas-hand-slot--filled brumas-card-theme--{{slot.talentKey}}" data-card-id="{{slot.id}}">
+        <li class="brumas-hand-slot brumas-hand-slot--filled brumas-card-theme--{{slot.talentKey}}" data-card-index="{{slot.index}}">
           {{#if ../canRevealCards}}
           <div class="brumas-card">
             <div class="brumas-card-inner">

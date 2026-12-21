@@ -57,26 +57,38 @@ export function pjVitalityCondition({ pv, pvMax, cor = 0 } = {}) {
 }
 
 /**
- * Compute Final Difficulty (DN) combining initial difficulty, PJ vitality penalty (+0/+1/+2),
- * and reductions (preparation, tool, shield — each 0..3). Never drops below 1 while conflict exists.
- * @param {{baseDifficulty: number, vitalityDnModifier?: number, toolReducer?: number, shieldReducer?: number, preparationReducer?: number}} args
+ * Compute Final Difficulty (DN) ("Rolando Dados" / "Teste de Conflito"):
+ * Initial difficulty + Disadvantages (+DN, Narrator's call) + PJ vitality penalty (+0/+1/+2, not cumulative)
+ * - reduction (good idea / preparation: -1/-2/-3) - tool/shield/preparation reducers (each 0..3).
+ * Disadvantages never remove dice: they only raise the DN. Never drops below 1 while conflict exists.
+ * @param {{baseDifficulty: number, vitalityDnModifier?: number, disadvantageDn?: number, reduction?: number, toolReducer?: number, shieldReducer?: number, preparationReducer?: number}} args
  * @returns {number}
  */
 export function effectiveDifficulty({
     baseDifficulty,
     vitalityDnModifier = 0,
+    disadvantageDn = 0,
+    reduction = 0,
     toolReducer = 0,
     shieldReducer = 0,
     preparationReducer = 0,
 } = {}) {
     assertInteger(baseDifficulty, 'baseDifficulty', { min: 1 });
     assertInteger(vitalityDnModifier, 'vitalityDnModifier', { min: 0, max: 2 });
+    assertInteger(disadvantageDn, 'disadvantageDn', { min: 0 });
+    assertInteger(reduction, 'reduction', { min: 0, max: 3 });
     assertInteger(toolReducer, 'toolReducer', { min: 0, max: 3 });
     assertInteger(shieldReducer, 'shieldReducer', { min: 0, max: 3 });
     assertInteger(preparationReducer, 'preparationReducer', { min: 0, max: 3 });
     return Math.max(
         1,
-        baseDifficulty + vitalityDnModifier - toolReducer - shieldReducer - preparationReducer
+        baseDifficulty +
+            disadvantageDn +
+            vitalityDnModifier -
+            reduction -
+            toolReducer -
+            shieldReducer -
+            preparationReducer
     );
 }
 

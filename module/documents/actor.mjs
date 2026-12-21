@@ -3,6 +3,7 @@
  * Talents are embedded `talent` Items on characters (one Item per Talent key).
  */
 import { BrumasRoll } from '../rolls/brumas-roll.mjs';
+import { rollBreakdownView } from '../rolls/roll-breakdown.mjs';
 import { broadcastCardSurprise, broadcastCoinDrop, promptEarnedCard } from '../fx/tabletop-fx.mjs';
 import {
     CARD_HAND_MAX,
@@ -13,24 +14,24 @@ import {
     TALENT_LEVEL_MIN,
     armorWearTrigger,
     bonusDiceFromPoints,
-    buildPool,
     canBuyPc,
     canPlayCard,
+    cardAccess,
     canUpgradeKnowledge,
     canUpgradeTalent,
-    difficultyTier,
     drawRandomCard,
     damageFormulaFor,
-    effectiveDifficulty,
     isTalentKey,
     npcAttackRawDamage,
     pickTagAttribute,
+    planConflict,
     resolveAttackRoll,
     wearArmor as wearArmorRule,
 } from '../rules/index.mjs';
 
 const CHAT_TEMPLATE = 'systems/brumas-rpg/templates/chat/conflict-roll.hbs';
 const ATTACK_TEMPLATE = 'systems/brumas-rpg/templates/chat/attack-roll.hbs';
+const ROLL_BREAKDOWN_PARTIAL = 'systems/brumas-rpg/templates/chat/parts/roll-breakdown.hbs';
 const NPC_ATTACK_TEMPLATE = 'systems/brumas-rpg/templates/chat/npc-attack.hbs';
 const EXTRA_CARD_TEMPLATE = 'systems/brumas-rpg/templates/chat/extra-card.hbs';
 const DESTINY_EVENT_TEMPLATE = 'systems/brumas-rpg/templates/chat/destiny-event.hbs';
@@ -179,8 +180,29 @@ export class BrumasActor extends foundry.documents.Actor {
     /* -------------------------------------------- */
 
     /**
+     * Names of the embedded Items picked in the dialog, validated against this actor's own Items
+     * (names shown on the chat card never come from the form).
+     * @param {string[]} ids
+     * @param {(item: Item) => boolean} accepts
+     * @param {string} errorKey
+     * @returns {Item[]}
+     */
+    #pickedItems(ids, accepts, errorKey) {
+        if (!Array.isArray(ids)) throw new TypeError('item ids must be an array');
+        return ids.map((id) => {
+            const item = this.items.get(id);
+            if (!item || !accepts(item))
+                throw new Error(game.i18n.format(errorKey, { id: String(id) }));
+            return item;
+        });
+    }
+
+    /**
      * Validate options, build the dice pool and the (unevaluated) BrumasRoll shared by
-     * Conflict Tests and Weapon/Power attack tests.
+     * Conflict Tests and Weapon/Power attack tests ("Rolando Dados": Vitality -> Talent -> Skill ->
+     * Knowledge -> Advantages/Disadvantages -> Bonus Points -> Final Difficulty).
+     * `advantageIds` (optional) names the Advantage Items behind `advantageDice` (same order);
+     * Disadvantages only add `disadvantageDn` to the difficulty and never remove dice.
      */
     #buildConflictRoll({
         talent,
@@ -188,6 +210,10 @@ export class BrumasActor extends foundry.documents.Actor {
         attribute = null,
         knowledgeIds = [],
         advantageDice = [],
+        advantageIds = [],
+        disadvantageIds = [],
+        disadvantageDn = 0,
+        difficultyReduction = 0,
         narratorDice = 0,
         bonusPoints = 0,
         difficulty = 1,
@@ -222,18 +248,27 @@ export class BrumasActor extends foundry.documents.Actor {
         const dnModifier = applyVitalityPenalty
             ? (this.system.vitalityCondition?.dnModifier ?? 0)
             : 0;
-        const finalDifficulty = effectiveDifficulty({
-            baseDifficulty: difficulty,
-            vitalityDnModifier: dnModifier,
-        });
-        difficultyTier(finalDifficulty);
 
-        const knowledgeLevels = knowledgeIds.map((id) => {
-            const item = this.items.get(id);
-            if (item?.type !== 'knowledge')
-                throw new Error(i18n.format('BRUMAS.Error.unknownKnowledge', { id: String(id) }));
-            return item.system.level;
-        });
+        const knowledgeItems = this.#pickedItems(
+            knowledgeIds,
+            (item) => item.type === 'knowledge',
+            'BRUMAS.Error.unknownKnowledge'
+        );
+        const isPeculiarity = (kind) => (item) =>
+            item.type === 'peculiarity' && item.system.kind === kind;
+        const advantageItems = this.#pickedItems(
+            advantageIds,
+            isPeculiarity('advantage'),
+            'BRUMAS.Error.unknownAdvantage'
+        );
+        if (advantageItems.length > 0 && advantageItems.length !== advantageDice.length) {
+            throw new RangeError('advantageIds and advantageDice must have the same length');
+        }
+        const disadvantageItems = this.#pickedItems(
+            disadvantageIds,
+            isPeculiarity('disadvantage'),
+            'BRUMAS.Error.unknownDisadvantage'
+        );
 
         let bonusAttribute = null;
         let bonusDice = 0;
@@ -248,13 +283,18 @@ export class BrumasActor extends foundry.documents.Actor {
             });
         }
 
-        const pool = buildPool({
+        const plan = planConflict({
             talentLevel,
-            knowledgeLevels,
+            knowledgeLevels: knowledgeItems.map((item) => item.system.level),
             advantageDice,
             narratorDice,
             bonusDice,
+            baseDifficulty: difficulty,
+            vitalityDnModifier: dnModifier,
+            disadvantageDn,
+            reduction: difficultyReduction,
         });
+        const { pool, finalDifficulty } = plan;
         const roll = BrumasRoll.fromPool(pool, {
             difficulty: finalDifficulty,
             talent,
@@ -262,22 +302,34 @@ export class BrumasActor extends foundry.documents.Actor {
             bonusAttribute,
             bonusPoints,
         });
+        // Attribute shown next to the Skill on the chat card ("Luta (MD)").
+        const shownAttribute =
+            bonusAttribute ??
+            attribute ??
+            (skillConfig.tags.length === 1 ? skillConfig.tags[0] : null);
         return {
             roll,
             pool,
             skillConfig,
             finalDifficulty,
+            difficultyParts: plan.difficulty,
             bonusAttribute,
             bonusPoints,
             talentLevel,
+            shownAttribute,
+            selection: {
+                knowledgeNames: knowledgeItems.map((item) => item.name),
+                advantageNames: advantageItems.map((item) => item.name),
+                disadvantageNames: disadvantageItems.map((item) => item.name),
+            },
         };
     }
 
-    /** Pool lines and coin lines shared by the chat cards. */
-    #formatOutcome(outcome, pool) {
+    /** Coin lines shared by the chat cards (coins are applied to the sheet by #applyRollOutcome). */
+    #coinLines(outcome) {
         const config = CONFIG.BRUMAS;
         const i18n = game.i18n;
-        const coinLines = ['chaos', 'inspiration']
+        return ['chaos', 'inspiration']
             .filter((type) => outcome.coins[type].rolled > 0)
             .map((type) =>
                 i18n.format('BRUMAS.Roll.coinLine', {
@@ -286,13 +338,82 @@ export class BrumasActor extends foundry.documents.Actor {
                     gained: outcome.coins[type].gained,
                 })
             );
+    }
+
+    /**
+     * Chat card view shared by Conflict, Attack and Armor cards (official bot layout): "N Sucessos" title,
+     * pool summary, Total, Resultado counts, "Dados Rolados" chips and the actor portrait.
+     * The roll formula is never rendered; the Roll stays attached to the message for Dice So Nice.
+     * @param {object} args
+     * @param {Roll} args.roll                    Evaluated BrumasRoll.
+     * @param {object} args.pool
+     * @param {string} args.resultType
+     * @param {number} args.difficulty            Final Difficulty.
+     * @param {string|null} args.tier
+     * @param {object|null} [args.difficultyParts]   conflictDifficulty() output, for the breakdown hint.
+     * @param {string|null} [args.sourceLabel]       Single label for every source (Armor: "Durabilidade").
+     * @param {object} [args.selection]              Item names picked in the dialog.
+     * @param {string|null} [args.attribute]         Attribute shown after the Skill ("Luta (MD)").
+     */
+    #rollCardContext({
+        roll,
+        pool,
+        resultType,
+        difficulty,
+        tier,
+        difficultyParts = null,
+        sourceLabel = null,
+        selection = {},
+        attribute = null,
+    }) {
+        const config = CONFIG.BRUMAS;
+        const i18n = game.i18n;
+        const labelFor = sourceLabel
+            ? () => sourceLabel
+            : (source) =>
+                  config.diceSources[source] ? i18n.localize(config.diceSources[source].label) : '';
+        const view = rollBreakdownView({
+            diceTerms: roll.dice,
+            pool,
+            labelFor,
+            fullSummary: !sourceLabel,
+        });
+        const successes = view.tally.successes;
+        const modified =
+            difficultyParts &&
+            (difficultyParts.disadvantage > 0 ||
+                difficultyParts.vitality > 0 ||
+                difficultyParts.reduction > 0);
+        const names = (list) => (list?.length ? list.join(', ') : null);
         return {
-            coinLines,
-            poolLines: pool.sources.map(({ source, dice }) => ({
-                label: i18n.localize(config.diceSources[source].label),
-                dice,
-            })),
+            ...view,
+            actorImg: this.img,
+            actorName: this.name,
+            resultType,
+            resultLabel: i18n.localize(config.resultTypes[resultType].label),
+            successTitle: i18n.format(
+                successes === 1 ? 'BRUMAS.Roll.successTitleOne' : 'BRUMAS.Roll.successTitleMany',
+                { count: successes }
+            ),
+            difficulty,
+            tierLabel: tier ? i18n.localize(config.difficultyTiers[tier].label) : null,
+            difficultyBreakdown: modified
+                ? i18n.format('BRUMAS.Roll.difficultyBreakdown', difficultyParts)
+                : null,
+            attributeAbbr: attribute ? i18n.localize(config.attributes[attribute].abbr) : null,
+            knowledgeNames: names(selection.knowledgeNames),
+            advantageNames: names(selection.advantageNames),
+            disadvantageNames: names(selection.disadvantageNames),
         };
+    }
+
+    /** Render a roll chat card, making sure the shared "Dados Rolados" partial is registered. */
+    async #renderRollCard(template, context) {
+        const handlebars = foundry.applications.handlebars;
+        if (!globalThis.Handlebars?.partials?.[ROLL_BREAKDOWN_PARTIAL]) {
+            await handlebars.loadTemplates([ROLL_BREAKDOWN_PARTIAL]);
+        }
+        return handlebars.renderTemplate(template, context);
     }
 
     #bonusLine(bonusAttribute) {
@@ -345,34 +466,33 @@ export class BrumasActor extends foundry.documents.Actor {
     async rollConflict(options = {}) {
         const config = CONFIG.BRUMAS;
         const i18n = game.i18n;
-        const { roll, pool, finalDifficulty, bonusAttribute, bonusPoints } =
-            this.#buildConflictRoll(options);
+        const built = this.#buildConflictRoll(options);
+        const { roll, pool, bonusAttribute, bonusPoints } = built;
         await roll.evaluate();
         const outcome = roll.getOutcome({
             held: { chaos: this.system.coins.chaos, inspiration: this.system.coins.inspiration },
         });
         await this.#applyRollOutcome(outcome, { bonusPoints, talent: options.talent });
 
-        const { coinLines, poolLines } = this.#formatOutcome(outcome, pool);
         const { talent, skill } = options;
-        const content = await foundry.applications.handlebars.renderTemplate(CHAT_TEMPLATE, {
+        const content = await this.#renderRollCard(CHAT_TEMPLATE, {
+            ...this.#rollCardContext({
+                roll,
+                pool,
+                resultType: outcome.type,
+                difficulty: outcome.difficulty,
+                tier: outcome.tier,
+                difficultyParts: built.difficultyParts,
+                selection: built.selection,
+                attribute: built.shownAttribute,
+            }),
             talentLabel: i18n.localize(config.talents[talent].label),
             skillLabel: i18n.localize(config.skills[skill].label),
-            resultType: outcome.type,
-            resultLabel: i18n.localize(config.resultTypes[outcome.type].label),
-            successes: outcome.successes,
-            diceCount: outcome.diceCount,
-            difficulty: outcome.difficulty,
-            tierLabel: outcome.tier
-                ? i18n.localize(config.difficultyTiers[outcome.tier].label)
-                : null,
-            pool: poolLines,
-            coinLines,
+            coinLines: this.#coinLines(outcome),
             drawsCard: outcome.drawsCard,
             actorId: this.id,
             talentKey: talent,
             bonusLine: bonusPoints ? this.#bonusLine(bonusAttribute) : null,
-            rollHTML: await roll.render(),
         });
 
         const msg = await roll.toMessage({
@@ -380,10 +500,22 @@ export class BrumasActor extends foundry.documents.Actor {
             flavor: `${i18n.localize(config.talents[talent].label)}: ${i18n.localize(config.skills[skill].label)}`,
             content,
         });
-        if (outcome.drawsCard) {
+        if (outcome.drawsCard && this.#canClaimEarnedCard()) {
             queueMicrotask(() => promptEarnedCard(this, talent));
         }
         return msg;
+    }
+
+    /**
+     * Whether the current user gets the earned-card Pop-up right after a roll: only a non-GM owner.
+     * When the Narrator rolls for a player's character the draw stays pending for the player to claim.
+     */
+    #canClaimEarnedCard() {
+        return cardAccess({
+            isGM: Boolean(game.user?.isGM),
+            isOwner: Boolean(this.isOwner),
+            hasPlayerOwner: Boolean(this.hasPlayerOwner),
+        }).canClaim;
     }
 
     /**
@@ -434,27 +566,27 @@ export class BrumasActor extends foundry.documents.Actor {
             partialDamage: item.system.partialDamage,
         });
 
-        const { coinLines, poolLines } = this.#formatOutcome(outcome, pool);
         const kindLabel =
             item.type === 'power'
                 ? i18n.localize(`BRUMAS.Power.Kind.${item.system.kind}`)
                 : i18n.localize(config.equipmentCategories[item.system.category].label);
-        const content = await foundry.applications.handlebars.renderTemplate(ATTACK_TEMPLATE, {
+        const content = await this.#renderRollCard(ATTACK_TEMPLATE, {
+            ...this.#rollCardContext({
+                roll,
+                pool,
+                resultType: attack.type,
+                difficulty: finalDifficulty,
+                tier: outcome.tier,
+                difficultyParts: built.difficultyParts,
+                selection: built.selection,
+                attribute: built.shownAttribute,
+            }),
             itemName: item.name,
             itemImg: item.img,
             itemKindLabel: kindLabel,
             talentLabel: i18n.localize(config.talents[item.system.talent].label),
             skillLabel: i18n.localize(config.skills[options.skill].label),
-            resultType: attack.type,
-            resultLabel: i18n.localize(config.resultTypes[attack.type].label),
-            successes: attack.successes,
-            diceCount: outcome.diceCount,
-            difficulty: finalDifficulty,
-            tierLabel: outcome.tier
-                ? i18n.localize(config.difficultyTiers[outcome.tier].label)
-                : null,
-            pool: poolLines,
-            coinLines,
+            coinLines: this.#coinLines(outcome),
             drawsCard: outcome.drawsCard,
             actorId: this.id,
             talentKey: item.system.talent,
@@ -464,9 +596,7 @@ export class BrumasActor extends foundry.documents.Actor {
             partialMin: attack.partialMin,
             damageFormula: damageFormula || null,
             damageTotal: damageRoll ? damageRoll.total : null,
-            damageRollHTML: damageRoll ? await damageRoll.render() : null,
             partialDamage: item.system.partialDamage,
-            rollHTML: await roll.render(),
         });
 
         const msg = await roll.toMessage({
@@ -474,7 +604,7 @@ export class BrumasActor extends foundry.documents.Actor {
             flavor: `${item.name}: ${i18n.localize(config.skills[options.skill].label)}`,
             content,
         });
-        if (outcome.drawsCard) {
+        if (outcome.drawsCard && this.#canClaimEarnedCard()) {
             queueMicrotask(() => promptEarnedCard(this, item.system.talent));
         }
         return msg;
@@ -499,20 +629,20 @@ export class BrumasActor extends foundry.documents.Actor {
         await roll.evaluate();
         const outcome = roll.getOutcome({ held: { chaos: 0, inspiration: 0 } });
 
-        const content = await foundry.applications.handlebars.renderTemplate(CHAT_TEMPLATE, {
+        const content = await this.#renderRollCard(CHAT_TEMPLATE, {
+            ...this.#rollCardContext({
+                roll,
+                pool,
+                resultType: outcome.type,
+                difficulty: 1,
+                tier: null,
+                sourceLabel: i18n.localize('BRUMAS.Equipment.durability'),
+            }),
             talentLabel: item.name,
             skillLabel: i18n.localize('BRUMAS.Equipment.armorResistance'),
-            resultType: outcome.type,
-            resultLabel: i18n.localize(CONFIG.BRUMAS.resultTypes[outcome.type].label),
-            successes: outcome.successes,
-            diceCount: outcome.diceCount,
-            difficulty: 1,
-            tierLabel: null,
-            pool: [{ label: i18n.localize('BRUMAS.Equipment.durability'), dice: diceCount }],
             coinLines: [],
             drawsCard: false,
             bonusLine: null,
-            rollHTML: await roll.render(),
         });
 
         return roll.toMessage({
