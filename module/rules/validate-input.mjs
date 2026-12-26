@@ -2,7 +2,6 @@
  * Small input guards shared by the pure rule functions.
  * No Foundry globals: this module must stay importable from plain Node (node --test).
  */
-
 /**
  * Assert that a value is an integer inside an inclusive range.
  * @param {unknown} value
@@ -19,7 +18,6 @@ export function assertInteger(value, name, { min = -Infinity, max = Infinity } =
         throw new RangeError(`${name} must be between ${min} and ${max}, got ${value}`);
     return value;
 }
-
 /**
  * Assert that a value is an array of integers inside an inclusive range.
  * @param {unknown} values

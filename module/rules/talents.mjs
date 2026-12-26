@@ -3,7 +3,6 @@
  * Talents are Items on the character sheet, one per key. No Foundry globals.
  */
 import { assertInteger } from './validate-input.mjs';
-
 export const TALENT_KEYS = Object.freeze(['combat', 'movement', 'survival', 'social', 'occult']);
 export const TALENT_LEVEL_MIN = 1;
 export const TALENT_LEVEL_MAX = 5;
@@ -11,12 +10,10 @@ export const TALENT_LEVEL_MAX = 5;
 export const CREATION_TALENT_POINTS = 8;
 /** At most 2 of the 3 extra points in one Talent (1 base + 2 = 3). */
 export const CREATION_TALENT_MAX = 3;
-
 /** @param {string} key */
 export function isTalentKey(key) {
     return typeof key === 'string' && TALENT_KEYS.includes(key);
 }
-
 /**
  * Default system data of a Talent Item.
  * @param {string} key
@@ -24,9 +21,11 @@ export function isTalentKey(key) {
  */
 export function defaultTalent(key) {
     if (!isTalentKey(key)) throw new RangeError(`unknown talent: ${key}`);
-    return { key, level: TALENT_LEVEL_MIN };
+    return {
+        key,
+        level: TALENT_LEVEL_MIN,
+    };
 }
-
 /**
  * Whether a dropped Talent Item may be added to a character sheet.
  * Each of the 5 Talents exists at most once per character; unknown keys are refused.
@@ -37,7 +36,6 @@ export function talentDropStatus({ key, existingKeys = [] } = {}) {
     if (!isTalentKey(key)) return 'unknown';
     return existingKeys.includes(key) ? 'duplicate' : 'add';
 }
-
 /**
  * Soft creation warnings for the Talents (p.16): total 8 (1 each + 3 points) and no Talent above 3.
  * @param {{levels?: Record<string, number>}} args
@@ -53,8 +51,16 @@ export function talentCreationWarnings({ levels = {} } = {}) {
         });
         total += level;
         if (level > CREATION_TALENT_MAX)
-            warnings.push({ code: 'aboveCreationMax', talent: key, value: level });
+            warnings.push({
+                code: 'aboveCreationMax',
+                talent: key,
+                value: level,
+            });
     }
-    if (total !== CREATION_TALENT_POINTS) warnings.push({ code: 'creationTotal', total });
+    if (total !== CREATION_TALENT_POINTS)
+        warnings.push({
+            code: 'creationTotal',
+            total,
+        });
     return warnings;
 }

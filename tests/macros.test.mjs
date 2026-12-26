@@ -88,7 +88,7 @@ test("catalog builders produce the same Item shapes used by the compendiums (val
 /*  Macros compendium                           */
 /* -------------------------------------------- */
 
-test("macros compendium: declared in system.json, 6 script sources, every command maps to an exported macro", () => {
+test("macros compendium: declared in system.json, 7 script sources, every command maps to an exported macro", () => {
   const manifest = JSON.parse(readFileSync(join(ROOT, "system.json"), "utf8"));
   const pack = manifest.packs.find((entry) => entry.name === MACRO_PACK);
   assert.deepEqual(
@@ -98,7 +98,7 @@ test("macros compendium: declared in system.json, 6 script sources, every comman
 
   const dir = join(ROOT, "packs", "_source", MACRO_PACK);
   const files = readdirSync(dir).filter((file) => file.endsWith(".json"));
-  assert.equal(files.length, 6);
+  assert.equal(files.length, 7);
   const ids = new Set();
   const commands = new Set();
   for (const file of files) {
@@ -114,11 +114,11 @@ test("macros compendium: declared in system.json, 6 script sources, every comman
     assert.equal(typeof macros[match[1]], "function", `${match[1]} is not exported by module/macros.mjs`);
     commands.add(match[1]);
   }
-  assert.deepEqual([...commands].sort(), ["createEquipment", "createKnowledge", "createPeculiarity", "createPower", "createTalent", "manageCharacter"]);
+  assert.deepEqual([...commands].sort(), ["createEquipment", "createKnowledge", "createPeculiarity", "createPower", "createTalent", "exportBugJournal", "manageCharacter"]);
 
   const wiring = readFileSync(join(ROOT, "module", "brumas.mjs"), "utf8");
-  assert.match(wiring, /import \* as macros from "\.\/macros\.mjs"/);
-  assert.match(wiring, /game\.brumas = \{ rules, BrumasRoll, macros\b/);
+  assert.match(wiring, /import \* as macros from ['"]\.\/macros\.mjs['"]/);
+  assert.match(wiring, /game\.brumas = \{\s*rules,\s*BrumasRoll,\s*macros\b/);
 });
 
 /* -------------------------------------------- */

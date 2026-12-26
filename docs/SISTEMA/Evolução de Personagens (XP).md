@@ -55,11 +55,11 @@ Os jogadores podem investir XP para elevar **Talentos** ou adquirir **Pontos 
 |**Talento Nv 2 → 3**|Ter o Talento no Nv 2|225 XP|
 |**Talento Nv 3 → 4**|Ter o Talento no Nv 3|300 XP|
 |**Talento Nv 4 → 5**|Ter o Talento no Nv 4|450 XP|
-|**Ponto de Conhecimento (PC)**|—|300 XP por 1 PC|
+|**Ponto de Conhecimento (PC)**|-|300 XP por 1 PC|
 
 ---
 
-## PC — Como usar
+## PC - Como usar
 
 Cada **PC** evolui um nível de um **Conhecimento** já adquirido ou permite aprender um novo Conhecimento no nível apropriado.
 

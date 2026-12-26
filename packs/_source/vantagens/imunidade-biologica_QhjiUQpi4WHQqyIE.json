@@ -1,31 +1,31 @@
 {
-  "name": "Imunidade Biológica",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "cor",
-    "cost": 35,
-    "description": "<p>O personagem possui um sistema imunológico excepcional, tornando-se resistente a doenças e infecções comuns. Ele não adoece por meios naturais e combate eficazmente novas ameaças biológicas. Caso entre em contato com algo desconhecido, recebe +1 dado em testes de Oculto (Persistência) para resistir. Se superar o sucesso do Mestre 3 vezes, seu corpo se torna imune àquela ameaça específica.</p>"
-  },
-  "effects": [],
-  "folder": "NVpoRmJQGxXuiA22",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "QhjiUQpi4WHQqyIE",
-  "_key": "!items!QhjiUQpi4WHQqyIE"
+    "name": "Imunidade Biológica",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "cor",
+        "cost": 35,
+        "description": "<p>O personagem possui um sistema imunológico excepcional, tornando-se resistente a doenças e infecções comuns. Ele não adoece por meios naturais e combate eficazmente novas ameaças biológicas. Caso entre em contato com algo desconhecido, recebe +1 dado em testes de Oculto (Persistência) para resistir. Se superar o sucesso do Mestre 3 vezes, seu corpo se torna imune àquela ameaça específica.</p>"
+    },
+    "effects": [],
+    "folder": "NVpoRmJQGxXuiA22",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "QhjiUQpi4WHQqyIE",
+    "_key": "!items!QhjiUQpi4WHQqyIE"
 }

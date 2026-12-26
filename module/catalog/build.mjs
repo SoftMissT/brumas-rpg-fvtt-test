@@ -4,7 +4,6 @@
  * (module/macros.mjs) so a catalog Item is identical whether dragged or macro-created.
  */
 export const ICON_ROOT = 'systems/brumas-rpg/assets/icons';
-
 export function escapeHtml(text) {
     return String(text ?? '')
         .replace(/&/g, '&amp;')
@@ -12,7 +11,6 @@ export function escapeHtml(text) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 }
-
 /** Plain text (paragraphs and "- " bullets) to safe HTML for the Item description field. */
 export function textToHtml(text) {
     const blocks = String(text ?? '')
@@ -35,7 +33,6 @@ export function textToHtml(text) {
     }
     return html.join('\n');
 }
-
 /** @param {{key: string, name: string, description: string}} talent @param {{level?: number}} [options] */
 export function buildTalentItem(talent, { level = 1 } = {}) {
     return {
@@ -49,7 +46,6 @@ export function buildTalentItem(talent, { level = 1 } = {}) {
         },
     };
 }
-
 /** @param {object} entry Lista de Conhecimentos entry @param {{level?: number}} [options] */
 export function buildKnowledgeItem(entry, { level = 1 } = {}) {
     return {
@@ -67,7 +63,6 @@ export function buildKnowledgeItem(entry, { level = 1 } = {}) {
         },
     };
 }
-
 /** @param {object} entry Lista de Vantagens / LISTA DE DESVANTAGEM entry */
 export function buildPeculiarityItem(entry) {
     return {
@@ -82,7 +77,6 @@ export function buildPeculiarityItem(entry) {
         },
     };
 }
-
 /** @param {object} weapon Ofício ou Classe weapon entry */
 export function buildWeaponItem(weapon) {
     return {
@@ -112,7 +106,6 @@ export function buildWeaponItem(weapon) {
         },
     };
 }
-
 /** @param {object} armor Ofício ou Classe armor entry */
 export function buildArmorItem(armor) {
     return {
@@ -142,7 +135,6 @@ export function buildArmorItem(armor) {
         },
     };
 }
-
 /** @param {object} shield Ofício ou Classe shield entry */
 export function buildShieldItem(shield) {
     return {
@@ -172,7 +164,6 @@ export function buildShieldItem(shield) {
         },
     };
 }
-
 /** @param {object} power Ofício ou Classe Conjuração entry */
 export function buildPowerItem(power) {
     return {

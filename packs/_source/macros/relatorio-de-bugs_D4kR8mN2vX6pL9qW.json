@@ -1,0 +1,19 @@
+{
+  "_id": "D4kR8mN2vX6pL9qW",
+  "_key": "!macros!D4kR8mN2vX6pL9qW",
+  "name": "Relatório de Bugs (Exportar para Jornal)",
+  "type": "script",
+  "scope": "global",
+  "img": "systems/brumas-rpg/assets/icons/tool.svg",
+  "command": "game.brumas.macros.exportBugJournal();",
+  "folder": null,
+  "sort": 600000,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {
+    "brumas-rpg": {
+      "macro": "exportBugJournal"
+    }
+  }
+}

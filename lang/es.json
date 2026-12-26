@@ -1,0 +1,820 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Personaje",
+      "npc": "PNJ"
+    },
+    "Item": {
+      "knowledge": "Conocimiento",
+      "peculiarity": "Peculiaridad",
+      "equipment": "Equipo",
+      "power": "Poder",
+      "talent": "Talento"
+    }
+  },
+  "BRUMAS": {
+    "Sheet": {
+      "character": "Hoja de personaje de Brumas RPG",
+      "npc": "Hoja de PNJ de Brumas RPG",
+      "item": "Hoja de objeto de Brumas RPG",
+      "editPortrait": "Cambiar retrato",
+      "portraitUrl": "Definir retrato desde enlace (Imgur)",
+      "portraitUrlShort": "Enlace de foto",
+      "portraitUrlTitle": "Retrato del personaje desde enlace",
+      "portraitUrlField": "URL de la imagen",
+      "portraitUrlPlaceholder": "https://i.imgur.com/...",
+      "portraitUrlHint": "Acepta enlaces de Imgur (página o i.imgur.com) y URLs directas de imagen. También puedes hacer clic en el retrato para elegir un archivo.",
+      "portraitUrlApply": "Usar retrato",
+      "portraitUpdated": "Retrato del personaje actualizado.",
+      "editModeOn": "Modo Edición",
+      "inactive": "Inactivo",
+      "inactiveBanner": "Personaje inactivo esperando activación del DJ para tirar pruebas y actuar.",
+      "gmPanel": "Panel DJ"
+    },
+    "Section": {
+      "attributes": "Atributos",
+      "talents": "Talentos",
+      "skills": "Habilidades",
+      "resources": "Recursos",
+      "coins": "Monedas del Destino",
+      "knowledge": "Conocimientos",
+      "peculiarities": "Peculiaridades",
+      "equipment": "Equipo",
+      "details": "Detalles",
+      "powers": "Poderes",
+      "talentsHint": "Arrastra Talentos desde el compendio a la hoja"
+    },
+    "Attribute": {
+      "cor": {
+        "label": "Cuerpo",
+        "abbr": "COR"
+      },
+      "md": {
+        "label": "Mente/Destreza",
+        "abbr": "MD"
+      },
+      "esp": {
+        "label": "Espíritu",
+        "abbr": "ESP"
+      },
+      "none": "Ninguno",
+      "label": "Atributo",
+      "or": "o"
+    },
+    "Talent": {
+      "combat": "Combate",
+      "movement": "Movimiento",
+      "survival": "Supervivencia",
+      "social": "Social",
+      "occult": "Oculto",
+      "diceCount": "{count} d12",
+      "increase": "Aumentar {talent}",
+      "decrease": "Reducir {talent}",
+      "skillsToggle": "Habilidades ({count})",
+      "emptyHint": "Suelta el Talento aquí o créalo.",
+      "createDefault": "Crear Talento",
+      "gmOnlyHint": "Solo el DJ puede añadir este Talento a la hoja."
+    },
+    "Skill": {
+      "fight": "Lucha",
+      "parryBlock": "Parar / Bloquear",
+      "weaponTwoHanded": "Arma (Dos Manos)",
+      "trickery": "Artimaña",
+      "dodge": "Esquiva",
+      "weaponOneHanded": "Arma (Una Mano)",
+      "aimPrecision": "Puntería / Precisión",
+      "breakFree": "Liberarse",
+      "climbing": "Escalada",
+      "swimming": "Natación",
+      "leapAcrobatics": "Salto / Acrobacias",
+      "runPursuit": "Desplazamiento / Carrera",
+      "drag": "Arrastre",
+      "driveRide": "Conducción / Equitación",
+      "stealth": "Sigilo",
+      "initiative": "Iniciativa",
+      "forage": "Caza / Recolección de Recursos",
+      "orientation": "Ubicación / Reconocimiento",
+      "shelterCamp": "Refugio / Campamento",
+      "driveRideWild": "Conducción / Equitación",
+      "tracking": "Rastreo / Seguir Huellas",
+      "firstAid": "Primeros Auxilios",
+      "ingenuity": "Ingenio",
+      "camouflage": "Camuflaje",
+      "keenSenses": "Sentidos Aguzados",
+      "provoke": "Provocar / Asustar",
+      "intimidate": "Inhibir / Intimidar",
+      "stealObjects": "Robar / Ocultar Objetos",
+      "silverTongue": "Labia",
+      "disguiseActing": "Disfraz / Actuación",
+      "charmReadIntent": "Carisma / Leer Intenciones",
+      "diplomacyPolitics": "Diplomacia / Política",
+      "motivateLead": "Motivar / Liderar",
+      "persistence": "Persistencia",
+      "willResistControl": "Voluntad / Resistir Control",
+      "faith": "Confianza / Fe",
+      "sanity": "Cordura",
+      "conjuration": "Conjuración",
+      "premonition": "Premonición"
+    },
+    "Resource": {
+      "pv": {
+        "label": "Puntos de Vitalidad",
+        "abbr": "PV"
+      },
+      "pb": {
+        "label": "Puntos de Bonificación",
+        "abbr": "PB"
+      },
+      "pc": {
+        "label": "Puntos de Conocimiento",
+        "abbr": "PC"
+      },
+      "max": "Máx",
+      "base": "Inicial",
+      "pcBase": "Inicial {base}"
+    },
+    "Coin": {
+      "chaos": "Monedas del Caos",
+      "inspiration": "Monedas de Inspiración",
+      "triggerChaos": "Activar Evento Caótico (-3)",
+      "triggerInspiration": "Activar Evento Inspirador (-3)",
+      "chaoticEvent": "Evento Caótico Activado",
+      "chaoticEventDesc": "3 Monedas del Caos descartadas. El Narrador introduce una complicación narrativa ligada a las tensiones de la escena.",
+      "inspiringEvent": "Evento Inspirador Activado",
+      "inspiringEventDesc": "3 Monedas de Inspiración descartadas. El jugador negocia con el Narrador un giro favorable alineado con las motivaciones del personaje.",
+      "capHint": "Máximo 3 de cada tipo; 3 monedas iguales activan el evento"
+    },
+    "Field": {
+      "name": "Nombre",
+      "concept": "Concepto",
+      "trade": "Oficio",
+      "notes": "Notas",
+      "xp": "XP",
+      "level": "Nivel",
+      "cost": "Costo",
+      "kind": "Tipo",
+      "description": "Descripción",
+      "dice": "Dados"
+    },
+    "Peculiarity": {
+      "kind": {
+        "advantage": "Ventaja",
+        "disadvantage": "Desventaja"
+      },
+      "title": "Peculiaridad",
+      "balance": "Equilibrio de Peculiaridades",
+      "balanceSummary": "Ventajas {advantages} PP · Desventajas {disadvantages} PP · Diferencia {difference} PP",
+      "balanceHint": "Las Ventajas deben compensarse con Desventajas de igual valor (p.18)."
+    },
+    "Item": {
+      "create": "Añadir",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "empty": "Nada aquí todavía.",
+      "changeImage": "Cambiar imagen",
+      "rollAttack": "Tirar Ataque",
+      "emptyDrop": "Nada aquí todavía suelta un objeto en la hoja.",
+      "descriptionSaveHint": "Usa el botón Guardar del editor o Ctrl+S para conservar la descripción.",
+      "details": "Ver detalles"
+    },
+    "Warning": {
+      "aboveCreationMax": "{attribute} está en {value}: en la creación ningún atributo supera 3 (p.15).",
+      "creationTotal": "Los atributos suman {total}: la creación reparte exactamente 5 puntos (p.15).",
+      "talentAboveCreationMax": "{talent} está en {value}: en la creación el máximo es 3 (1 + hasta 2 puntos, p.16).",
+      "talentCreationTotal": "Los Talentos suman {total}: en la creación suman 8 (1 en cada uno + 3 puntos, p.16).",
+      "peculiarityBalance": "Peculiaridades desequilibradas: Ventajas {advantages} PP × Desventajas {disadvantages} PP (diferencia de {difference} PP; p.18)."
+    },
+    "Roll": {
+      "roll": "Tirar",
+      "rollTalent": "Tirar {talent}",
+      "dialogTitle": "Prueba de Conflicto: {talent}",
+      "skill": "Habilidad (atributo de Punto de Bonificación)",
+      "difficulty": "Dificultad Inicial (éxitos requeridos)",
+      "knowledge": "Conocimiento aplicable (+1 dado por nivel)",
+      "noKnowledge": "Este personaje no tiene Conocimientos.",
+      "advantages": "Ventajas aplicables (1 a 3 dados cada una)",
+      "noAdvantages": "Sin Ventajas en la hoja. Añade Ventajas (Peculiaridades) para tirar sus dados.",
+      "advantageDice": "Dados de Ventaja",
+      "disadvantages": "Desventajas en juego (+DN, decisión del Narrador)",
+      "noDisadvantages": "Sin Desventajas en la hoja.",
+      "disadvantageDn": "DN de Desventaja",
+      "dnAbbr": "DN",
+      "reduction": "Reducción de dificultad (buena idea / preparación)",
+      "reductionNone": "Ninguna",
+      "reductionSmall": "−1 (pequeña ventaja)",
+      "reductionClear": "−2 (ventaja clara)",
+      "reductionDecisive": "−3 (preparación decisiva)",
+      "vitality": "Vitalidad",
+      "vitalityPenalty": "+{dn} DN en toda Prueba de Conflicto",
+      "vitalityNoPenalty": "Sin penalización de DN",
+      "finalDifficulty": "Dificultad Final",
+      "finalDifficultyHint": "Inicial + Desventajas + Vitalidad − Reducción (mín. 1)",
+      "narratorDice": "Dados extra del Narrador",
+      "bonusPoint": "Gastar 1 Punto de Bonificación",
+      "bonusPointHint": "Suma dados iguales al atributo de la Habilidad. El PB se descuenta de la hoja al tirar.",
+      "successes": "Éxitos",
+      "successTitleOne": "{count} Éxito",
+      "successTitleMany": "{count} Éxitos",
+      "failures": "Fallos",
+      "criticals": "Críticos",
+      "extraordinaries": "Extraordinarios",
+      "resultBlock": "Resultado",
+      "diceRolled": "Dados Tirados",
+      "totalDice": "Total",
+      "difficultyShort": "Dificultad",
+      "difficultyBreakdown": "Inicial {base} + Desventajas {disadvantage} + Vitalidad {vitality} − Reducción {reduction}",
+      "knowledgeNames": "Conocimiento",
+      "advantageNames": "Ventajas",
+      "disadvantageNames": "Desventajas",
+      "coinLine": "{coin}: salió {rolled}, recibió {gained}.",
+      "coinsApplied": "Aplicadas a la hoja automáticamente (máx. 3 de cada una).",
+      "extraCard": "Puede robar una Carta de Acción Extra (p.13).",
+      "bonusSpent": "Punto de Bonificación gastado ({attribute}): descontado de la hoja."
+    },
+    "Result": {
+      "criticalFailure": "Fallo Crítico",
+      "extraordinary": "Éxito Extraordinario",
+      "success": "Éxito",
+      "partial": "Éxito Parcial",
+      "failure": "Fallo"
+    },
+    "Difficulty": {
+      "basic": "Básico",
+      "elevated": "Elevado",
+      "epic": "Épico",
+      "divine": "Divino"
+    },
+    "DiceSource": {
+      "talent": "Talento",
+      "knowledge": "Conocimiento",
+      "advantage": "Ventajas",
+      "narrator": "Narrador",
+      "bonus": "Bonificación"
+    },
+    "DiceSoNice": {
+      "category": "Brumas RPG",
+      "systemDark": "Brumas RPG (Símbolos Oscuros)",
+      "systemLight": "Brumas RPG (Símbolos Claros)",
+      "talent": "Brumas Talentos (Púrpura)",
+      "knowledge": "Brumas Conocimientos (Negro)",
+      "advantage": "Brumas Ventajas (Verde)",
+      "bonus": "Brumas Bonificación (Amarillo)"
+    },
+    "Npc": {
+      "type": "Tipo / Naturaleza",
+      "lifeModifier": "Modificador de Vida",
+      "absorption": "Absorción",
+      "condition": "Condición de Vitalidad",
+      "incapacitated": "Incapacitado no puede realizar acciones voluntarias",
+      "pressureAndResistance": "Presión y Resistencia",
+      "opposition": "Presión y Resistencia",
+      "pressure": "Presión",
+      "effectivePressure": "Presión Efectiva",
+      "resistance": "Resistencia",
+      "effectiveResistance": "Resistencia Efectiva",
+      "attacks": "Ataques",
+      "attackTalent": "Talento",
+      "fullDamage": "Daño Completo",
+      "partialDamage": "Daño Parcial",
+      "useAttack": "Usar Ataque",
+      "unnamedAttack": "Ataque sin nombre",
+      "damageOnFailure": "Daño Bruto (Fallo de Reacción)",
+      "damageOnPartial": "Daño Bruto (Éxito Parcial)",
+      "noPressureDefined": "Sin Presión definida para este Talento.",
+      "incapacitatedAttackWarning": "Este PNJ está incapacitado y no puede realizar acciones voluntarias.",
+      "damageNotApplied": "El daño no se descuenta de Vitalidad automáticamente (resta Absorción antes de aplicar).",
+      "Condition": {
+        "healthy": "Sano",
+        "bruised": "Contundido",
+        "injured": "Herido",
+        "stunned": "Aturdido",
+        "unconscious": "Inconsciente",
+        "severe": "Grave",
+        "critical": "Crítico",
+        "dead": "Muerto"
+      }
+    },
+    "Error": {
+      "unknownTalent": "Talento desconocido: {talent}.",
+      "skillRequired": "Elige una Habilidad para la Prueba de Conflicto (p.16).",
+      "skillTalentMismatch": "La Habilidad {skill} no pertenece al Talento {talent}.",
+      "unknownKnowledge": "Conocimiento no encontrado en este personaje: {id}.",
+      "unknownAdvantage": "Ventaja no encontrada en este personaje: {id}.",
+      "unknownDisadvantage": "Desventaja no encontrada en este personaje: {id}.",
+      "npcOnly": "Esta acción solo está disponible para PNJs.",
+      "unknownAttack": "Ataque no encontrado en este PNJ (índice {index}).",
+      "characterOnly": "Esta acción solo está disponible para Personajes Jugadores.",
+      "incapacitatedCannotRoll": "Un personaje incapacitado no puede realizar Pruebas de Conflicto voluntarias.",
+      "armorOnly": "Este objeto no es una Armadura.",
+      "armorBroken": "Esta Armadura está rota (Durabilidad 0) y debe repararse.",
+      "cardHandFull": "Se alcanzó el máximo de 3 Cartas de Acción Extra en la mano. Descarta una antes de robar otra.",
+      "unknownCard": "Carta no encontrada en la mano (índice {index}).",
+      "deadCannotPlayCard": "Un personaje Muerto (-10 PV o menos) no puede jugar Cartas de Acción Extra.",
+      "incapacitatedCannotPlayCard": "Los personajes incapacitados solo pueden jugar la carta DETERMINACIÓN.",
+      "notEnoughCoins": "Se requieren 3 Monedas del mismo tipo para activar este Evento.",
+      "notEnoughXp": "XP insuficiente para esta mejora.",
+      "talentItemMissing": "El Talento {talent} no está en la hoja. Arrastra el objeto Talento a la hoja.",
+      "notAttackItem": "Este objeto no es un Arma ni un Poder.",
+      "knowledgeOnly": "Este objeto no es un Conocimiento.",
+      "notEnoughPc": "PC insuficientes para subir el Conocimiento.",
+      "knowledgeMaxLevel": "Este Conocimiento ya está en nivel máximo (Maestro).",
+      "portraitUrlInvalid": "Enlace inválido. Usa un enlace directo de imagen o de Imgur (no se admiten álbumes).",
+      "portraitLoadFailed": "No se pudo cargar la imagen desde ese enlace.",
+      "gmOnlyTalent": "Solo el Director de Juego (DJ) puede crear o modificar Talentos directamente.",
+      "gmOnlyAction": "Esta acción está restringida al Director de Juego (DJ).",
+      "characterInactive": "Este personaje está inactivo. Pide al DJ que lo active.",
+      "insufficientPb": "Puntos de Bonificación (PB) insuficientes para potenciar esta tirada.",
+      "noPendingCardDraw": "No tienes robo de Carta pendiente para este Talento (logra 3+ éxitos y >=50% en una Prueba de Conflicto).",
+      "gmOnlyChaos": "Solo el Director de Juego (Narrador) puede activar un Evento Caótico.",
+      "notCardOwner": "Solo el propietario de este personaje (o el DJ) puede revelar y guardar esta carta."
+    },
+    "Equipment": {
+      "category": "Categoría",
+      "quantity": "Cant.",
+      "durability": "Durabilidad",
+      "dnReducer": "Reductor de DN",
+      "knowledgeRequired": "Conocimiento Requerido",
+      "effect": "Efecto",
+      "armorResistance": "Resistencia de Armadura",
+      "Category": {
+        "item": "Objeto",
+        "consumable": "Consumible",
+        "weapon": "Arma",
+        "armor": "Armadura",
+        "shield": "Escudo",
+        "tool": "Herramienta"
+      },
+      "title": "Equipo",
+      "skill": "Habilidad",
+      "damageDice": "Daño (dados)",
+      "damageDiceHint": "Fórmula de dados para daño completo, ej. 2d6+1. Tirar Ataque usa esta fórmula; si está vacía, usa el Daño Completo fijo.",
+      "fullDamage": "Daño Completo (fijo)",
+      "partialDamage": "Daño Parcial",
+      "parryDifficulty": "Parada/Bloqueo (+DN)",
+      "absorption": "Absorción",
+      "maxDurability": "Durabilidad Máx.",
+      "blockBonus": "Bonif. Bloqueo",
+      "requirement": "Requisito",
+      "resist": "Resistir",
+      "equipped": "Equipado",
+      "broken": "Rota",
+      "wear": "Desgaste (-1 D)",
+      "repair": "Reparar",
+      "CategoryPlural": {
+        "item": "Objetos",
+        "consumable": "Consumibles",
+        "weapon": "Armas",
+        "armor": "Armaduras",
+        "shield": "Escudos",
+        "tool": "Herramientas"
+      }
+    },
+    "Power": {
+      "Kind": {
+        "magic": "Magia",
+        "special": "Habilidad Especial"
+      },
+      "title": "Poder"
+    },
+    "Xp": {
+      "buyPc": "Comprar +1 PC",
+      "Award": {
+        "participated": "Participó en la sesión (20 XP)",
+        "stayedFocused": "Se mantuvo enfocado en la aventura (40 XP)",
+        "helpedSafely": "Ayudó en una situación difícil sin riesgo personal (50 XP)",
+        "riskedToSave": "Se arriesgó para salvar a otro personaje (60 XP)",
+        "epicAction": "Realizó una acción épica o memorable (60 XP)",
+        "bestRoleplay": "Mejor interpretación de la sesión (40 XP)"
+      },
+      "upgradeTalent": "+1 ({cost} XP)",
+      "upgradeKnowledge": "+1 nivel ({cost} PC)",
+      "buyPcCost": "Comprar +1 PC ({cost} XP)"
+    },
+    "Cards": {
+      "title": "Cartas de Acciones Extras",
+      "talent": "Talento",
+      "play": "Jugar",
+      "discard": "Descartar",
+      "pbRecovered": "Puntos de Bonificación actualizados: {value}/{max}.",
+      "List": {
+        "desestabilizar": {
+          "name": "DESESTABILIZAR",
+          "effect": "Derriba al objetivo, que pierde un turno y necesitará 3 Éxitos para defenderse en el siguiente. No reutilizable contra el mismo enemigo."
+        },
+        "reflexo": {
+          "name": "REFLEJO",
+          "effect": "Obtén 2 Éxitos garantizados en tu próxima Esquiva."
+        },
+        "adrenalina": {
+          "name": "ADRENALINA",
+          "effect": "Recupera 1 Punto de Bonificación de inmediato."
+        },
+        "derrubarObjeto": {
+          "name": "DERRIBAR OBJETO",
+          "effect": "Hace caer el arma u objeto que sostiene el enemigo. No causa daño. No reutilizable contra el mismo enemigo."
+        },
+        "danoConcentrado": {
+          "name": "DAÑO CONCENTRADO",
+          "effect": "Cada Éxito en el ataque suma +1 dado de daño adicional acorde al tipo de daño."
+        },
+        "agilidade": {
+          "name": "AGILIDAD",
+          "effect": "Obtén 1 Éxito garantizado en tu próxima Prueba de Movimiento."
+        },
+        "folegoExtra": {
+          "name": "ALIENTO EXTRA",
+          "effect": "Realiza una segunda acción de cualquier Talento. No reutilizable de forma consecutiva."
+        },
+        "arrancada": {
+          "name": "ARRANCADA",
+          "effect": "Desplázate rápidamente sin tirar dados para perseguir o escapar."
+        },
+        "sombra": {
+          "name": "SOMBRA",
+          "effect": "Pasa desapercibido al seguir a un objetivo o entrar en un lugar. No funciona si ya fuiste visto."
+        },
+        "acaoInstantanea": {
+          "name": "ACCIÓN INSTANTÁNEA",
+          "effect": "Actúa primero en la escena sin tirar Iniciativa."
+        },
+        "engenhoso": {
+          "name": "INGENIOSO",
+          "effect": "Obtén 1 Éxito garantizado en tu próxima Prueba de Supervivencia o improvisa algo útil con aprobación del Narrador."
+        },
+        "percepcaoTotal": {
+          "name": "PERCEPCIÓN TOTAL",
+          "effect": "Concéntrate en sonidos, olores o detalles durante los próximos turnos para obtener información extra. Termina si cambias de lugar."
+        },
+        "cacaRecursos": {
+          "name": "CAZA DE RECURSOS",
+          "effect": "Encuentra suministros o materiales útiles. No funciona si cambias de zona."
+        },
+        "camuflado": {
+          "name": "CAMUFLADO",
+          "effect": "Encuentra un escondite (Dificultad 3 para ser descubierto). Termina si te mueves."
+        },
+        "tratamentoTotal": {
+          "name": "TRATAMIENTO TOTAL",
+          "effect": "Cada Éxito en una prueba de curación suma +1d4 PV y elimina efectos negativos del objetivo."
+        },
+        "sobPressao": {
+          "name": "BAJO PRESIÓN",
+          "effect": "Obliga al objetivo a lograr 3 Éxitos contra tu intimidación; hasta lograrlo sufre +1 Dificultad para reaccionar. No reutilizable en el mismo personaje."
+        },
+        "chamarAtencao": {
+          "name": "LLAMAR LA ATENCIÓN",
+          "effect": "Atrae el foco de enemigos o aliados desviándolo de otro personaje. No reutilizable contra el mismo enemigo."
+        },
+        "decifrarIntencao": {
+          "name": "DESCIFRAR INTENCIÓN",
+          "effect": "Identifica las intenciones del objetivo; el Narrador revelará información sobre el tema elegido."
+        },
+        "motivacao": {
+          "name": "MOTIVACIÓN",
+          "effect": "Otorga 1 Éxito garantizado a otro personaje (PJ o PNJ) para una Prueba de Talento."
+        },
+        "trapaca": {
+          "name": "TRAMPA",
+          "effect": "Roba una Carta de Acción Extra aleatoria de otro jugador y añádela a tu mano (máx. 3 en mano)."
+        },
+        "determinacao": {
+          "name": "DETERMINACIÓN",
+          "effect": "Anula penalizaciones por dolor o confusión. Convierte Éxitos de Oculto en PV positivos. No utilizable con -10 PV o menos."
+        },
+        "vontadeSoberana": {
+          "name": "VOLUNTAD SOBERANA",
+          "effect": "Anula cualquier influencia: nada puede obligarte a actuar contra tu voluntad hasta el final de la escena."
+        },
+        "sorte": {
+          "name": "SUERTE",
+          "effect": "Repite una Prueba fallida sin recuperar los Puntos de Bonificación gastados."
+        },
+        "revelacao": {
+          "name": "REVELACIÓN",
+          "effect": "Detecta un fenómeno sobrenatural que afecta el entorno o controla a alguien. No utilizable bajo control mental."
+        },
+        "revigorar": {
+          "name": "REVIGORIZAR",
+          "effect": "Recupera todos tus Puntos de Bonificación."
+        }
+      },
+      "draw": "Robar de Talento:",
+      "slotEmpty": "Ranura vacía",
+      "card": "Carta",
+      "played": "Carta jugada",
+      "guaranteedNote": "{count} Éxito(s) garantizado(s) para la próxima prueba aplicable.",
+      "pendingDrawHint": "¡Robo de Carta de Acción Extra desbloqueado! Haz clic para robar:",
+      "drawGm": "Conceder carta (DJ)",
+      "earnRuleHint": "Logra 3+ éxitos y >=50% de aprovechamiento en una Prueba de Conflicto para desbloquear una Carta de Acción Extra.",
+      "surpriseTitle": "¡Carta Secreta de {talent}!",
+      "surpriseKicker": "Carta de Acción Extra",
+      "surpriseSub": "Ganó una carta secreta",
+      "earnedTitle": "¡Carta de Acción Extra Obtenida!",
+      "earnedPrompt": "¡Ganaste una carta! ¿Deseas guardarla en tu mano?",
+      "handFullReplace": "Tu mano está llena (3/3 cartas). Elige una carta existente para reemplazar o descarta la nueva:",
+      "keepCard": "Guardar en la Mano",
+      "replaceAndKeep": "Reemplazar y Guardar",
+      "discardNew": "Descartar Nueva Carta",
+      "keptNotice": "Carta guardada en la mano: {card}.",
+      "keptNoticeGeneric": "Carta guardada en la mano.",
+      "claimFromChat": "Revelar y Guardar Carta"
+    },
+    "Vitality": {
+      "incapacitated": "Incapacitado"
+    },
+    "TalentDesc": {
+      "combat": "Ataques, defensas, armas, lucha y conflictos físicos directos.",
+      "movement": "Carrera, escalada, natación, sigilo, iniciativa y desplazamiento.",
+      "survival": "Rastreo, recolección, refugio, percepción y adaptación al entorno.",
+      "social": "Persuasión, intimidación, diplomacia, disfraz, liderazgo e interacción social.",
+      "occult": "Voluntad, fe, cordura, conjuración, premonición y resistencia mental o mística."
+    },
+    "TalentItem": {
+      "key": "Talento"
+    },
+    "Knowledge": {
+      "title": "Conocimiento",
+      "Rank": {
+        "1": "Iniciante",
+        "2": "Practicante",
+        "3": "Experimentado",
+        "4": "Especialista",
+        "5": "Maestro"
+      },
+      "bonusDice": "+{dice} dados",
+      "nt": "NT (Tecnología)",
+      "nf": "NF (Fantasía)",
+      "ns": "NS (Sociedad)",
+      "highFantasy": "Alta Fantasía",
+      "noAttribute": "Sin atributo"
+    },
+    "Drop": {
+      "hint": "Suelta el objeto para añadirlo a la hoja",
+      "added": "{item} añadido a la hoja.",
+      "duplicateTalent": "La hoja ya tiene el Talento {talent}.",
+      "unknownTalent": "Talento desconocido: {key}."
+    },
+    "Attack": {
+      "rawDamage": "Daño Bruto",
+      "fullBase": "Daño base",
+      "partialDamage": "Daño parcial",
+      "damageDice": "Dados de daño",
+      "partialMin": "Éxito Parcial desde",
+      "note": "Daño bruto: resta la Absorción y aplica la Vitalidad manualmente."
+    },
+    "Macro": {
+      "create": "Crear",
+      "cancel": "Cancelar",
+      "custom": "Personalizado…",
+      "customHint": "Elige una entrada del catálogo o Personalizado para rellenar los campos.",
+      "model": "Plantilla",
+      "created": "{item} creado en el mundo (barra de Objetos).",
+      "nameRequired": "Introduce un nombre para el objeto.",
+      "talent": "Talento",
+      "talentTitle": "Crear Talento",
+      "talentHint": "Crea un objeto Talento en la barra de Objetos del mundo; arrástralo a cualquier hoja. Nivel 1 a 5.",
+      "peculiarityTitle": "Crear Peculiaridad (Ventaja o Desventaja)",
+      "knowledgeTitle": "Crear Conocimiento",
+      "equipmentTitle": "Crear Objeto (Equipo)",
+      "powerTitle": "Crear Poder",
+      "gmPanelTitle": "Panel del DJ Gestión de Personaje",
+      "selectCharacter": "Personaje",
+      "noCharacters": "No se encontraron personajes jugadores en este mundo.",
+      "enableEditMode": "Habilitar modo edición de hoja",
+      "enableEditModeHint": "Desbloquea atributos, concepto, oficio, retrato y creación/edición de objetos en la hoja.",
+      "activateCharacter": "Activar personaje",
+      "activateCharacterHint": "Permite al jugador tirar pruebas, jugar cartas y activar eventos.",
+      "addXp": "Añadir XP",
+      "addPc": "Añadir Puntos de Conocimiento (PC)",
+      "apply": "Aplicar cambios",
+      "gmPanelApplied": "{actor} actualizado Edición: {editMode}, Activo: {active}, XP: {xp}, PC: {pc}."
+    },
+    "Detail": {
+      "yes": "Sí",
+      "no": "No",
+      "openSheet": "Abrir hoja",
+      "close": "Cerrar",
+      "facts": "Detalles",
+      "howItWorks": "Cómo funciona",
+      "noDescription": "Sin descripción registrada.",
+      "skillsTitle": "Habilidades del Talento",
+      "talent": "Talento",
+      "level": "Nivel",
+      "dice": "Dados extra",
+      "attribute": "Atributo",
+      "ntnfns": "NT / NF / NS",
+      "highFantasy": "Alta Fantasía",
+      "kind": "Categoría",
+      "cost": "Costo",
+      "knowledgeRequired": "Conocimiento Requerido",
+      "damageDice": "Dados de daño",
+      "fullDamage": "Daño Completo (fijo)",
+      "partialDamage": "Daño Parcial",
+      "parryDifficulty": "Parada / Bloqueo (+DN)",
+      "absorption": "Absorción",
+      "effectiveAbsorption": "Absorción Efectiva",
+      "durability": "Durabilidad",
+      "blockBonus": "Bonif. Bloqueo",
+      "dnReducer": "Reductor de DN",
+      "quantity": "Cantidad",
+      "requirement": "Requisito",
+      "effect": "Efecto",
+      "resist": "Resistir",
+      "equipped": "Equipado",
+      "hint": {
+        "generic": "Consulta la descripción completa y los campos anteriores durante la partida.",
+        "knowledge": "Cada nivel de Conocimiento añade +1 d12 a las pruebas aplicables. Subir cuesta 1 PC por nivel (hasta nivel 5).",
+        "talent": "El nivel del Talento es la cantidad de d12 tirados en una Prueba de Conflicto. Cada Habilidad pertenece al Talento e indica qué Atributo puede convertirse en dados gastando Puntos de Bonificación.",
+        "peculiarity": "Las Peculiaridades se dividen en Ventajas y Desventajas con costo en PP. El total de Ventajas debe compensarse con Desventajas equivalentes.",
+        "equipment": "Armas y Poderes usan Tirar Ataque con el Talento y Habilidad indicados. Las armaduras absorben daño y pierden 1 D cuando el daño bruto alcanza la mitad o más de la Absorción; con D 0 la Absorción efectiva es 0.",
+        "power": "Los Poderes usan el Talento y Habilidad indicados, requieren el Conocimiento listado y resisten según el campo Resistir. El daño bruto se calcula en la tirada de ataque."
+      },
+      "skill": "Habilidad"
+    },
+    "Popup": {
+      "title": "Archivo del Personaje",
+      "dockLabel": "Expandir en Ventana",
+      "expand": "Expandir en ventana",
+      "searchPlaceholder": "Buscar por nombre, nivel o categoría..."
+    },
+    "Tab": {
+      "navLabel": "Pestañas de la hoja",
+      "talents": "Talentos",
+      "combat": "Equipo y Poderes",
+      "traits": "Conoc. y Peculiar.",
+      "cards": "Cartas",
+      "notes": "Diario"
+    },
+    "Deck": {
+      "worldName": "Brumas RPG Baraja de Acciones Extras",
+      "worldDescription": "Baraja única mezclada con las 25 Cartas de Acciones Extras oficiales de Brumas RPG.",
+      "discardName": "Brumas RPG Descarte de Acciones Extras",
+      "discardDescription": "Pila de descarte vinculada a la Baraja de Acciones Extras. Se vuelve a mezclar automáticamente cuando se agota la baraja.",
+      "canvasTitle": "Baraja de Acciones Extras en el Tablero",
+      "shortTitle": "Baraja",
+      "discardShort": "Descarte",
+      "toggleCanvas": "Expandir o contraer la baraja en el tablero",
+      "drawCard": "Robar Carta",
+      "drawPending": "Robar Carta (+{count})",
+      "shuffle": "Mezclar",
+      "recall": "Recoger",
+      "openInBaralhos": "Abrir en Barajas",
+      "openShort": "Barajas",
+      "shuffledNotice": "Baraja de Acciones Extras mezclada.",
+      "recalledNotice": "Todas las cartas fueron recogidas y mezcladas nuevamente en la baraja.",
+      "hubSummary": "Las 25 Cartas de Acciones Extras están mezcladas en una única baraja de robo en Barajas y en el tablero. El secreto de la mano del jugador se mantiene intacto."
+    },
+    "Hub": {
+      "title": "Grimorio Brumas RPG",
+      "subtitle": "Libro de Reglas · Diario · Misiones · Archivo y Baraja",
+      "shortLabel": "Grimorio (J)",
+      "openTooltip": "Abrir el Grimorio a pantalla completa (atajo J)",
+      "close": "Cerrar (ESC)",
+      "navLabel": "Secciones del Grimorio",
+      "searchPlaceholder": "Buscar en el Libro de Reglas...",
+      "chapters": "Capítulos",
+      "noResults": "No se encontró ningún capítulo para esta búsqueda.",
+      "worldJournals": "Diarios de la Mesa",
+      "createJournal": "Nuevo Diario",
+      "newJournalName": "Nueva Entrada de Diario",
+      "newJournalPage": "Notas",
+      "emptyJournals": "No hay diarios visibles en este mundo.",
+      "characterNotes": "Notas del Personaje",
+      "emptyNotes": "No hay notas registradas en el personaje activo.",
+      "compendiums": "Compendios del Sistema",
+      "Tab": {
+        "rules": "Libro de Reglas",
+        "diary": "Diario",
+        "missions": "Misiones",
+        "dossier": "Dossier",
+        "shop": "Tienda",
+        "vault": "Archivo y Baraja"
+      },
+      "sections": "Secciones del Capítulo",
+      "readTime": "{minutes} min de lectura",
+      "prevChapter": "Capítulo Anterior",
+      "nextChapter": "Siguiente Capítulo"
+    },
+    "Missions": {
+      "settingName": "Tablero de Misiones de Brumas RPG",
+      "create": "Nueva Misión",
+      "createTitle": "Crear Misión",
+      "edit": "Editar Misión",
+      "editTitle": "Editar Misión",
+      "delete": "Eliminar Misión",
+      "save": "Guardar Misión",
+      "cancel": "Cancelar",
+      "empty": "No hay misiones en este filtro.",
+      "Filter": {
+        "all": "Todas"
+      },
+      "Status": {
+        "active": "Activa",
+        "completed": "Completada",
+        "archived": "Archivada"
+      },
+      "Visibility": {
+        "public": "Visible para Jugadores",
+        "gmOnly": "Solo DJ"
+      },
+      "Field": {
+        "title": "Título",
+        "status": "Estado",
+        "visibility": "Visibilidad",
+        "reward": "Recompensa (XP / PC / Objetos)",
+        "summary": "Resumen",
+        "objectives": "Objetivos (uno por línea)"
+      }
+    },
+    "Keybinding": {
+      "openGrimorioHub": "Abrir Grimorio Brumas (Pantalla Completa)",
+      "openGrimorioHubHint": "Abre o cierra la interfaz a pantalla completa con Libro de Reglas, Diario, Misiones y Archivo."
+    },
+    "Bug": {
+      "dialogTitle": "Informe de Errores y Pipeline",
+      "journalName": "Brumas RPG - Informe de Errores",
+      "capturedCount": "Errores capturados en esta sesión: {count}.",
+      "manualNote": "Nota manual (opcional)",
+      "manualPlaceholder": "Describe un error visual o de reglas para incluirlo en el diario...",
+      "clearAfterExport": "Limpiar cola de errores después de exportar",
+      "export": "Exportar al Diario",
+      "exportedNotice": "{count} registro(s) exportado(s) al diario {journal}."
+    },
+    "Dossier": {
+      "settingName": "Dossier de Campaña Brumas RPG",
+      "create": "Nuevo Dossier",
+      "createTitle": "Nuevo Registro de Dossier",
+      "edit": "Editar Dossier",
+      "editTitle": "Editar Registro de Dossier",
+      "delete": "Eliminar Dossier",
+      "save": "Guardar Dossier",
+      "createNpc": "Crear PNJ en el Mundo",
+      "createNpcTitle": "Crear PNJ y Añadir al Dossier",
+      "toggleVisibility": "Alternar visibilidad para jugadores",
+      "empty": "No hay registros en el Dossier para este filtro.",
+      "Filter": {
+        "all": "Todos"
+      },
+      "Kind": {
+        "npc": "PNJ",
+        "faction": "Facción",
+        "location": "Lugar",
+        "clue": "Pista"
+      },
+      "Field": {
+        "subtitle": "Rol / Subtítulo",
+        "faction": "Facción / Afiliación",
+        "linkedNpc": "Vincular Hoja de PNJ"
+      }
+    },
+    "WorldResource": {
+      "settingName": "Barra de Recurso del Mundo (Brumas RPG)",
+      "sectionTitle": "Barra de Recurso del Mundo",
+      "configure": "Configurar Barra del Mundo",
+      "dialogTitle": "Configurar Barra de Recurso del Mundo",
+      "enabled": "Mostrar barra personalizada en las hojas de personaje",
+      "disabled": "Desactivada en este mundo",
+      "name": "Nombre del Recurso",
+      "abbr": "Sigla",
+      "color": "Color de la Barra",
+      "defaultMax": "Máximo por Defecto",
+      "hint": "Esta barra aparece debajo de PV y PB en las hojas de personaje. El DJ puede adaptarla a Energía, Cosmo, Cordura, Maná u otro recurso del escenario.",
+      "save": "Guardar Barra",
+      "Color": {
+        "violet": "Violeta (Cosmo / Oculto)",
+        "cyan": "Cian (Energía / Aura)",
+        "amber": "Ámbar (Vigor / Fe)",
+        "rose": "Carmesí (Furia / Sangre)",
+        "emerald": "Esmeralda (Naturaleza / Aguante)"
+      }
+    },
+    "Shop": {
+      "openTooltip": "Abrir la Tienda de Evolución (XP y PC) en el Grimorio",
+      "availableXp": "XP Disponible",
+      "availablePc": "Puntos de Conocimiento",
+      "pcTitle": "Comprar Punto de Conocimiento (PC)",
+      "pcRuleDesc": "Los PC iniciales son fijos en la creación según MD (2, o 3 con MD 3). Los nuevos Puntos de Conocimiento se compran aquí en la Tienda por 300 XP cada uno.",
+      "talentsTitle": "Mejorar Talentos",
+      "talentsSubtitle": "150 / 225 / 300 / 450 XP",
+      "knowledgesTitle": "Mejorar Conocimientos",
+      "browseKnowledges": "Compendio",
+      "emptyKnowledges": "Aún no hay Conocimientos en la hoja. Arrastra uno desde el Compendio para aprenderlo.",
+      "gmChecklistTitle": "Lista Oficial de XP de la Sesión",
+      "noActor": "Selecciona o vincula un personaje para usar la Tienda de Evolución.",
+      "upgradeTalentBtn": "Nv {next} ({cost} XP)",
+      "maxLevel": "Máximo",
+      "boughtPc": "+1 Punto de Conocimiento (PC) comprado por 300 XP.",
+      "upgradedTalent": "Talento {talent} mejorado con éxito.",
+      "upgradedKnowledge": "Conocimiento {knowledge} mejorado con 1 PC.",
+      "grantedXp": "+{amount} XP otorgados a {actor}.",
+      "XpAward": {
+        "participated": "Participó en la sesión",
+        "stayedFocused": "Mantuvo el foco en la propuesta de la aventura",
+        "helpedSafely": "Ayudó a un aliado en apuros (sin riesgo personal)",
+        "riskedToSave": "Asumió un riesgo para salvar a otro personaje",
+        "epicAction": "Realizó una acción épica o memorable",
+        "bestRoleplay": "Mejor interpretación de la sesión (votación)"
+      }
+    }
+  }
+}

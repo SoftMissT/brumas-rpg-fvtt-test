@@ -1,31 +1,31 @@
 {
-  "name": "Adaptação ao Ambiente Submarino",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "cor",
-    "cost": 25,
-    "description": "<p>O personagem se adapta bem a ambientes subaquáticos, não sofrendo penalidades. Recebe +1 dado em testes de Movimento e Sobrevivência nesses locais, garantindo eficiência ao explorar as profundezas.</p>"
-  },
-  "effects": [],
-  "folder": "NVpoRmJQGxXuiA22",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "pJSD6jgv20eegXqV",
-  "_key": "!items!pJSD6jgv20eegXqV"
+    "name": "Adaptação ao Ambiente Submarino",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "cor",
+        "cost": 25,
+        "description": "<p>O personagem se adapta bem a ambientes subaquáticos, não sofrendo penalidades. Recebe +1 dado em testes de Movimento e Sobrevivência nesses locais, garantindo eficiência ao explorar as profundezas.</p>"
+    },
+    "effects": [],
+    "folder": "NVpoRmJQGxXuiA22",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "pJSD6jgv20eegXqV",
+    "_key": "!items!pJSD6jgv20eegXqV"
 }

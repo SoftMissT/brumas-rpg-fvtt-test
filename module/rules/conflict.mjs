@@ -70,7 +70,13 @@ export function planConflict({
         disadvantageDn,
         reduction,
     });
-    const pool = buildPool({ talentLevel, knowledgeLevels, advantageDice, narratorDice, bonusDice });
+    const pool = buildPool({
+        talentLevel,
+        knowledgeLevels,
+        advantageDice,
+        narratorDice,
+        bonusDice,
+    });
     return { pool, difficulty, finalDifficulty: difficulty.finalDifficulty, tier: difficulty.tier };
 }
 

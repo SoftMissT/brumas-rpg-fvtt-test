@@ -1,31 +1,31 @@
 {
-  "name": "Paranoia",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "disadvantage",
-    "attribute": "md",
-    "cost": 35,
-    "description": "<p>O personagem acredita que está sempre sendo alvo de conspirações e dificilmente confia nos outros. Sempre que precisar acreditar em alguém ou cooperar sem desconfiança, a situação exigirá +2 sucessos além do definido pelo Narrador. Testes de reação de NPCs têm +2 sucessos, e sua reação a desconhecidos exige +3 sucessos. Penalidades legítimas em reações são dobradas.</p>"
-  },
-  "effects": [],
-  "folder": "yXg9V7NzUOzmoRLt",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "vcaf39k1vIUaw85J",
-  "_key": "!items!vcaf39k1vIUaw85J"
+    "name": "Paranoia",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "disadvantage",
+        "attribute": "md",
+        "cost": 35,
+        "description": "<p>O personagem acredita que está sempre sendo alvo de conspirações e dificilmente confia nos outros. Sempre que precisar acreditar em alguém ou cooperar sem desconfiança, a situação exigirá +2 sucessos além do definido pelo Narrador. Testes de reação de NPCs têm +2 sucessos, e sua reação a desconhecidos exige +3 sucessos. Penalidades legítimas em reações são dobradas.</p>"
+    },
+    "effects": [],
+    "folder": "yXg9V7NzUOzmoRLt",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "vcaf39k1vIUaw85J",
+    "_key": "!items!vcaf39k1vIUaw85J"
 }

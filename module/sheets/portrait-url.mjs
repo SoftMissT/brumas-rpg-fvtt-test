@@ -3,9 +3,7 @@
  * so the accepted link formats can be checked by plain Node tests.
  */
 import { escapeHtml } from '../catalog/build.mjs';
-
 const IMGUR_ID = /^[A-Za-z0-9]+$/;
-
 /**
  * Candidate direct image URLs for a user-supplied portrait link, in probing order.
  * Imgur page links (`https://imgur.com/<id>`) are expanded to direct CDN candidates;
@@ -43,7 +41,6 @@ export function candidateImageUrls(input) {
     }
     return [parsed.href];
 }
-
 /** Resolve true when the browser can decode the image URL. */
 function imageLoads(url, timeout = 6000) {
     return new Promise((resolve) => {
@@ -60,7 +57,6 @@ function imageLoads(url, timeout = 6000) {
         image.src = url;
     });
 }
-
 /** Ask for an image link and update the actor portrait after validating it. */
 export async function promptPortraitUrl(actor) {
     const i18n = game.i18n;
@@ -73,7 +69,9 @@ export async function promptPortraitUrl(actor) {
   </div>`;
     const data = await foundry.applications.api.DialogV2.wait({
         classes: ['brumas', 'brumas-dialog'],
-        window: { title: i18n.localize('BRUMAS.Sheet.portraitUrlTitle') },
+        window: {
+            title: i18n.localize('BRUMAS.Sheet.portraitUrlTitle'),
+        },
         content,
         buttons: [
             {
@@ -83,12 +81,15 @@ export async function promptPortraitUrl(actor) {
                 callback: (event, button) =>
                     new foundry.applications.ux.FormDataExtended(button.form).object,
             },
-            { action: 'cancel', label: i18n.localize('BRUMAS.Macro.cancel'), callback: () => null },
+            {
+                action: 'cancel',
+                label: i18n.localize('BRUMAS.Macro.cancel'),
+                callback: () => null,
+            },
         ],
         rejectClose: false,
     });
     if (!data) return null;
-
     const candidates = candidateImageUrls(data.url);
     if (!candidates.length) {
         ui.notifications.warn(i18n.localize('BRUMAS.Error.portraitUrlInvalid'));
@@ -105,7 +106,9 @@ export async function promptPortraitUrl(actor) {
         ui.notifications.warn(i18n.localize('BRUMAS.Error.portraitLoadFailed'));
         return null;
     }
-    await actor.update({ img: chosen });
+    await actor.update({
+        img: chosen,
+    });
     ui.notifications.info(i18n.localize('BRUMAS.Sheet.portraitUpdated'));
     return chosen;
 }

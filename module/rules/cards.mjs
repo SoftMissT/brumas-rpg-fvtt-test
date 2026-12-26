@@ -3,13 +3,10 @@
  * Pure functions and immutable catalog: no Foundry globals.
  */
 import { assertInteger } from './validate-input.mjs';
-
 /** Minimum successes to draw a card (p.13). */
 export const CARD_MIN_SUCCESSES = 3;
-
 /** Maximum Extra Action Cards a character may hold in hand (p.13). */
 export const CARD_HAND_MAX = 3;
-
 /**
  * Complete official catalog of 25 Extra Action Cards (5 per Talent).
  * Only `determinacao` (Oculto) is usable while incapacitated (Inconsciente/Grave/Crítico);
@@ -52,7 +49,6 @@ export const EXTRA_ACTION_CARDS = Object.freeze({
         pbRecovery: 0,
         guaranteedSuccesses: 0,
     }),
-
     // Movimento
     agilidade: Object.freeze({
         id: 'agilidade',
@@ -89,7 +85,6 @@ export const EXTRA_ACTION_CARDS = Object.freeze({
         pbRecovery: 0,
         guaranteedSuccesses: 0,
     }),
-
     // Sobrevivência
     engenhoso: Object.freeze({
         id: 'engenhoso',
@@ -126,7 +121,6 @@ export const EXTRA_ACTION_CARDS = Object.freeze({
         pbRecovery: 0,
         guaranteedSuccesses: 0,
     }),
-
     // Social
     sobPressao: Object.freeze({
         id: 'sobPressao',
@@ -163,7 +157,6 @@ export const EXTRA_ACTION_CARDS = Object.freeze({
         pbRecovery: 0,
         guaranteedSuccesses: 0,
     }),
-
     // Oculto
     determinacao: Object.freeze({
         id: 'determinacao',
@@ -201,7 +194,6 @@ export const EXTRA_ACTION_CARDS = Object.freeze({
         guaranteedSuccesses: 0,
     }),
 });
-
 /**
  * Draw trigger: successes >= 3 AND successes / diceCount >= 50%, even on Partial Success.
  * @param {object} args
@@ -210,11 +202,15 @@ export const EXTRA_ACTION_CARDS = Object.freeze({
  * @returns {boolean}
  */
 export function drawsExtraCard({ successes, diceCount } = {}) {
-    assertInteger(diceCount, 'diceCount', { min: 1 });
-    assertInteger(successes, 'successes', { min: 0, max: diceCount });
+    assertInteger(diceCount, 'diceCount', {
+        min: 1,
+    });
+    assertInteger(successes, 'successes', {
+        min: 0,
+        max: diceCount,
+    });
     return successes >= CARD_MIN_SUCCESSES && successes * 2 >= diceCount;
 }
-
 /**
  * List all Extra Action Cards belonging to a Talent.
  * @param {string} talent
@@ -225,7 +221,6 @@ export function cardsForTalent(talent) {
     if (list.length === 0) throw new RangeError(`unknown talent for cards: ${talent}`);
     return list;
 }
-
 /**
  * Draw a random Extra Action Card from a Talent's deck.
  * @param {string} talent
@@ -237,7 +232,6 @@ export function drawRandomCard(talent, rng = Math.random) {
     const idx = Math.min(deck.length - 1, Math.floor(rng() * deck.length));
     return deck[idx];
 }
-
 /**
  * Check whether a character can play a given Extra Action Card in their current Vitality condition.
  * Official rule: dead characters (pv <= -10) can NEVER play cards; incapacitated characters
@@ -248,13 +242,22 @@ export function drawRandomCard(talent, rng = Math.random) {
 export function canPlayCard({ cardId, condition } = {}) {
     const card = EXTRA_ACTION_CARDS[cardId];
     if (!card) throw new RangeError(`unknown cardId: ${cardId}`);
-    if (condition?.dead) return { allowed: false, reason: 'dead' };
+    if (condition?.dead)
+        return {
+            allowed: false,
+            reason: 'dead',
+        };
     if (condition?.incapacitated && !card.allowsIncapacitated) {
-        return { allowed: false, reason: 'incapacitated' };
+        return {
+            allowed: false,
+            reason: 'incapacitated',
+        };
     }
-    return { allowed: true, reason: null };
+    return {
+        allowed: true,
+        reason: null,
+    };
 }
-
 /**
  * Who may see Extra Action Cards in the interface (operator rule: the Narrator never sees the card a
  * player holds). This is an interface seal: the card ids still live in `actor.system.cards`, which any
@@ -274,7 +277,6 @@ export function cardAccess({ isGM = false, isOwner = false, hasPlayerOwner = fal
         canReveal: playerOwner || (Boolean(isGM) && !hasPlayerOwner),
     };
 }
-
 /**
  * View model of a hand of Extra Action Cards for the sheet and the pop-up.
  * When the viewer cannot see the faces, a slot carries only its index and the Talent theme (already public
@@ -308,6 +310,14 @@ export function cardHandView(cardIds, { config, canSeeHand = false, freshIndex =
             effect: entry ? entry.effect : '',
         };
     });
-    const cardSlots = Array.from({ length: CARD_HAND_MAX }, (_, index) => cards[index] ?? null);
-    return { cards, cardSlots };
+    const cardSlots = Array.from(
+        {
+            length: CARD_HAND_MAX,
+        },
+        (_, index) => cards[index] ?? null
+    );
+    return {
+        cards,
+        cardSlots,
+    };
 }

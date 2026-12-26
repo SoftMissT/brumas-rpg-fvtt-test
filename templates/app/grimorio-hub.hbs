@@ -1,0 +1,504 @@
+<div class="brumas-hub-shell" role="dialog" aria-modal="true" aria-label="{{localize 'BRUMAS.Hub.title'}}">
+  <header class="brumas-hub-topbar">
+    <div class="brumas-hub-brand">
+      <i class="fa-solid fa-book-journal-whills" aria-hidden="true"></i>
+      <div>
+        <h1 class="brumas-hub-title">{{localize "BRUMAS.Hub.title"}}</h1>
+        <p class="brumas-hub-subtitle">{{localize "BRUMAS.Hub.subtitle"}}</p>
+      </div>
+    </div>
+
+    <div class="brumas-hub-search-wrap">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="brumas-hub-search" data-hub-search value="{{query}}"
+             placeholder="{{localize 'BRUMAS.Hub.searchPlaceholder'}}"
+             aria-label="{{localize 'BRUMAS.Hub.searchPlaceholder'}}">
+    </div>
+
+    <div class="brumas-hub-top-actions">
+      {{#if actor}}
+      <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="openActorSheet">
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
+        <span>{{actor.name}}</span>
+      </button>
+      {{/if}}
+      <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--sm" data-action="closeHub">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        <span>{{localize "BRUMAS.Hub.close"}}</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="brumas-hub-body">
+    <nav class="brumas-hub-nav" role="tablist" aria-label="{{localize 'BRUMAS.Hub.navLabel'}}">
+      {{#each tabs as |tab|}}
+      <button type="button" role="tab" aria-selected="{{#if tab.active}}true{{else}}false{{/if}}"
+              class="brumas-hub-nav-btn{{#if tab.active}} brumas-hub-nav-btn--active{{/if}}"
+              data-action="switchHubTab" data-tab="{{tab.key}}">
+        <i class="fa-solid {{tab.icon}}" aria-hidden="true"></i>
+        <span>{{localize tab.label}}</span>
+        {{#if tab.badge}}<span class="brumas-hub-nav-badge">{{tab.badge}}</span>{{/if}}
+      </button>
+      {{/each}}
+    </nav>
+
+    <main class="brumas-hub-main">
+      {{!-- TAB 1: LIVRO DE REGRAS (MANUAL COMPLETO) --}}
+      {{#if isRules}}
+      <section class="brumas-hub-rules">
+        <aside class="brumas-hub-chapters" aria-label="{{localize 'BRUMAS.Hub.chapters'}}">
+          <div class="brumas-hub-chapters-head">
+            <h2 class="brumas-hub-section-heading">{{localize "BRUMAS.Hub.chapters"}}</h2>
+            <span class="brumas-chip">{{chaptersCount}}</span>
+          </div>
+          <div class="brumas-hub-chapter-groups">
+            {{#each chapterGroups as |group|}}
+            <div class="brumas-hub-chapter-group">
+              <h3 class="brumas-hub-part-title">{{group.part}}</h3>
+              <ol class="brumas-hub-chapter-list">
+                {{#each group.chapters as |ch|}}
+                <li>
+                  <button type="button" class="brumas-hub-chapter-btn{{#if ch.active}} brumas-hub-chapter-btn--active{{/if}}"
+                          data-action="selectChapter" data-chapter="{{ch.id}}">
+                    <span class="brumas-hub-chapter-num">{{ch.number}}</span>
+                    <i class="fa-solid {{ch.icon}}" aria-hidden="true"></i>
+                    <span class="brumas-hub-chapter-label">{{ch.title}}</span>
+                  </button>
+                </li>
+                {{/each}}
+              </ol>
+            </div>
+            {{/each}}
+          </div>
+        </aside>
+
+        <article class="brumas-hub-reader">
+          {{#if selectedChapter}}
+          <div class="brumas-codex-page">
+            <header class="brumas-codex-header">
+              <div class="brumas-codex-meta">
+                <span class="brumas-codex-part">{{selectedChapter.kicker}}</span>
+                <span class="brumas-codex-sep" aria-hidden="true">·</span>
+                <span class="brumas-codex-num">Cap. {{selectedChapter.number}}</span>
+                <span class="brumas-codex-sep" aria-hidden="true">·</span>
+                <span class="brumas-codex-readtime">{{selectedChapter.readTimeLabel}}</span>
+              </div>
+              <h2 class="brumas-hub-reader-title">{{selectedChapter.title}}</h2>
+              {{#if selectedChapter.toc.length}}
+              <nav class="brumas-codex-toc" aria-label="{{localize 'BRUMAS.Hub.sections'}}">
+                {{#each selectedChapter.toc as |sec|}}
+                <button type="button" class="brumas-codex-toc-pill" data-action="jumpCodexSection" data-section-id="{{sec.id}}">
+                  {{sec.label}}
+                </button>
+                {{/each}}
+              </nav>
+              {{/if}}
+            </header>
+
+            <div class="brumas-codex-prose">
+              {{{selectedChapter.html}}}
+            </div>
+
+            <footer class="brumas-codex-footer">
+              {{#if prevChapter}}
+              <button type="button" class="brumas-codex-pager brumas-codex-pager--prev" data-action="selectChapter" data-chapter="{{prevChapter.id}}">
+                <span class="brumas-eyebrow">{{localize "BRUMAS.Hub.prevChapter"}}</span>
+                <strong><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{prevChapter.title}}</strong>
+              </button>
+              {{else}}
+              <span></span>
+              {{/if}}
+              {{#if nextChapter}}
+              <button type="button" class="brumas-codex-pager brumas-codex-pager--next" data-action="selectChapter" data-chapter="{{nextChapter.id}}">
+                <span class="brumas-eyebrow">{{localize "BRUMAS.Hub.nextChapter"}}</span>
+                <strong>{{nextChapter.title}} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></strong>
+              </button>
+              {{/if}}
+            </footer>
+          </div>
+          {{else}}
+          <p class="brumas-empty">{{localize "BRUMAS.Hub.noResults"}}</p>
+          {{/if}}
+        </article>
+      </section>
+      {{/if}}
+
+      {{!-- TAB 2: DIÁRIO --}}
+      {{#if isDiary}}
+      <section class="brumas-hub-diary">
+        <div class="brumas-hub-panel">
+          <header class="brumas-hub-panel-head">
+            <h2>{{localize "BRUMAS.Hub.worldJournals"}}</h2>
+            <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--xs" data-action="createJournal">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              <span>{{localize "BRUMAS.Hub.createJournal"}}</span>
+            </button>
+          </header>
+          {{#if journals.length}}
+          <ul class="brumas-hub-journal-list">
+            {{#each journals as |entry|}}
+            <li class="brumas-hub-journal-row">
+              <button type="button" class="brumas-hub-journal-btn" data-action="openJournal" data-journal-id="{{entry.id}}">
+                <i class="fa-solid fa-scroll" aria-hidden="true"></i>
+                <span>{{entry.name}}</span>
+                <span class="brumas-chip">{{entry.pagesCount}}</span>
+              </button>
+            </li>
+            {{/each}}
+          </ul>
+          {{else}}
+          <p class="brumas-empty">{{localize "BRUMAS.Hub.emptyJournals"}}</p>
+          {{/if}}
+        </div>
+
+        <div class="brumas-hub-panel">
+          <header class="brumas-hub-panel-head">
+            <h2>{{localize "BRUMAS.Hub.characterNotes"}}</h2>
+          </header>
+          {{#if actorNotes}}
+          <div class="brumas-hub-notes-preview">{{{actorNotes}}}</div>
+          {{else}}
+          <p class="brumas-empty">{{localize "BRUMAS.Hub.emptyNotes"}}</p>
+          {{/if}}
+        </div>
+      </section>
+      {{/if}}
+
+      {{!-- TAB 3: MISSÕES --}}
+      {{#if isMissions}}
+      <section class="brumas-hub-missions">
+        <header class="brumas-hub-panel-head">
+          <div class="brumas-hub-filters">
+            {{#each missionFilters as |flt|}}
+            <button type="button" class="brumas-btn brumas-btn--xs {{#if flt.active}}brumas-btn--gold{{else}}brumas-btn--ghost{{/if}}"
+                    data-action="filterMissions" data-status="{{flt.key}}">
+              {{localize flt.label}}
+            </button>
+            {{/each}}
+          </div>
+          {{#if isGM}}
+          <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--xs" data-action="createMission">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>{{localize "BRUMAS.Missions.create"}}</span>
+          </button>
+          {{/if}}
+        </header>
+
+        {{#if missions.length}}
+        <div class="brumas-hub-mission-grid">
+          {{#each missions as |mission|}}
+          <article class="brumas-hub-mission-card brumas-hub-mission-card--{{mission.status}}">
+            <header class="brumas-hub-mission-head">
+              <div>
+                <h3>{{mission.title}}</h3>
+                <div class="brumas-hub-mission-tags">
+                  <span class="brumas-chip brumas-chip--gold">{{localize mission.statusLabel}}</span>
+                  {{#if mission.isGmOnly}}<span class="brumas-chip brumas-chip--danger">{{localize "BRUMAS.Missions.Visibility.gmOnly"}}</span>{{/if}}
+                  {{#if mission.reward}}<span class="brumas-chip brumas-chip--adv">{{mission.reward}}</span>{{/if}}
+                </div>
+              </div>
+              {{#if ../isGM}}
+              <div class="brumas-row-actions">
+                <button type="button" class="brumas-icon-btn" data-action="editMission" data-mission-id="{{mission.id}}"
+                        aria-label="{{localize 'BRUMAS.Missions.edit'}}: {{mission.title}}" title="{{localize 'BRUMAS.Missions.edit'}}">
+                  <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="brumas-icon-btn brumas-icon-btn--danger" data-action="deleteMission" data-mission-id="{{mission.id}}"
+                        aria-label="{{localize 'BRUMAS.Missions.delete'}}: {{mission.title}}" title="{{localize 'BRUMAS.Missions.delete'}}">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>
+              </div>
+              {{/if}}
+            </header>
+            {{#if mission.summary}}<p class="brumas-hub-mission-summary">{{mission.summary}}</p>{{/if}}
+            {{#if mission.objectives.length}}
+            <ul class="brumas-hub-objectives">
+              {{#each mission.objectives as |obj|}}
+              <li class="brumas-hub-objective{{#if obj.done}} brumas-hub-objective--done{{/if}}">
+                {{#if ../../isGM}}
+                <button type="button" class="brumas-hub-obj-toggle" data-action="toggleObjective"
+                        data-mission-id="{{../id}}" data-objective-index="{{@index}}">
+                  <i class="fa-solid {{#if obj.done}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i>
+                  <span>{{obj.text}}</span>
+                </button>
+                {{else}}
+                <i class="fa-solid {{#if obj.done}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i>
+                <span>{{obj.text}}</span>
+                {{/if}}
+              </li>
+              {{/each}}
+            </ul>
+            {{/if}}
+          </article>
+          {{/each}}
+        </div>
+        {{else}}
+        <p class="brumas-empty">{{localize "BRUMAS.Missions.empty"}}</p>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      {{!-- TAB 4: DOSSIÊ (NPCs, Facções, Locais, Pistas) --}}
+      {{#if isDossier}}
+      <section class="brumas-hub-dossier">
+        <header class="brumas-hub-panel-head">
+          <div class="brumas-hub-filters">
+            {{#each dossierFilters as |flt|}}
+            <button type="button" class="brumas-btn brumas-btn--xs {{#if flt.active}}brumas-btn--gold{{else}}brumas-btn--ghost{{/if}}"
+                    data-action="filterDossier" data-kind="{{flt.key}}">
+              {{localize flt.label}}
+            </button>
+            {{/each}}
+          </div>
+          {{#if isGM}}
+          <div class="brumas-hub-top-actions">
+            <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--xs" data-action="createWorldNpc">
+              <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+              <span>{{localize "BRUMAS.Dossier.createNpc"}}</span>
+            </button>
+            <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--xs" data-action="createDossier">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              <span>{{localize "BRUMAS.Dossier.create"}}</span>
+            </button>
+          </div>
+          {{/if}}
+        </header>
+
+        {{#if dossierEntries.length}}
+        <div class="brumas-hub-dossier-grid">
+          {{#each dossierEntries as |entry|}}
+          <article class="brumas-dossier-card brumas-dossier-card--{{entry.kind}}{{#if entry.isGmOnly}} brumas-dossier-card--secret{{/if}}">
+            <div class="brumas-dossier-media">
+              <img class="brumas-dossier-portrait" src="{{entry.img}}" alt="{{entry.name}}" loading="lazy">
+              <div class="brumas-dossier-scrim" aria-hidden="true"></div>
+              <div class="brumas-dossier-badges">
+                <span class="brumas-chip brumas-chip--gold">{{localize entry.kindLabel}}</span>
+                {{#if entry.isGmOnly}}
+                <span class="brumas-chip brumas-chip--danger">{{localize "BRUMAS.Missions.Visibility.gmOnly"}}</span>
+                {{/if}}
+              </div>
+              <div class="brumas-dossier-caption">
+                <h3>{{entry.name}}</h3>
+                {{#if entry.subtitle}}<p class="brumas-dossier-sub">{{entry.subtitle}}</p>{{/if}}
+                {{#if entry.faction}}<span class="brumas-dossier-faction">{{entry.faction}}</span>{{/if}}
+              </div>
+            </div>
+            <div class="brumas-dossier-body">
+              {{#if entry.summary}}<p class="brumas-dossier-summary">{{entry.summary}}</p>{{/if}}
+              <div class="brumas-dossier-actions">
+                {{#if entry.hasLinkedActor}}
+                <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--xs" data-action="openDossierActor" data-actor-id="{{entry.linkedActorId}}">
+                  <i class="fa-solid fa-id-badge" aria-hidden="true"></i>
+                  <span>{{localize "BRUMAS.Detail.openSheet"}}</span>
+                </button>
+                {{/if}}
+                {{#if ../isGM}}
+                <button type="button" class="brumas-icon-btn" data-action="toggleDossierVisibility" data-dossier-id="{{entry.id}}"
+                        aria-label="{{localize 'BRUMAS.Dossier.toggleVisibility'}}: {{entry.name}}" title="{{localize 'BRUMAS.Dossier.toggleVisibility'}}">
+                  <i class="fa-solid {{#if entry.isGmOnly}}fa-eye-slash{{else}}fa-eye{{/if}}" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="brumas-icon-btn" data-action="editDossier" data-dossier-id="{{entry.id}}"
+                        aria-label="{{localize 'BRUMAS.Dossier.edit'}}: {{entry.name}}" title="{{localize 'BRUMAS.Dossier.edit'}}">
+                  <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="brumas-icon-btn brumas-icon-btn--danger" data-action="deleteDossier" data-dossier-id="{{entry.id}}"
+                        aria-label="{{localize 'BRUMAS.Dossier.delete'}}: {{entry.name}}" title="{{localize 'BRUMAS.Dossier.delete'}}">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>
+                {{/if}}
+              </div>
+            </div>
+          </article>
+          {{/each}}
+        </div>
+        {{else}}
+        <p class="brumas-empty">{{localize "BRUMAS.Dossier.empty"}}</p>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      {{!-- TAB 5: LOJA DE EVOLUÇÃO (XP & PC) --}}
+      {{#if isShop}}
+      <section class="brumas-hub-shop">
+        <header class="brumas-hub-shop-wallet">
+          <div class="brumas-shop-wallet-stats">
+            <div class="brumas-shop-stat brumas-shop-stat--xp">
+              <span class="brumas-eyebrow">{{localize "BRUMAS.Shop.availableXp"}}</span>
+              <strong>{{shop.xp}} XP</strong>
+            </div>
+            <div class="brumas-shop-stat brumas-shop-stat--pc">
+              <span class="brumas-eyebrow">{{localize "BRUMAS.Shop.availablePc"}}</span>
+              <strong>{{shop.pc}} PC</strong>
+              <span class="brumas-shop-stat-sub">{{shop.pcBaseLabel}}</span>
+            </div>
+          </div>
+          {{#if isGM}}
+          <div class="brumas-shop-world-bar">
+            <div class="brumas-shop-world-bar-info">
+              <span class="brumas-eyebrow">{{localize "BRUMAS.WorldResource.sectionTitle"}}</span>
+              <strong>
+                {{#if shop.worldResource.enabled}}
+                {{shop.worldResource.name}} ({{shop.worldResource.abbr}}) · Max {{shop.worldResource.defaultMax}}
+                {{else}}
+                {{localize "BRUMAS.WorldResource.disabled"}}
+                {{/if}}
+              </strong>
+            </div>
+            <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--xs" data-action="hubConfigureWorldResource">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+              <span>{{localize "BRUMAS.WorldResource.configure"}}</span>
+            </button>
+          </div>
+          {{/if}}
+        </header>
+
+        {{#if actor}}
+        <div class="brumas-hub-shop-grid">
+          <article class="brumas-hub-panel brumas-shop-card brumas-shop-card--pc">
+            <header class="brumas-hub-panel-head">
+              <h2>{{localize "BRUMAS.Shop.pcTitle"}}</h2>
+              <span class="brumas-chip brumas-chip--gold">{{shop.pcCost}} XP</span>
+            </header>
+            <p class="brumas-hub-reader-summary">{{localize "BRUMAS.Shop.pcRuleDesc"}}</p>
+            <div class="brumas-shop-pc-action">
+              <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--sm" data-action="shopBuyPc"
+                      {{#unless shop.canBuyPc}}disabled{{/unless}}>
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                <span>{{shop.buyPcLabel}}</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="brumas-hub-panel brumas-shop-card">
+            <header class="brumas-hub-panel-head">
+              <h2>{{localize "BRUMAS.Shop.talentsTitle"}}</h2>
+              <span class="brumas-chip">{{localize "BRUMAS.Shop.talentsSubtitle"}}</span>
+            </header>
+            <ul class="brumas-shop-list">
+              {{#each shop.talents as |t|}}
+              <li class="brumas-shop-row">
+                <div class="brumas-shop-row-info">
+                  {{#if t.img}}<img class="brumas-shop-row-icon" src="{{t.img}}" alt="{{t.name}}">{{/if}}
+                  <div>
+                    <strong>{{t.name}}</strong>
+                    <span class="brumas-shop-row-meta">{{localize "BRUMAS.Field.level"}} {{t.level}} / 5</span>
+                  </div>
+                </div>
+                <button type="button" class="brumas-btn {{#if t.canUpgrade}}brumas-btn--primary{{else}}brumas-btn--ghost{{/if}} brumas-btn--xs"
+                        data-action="shopUpgradeTalent" data-talent="{{t.key}}"
+                        {{#unless t.canUpgrade}}disabled{{/unless}}>
+                  {{t.upgradeLabel}}
+                </button>
+              </li>
+              {{/each}}
+            </ul>
+          </article>
+
+          <article class="brumas-hub-panel brumas-shop-card">
+            <header class="brumas-hub-panel-head">
+              <h2>{{localize "BRUMAS.Shop.knowledgesTitle"}}</h2>
+              <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="openCompendium" data-collection="brumas-rpg.conhecimentos">
+                <i class="fa-solid fa-book" aria-hidden="true"></i>
+                <span>{{localize "BRUMAS.Shop.browseKnowledges"}}</span>
+              </button>
+            </header>
+            {{#if shop.knowledges.length}}
+            <ul class="brumas-shop-list">
+              {{#each shop.knowledges as |k|}}
+              <li class="brumas-shop-row">
+                <div class="brumas-shop-row-info">
+                  <div>
+                    <strong>{{k.name}}</strong>
+                    <span class="brumas-shop-row-meta">{{localize k.rankLabel}} ({{k.level}} / 5)</span>
+                  </div>
+                </div>
+                <button type="button" class="brumas-btn {{#if k.canUpgrade}}brumas-btn--gold{{else}}brumas-btn--ghost{{/if}} brumas-btn--xs"
+                        data-action="shopUpgradeKnowledge" data-item-id="{{k.id}}"
+                        {{#unless k.canUpgrade}}disabled{{/unless}}>
+                  {{k.upgradeLabel}}
+                </button>
+              </li>
+              {{/each}}
+            </ul>
+            {{else}}
+            <p class="brumas-empty">{{localize "BRUMAS.Shop.emptyKnowledges"}}</p>
+            {{/if}}
+          </article>
+
+          {{#if isGM}}
+          <article class="brumas-hub-panel brumas-shop-card brumas-shop-card--gm">
+            <header class="brumas-hub-panel-head">
+              <h2>{{localize "BRUMAS.Shop.gmChecklistTitle"}}</h2>
+              <span class="brumas-chip brumas-chip--gold">{{actor.name}}</span>
+            </header>
+            <ul class="brumas-shop-list">
+              {{#each shop.xpChecklist as |award|}}
+              <li class="brumas-shop-row">
+                <span class="brumas-shop-row-text">{{localize award.label}}</span>
+                <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--xs"
+                        data-action="shopGrantXp" data-xp-key="{{award.key}}">
+                  +{{award.amount}} XP
+                </button>
+              </li>
+              {{/each}}
+            </ul>
+          </article>
+          {{/if}}
+        </div>
+        {{else}}
+        <p class="brumas-empty">{{localize "BRUMAS.Shop.noActor"}}</p>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      {{!-- TAB 6: ACERVO & BARALHO --}}
+      {{#if isVault}}
+      <section class="brumas-hub-vault">
+        <div class="brumas-hub-panel brumas-hub-deck-panel">
+          <header class="brumas-hub-panel-head">
+            <h2>{{localize "BRUMAS.Deck.worldName"}}</h2>
+            <span class="brumas-chip brumas-chip--gold">{{deck.available}} / {{deck.total}}</span>
+          </header>
+          <p class="brumas-hub-reader-summary">{{localize "BRUMAS.Deck.hubSummary"}}</p>
+          <div class="brumas-hub-deck-actions">
+            {{#if canDrawPending}}
+            <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--sm" data-action="hubDrawCard">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <span>{{localize "BRUMAS.Deck.drawCard"}} (+{{pendingCount}})</span>
+            </button>
+            {{/if}}
+            {{#if isGM}}
+            <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="hubShuffleDeck">
+              <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
+              <span>{{localize "BRUMAS.Deck.shuffle"}}</span>
+            </button>
+            <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="hubRecallDeck">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>{{localize "BRUMAS.Deck.recall"}}</span>
+            </button>
+            <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--sm" data-action="hubOpenDeck">
+              <i class="fa-solid fa-cards" aria-hidden="true"></i>
+              <span>{{localize "BRUMAS.Deck.openInBaralhos"}}</span>
+            </button>
+            {{/if}}
+          </div>
+        </div>
+
+        <div class="brumas-hub-panel">
+          <header class="brumas-hub-panel-head">
+            <h2>{{localize "BRUMAS.Hub.compendiums"}}</h2>
+          </header>
+          <div class="brumas-hub-pack-grid">
+            {{#each packs as |pack|}}
+            <button type="button" class="brumas-hub-pack-card" data-action="openCompendium" data-collection="{{pack.collection}}">
+              <span class="brumas-hub-pack-name">{{pack.label}}</span>
+              <span class="brumas-chip">{{pack.count}}</span>
+            </button>
+            {{/each}}
+          </div>
+        </div>
+      </section>
+      {{/if}}
+    </main>
+  </div>
+</div>

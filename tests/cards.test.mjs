@@ -69,8 +69,8 @@ test("Portal rules: dead characters cannot play any card; incapacitated characte
   assert.equal(canPlayCard({ cardId: "determinacao", condition: dead }).allowed, false);
 });
 
-test("simulation: every one of the 25 cards has a label/effect in both languages and can be drawn", () => {
-  const languages = ["pt-br", "en"].map((lang) =>
+test("simulation: every one of the 25 cards has a label/effect in all languages and can be drawn", () => {
+  const languages = ["pt-br", "en", "es", "ja"].map((lang) =>
     JSON.parse(readFileSync(join(ROOT, "lang", `${lang}.json`), "utf8")).BRUMAS
   );
   const talents = Object.keys(BRUMAS.talents);

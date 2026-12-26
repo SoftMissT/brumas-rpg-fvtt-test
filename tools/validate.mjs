@@ -27,7 +27,7 @@ const SKIP_DIRS = new Set(['.git', '.gitnexus', '.claude', 'node_modules']);
 /** Root files that are not part of the system (rules export kept out of the repo). */
 const SKIP_ROOT_FILES = new Set(['regras.json']);
 
-const EXPECTED_COMPATIBILITY = { minimum: '13.350', verified: '13.350', maximum: '14.999' };
+const EXPECTED_COMPATIBILITY = { minimum: '14', verified: '14.371', maximum: '14.999' };
 const EXPECTED_TYPES = {
     Actor: ['character', 'npc'],
     Item: ['talent', 'knowledge', 'peculiarity', 'equipment', 'power'],

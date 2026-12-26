@@ -1,31 +1,31 @@
 {
-  "name": "Fúria",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "disadvantage",
-    "attribute": "md",
-    "cost": 40,
-    "description": "<p>O personagem perde o controle em momentos de tensão, atacando freneticamente qualquer alvo. Sempre que for atingido mais de 3 vezes em uma rodada ou em uma situação estressante definida pelo Narrador, deve fazer um teste de Oculto (Sanidade). Se falhar, entra em fúria. Pode se enfurecer deliberadamente com um teste de Oculto (Vontade) Dificuldade 4 (reduzida pelo MD). Em fúria, causa +3 de dano, mas seus testes de Esquiva e Bloqueio exigem +2 sucessos além do definido pelo Narrador.</p>"
-  },
-  "effects": [],
-  "folder": "yXg9V7NzUOzmoRLt",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "5MEfNq6wY8sPNqu2",
-  "_key": "!items!5MEfNq6wY8sPNqu2"
+    "name": "Fúria",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "disadvantage",
+        "attribute": "md",
+        "cost": 40,
+        "description": "<p>O personagem perde o controle em momentos de tensão, atacando freneticamente qualquer alvo. Sempre que for atingido mais de 3 vezes em uma rodada ou em uma situação estressante definida pelo Narrador, deve fazer um teste de Oculto (Sanidade). Se falhar, entra em fúria. Pode se enfurecer deliberadamente com um teste de Oculto (Vontade) Dificuldade 4 (reduzida pelo MD). Em fúria, causa +3 de dano, mas seus testes de Esquiva e Bloqueio exigem +2 sucessos além do definido pelo Narrador.</p>"
+    },
+    "effects": [],
+    "folder": "yXg9V7NzUOzmoRLt",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "5MEfNq6wY8sPNqu2",
+    "_key": "!items!5MEfNq6wY8sPNqu2"
 }

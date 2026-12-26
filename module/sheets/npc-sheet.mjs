@@ -5,30 +5,33 @@
  */
 import { NPC_MAX_ATTACKS } from '../rules/npc.mjs';
 import { resourceBar } from '../rules/hud.mjs';
-
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
-
 export class BrumasNpcSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     static DEFAULT_OPTIONS = {
         classes: ['brumas', 'sheet', 'actor', 'npc'],
-        position: { width: 660, height: 740 },
-        window: { resizable: true },
-        form: { submitOnChange: true },
+        position: {
+            width: 660,
+            height: 740,
+        },
+        window: {
+            resizable: true,
+        },
+        form: {
+            submitOnChange: true,
+        },
         actions: {
             addAttack: BrumasNpcSheet.#onAddAttack,
             deleteAttack: BrumasNpcSheet.#onDeleteAttack,
             postAttack: BrumasNpcSheet.#onPostAttack,
         },
     };
-
     static PARTS = {
         sheet: {
             template: 'systems/brumas-rpg/templates/actor/npc-sheet.hbs',
             scrollable: [''],
         },
     };
-
     /** @override */
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
@@ -36,16 +39,16 @@ export class BrumasNpcSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         const system = actor.system;
         const config = CONFIG.BRUMAS;
         const i18n = game.i18n;
-
         const warnings = (system.creationWarnings ?? []).map((warning) =>
             warning.code === 'aboveCreationMax'
                 ? i18n.format('BRUMAS.Warning.aboveCreationMax', {
                       attribute: i18n.localize(config.attributes[warning.attribute].label),
                       value: warning.value,
                   })
-                : i18n.format('BRUMAS.Warning.creationTotal', { total: warning.total })
+                : i18n.format('BRUMAS.Warning.creationTotal', {
+                      total: warning.total,
+                  })
         );
-
         const condition = system.vitalityCondition;
         const pvMax = system.resources?.pv?.max ?? system.resources?.pv?.value ?? 0;
         const pvValue = system.resources?.pv?.value ?? 0;
@@ -53,7 +56,6 @@ export class BrumasNpcSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             key,
             label: i18n.localize(talent.label),
         }));
-
         return Object.assign(context, {
             actor,
             system,
@@ -100,7 +102,6 @@ export class BrumasNpcSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             maxAttacks: NPC_MAX_ATTACKS,
         });
     }
-
     /** @override */
     async _onRender(context, options) {
         await super._onRender(context, options);
@@ -114,10 +115,11 @@ export class BrumasNpcSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             portrait.click();
         });
     }
-
     /** @this {BrumasNpcSheet} */
     static async #onAddAttack() {
-        const current = this.document.system.attacks.map((a) => ({ ...a }));
+        const current = this.document.system.attacks.map((a) => ({
+            ...a,
+        }));
         if (current.length >= NPC_MAX_ATTACKS) return;
         current.push({
             name: '',
@@ -126,18 +128,22 @@ export class BrumasNpcSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             partialDamage: 1,
             description: '',
         });
-        await this.document.update({ 'system.attacks': current });
+        await this.document.update({
+            'system.attacks': current,
+        });
     }
-
     /** @this {BrumasNpcSheet} */
     static async #onDeleteAttack(event, target) {
         const index = Number(target.dataset.index);
         if (!Number.isInteger(index)) return;
-        const current = this.document.system.attacks.map((a) => ({ ...a }));
+        const current = this.document.system.attacks.map((a) => ({
+            ...a,
+        }));
         current.splice(index, 1);
-        await this.document.update({ 'system.attacks': current });
+        await this.document.update({
+            'system.attacks': current,
+        });
     }
-
     /** @this {BrumasNpcSheet} */
     static async #onPostAttack(event, target) {
         const index = Number(target.dataset.index);

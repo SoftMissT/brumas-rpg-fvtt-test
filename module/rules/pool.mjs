@@ -5,7 +5,6 @@
  */
 import { assertInteger, assertIntegerArray } from './validate-input.mjs';
 import { SUCCESS_THRESHOLD, DIE_FACES } from './result.mjs';
-
 /**
  * Dice sources, in the order their terms appear in the roll formula.
  * talent, knowledge, advantage and bonus are the four dice kinds of p.21; narrator is the
@@ -18,7 +17,6 @@ export const DICE_SOURCES = Object.freeze([
     'narrator',
     'bonus',
 ]);
-
 /**
  * Build the dice pool, one entry per source that contributes dice.
  * @param {object} args
@@ -36,12 +34,24 @@ export function buildPool({
     narratorDice = 0,
     bonusDice = 0,
 } = {}) {
-    assertInteger(talentLevel, 'talentLevel', { min: 1, max: 5 });
-    assertIntegerArray(knowledgeLevels, 'knowledgeLevels', { min: 1, max: 5 });
-    assertIntegerArray(advantageDice, 'advantageDice', { min: 1, max: 3 });
-    assertInteger(narratorDice, 'narratorDice', { min: 0 });
-    assertInteger(bonusDice, 'bonusDice', { min: 0 });
-
+    assertInteger(talentLevel, 'talentLevel', {
+        min: 1,
+        max: 5,
+    });
+    assertIntegerArray(knowledgeLevels, 'knowledgeLevels', {
+        min: 1,
+        max: 5,
+    });
+    assertIntegerArray(advantageDice, 'advantageDice', {
+        min: 1,
+        max: 3,
+    });
+    assertInteger(narratorDice, 'narratorDice', {
+        min: 0,
+    });
+    assertInteger(bonusDice, 'bonusDice', {
+        min: 0,
+    });
     const sum = (values) => values.reduce((total, value) => total + value, 0);
     const counts = {
         talent: talentLevel,
@@ -54,9 +64,11 @@ export function buildPool({
         source,
         dice: counts[source],
     }));
-    return { sources, total: sum(sources.map((entry) => entry.dice)) };
+    return {
+        sources,
+        total: sum(sources.map((entry) => entry.dice)),
+    };
 }
-
 /**
  * Dice obtained by spending Bonus Points (p.8, p.16).
  * ISOLATED on purpose: the PDF reading is an open doubt (digest §11.5). Literal reading implemented here:
@@ -68,11 +80,15 @@ export function buildPool({
  * @returns {number}
  */
 export function bonusDiceFromPoints({ points, attributeValue } = {}) {
-    assertInteger(points, 'points', { min: 0, max: 1 });
-    assertInteger(attributeValue, 'attributeValue', { min: 0 });
+    assertInteger(points, 'points', {
+        min: 0,
+        max: 1,
+    });
+    assertInteger(attributeValue, 'attributeValue', {
+        min: 0,
+    });
     return points === 0 ? 0 : attributeValue;
 }
-
 /**
  * Pick the attribute used for Bonus Points from a Skill tag (p.16).
  * A single-attribute tag needs no choice; an "A or B" tag requires the player's choice.
@@ -91,7 +107,6 @@ export function pickTagAttribute(tags, chosen = null) {
         throw new RangeError(`attribute ${chosen} is not in the Skill tag (${tags.join(', ')})`);
     return chosen;
 }
-
 /**
  * Foundry dice formula for a pool: one native success-counting term per source,
  * e.g. "3d12cs>=8[talent] + 2d12cs>=8[knowledge]". The flavor label keeps each source
@@ -106,7 +121,9 @@ export function poolFormula(pool) {
         .map(({ source, dice }) => {
             if (!DICE_SOURCES.includes(source))
                 throw new RangeError(`unknown dice source: ${source}`);
-            assertInteger(dice, `dice for ${source}`, { min: 1 });
+            assertInteger(dice, `dice for ${source}`, {
+                min: 1,
+            });
             return `${dice}d${DIE_FACES}cs>=${SUCCESS_THRESHOLD}[${source}]`;
         })
         .join(' + ');

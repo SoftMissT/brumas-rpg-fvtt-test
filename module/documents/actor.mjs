@@ -5,6 +5,7 @@
 import { BrumasRoll } from '../rolls/brumas-roll.mjs';
 import { rollBreakdownView } from '../rolls/roll-breakdown.mjs';
 import { broadcastCardSurprise, broadcastCoinDrop, promptEarnedCard } from '../fx/tabletop-fx.mjs';
+import { requestDrawFromWorldDeck, returnCardToDiscard } from '../cards/extra-deck.mjs';
 import {
     CARD_HAND_MAX,
     COIN_CAP,
@@ -28,14 +29,12 @@ import {
     resolveAttackRoll,
     wearArmor as wearArmorRule,
 } from '../rules/index.mjs';
-
 const CHAT_TEMPLATE = 'systems/brumas-rpg/templates/chat/conflict-roll.hbs';
 const ATTACK_TEMPLATE = 'systems/brumas-rpg/templates/chat/attack-roll.hbs';
 const ROLL_BREAKDOWN_PARTIAL = 'systems/brumas-rpg/templates/chat/parts/roll-breakdown.hbs';
 const NPC_ATTACK_TEMPLATE = 'systems/brumas-rpg/templates/chat/npc-attack.hbs';
 const EXTRA_CARD_TEMPLATE = 'systems/brumas-rpg/templates/chat/extra-card.hbs';
 const DESTINY_EVENT_TEMPLATE = 'systems/brumas-rpg/templates/chat/destiny-event.hbs';
-
 /** Embedded Item source of a default Talent (level 1, localized name and description). */
 function defaultTalentItemData(key) {
     const i18n = game.i18n;
@@ -50,14 +49,12 @@ function defaultTalentItemData(key) {
         },
     };
 }
-
 /** Whether the Item can be used for an attack test (weapon or power). */
 export function isAttackItem(item) {
     return (
         item?.type === 'power' || (item?.type === 'equipment' && item.system?.category === 'weapon')
     );
 }
-
 export class BrumasActor extends foundry.documents.Actor {
     /** @override */
     async _preCreate(data, options, user) {
@@ -67,14 +64,14 @@ export class BrumasActor extends foundry.documents.Actor {
             this.type === 'character' &&
             !(this._source.items ?? []).some((item) => item.type === 'talent')
         ) {
-            this.updateSource({ items: TALENT_KEYS.map((key) => defaultTalentItemData(key)) });
+            this.updateSource({
+                items: TALENT_KEYS.map((key) => defaultTalentItemData(key)),
+            });
         }
     }
-
     /* -------------------------------------------- */
     /*  Talents (embedded Items)                    */
     /* -------------------------------------------- */
-
     /**
      * The embedded Talent Item for a key, if present.
      * @param {string} key
@@ -86,7 +83,6 @@ export class BrumasActor extends foundry.documents.Actor {
         }
         return null;
     }
-
     /**
      * Level (number of d12) of a Talent Item; throws a localized error when the sheet has no such Item.
      * @param {string} key
@@ -103,7 +99,6 @@ export class BrumasActor extends foundry.documents.Actor {
         }
         return item.system.level;
     }
-
     /**
      * Create the default Talent Item (level 1) when it is missing from the sheet.
      * @param {string} key
@@ -126,7 +121,6 @@ export class BrumasActor extends foundry.documents.Actor {
         const [created] = await this.createEmbeddedDocuments('Item', [defaultTalentItemData(key)]);
         return created;
     }
-
     /**
      * Manually adjust a Talent level by -1/+1 (clamped to 1..5) without spending XP.
      * GM-only: players evolve Talents via XP (`upgradeTalentWithXp`).
@@ -148,9 +142,11 @@ export class BrumasActor extends foundry.documents.Actor {
             TALENT_LEVEL_MAX,
             Math.max(TALENT_LEVEL_MIN, item.system.level + delta)
         );
-        if (next !== item.system.level) await item.update({ 'system.level': next });
+        if (next !== item.system.level)
+            await item.update({
+                'system.level': next,
+            });
     }
-
     /**
      * Apply GM management updates (editMode, active, XP delta, PC delta) atomically.
      * @param {{ editMode?: boolean, active?: boolean, xpDelta?: number, pcDelta?: number }} [changes]
@@ -174,11 +170,9 @@ export class BrumasActor extends foundry.documents.Actor {
         if (Object.keys(patch).length > 0) await this.update(patch);
         return patch;
     }
-
     /* -------------------------------------------- */
     /*  Conflict Tests                              */
     /* -------------------------------------------- */
-
     /**
      * Names of the embedded Items picked in the dialog, validated against this actor's own Items
      * (names shown on the chat card never come from the form).
@@ -192,11 +186,14 @@ export class BrumasActor extends foundry.documents.Actor {
         return ids.map((id) => {
             const item = this.items.get(id);
             if (!item || !accepts(item))
-                throw new Error(game.i18n.format(errorKey, { id: String(id) }));
+                throw new Error(
+                    game.i18n.format(errorKey, {
+                        id: String(id),
+                    })
+                );
             return item;
         });
     }
-
     /**
      * Validate options, build the dice pool and the (unevaluated) BrumasRoll shared by
      * Conflict Tests and Weapon/Power attack tests ("Rolando Dados": Vitality -> Talent -> Skill ->
@@ -221,7 +218,6 @@ export class BrumasActor extends foundry.documents.Actor {
     } = {}) {
         const config = CONFIG.BRUMAS;
         const i18n = game.i18n;
-
         if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
         if (this.system.active === false && game.user && !game.user.isGM) {
             throw new Error(i18n.localize('BRUMAS.Error.characterInactive'));
@@ -229,9 +225,12 @@ export class BrumasActor extends foundry.documents.Actor {
         if (this.system.vitalityCondition?.incapacitated) {
             throw new Error(i18n.localize('BRUMAS.Error.incapacitatedCannotRoll'));
         }
-
         if (!(talent in config.talents))
-            throw new Error(i18n.format('BRUMAS.Error.unknownTalent', { talent: String(talent) }));
+            throw new Error(
+                i18n.format('BRUMAS.Error.unknownTalent', {
+                    talent: String(talent),
+                })
+            );
         if (!skill) throw new Error(i18n.localize('BRUMAS.Error.skillRequired'));
         const skillConfig = config.skills[skill];
         if (skillConfig?.talent !== talent) {
@@ -243,12 +242,10 @@ export class BrumasActor extends foundry.documents.Actor {
             );
         }
         if (attribute) pickTagAttribute(skillConfig.tags, attribute);
-
         const talentLevel = this.getTalentLevel(talent);
         const dnModifier = applyVitalityPenalty
             ? (this.system.vitalityCondition?.dnModifier ?? 0)
             : 0;
-
         const knowledgeItems = this.#pickedItems(
             knowledgeIds,
             (item) => item.type === 'knowledge',
@@ -269,7 +266,6 @@ export class BrumasActor extends foundry.documents.Actor {
             isPeculiarity('disadvantage'),
             'BRUMAS.Error.unknownDisadvantage'
         );
-
         let bonusAttribute = null;
         let bonusDice = 0;
         if (bonusPoints) {
@@ -282,7 +278,6 @@ export class BrumasActor extends foundry.documents.Actor {
                 attributeValue: this.system.attributes[bonusAttribute].value,
             });
         }
-
         const plan = planConflict({
             talentLevel,
             knowledgeLevels: knowledgeItems.map((item) => item.system.level),
@@ -324,7 +319,6 @@ export class BrumasActor extends foundry.documents.Actor {
             },
         };
     }
-
     /** Coin lines shared by the chat cards (coins are applied to the sheet by #applyRollOutcome). */
     #coinLines(outcome) {
         const config = CONFIG.BRUMAS;
@@ -339,7 +333,6 @@ export class BrumasActor extends foundry.documents.Actor {
                 })
             );
     }
-
     /**
      * Chat card view shared by Conflict, Attack and Armor cards (official bot layout): "N Sucessos" title,
      * pool summary, Total, Resultado counts, "Dados Rolados" chips and the actor portrait.
@@ -393,7 +386,9 @@ export class BrumasActor extends foundry.documents.Actor {
             resultLabel: i18n.localize(config.resultTypes[resultType].label),
             successTitle: i18n.format(
                 successes === 1 ? 'BRUMAS.Roll.successTitleOne' : 'BRUMAS.Roll.successTitleMany',
-                { count: successes }
+                {
+                    count: successes,
+                }
             ),
             difficulty,
             tierLabel: tier ? i18n.localize(config.difficultyTiers[tier].label) : null,
@@ -406,7 +401,6 @@ export class BrumasActor extends foundry.documents.Actor {
             disadvantageNames: names(selection.disadvantageNames),
         };
     }
-
     /** Render a roll chat card, making sure the shared "Dados Rolados" partial is registered. */
     async #renderRollCard(template, context) {
         const handlebars = foundry.applications.handlebars;
@@ -415,14 +409,12 @@ export class BrumasActor extends foundry.documents.Actor {
         }
         return handlebars.renderTemplate(template, context);
     }
-
     #bonusLine(bonusAttribute) {
         if (!bonusAttribute) return null;
         return game.i18n.format('BRUMAS.Roll.bonusSpent', {
             attribute: game.i18n.localize(CONFIG.BRUMAS.attributes[bonusAttribute].abbr),
         });
     }
-
     /**
      * Automatically apply mechanical side effects of a Conflict/Attack roll to the character:
      * spend PB (if used), grant Destiny Coins (1 -> Chaos, 12 -> Inspiration, cap 3),
@@ -458,7 +450,6 @@ export class BrumasActor extends foundry.documents.Actor {
             await this.update(patch);
         }
     }
-
     /**
      * Roll a Conflict Test and post it to chat (brpg.pdf p.8, p.10-13).
      * Applies PJ vitality DN modifier (+1 Ferido, +2 Atordoado) when `applyVitalityPenalty` is true.
@@ -470,10 +461,15 @@ export class BrumasActor extends foundry.documents.Actor {
         const { roll, pool, bonusAttribute, bonusPoints } = built;
         await roll.evaluate();
         const outcome = roll.getOutcome({
-            held: { chaos: this.system.coins.chaos, inspiration: this.system.coins.inspiration },
+            held: {
+                chaos: this.system.coins.chaos,
+                inspiration: this.system.coins.inspiration,
+            },
         });
-        await this.#applyRollOutcome(outcome, { bonusPoints, talent: options.talent });
-
+        await this.#applyRollOutcome(outcome, {
+            bonusPoints,
+            talent: options.talent,
+        });
         const { talent, skill } = options;
         const content = await this.#renderRollCard(CHAT_TEMPLATE, {
             ...this.#rollCardContext({
@@ -494,9 +490,10 @@ export class BrumasActor extends foundry.documents.Actor {
             talentKey: talent,
             bonusLine: bonusPoints ? this.#bonusLine(bonusAttribute) : null,
         });
-
         const msg = await roll.toMessage({
-            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({
+                actor: this,
+            }),
             flavor: `${i18n.localize(config.talents[talent].label)}: ${i18n.localize(config.skills[skill].label)}`,
             content,
         });
@@ -505,7 +502,6 @@ export class BrumasActor extends foundry.documents.Actor {
         }
         return msg;
     }
-
     /**
      * Whether the current user gets the earned-card Pop-up right after a roll: only a non-GM owner.
      * When the Narrator rolls for a player's character the draw stays pending for the player to claim.
@@ -517,7 +513,6 @@ export class BrumasActor extends foundry.documents.Actor {
             hasPlayerOwner: Boolean(this.hasPlayerOwner),
         }).canClaim;
     }
-
     /**
      * Roll an attack with a Weapon or Power ("Ofício ou Classe"; brpg.pdf p.8, p.10).
      * Uses the same Conflict Test pool, classifies with `resolveAttackRoll` and rolls the weapon/power
@@ -530,15 +525,22 @@ export class BrumasActor extends foundry.documents.Actor {
         const i18n = game.i18n;
         const item = this.items.get(itemId);
         if (!isAttackItem(item)) throw new Error(i18n.localize('BRUMAS.Error.notAttackItem'));
-
-        const built = this.#buildConflictRoll({ ...options, talent: item.system.talent });
+        const built = this.#buildConflictRoll({
+            ...options,
+            talent: item.system.talent,
+        });
         const { roll, pool, finalDifficulty, bonusAttribute, bonusPoints } = built;
         await roll.evaluate();
         const outcome = roll.getOutcome({
-            held: { chaos: this.system.coins.chaos, inspiration: this.system.coins.inspiration },
+            held: {
+                chaos: this.system.coins.chaos,
+                inspiration: this.system.coins.inspiration,
+            },
         });
-        await this.#applyRollOutcome(outcome, { bonusPoints, talent: item.system.talent });
-
+        await this.#applyRollOutcome(outcome, {
+            bonusPoints,
+            talent: item.system.talent,
+        });
         // Full damage: roll the catalog damage dice when the text has dice notation, else the numeric field.
         let fullBase = item.system.fullDamage;
         let damageRoll = null;
@@ -558,14 +560,12 @@ export class BrumasActor extends foundry.documents.Actor {
                 );
             }
         }
-
         const attack = resolveAttackRoll({
             dice: roll.faces,
             difficulty: finalDifficulty,
             fullDamage: fullBase,
             partialDamage: item.system.partialDamage,
         });
-
         const kindLabel =
             item.type === 'power'
                 ? i18n.localize(`BRUMAS.Power.Kind.${item.system.kind}`)
@@ -598,9 +598,10 @@ export class BrumasActor extends foundry.documents.Actor {
             damageTotal: damageRoll ? damageRoll.total : null,
             partialDamage: item.system.partialDamage,
         });
-
         const msg = await roll.toMessage({
-            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({
+                actor: this,
+            }),
             flavor: `${item.name}: ${i18n.localize(config.skills[options.skill].label)}`,
             content,
         });
@@ -609,9 +610,8 @@ export class BrumasActor extends foundry.documents.Actor {
         }
         return msg;
     }
-
     /**
-     * Roll Armor Resistance using custom d12 dice ("Dados Customizados" — Resistência da Armadura).
+     * Roll Armor Resistance using custom d12 dice ("Dados Customizados" - Resistência da Armadura).
      * Rolls `durability` dice as a custom BrumasRoll and posts the result to chat.
      * @param {string} itemId
      */
@@ -623,12 +623,27 @@ export class BrumasActor extends foundry.documents.Actor {
         }
         const diceCount = item.system.durability;
         if (diceCount < 1) throw new Error(i18n.localize('BRUMAS.Error.armorBroken'));
-
-        const pool = { sources: [{ source: 'talent', dice: diceCount }], total: diceCount };
-        const roll = BrumasRoll.fromPool(pool, { difficulty: 1, armorResistance: true, itemId });
+        const pool = {
+            sources: [
+                {
+                    source: 'talent',
+                    dice: diceCount,
+                },
+            ],
+            total: diceCount,
+        };
+        const roll = BrumasRoll.fromPool(pool, {
+            difficulty: 1,
+            armorResistance: true,
+            itemId,
+        });
         await roll.evaluate();
-        const outcome = roll.getOutcome({ held: { chaos: 0, inspiration: 0 } });
-
+        const outcome = roll.getOutcome({
+            held: {
+                chaos: 0,
+                inspiration: 0,
+            },
+        });
         const content = await this.#renderRollCard(CHAT_TEMPLATE, {
             ...this.#rollCardContext({
                 roll,
@@ -644,18 +659,17 @@ export class BrumasActor extends foundry.documents.Actor {
             drawsCard: false,
             bonusLine: null,
         });
-
         return roll.toMessage({
-            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
-            flavor: `${item.name} — ${i18n.localize('BRUMAS.Equipment.armorResistance')}`,
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({
+                actor: this,
+            }),
+            flavor: `${item.name} - ${i18n.localize('BRUMAS.Equipment.armorResistance')}`,
             content,
         });
     }
-
     /* -------------------------------------------- */
     /*  Equipment: armor wear & repair              */
     /* -------------------------------------------- */
-
     /**
      * Wear 1 point of Durability (or `wear`) from an Armor Item. Absorption drops to 0 when D reaches 0.
      * @param {string} itemId
@@ -667,11 +681,15 @@ export class BrumasActor extends foundry.documents.Actor {
         if (item?.type !== 'equipment' || item.system.category !== 'armor') {
             throw new Error(i18n.localize('BRUMAS.Error.armorOnly'));
         }
-        const result = wearArmorRule({ durability: item.system.durability, wear });
-        await item.update({ 'system.durability': result.durability });
+        const result = wearArmorRule({
+            durability: item.system.durability,
+            wear,
+        });
+        await item.update({
+            'system.durability': result.durability,
+        });
         return result;
     }
-
     /**
      * Apply the armor wear rule ("Ofício ou Classe"): raw damage >= 50% of Absorption costs 1 Durability.
      * @param {string} itemId
@@ -682,10 +700,15 @@ export class BrumasActor extends foundry.documents.Actor {
         if (item?.type !== 'equipment' || item.system.category !== 'armor') {
             throw new Error(game.i18n.localize('BRUMAS.Error.armorOnly'));
         }
-        if (!armorWearTrigger({ absorption: item.system.absorption, rawDamage })) return null;
+        if (
+            !armorWearTrigger({
+                absorption: item.system.absorption,
+                rawDamage,
+            })
+        )
+            return null;
         return this.wearArmorItem(itemId, 1);
     }
-
     /** Restore an Armor Item Durability to its maximum. */
     async repairArmor(itemId) {
         const i18n = game.i18n;
@@ -693,14 +716,14 @@ export class BrumasActor extends foundry.documents.Actor {
         if (item?.type !== 'equipment' || item.system.category !== 'armor') {
             throw new Error(i18n.localize('BRUMAS.Error.armorOnly'));
         }
-        await item.update({ 'system.durability': item.system.maxDurability });
+        await item.update({
+            'system.durability': item.system.maxDurability,
+        });
         return item.system.maxDurability;
     }
-
     /* -------------------------------------------- */
     /*  Extra Action Cards                          */
     /* -------------------------------------------- */
-
     /**
      * Draw a random Extra Action Card from a Talent's deck into this character's hand (max 3).
      * @param {string} talent
@@ -717,18 +740,26 @@ export class BrumasActor extends foundry.documents.Actor {
         if (game.user && !game.user.isGM && pendingIdx === -1) {
             throw new Error(i18n.localize('BRUMAS.Error.noPendingCardDraw'));
         }
-        const card = drawRandomCard(talent);
+        const drawn = await requestDrawFromWorldDeck(talent);
+        const card =
+            drawn?.cardId && EXTRA_ACTION_CARDS[drawn.cardId]
+                ? EXTRA_ACTION_CARDS[drawn.cardId]
+                : drawRandomCard(talent);
         hand.push(card.id);
-        const patch = { 'system.cards': hand };
+        const patch = {
+            'system.cards': hand,
+        };
         if (pendingIdx !== -1) {
             pending.splice(pendingIdx, 1);
             patch['system.pendingCardDraws'] = pending;
         }
         await this.update(patch);
-        broadcastCardSurprise({ talent, actorName: this.name });
+        broadcastCardSurprise({
+            talent: card.talent ?? talent,
+            actorName: this.name,
+        });
         return card;
     }
-
     /**
      * Play an Extra Action Card from hand by index, respecting Vitality & Death rules.
      * @param {number} index
@@ -740,10 +771,16 @@ export class BrumasActor extends foundry.documents.Actor {
         const hand = [...(this.system.cards ?? [])];
         const cardId = hand[index];
         if (!cardId || !EXTRA_ACTION_CARDS[cardId]) {
-            throw new Error(i18n.format('BRUMAS.Error.unknownCard', { index: String(index) }));
+            throw new Error(
+                i18n.format('BRUMAS.Error.unknownCard', {
+                    index: String(index),
+                })
+            );
         }
-
-        const check = canPlayCard({ cardId, condition: this.system.vitalityCondition });
+        const check = canPlayCard({
+            cardId,
+            condition: this.system.vitalityCondition,
+        });
         if (!check.allowed) {
             throw new Error(
                 i18n.localize(
@@ -753,12 +790,12 @@ export class BrumasActor extends foundry.documents.Actor {
                 )
             );
         }
-
         const card = EXTRA_ACTION_CARDS[cardId];
         const cardConfig = config.extraActionCards[cardId];
         hand.splice(index, 1);
-
-        const updateData = { 'system.cards': hand };
+        const updateData = {
+            'system.cards': hand,
+        };
         let pbNote = null;
         if (card.pbRecovery === 1) {
             const nextPb = Math.min(
@@ -778,7 +815,7 @@ export class BrumasActor extends foundry.documents.Actor {
             });
         }
         await this.update(updateData);
-
+        await returnCardToDiscard(cardId);
         const content = await foundry.applications.handlebars.renderTemplate(EXTRA_CARD_TEMPLATE, {
             talentKey: card.talent,
             talentIcon: config.icons.talents[card.talent],
@@ -793,14 +830,14 @@ export class BrumasActor extends foundry.documents.Actor {
                       })
                     : null,
         });
-
         return foundry.documents.ChatMessage.implementation.create({
-            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({
+                actor: this,
+            }),
             flavor: `${i18n.localize('BRUMAS.Cards.title')}: ${i18n.localize(cardConfig.label)}`,
             content,
         });
     }
-
     /**
      * Discard an Extra Action Card from hand by index.
      * @param {number} index
@@ -808,14 +845,15 @@ export class BrumasActor extends foundry.documents.Actor {
     async discardExtraCard(index) {
         const hand = [...(this.system.cards ?? [])];
         if (index < 0 || index >= hand.length) return;
-        hand.splice(index, 1);
-        await this.update({ 'system.cards': hand });
+        const [removed] = hand.splice(index, 1);
+        await this.update({
+            'system.cards': hand,
+        });
+        if (removed) await returnCardToDiscard(removed);
     }
-
     /* -------------------------------------------- */
     /*  Destiny Coins                               */
     /* -------------------------------------------- */
-
     /**
      * Trigger a Chaotic or Inspiring Event when 3 Destiny Coins of that type are held (brpg.pdf p.12).
      * Discards all 3 coins and posts the event to chat.
@@ -832,10 +870,13 @@ export class BrumasActor extends foundry.documents.Actor {
         if ((this.system.coins?.[type] ?? 0) < COIN_CAP) {
             throw new Error(i18n.localize('BRUMAS.Error.notEnoughCoins'));
         }
-
-        await this.update({ [`system.coins.${type}`]: 0 });
-        broadcastCoinDrop({ coinType: type, actorName: this.name });
-
+        await this.update({
+            [`system.coins.${type}`]: 0,
+        });
+        broadcastCoinDrop({
+            coinType: type,
+            actorName: this.name,
+        });
         const eventTitle = i18n.localize(
             type === 'chaos' ? 'BRUMAS.Coin.chaoticEvent' : 'BRUMAS.Coin.inspiringEvent'
         );
@@ -849,18 +890,17 @@ export class BrumasActor extends foundry.documents.Actor {
                 eventDescription,
             }
         );
-
         return foundry.documents.ChatMessage.implementation.create({
-            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({
+                actor: this,
+            }),
             flavor: eventTitle,
             content,
         });
     }
-
     /* -------------------------------------------- */
     /*  XP Evolution                                */
     /* -------------------------------------------- */
-
     /**
      * Spend XP to upgrade a Talent Item by +1 level (brpg.pdf p.20).
      * @param {string} talent
@@ -877,28 +917,33 @@ export class BrumasActor extends foundry.documents.Actor {
             );
         }
         const currentLevel = item.system.level;
-        const check = canUpgradeTalent({ currentLevel, xp: this.system.xp });
+        const check = canUpgradeTalent({
+            currentLevel,
+            xp: this.system.xp,
+        });
         if (!check.allowed) throw new Error(i18n.localize('BRUMAS.Error.notEnoughXp'));
-
-        await this.update({ 'system.xp': check.remainingXp });
-        await item.update({ 'system.level': currentLevel + 1 });
+        await this.update({
+            'system.xp': check.remainingXp,
+        });
+        await item.update({
+            'system.level': currentLevel + 1,
+        });
     }
-
     /**
      * Spend 300 XP to buy +1 Knowledge Point (PC) (brpg.pdf p.20).
      */
     async buyPcWithXp() {
         const i18n = game.i18n;
         if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
-        const check = canBuyPc({ xp: this.system.xp });
+        const check = canBuyPc({
+            xp: this.system.xp,
+        });
         if (!check.allowed) throw new Error(i18n.localize('BRUMAS.Error.notEnoughXp'));
-
         await this.update({
             'system.resources.pc.value': this.system.resources.pc.value + 1,
             'system.xp': check.remainingXp,
         });
     }
-
     /**
      * Spend 1 PC to raise a Knowledge Item by +1 level ("Conhecimentos": 1 PC per level).
      * @param {string} itemId
@@ -909,7 +954,6 @@ export class BrumasActor extends foundry.documents.Actor {
         const item = this.items.get(itemId);
         if (item?.type !== 'knowledge')
             throw new Error(i18n.localize('BRUMAS.Error.knowledgeOnly'));
-
         const check = canUpgradeKnowledge({
             currentLevel: item.system.level,
             pc: this.system.resources.pc.value,
@@ -923,15 +967,16 @@ export class BrumasActor extends foundry.documents.Actor {
                 )
             );
         }
-
-        await this.update({ 'system.resources.pc.value': check.remainingPc });
-        await item.update({ 'system.level': item.system.level + 1 });
+        await this.update({
+            'system.resources.pc.value': check.remainingPc,
+        });
+        await item.update({
+            'system.level': item.system.level + 1,
+        });
     }
-
     /* -------------------------------------------- */
     /*  NPC attacks                                 */
     /* -------------------------------------------- */
-
     /**
      * Publish a registered NPC attack to chat ("Criando NPCs" §9 & §12).
      * Does not deduct Vitality from any target automatically.
@@ -944,14 +989,16 @@ export class BrumasActor extends foundry.documents.Actor {
         if (this.type !== 'npc') throw new Error(i18n.localize('BRUMAS.Error.npcOnly'));
         const attack = this.system.attacks?.[index];
         if (!attack)
-            throw new Error(i18n.format('BRUMAS.Error.unknownAttack', { index: String(index) }));
-
+            throw new Error(
+                i18n.format('BRUMAS.Error.unknownAttack', {
+                    index: String(index),
+                })
+            );
         const condition = this.system.vitalityCondition;
         const talentEntry = this.system.talents[attack.talent];
         const effectivePressure = talentEntry?.effectivePressure ?? null;
         const talentLabel = i18n.localize(config.talents[attack.talent].label);
         const conditionLabel = i18n.localize(config.npcVitalityConditions[condition.key].label);
-
         const failureDamage =
             effectivePressure !== null
                 ? npcAttackRawDamage({
@@ -961,7 +1008,6 @@ export class BrumasActor extends foundry.documents.Actor {
                       effectivePressure,
                   })
                 : null;
-
         const content = await foundry.applications.handlebars.renderTemplate(NPC_ATTACK_TEMPLATE, {
             attackName: attack.name || i18n.localize('BRUMAS.Npc.unnamedAttack'),
             talentLabel,
@@ -973,9 +1019,10 @@ export class BrumasActor extends foundry.documents.Actor {
             failureDamage,
             description: attack.description,
         });
-
         return foundry.documents.ChatMessage.implementation.create({
-            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this }),
+            speaker: foundry.documents.ChatMessage.implementation.getSpeaker({
+                actor: this,
+            }),
             flavor: `${this.name}: ${attack.name || i18n.localize('BRUMAS.Npc.unnamedAttack')}`,
             content,
         });

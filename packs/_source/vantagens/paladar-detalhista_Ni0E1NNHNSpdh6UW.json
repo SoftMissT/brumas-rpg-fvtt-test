@@ -1,31 +1,31 @@
 {
-  "name": "Paladar Detalhista",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "cor",
-    "cost": 20,
-    "description": "<p>O personagem possui um paladar extremamente sensível, capaz de identificar ingredientes, distinguir sabores sutis e detectar substâncias ocultas. Recebe +1 dado em testes de Sobrevivência (Sentidos Aguçados) para perceber alterações em comidas, bebidas ou substâncias ingeridas, como venenos, drogas ou adulterações.</p>"
-  },
-  "effects": [],
-  "folder": "NVpoRmJQGxXuiA22",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "Ni0E1NNHNSpdh6UW",
-  "_key": "!items!Ni0E1NNHNSpdh6UW"
+    "name": "Paladar Detalhista",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "cor",
+        "cost": 20,
+        "description": "<p>O personagem possui um paladar extremamente sensível, capaz de identificar ingredientes, distinguir sabores sutis e detectar substâncias ocultas. Recebe +1 dado em testes de Sobrevivência (Sentidos Aguçados) para perceber alterações em comidas, bebidas ou substâncias ingeridas, como venenos, drogas ou adulterações.</p>"
+    },
+    "effects": [],
+    "folder": "NVpoRmJQGxXuiA22",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "Ni0E1NNHNSpdh6UW",
+    "_key": "!items!Ni0E1NNHNSpdh6UW"
 }

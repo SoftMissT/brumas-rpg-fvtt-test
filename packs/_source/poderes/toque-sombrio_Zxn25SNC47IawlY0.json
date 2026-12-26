@@ -1,38 +1,38 @@
 {
-  "name": "Toque Sombrio",
-  "type": "power",
-  "img": "systems/brumas-rpg/assets/icons/power.svg",
-  "system": {
-    "kind": "magic",
-    "talent": "occult",
-    "skill": "Conjuração",
-    "knowledgeRequired": "Manipulação de Magia",
-    "knowledgeLevel": 3,
-    "damageDice": "1d8 (contato)",
-    "fullDamage": 0,
-    "partialDamage": 0,
-    "resist": "Oculto \\ Vontade (rechaçar a drenagem)",
-    "effect": "Se o conjurador falhar criticamente, pode sofrer contragolpe narrativo (entorpecimento momentâneo)",
-    "description": "<p>Energia canalizada por contato direto; arriscado, porém devastador em curta distância.</p>"
-  },
-  "effects": [],
-  "folder": null,
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "Zxn25SNC47IawlY0",
-  "_key": "!items!Zxn25SNC47IawlY0"
+    "name": "Toque Sombrio",
+    "type": "power",
+    "img": "systems/brumas-rpg/assets/icons/power.svg",
+    "system": {
+        "kind": "magic",
+        "talent": "occult",
+        "skill": "Conjuração",
+        "knowledgeRequired": "Manipulação de Magia",
+        "knowledgeLevel": 3,
+        "damageDice": "1d8 (contato)",
+        "fullDamage": 0,
+        "partialDamage": 0,
+        "resist": "Oculto \\ Vontade (rechaçar a drenagem)",
+        "effect": "Se o conjurador falhar criticamente, pode sofrer contragolpe narrativo (entorpecimento momentâneo)",
+        "description": "<p>Energia canalizada por contato direto; arriscado, porém devastador em curta distância.</p>"
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "Zxn25SNC47IawlY0",
+    "_key": "!items!Zxn25SNC47IawlY0"
 }

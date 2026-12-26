@@ -87,7 +87,7 @@ test("new Item type `talent` is declared, registered and used by the character f
   assert.deepEqual(manifest.documentTypes.Item.talent.htmlFields, ["description"]);
   const entry = read("module/brumas.mjs");
   assert.match(entry, /talent: BrumasTalentData/);
-  assert.match(entry, /types: \["talent", "knowledge", "peculiarity", "equipment", "power"\]/);
+  assert.match(entry, /types:\s*\[['"]talent['"],\s*['"]knowledge['"],\s*['"]peculiarity['"],\s*['"]equipment['"],\s*['"]power['"]\]/);
   const items = read("module/data/items.mjs");
   assert.match(items, /export class BrumasTalentData/);
   const character = read("module/data/character.mjs");
@@ -104,12 +104,17 @@ test("character sheet: HUD resource bars, category groups, grouped skills, 3D co
   const sheet = read("module/sheets/actor-sheet.mjs");
   const actor = read("module/documents/actor.mjs");
 
-  // Game-style resource bars (PV/PB/PC) instead of plain number fields.
+  // Game-style resource bars for PV/PB + GM-configurable World Custom Resource; PC is a read-only pill opening the Shop.
   assert.match(charTemplate, /{{#each resourceBars as \|res\|}}/);
-  assert.match(charTemplate, /class="brumas-bar brumas-bar--\{\{res\.key\}\}" role="progressbar"/);
+  assert.match(charTemplate, /class="brumas-bar brumas-bar--\{\{res\.key\}\}\{\{#if res\.theme\}\} brumas-bar-theme--\{\{res\.theme\}\}\{\{\/if\}\}" role="progressbar"/);
   assert.match(charTemplate, /aria-valuenow="\{\{res\.ariaValue\}\}" aria-valuetext="\{\{res\.valueText\}\}"/);
+  assert.match(charTemplate, /class="brumas-pc-pill" data-resource="pc"/);
+  assert.match(charTemplate, /data-action="openShop"/);
+  assert.match(charTemplate, /data-action="configureWorldResource"/);
   assert.match(sheet, /resourceBar\(value, max\)/);
-  assert.match(sheet, /pcMax = Math\.max\(/);
+  assert.match(sheet, /width:\s*798/);
+  assert.match(sheet, /height:\s*928/);
+  assert.match(sheet, /const pcResource = \{/);
 
   // System categories on the sheet and on the Talent skills.
   assert.match(charTemplate, /class="brumas-sheet-body brumas-character brumas-sheet--horizontal"/);

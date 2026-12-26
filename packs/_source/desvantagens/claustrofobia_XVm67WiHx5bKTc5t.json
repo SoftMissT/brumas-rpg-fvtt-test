@@ -1,31 +1,31 @@
 {
-  "name": "Claustrofobia",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "disadvantage",
-    "attribute": "md",
-    "cost": 35,
-    "description": "<p>O personagem tem medo intenso de espaços confinados, entrando em pânico em locais como cavernas, túneis ou salas pequenas. Sempre que fizer um teste de Movimento ou qualquer ação que exija concentração nesses ambientes, a situação exigirá +2 sucessos além do definido pelo Narrador.</p>"
-  },
-  "effects": [],
-  "folder": "yXg9V7NzUOzmoRLt",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "XVm67WiHx5bKTc5t",
-  "_key": "!items!XVm67WiHx5bKTc5t"
+    "name": "Claustrofobia",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "disadvantage",
+        "attribute": "md",
+        "cost": 35,
+        "description": "<p>O personagem tem medo intenso de espaços confinados, entrando em pânico em locais como cavernas, túneis ou salas pequenas. Sempre que fizer um teste de Movimento ou qualquer ação que exija concentração nesses ambientes, a situação exigirá +2 sucessos além do definido pelo Narrador.</p>"
+    },
+    "effects": [],
+    "folder": "yXg9V7NzUOzmoRLt",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "XVm67WiHx5bKTc5t",
+    "_key": "!items!XVm67WiHx5bKTc5t"
 }

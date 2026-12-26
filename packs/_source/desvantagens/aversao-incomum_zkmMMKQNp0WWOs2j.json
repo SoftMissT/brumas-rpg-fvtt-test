@@ -1,31 +1,31 @@
 {
-  "name": "Aversão Incomum",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "disadvantage",
-    "attribute": "esp",
-    "cost": 35,
-    "description": "<p>O personagem tem aversão extrema a um item ou substância específica e evita contato a qualquer custo. Sempre que precisar resistir à compulsão de se afastar, a situação exigirá +2 sucessos além do definido pelo Narrador. Se forçado a entrar em contato, deve fugir pelo caminho mais direto, sem realizar outras ações até estar fora do alcance.</p>"
-  },
-  "effects": [],
-  "folder": "686CVwnC8gv00G40",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "zkmMMKQNp0WWOs2j",
-  "_key": "!items!zkmMMKQNp0WWOs2j"
+    "name": "Aversão Incomum",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "disadvantage",
+        "attribute": "esp",
+        "cost": 35,
+        "description": "<p>O personagem tem aversão extrema a um item ou substância específica e evita contato a qualquer custo. Sempre que precisar resistir à compulsão de se afastar, a situação exigirá +2 sucessos além do definido pelo Narrador. Se forçado a entrar em contato, deve fugir pelo caminho mais direto, sem realizar outras ações até estar fora do alcance.</p>"
+    },
+    "effects": [],
+    "folder": "686CVwnC8gv00G40",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "zkmMMKQNp0WWOs2j",
+    "_key": "!items!zkmMMKQNp0WWOs2j"
 }

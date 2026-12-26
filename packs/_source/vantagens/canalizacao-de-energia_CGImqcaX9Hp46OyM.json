@@ -1,31 +1,31 @@
 {
-  "name": "Canalização de Energia",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "esp",
-    "cost": 45,
-    "description": "<p>O personagem pode concentrar energia com potência ampliada. Ao canalizar por turnos, recebe +1 dado em testes de Oculto (Conjuração). A cada 2 turnos de preparo, ganha +1 ponto de dano ou potência (máximo de +3).</p>"
-  },
-  "effects": [],
-  "folder": "7wRQLX8tKpc2vWOT",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "CGImqcaX9Hp46OyM",
-  "_key": "!items!CGImqcaX9Hp46OyM"
+    "name": "Canalização de Energia",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "esp",
+        "cost": 45,
+        "description": "<p>O personagem pode concentrar energia com potência ampliada. Ao canalizar por turnos, recebe +1 dado em testes de Oculto (Conjuração). A cada 2 turnos de preparo, ganha +1 ponto de dano ou potência (máximo de +3).</p>"
+    },
+    "effects": [],
+    "folder": "7wRQLX8tKpc2vWOT",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "CGImqcaX9Hp46OyM",
+    "_key": "!items!CGImqcaX9Hp46OyM"
 }

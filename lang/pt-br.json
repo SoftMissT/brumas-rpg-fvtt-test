@@ -28,7 +28,7 @@
       "portraitUpdated": "Foto do personagem atualizada.",
       "editModeOn": "Modo Edição",
       "inactive": "Inativo",
-      "inactiveBanner": "Personagem inativo — aguardando ativação do Mestre para realizar testes e ações.",
+      "inactiveBanner": "Personagem inativo - aguardando ativação do Mestre para realizar testes e ações.",
       "gmPanel": "Painel GM"
     },
     "Section": {
@@ -173,7 +173,7 @@
       "empty": "Nada aqui ainda.",
       "changeImage": "Trocar imagem",
       "rollAttack": "Rolar Ataque",
-      "emptyDrop": "Nada aqui ainda — arraste um item para a ficha.",
+      "emptyDrop": "Nada aqui ainda - arraste um item para a ficha.",
       "descriptionSaveHint": "Use o botão Salvar (disquete) do editor ou Ctrl+S para gravar a descrição.",
       "details": "Ver detalhes"
     },
@@ -577,7 +577,7 @@
       "knowledgeTitle": "Criar Conhecimento",
       "equipmentTitle": "Criar Item (Equipamento)",
       "powerTitle": "Criar Poder",
-      "gmPanelTitle": "Painel do Mestre — Gestão de Personagem",
+      "gmPanelTitle": "Painel do Mestre - Gestão de Personagem",
       "selectCharacter": "Personagem",
       "noCharacters": "Nenhum personagem de jogador encontrado no mundo.",
       "enableEditMode": "Habilitar modo edição da ficha",
@@ -587,7 +587,7 @@
       "addXp": "Adicionar XP",
       "addPc": "Adicionar Pontos de Conhecimento (PC)",
       "apply": "Aplicar alterações",
-      "gmPanelApplied": "{actor} atualizado — Edição: {editMode}, Ativo: {active}, XP: {xp}, PC: {pc}."
+      "gmPanelApplied": "{actor} atualizado - Edição: {editMode}, Ativo: {active}, XP: {xp}, PC: {pc}."
     },
     "Detail": {
       "yes": "Sim",
@@ -644,6 +644,177 @@
       "traits": "Conhec. & Peculiar.",
       "cards": "Cartas",
       "notes": "Diário"
+    },
+    "Deck": {
+      "worldName": "Brumas RPG - Baralho de Ações Extras",
+      "worldDescription": "Baralho único embaralhado com todas as 25 Cartas de Ações Extras oficiais do Brumas RPG.",
+      "discardName": "Brumas RPG - Descarte de Ações Extras",
+      "discardDescription": "Pilha de descarte vinculada ao Baralho de Ações Extras. Reembaralhada automaticamente quando o baralho zerar.",
+      "canvasTitle": "Baralho de Ações Extras no Palco",
+      "shortTitle": "Baralho",
+      "discardShort": "Descarte",
+      "toggleCanvas": "Expandir ou recolher o baralho no palco",
+      "drawCard": "Comprar Carta",
+      "drawPending": "Comprar Carta (+{count})",
+      "shuffle": "Embaralhar",
+      "recall": "Recolher",
+      "openInBaralhos": "Abrir nos Baralhos",
+      "openShort": "Baralhos",
+      "shuffledNotice": "Baralho de Ações Extras embaralhado.",
+      "recalledNotice": "Todas as cartas foram recolhidas e reembaralhadas no baralho.",
+      "hubSummary": "Todas as 25 Cartas de Ações Extras ficam embaralhadas em um único baralho de compras nos Baralhos e no palco. O sigilo da mão do jogador permanece intacto."
+    },
+    "Hub": {
+      "title": "Grimório Brumas RPG",
+      "subtitle": "Livro de Regras · Diário · Missões · Acervo & Baralho",
+      "shortLabel": "Grimório (J)",
+      "openTooltip": "Abrir o Grimório em tela cheia (atalho J)",
+      "close": "Fechar (ESC)",
+      "navLabel": "Seções do Grimório",
+      "searchPlaceholder": "Buscar no Livro de Regras...",
+      "chapters": "Capítulos",
+      "noResults": "Nenhum capítulo encontrado para essa busca.",
+      "worldJournals": "Diários da Mesa",
+      "createJournal": "Novo Diário",
+      "newJournalName": "Novo Registro de Diário",
+      "newJournalPage": "Anotações",
+      "emptyJournals": "Nenhum diário visível neste mundo.",
+      "characterNotes": "Notas do Personagem",
+      "emptyNotes": "Nenhuma anotação registrada no personagem ativo.",
+      "compendiums": "Compêndios do Sistema",
+      "Tab": {
+        "rules": "Livro de Regras",
+        "diary": "Diário",
+        "missions": "Missões",
+        "dossier": "Dossiê",
+        "shop": "Loja",
+        "vault": "Acervo & Baralho"
+      },
+      "sections": "Seções do Capítulo",
+      "readTime": "{minutes} min de leitura",
+      "prevChapter": "Capítulo Anterior",
+      "nextChapter": "Próximo Capítulo"
+    },
+    "Missions": {
+      "settingName": "Quadro de Missões do Brumas RPG",
+      "create": "Nova Missão",
+      "createTitle": "Criar Missão",
+      "edit": "Editar Missão",
+      "editTitle": "Editar Missão",
+      "delete": "Excluir Missão",
+      "save": "Salvar Missão",
+      "cancel": "Cancelar",
+      "empty": "Nenhuma missão cadastrada neste filtro.",
+      "Filter": {
+        "all": "Todas"
+      },
+      "Status": {
+        "active": "Ativa",
+        "completed": "Concluída",
+        "archived": "Arquivada"
+      },
+      "Visibility": {
+        "public": "Visível aos Jogadores",
+        "gmOnly": "Somente Mestre"
+      },
+      "Field": {
+        "title": "Título",
+        "status": "Status",
+        "visibility": "Visibilidade",
+        "reward": "Recompensa (XP / PC / Itens)",
+        "summary": "Resumo",
+        "objectives": "Objetivos (um por linha)"
+      }
+    },
+    "Keybinding": {
+      "openGrimorioHub": "Abrir Grimório Brumas (Tela Cheia)",
+      "openGrimorioHubHint": "Abre ou fecha a interface em tela cheia com Livro de Regras, Diário, Missões e Acervo."
+    },
+    "Bug": {
+      "dialogTitle": "Relatório de Bugs e Pipeline de Erros",
+      "journalName": "Brumas RPG - Relatório de Bugs",
+      "capturedCount": "Bugs/erros capturados nesta sessão: {count}.",
+      "manualNote": "Relato manual (opcional)",
+      "manualPlaceholder": "Descreva um bug visual ou de regra para incluir no jornal...",
+      "clearAfterExport": "Limpar fila de erros após exportar",
+      "export": "Exportar para Jornal",
+      "exportedNotice": "{count} registro(s) exportado(s) para o jornal {journal}."
+    },
+    "Dossier": {
+      "settingName": "Dossiê da Campanha Brumas RPG",
+      "create": "Novo Dossiê",
+      "createTitle": "Novo Registro de Dossiê",
+      "edit": "Editar Dossiê",
+      "editTitle": "Editar Registro de Dossiê",
+      "delete": "Excluir Dossiê",
+      "save": "Salvar Dossiê",
+      "createNpc": "Criar NPC no Mundo",
+      "createNpcTitle": "Criar NPC e Adicionar ao Dossiê",
+      "toggleVisibility": "Alternar visibilidade para jogadores",
+      "empty": "Nenhum registro no Dossiê para este filtro.",
+      "Filter": {
+        "all": "Todos"
+      },
+      "Kind": {
+        "npc": "NPC",
+        "faction": "Facção",
+        "location": "Local",
+        "clue": "Pista"
+      },
+      "Field": {
+        "subtitle": "Papel / Subtítulo",
+        "faction": "Facção / Afiliação",
+        "linkedNpc": "Vincular Ficha de NPC"
+      }
+    },
+    "WorldResource": {
+      "settingName": "Barra de Recurso do Mundo (Brumas RPG)",
+      "sectionTitle": "Barra de Recurso do Mundo",
+      "configure": "Configurar Barra do Mundo",
+      "dialogTitle": "Configurar Barra de Recurso do Mundo",
+      "enabled": "Exibir barra personalizada na ficha dos personagens",
+      "disabled": "Desativada neste mundo",
+      "name": "Nome do Recurso",
+      "abbr": "Sigla",
+      "color": "Cor da Barra",
+      "defaultMax": "Máximo Padrão",
+      "hint": "Esta barra aparece abaixo de PV e PB nas fichas de personagem. O Mestre pode adaptar para Energia, Cosmo, Sanidade, Mana ou outro recurso do cenário.",
+      "save": "Salvar Barra",
+      "Color": {
+        "violet": "Violeta (Cosmo / Oculto)",
+        "cyan": "Ciano (Energia / Aura)",
+        "amber": "Âmbar (Vigor / Fé)",
+        "rose": "Carmesim (Fúria / Sangue)",
+        "emerald": "Esmeralda (Natureza / Fôlego)"
+      }
+    },
+    "Shop": {
+      "openTooltip": "Abrir a Loja de Evolução (XP e PC) no Grimório",
+      "availableXp": "XP Disponível",
+      "availablePc": "Pontos de Conhecimento",
+      "pcTitle": "Comprar Ponto de Conhecimento (PC)",
+      "pcRuleDesc": "PC iniciais são fixos na criação conforme o MD (2, ou 3 com MD 3). Novos Pontos de Conhecimento são adquiridos aqui na Loja por 300 XP cada.",
+      "talentsTitle": "Evoluir Talentos",
+      "talentsSubtitle": "150 / 225 / 300 / 450 XP",
+      "knowledgesTitle": "Evoluir Conhecimentos",
+      "browseKnowledges": "Compêndio",
+      "emptyKnowledges": "Nenhum Conhecimento na ficha ainda. Arraste um do Compêndio para aprender.",
+      "gmChecklistTitle": "Checklist Oficial de XP da Sessão",
+      "noActor": "Selecione ou vincule um personagem para usar a Loja de Evolução.",
+      "upgradeTalentBtn": "Nv {next} ({cost} XP)",
+      "maxLevel": "Máximo",
+      "boughtPc": "+1 Ponto de Conhecimento (PC) adquirido por 300 XP.",
+      "upgradedTalent": "Talento {talent} evoluído com sucesso.",
+      "upgradedKnowledge": "Conhecimento {knowledge} evoluído com 1 PC.",
+      "grantedXp": "+{amount} XP concedidos para {actor}.",
+      "XpAward": {
+        "participated": "Participou da sessão",
+        "stayedFocused": "Manteve foco na proposta da aventura",
+        "helpedSafely": "Ajudou um aliado em situação difícil (sem risco)",
+        "riskedToSave": "Assumiu risco para salvar outro personagem",
+        "epicAction": "Realizou uma ação épica ou memorável",
+        "bestRoleplay": "Melhor interpretação da sessão (votação)"
+      }
     }
   }
 }

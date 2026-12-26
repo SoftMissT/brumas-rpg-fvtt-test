@@ -1,31 +1,31 @@
 {
-  "name": "Cegueira",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "disadvantage",
-    "attribute": "cor",
-    "cost": 35,
-    "description": "<p>O personagem não possui visão, precisando compensar com outros sentidos. Sempre que fizer um teste que normalmente dependa da visão, a situação exigirá +3 sucessos além do definido pelo Narrador. Caso não possua vantagens que melhorem seus outros sentidos, pode tentar superar a limitação com um teste de Sobrevivência (Sentidos Aguçados) Dificuldade 3. Não sofre penalidades no escuro, mas desloca-se mais lentamente em terrenos desconhecidos ou precisa de um guia.</p>"
-  },
-  "effects": [],
-  "folder": "oIiQWS2PfstMxWLS",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "tMbE2hr8TkIx9W0Z",
-  "_key": "!items!tMbE2hr8TkIx9W0Z"
+    "name": "Cegueira",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "disadvantage",
+        "attribute": "cor",
+        "cost": 35,
+        "description": "<p>O personagem não possui visão, precisando compensar com outros sentidos. Sempre que fizer um teste que normalmente dependa da visão, a situação exigirá +3 sucessos além do definido pelo Narrador. Caso não possua vantagens que melhorem seus outros sentidos, pode tentar superar a limitação com um teste de Sobrevivência (Sentidos Aguçados) Dificuldade 3. Não sofre penalidades no escuro, mas desloca-se mais lentamente em terrenos desconhecidos ou precisa de um guia.</p>"
+    },
+    "effects": [],
+    "folder": "oIiQWS2PfstMxWLS",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "tMbE2hr8TkIx9W0Z",
+    "_key": "!items!tMbE2hr8TkIx9W0Z"
 }

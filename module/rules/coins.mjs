@@ -6,10 +6,8 @@
  */
 import { assertInteger } from './validate-input.mjs';
 import { DIE_FACES } from './result.mjs';
-
 /** Maximum coins of each type a character can hold (p.12). */
 export const COIN_CAP = 3;
-
 /**
  * @param {number} rolled
  * @param {number} held
@@ -17,9 +15,12 @@ export const COIN_CAP = 3;
  */
 function receive(rolled, held) {
     const gained = Math.min(rolled, COIN_CAP - held);
-    return { rolled, gained, total: held + gained };
+    return {
+        rolled,
+        gained,
+        total: held + gained,
+    };
 }
-
 /**
  * Count the coins produced by a roll and how many can actually be received.
  * @param {object} args
@@ -31,9 +32,15 @@ function receive(rolled, held) {
 export function countCoins({ dice, held = {} } = {}) {
     if (!Array.isArray(dice)) throw new TypeError('dice must be an array');
     dice.forEach((face, index) =>
-        assertInteger(face, `dice[${index}]`, { min: 1, max: DIE_FACES })
+        assertInteger(face, `dice[${index}]`, {
+            min: 1,
+            max: DIE_FACES,
+        })
     );
-    const chaosHeld = assertInteger(held.chaos ?? 0, 'held.chaos', { min: 0, max: COIN_CAP });
+    const chaosHeld = assertInteger(held.chaos ?? 0, 'held.chaos', {
+        min: 0,
+        max: COIN_CAP,
+    });
     const inspirationHeld = assertInteger(held.inspiration ?? 0, 'held.inspiration', {
         min: 0,
         max: COIN_CAP,

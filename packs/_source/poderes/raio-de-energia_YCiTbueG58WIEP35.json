@@ -1,38 +1,38 @@
 {
-  "name": "Raio de Energia",
-  "type": "power",
-  "img": "systems/brumas-rpg/assets/icons/power.svg",
-  "system": {
-    "kind": "magic",
-    "talent": "occult",
-    "skill": "Conjuração",
-    "knowledgeRequired": "Manipulação de Magia",
-    "knowledgeLevel": 2,
-    "damageDice": "1d8",
-    "fullDamage": 0,
-    "partialDamage": 0,
-    "resist": "Combate \\ Esquiva (efeito visível e linear)",
-    "effect": "Em armaduras/escudos especiais, o Narrador pode aplicar “penetração” conforme o cenário",
-    "description": "<p>Feixe concentrado contra um único alvo; rápido e direto, eficaz a média distância.</p>"
-  },
-  "effects": [],
-  "folder": null,
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "YCiTbueG58WIEP35",
-  "_key": "!items!YCiTbueG58WIEP35"
+    "name": "Raio de Energia",
+    "type": "power",
+    "img": "systems/brumas-rpg/assets/icons/power.svg",
+    "system": {
+        "kind": "magic",
+        "talent": "occult",
+        "skill": "Conjuração",
+        "knowledgeRequired": "Manipulação de Magia",
+        "knowledgeLevel": 2,
+        "damageDice": "1d8",
+        "fullDamage": 0,
+        "partialDamage": 0,
+        "resist": "Combate \\ Esquiva (efeito visível e linear)",
+        "effect": "Em armaduras/escudos especiais, o Narrador pode aplicar “penetração” conforme o cenário",
+        "description": "<p>Feixe concentrado contra um único alvo; rápido e direto, eficaz a média distância.</p>"
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "YCiTbueG58WIEP35",
+    "_key": "!items!YCiTbueG58WIEP35"
 }

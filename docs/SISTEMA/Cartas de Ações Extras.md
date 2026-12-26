@@ -12,7 +12,7 @@ Essa mecânica pode ser ativada mesmo em um **Sucesso Parcial**, desde que os c
 
 Cada **Talento** possui suas próprias variações de cartas, e o jogador pode usar uma delas em momentos estratégicos.
 
-No entanto, o personagem nunca pode manter mais de **3 cartas na mão** — caso atinja esse limite, deve descartar uma carta antes de sacar outra.
+No entanto, o personagem nunca pode manter mais de **3 cartas na mão** - caso atinja esse limite, deve descartar uma carta antes de sacar outra.
 
 ---
 

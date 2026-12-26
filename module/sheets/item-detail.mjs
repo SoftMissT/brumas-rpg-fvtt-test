@@ -3,7 +3,6 @@
  * Shows full description, stats and how the rule applies, with collapsible sections.
  */
 import { groupSkillsByTags } from '../rules/index.mjs';
-
 const TEMPLATE = 'systems/brumas-rpg/templates/dialog/item-detail.hbs';
 
 function yesNo(value, i18n) {
@@ -14,7 +13,6 @@ function titleCase(value) {
     const text = String(value ?? '');
     return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
 }
-
 /** Build the fact rows and subtitles for one Item. */
 export function buildItemDetailContext(item, config = CONFIG.BRUMAS, i18n = game.i18n) {
     const system = item.system ?? {};
@@ -29,19 +27,25 @@ export function buildItemDetailContext(item, config = CONFIG.BRUMAS, i18n = game
     const facts = [];
     const fact = (label, value) => {
         if (value === undefined || value === null || value === '') return;
-        facts.push({ label, value: String(value) });
+        facts.push({
+            label,
+            value: String(value),
+        });
     };
-
     let subtitle = '';
     let hintKey = 'BRUMAS.Detail.hint.generic';
     const skillGroups = [];
-
     switch (item.type) {
         case 'talent': {
             hintKey = 'BRUMAS.Detail.hint.talent';
             const level = Number(system.level) || 1;
             const talent = talentName(system.key);
-            subtitle = [talent, i18n.format('BRUMAS.Talent.diceCount', { count: level })]
+            subtitle = [
+                talent,
+                i18n.format('BRUMAS.Talent.diceCount', {
+                    count: level,
+                }),
+            ]
                 .filter(Boolean)
                 .join(' · ');
             fact(t('BRUMAS.Detail.talent'), talent);
@@ -55,7 +59,10 @@ export function buildItemDetailContext(item, config = CONFIG.BRUMAS, i18n = game
                     label: group.tags
                         .map((tag) => t(config.attributes[tag].abbr))
                         .join(` ${t('BRUMAS.Attribute.or')} `),
-                    skills: group.skills.map((skill) => ({ key: skill.key, label: skill.label })),
+                    skills: group.skills.map((skill) => ({
+                        key: skill.key,
+                        label: skill.label,
+                    })),
                 });
             }
             break;
@@ -69,7 +76,9 @@ export function buildItemDetailContext(item, config = CONFIG.BRUMAS, i18n = game
             fact(t('BRUMAS.Detail.attribute'), attribute);
             fact(
                 t('BRUMAS.Detail.dice'),
-                i18n.format('BRUMAS.Knowledge.bonusDice', { dice: level })
+                i18n.format('BRUMAS.Knowledge.bonusDice', {
+                    dice: level,
+                })
             );
             fact(
                 t('BRUMAS.Detail.ntnfns'),
@@ -160,7 +169,6 @@ export function buildItemDetailContext(item, config = CONFIG.BRUMAS, i18n = game
             }
         }
     }
-
     return {
         itemId: item.id,
         name: item.name,
@@ -174,7 +182,6 @@ export function buildItemDetailContext(item, config = CONFIG.BRUMAS, i18n = game
         skillGroups,
     };
 }
-
 /** Open the expanded detail modal for an Item (plus "Abrir ficha" shortcut). */
 export async function openItemDetail(item) {
     if (!item?.system) return null;
@@ -182,8 +189,12 @@ export async function openItemDetail(item) {
     const content = await foundry.applications.handlebars.renderTemplate(TEMPLATE, context);
     return foundry.applications.api.DialogV2.wait({
         classes: ['brumas', 'brumas-dialog', 'brumas-detail-dialog'],
-        window: { title: item.name },
-        position: { width: 560 },
+        window: {
+            title: item.name,
+        },
+        position: {
+            width: 560,
+        },
         content,
         buttons: [
             {

@@ -1,4 +1,4 @@
-# Dice faces (Dice So Nice) — Brumas RPG
+# Dice faces (Dice So Nice) - Brumas RPG
 
 Status: **implemented and verified live in Foundry VTT 14.367** (Dice So Nice active: custom d12 faces and the four official colorsets rendered on rolls).
 Sources: [Dados Customizados.md](./Dados%20Customizados.md) (official symbols and color-to-source GIFs), `tools/dice/sources/*.png`, and the four palette JPEGs at the repo root.
@@ -23,11 +23,11 @@ Sources: [Dados Customizados.md](./Dados%20Customizados.md) (official symbols an
 
 ## Files (all 256x256 PNG)
 
-- `assets/dice/labels/<key>.png` — RGBA dark ink (`#0B0B0B`) for purple, green, yellow dice
-- `assets/dice/labels-light/<key>.png` — RGBA light ink (`#F2F2F2`) for black die
-- `assets/dice/bump/<key>.png` — height map
-- `assets/dice/emissive/<key>.png` — glow map (black except `extraordinary`)
-- `docs/dice-preview.png` — preview sheet (not a DsN 3D render)
+- `assets/dice/labels/<key>.png` - RGBA dark ink (`#0B0B0B`) for purple, green, yellow dice
+- `assets/dice/labels-light/<key>.png` - RGBA light ink (`#F2F2F2`) for black die
+- `assets/dice/bump/<key>.png` - height map
+- `assets/dice/emissive/<key>.png` - glow map (black except `extraordinary`)
+- `docs/dice-preview.png` - preview sheet (not a DsN 3D render)
 - Regenerate: `python tools/dice/make_faces.py` (needs Pillow)
 
 ## Integration

@@ -1,31 +1,31 @@
 {
-  "name": "Vício Lícito",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "disadvantage",
-    "attribute": "cor",
-    "cost": 20,
-    "description": "<p>O personagem é dependente de uma substância legal, precisando consumi-la diariamente ou sofrerá penalidades na regeneração de Pontos de Vida e Bônus. Sempre que tentar resistir ao vício, a situação exigirá +1 sucesso além do definido pelo Narrador.</p>"
-  },
-  "effects": [],
-  "folder": "oIiQWS2PfstMxWLS",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "f3aNHAw21TKSGL7G",
-  "_key": "!items!f3aNHAw21TKSGL7G"
+    "name": "Vício Lícito",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "disadvantage",
+        "attribute": "cor",
+        "cost": 20,
+        "description": "<p>O personagem é dependente de uma substância legal, precisando consumi-la diariamente ou sofrerá penalidades na regeneração de Pontos de Vida e Bônus. Sempre que tentar resistir ao vício, a situação exigirá +1 sucesso além do definido pelo Narrador.</p>"
+    },
+    "effects": [],
+    "folder": "oIiQWS2PfstMxWLS",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "f3aNHAw21TKSGL7G",
+    "_key": "!items!f3aNHAw21TKSGL7G"
 }

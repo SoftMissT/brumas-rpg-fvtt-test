@@ -17,11 +17,8 @@ import {
     groupByOrder,
     peculiarityBalance,
 } from '../rules/index.mjs';
-
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-
 const SECTIONS = ['knowledge', 'peculiarity', 'equipment', 'power', 'cards'];
-
 export class BrumasCollectionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     /** @param {Actor} actor @param {{ section?: string }} [options] */
     constructor(actor, options = {}) {
@@ -30,7 +27,7 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             ...options,
             id: `brumas-collection-${actor.id}`,
             window: {
-                title: `${actor.name} — ${game.i18n.localize('BRUMAS.Popup.title')}`,
+                title: `${actor.name} - ${game.i18n.localize('BRUMAS.Popup.title')}`,
                 resizable: true,
             },
         });
@@ -38,11 +35,15 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
         this.section = section;
         this._searchQuery = '';
     }
-
     static DEFAULT_OPTIONS = {
         classes: ['brumas', 'brumas-dialog', 'brumas-collection-popup'],
-        position: { width: 820, height: 640 },
-        window: { resizable: true },
+        position: {
+            width: 820,
+            height: 640,
+        },
+        window: {
+            resizable: true,
+        },
         actions: {
             switchSection: BrumasCollectionSheet.#onSwitchSection,
             viewItem: BrumasCollectionSheet.#onViewItem,
@@ -59,14 +60,12 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             discardCard: BrumasCollectionSheet.#onDiscardCard,
         },
     };
-
     static PARTS = {
         body: {
             template: 'systems/brumas-rpg/templates/dialog/collection-popup.hbs',
             scrollable: ['.brumas-popup-scroll'],
         },
     };
-
     /** @override */
     async _prepareContext() {
         const actor = this.actor;
@@ -80,8 +79,10 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
         const isActive = system.active !== false;
         const canPlay = isGM || isActive;
         // Only a non-GM owner sees card faces; the view model carries no card id/name/effect otherwise.
-        const { canSeeHand: canRevealCards } = cardAccess({ isGM, isOwner: Boolean(actor.isOwner) });
-
+        const { canSeeHand: canRevealCards } = cardAccess({
+            isGM,
+            isOwner: Boolean(actor.isOwner),
+        });
         const itemsOf = (type) => actor.items.filter((item) => item.type === type);
         const byName = (left, right) => left.item.name.localeCompare(right.item.name, i18n.lang);
         const attributeRank = (key) => {
@@ -91,7 +92,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
         const byAttrThenName = (left, right) =>
             attributeRank(left.item.system.attribute) -
                 attributeRank(right.item.system.attribute) || byName(left, right);
-
         const pcValue = system.resources.pc.value;
         const knowledge = itemsOf('knowledge')
             .map((item) => {
@@ -127,7 +127,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
                     : config.attributes[group.key].label,
             count: group.items.length,
         }));
-
         const peculiarityItems = itemsOf('peculiarity');
         const balance = peculiarityBalance({
             advantageCosts: peculiarityItems
@@ -159,7 +158,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
                 };
             })
             .filter((g) => g.count > 0);
-
         const equipment = itemsOf('equipment')
             .map((item) => ({
                 item,
@@ -185,7 +183,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             label: `BRUMAS.Equipment.CategoryPlural.${group.key}`,
             count: group.items.length,
         }));
-
         const powers = itemsOf('power')
             .map((item) => ({
                 item,
@@ -203,7 +200,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             label: config.powerKinds[group.key]?.label ?? `BRUMAS.Power.Kind.${group.key}`,
             count: group.items.length,
         }));
-
         const { cards, cardSlots } = cardHandView(system.cards, {
             config,
             canSeeHand: canRevealCards,
@@ -213,7 +209,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             label: config.talents[key].label,
             img: actor.getTalentItem(key)?.img || config.icons.talents[key],
         }));
-
         const tabs = [
             {
                 key: 'knowledge',
@@ -251,7 +246,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
                 active: this.section === 'cards',
             },
         ];
-
         return {
             actor,
             section: this.section,
@@ -285,7 +279,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             talents,
         };
     }
-
     /** @override */
     async _onRender(context, options) {
         await super._onRender(context, options);
@@ -307,12 +300,10 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             input.addEventListener('input', () => applyFilter(input.value));
         }
     }
-
     #itemFrom(target) {
         const id = target.closest('[data-item-id]')?.dataset.itemId;
         return id ? this.actor.items.get(id) : undefined;
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onSwitchSection(event, target) {
         const next = target.dataset.section;
@@ -321,18 +312,17 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
         this._searchQuery = '';
         await this.render();
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onViewItem(event, target) {
         const item = this.#itemFrom(target);
         if (item) await openItemDetail(item);
     }
-
     /** @this {BrumasCollectionSheet} */
     static #onEditItem(event, target) {
-        this.#itemFrom(target)?.sheet.render({ force: true });
+        this.#itemFrom(target)?.sheet.render({
+            force: true,
+        });
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onDeleteItem(event, target) {
         const item = this.#itemFrom(target);
@@ -340,7 +330,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
         await item.delete();
         await this.render();
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onCreateItem(event, target) {
         const type = target.dataset.type;
@@ -349,12 +338,18 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             type === 'equipment'
                 ? icons.equipmentCategories.item
                 : (icons[type] ?? icons.equipment);
-        const data = { name: game.i18n.localize(`TYPES.Item.${type}`), type, img };
-        if (type === 'equipment') data.system = { category: 'item' };
+        const data = {
+            name: game.i18n.localize(`TYPES.Item.${type}`),
+            type,
+            img,
+        };
+        if (type === 'equipment')
+            data.system = {
+                category: 'item',
+            };
         await this.actor.createEmbeddedDocuments('Item', [data]);
         await this.render();
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onRollAttack(event, target) {
         const item = this.#itemFrom(target);
@@ -367,7 +362,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             ui.notifications.error(err.message);
         }
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onRollArmor(event, target) {
         const item = this.#itemFrom(target);
@@ -378,7 +372,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             ui.notifications.error(err.message);
         }
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onWearArmor(event, target) {
         const item = this.#itemFrom(target);
@@ -390,7 +383,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             ui.notifications.error(err.message);
         }
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onRepairArmor(event, target) {
         const item = this.#itemFrom(target);
@@ -402,7 +394,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             ui.notifications.error(err.message);
         }
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onUpgradeKnowledge(event, target) {
         const item = this.#itemFrom(target);
@@ -414,7 +405,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             ui.notifications.error(err.message);
         }
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onDrawCard(event, target) {
         try {
@@ -424,7 +414,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             ui.notifications.error(err.message);
         }
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onPlayCard(event, target) {
         const index = Number(target.dataset.index);
@@ -436,7 +425,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             ui.notifications.error(err.message);
         }
     }
-
     /** @this {BrumasCollectionSheet} */
     static async #onDiscardCard(event, target) {
         const index = Number(target.dataset.index);
@@ -445,18 +433,23 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
         await this.render();
     }
 }
-
 /** Open or switch the Collection Pop-up for an Actor. */
 export async function openCollectionPopup(actor, section = 'knowledge') {
     if (!actor) return null;
     const existing = foundry.applications.instances.get(`brumas-collection-${actor.id}`);
     if (existing) {
         if (SECTIONS.includes(section)) existing.section = section;
-        await existing.render({ force: true });
+        await existing.render({
+            force: true,
+        });
         existing.bringToFront?.();
         return existing;
     }
-    const app = new BrumasCollectionSheet(actor, { section });
-    await app.render({ force: true });
+    const app = new BrumasCollectionSheet(actor, {
+        section,
+    });
+    await app.render({
+        force: true,
+    });
     return app;
 }

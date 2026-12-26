@@ -1,31 +1,31 @@
 {
-  "name": "Influenciar Multidões",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "esp",
-    "cost": 50,
-    "description": "<p>O personagem possui talento para liderar grandes grupos. Recebe +2 dados em testes de Social (Motivar ou Liderança) ao influenciar três ou mais indivíduos simultaneamente.</p>"
-  },
-  "effects": [],
-  "folder": "7wRQLX8tKpc2vWOT",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "1VkcmoHWengG2GaB",
-  "_key": "!items!1VkcmoHWengG2GaB"
+    "name": "Influenciar Multidões",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "esp",
+        "cost": 50,
+        "description": "<p>O personagem possui talento para liderar grandes grupos. Recebe +2 dados em testes de Social (Motivar ou Liderança) ao influenciar três ou mais indivíduos simultaneamente.</p>"
+    },
+    "effects": [],
+    "folder": "7wRQLX8tKpc2vWOT",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "1VkcmoHWengG2GaB",
+    "_key": "!items!1VkcmoHWengG2GaB"
 }

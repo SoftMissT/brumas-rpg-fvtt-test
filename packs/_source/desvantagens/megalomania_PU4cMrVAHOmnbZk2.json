@@ -1,31 +1,31 @@
 {
-  "name": "Megalomania",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "disadvantage",
-    "attribute": "md",
-    "cost": 25,
-    "description": "<p>O personagem se vê como grandioso e destinado a feitos épicos, ignorando limites ou críticas. Sempre que precisar reconhecer suas limitações ou aceitar ordens, a situação exigirá +2 sucessos além do definido pelo Narrador. Testes de reação de NPCs têm +2 sucessos quando confrontados com sua arrogância.</p>"
-  },
-  "effects": [],
-  "folder": "yXg9V7NzUOzmoRLt",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "PU4cMrVAHOmnbZk2",
-  "_key": "!items!PU4cMrVAHOmnbZk2"
+    "name": "Megalomania",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "disadvantage",
+        "attribute": "md",
+        "cost": 25,
+        "description": "<p>O personagem se vê como grandioso e destinado a feitos épicos, ignorando limites ou críticas. Sempre que precisar reconhecer suas limitações ou aceitar ordens, a situação exigirá +2 sucessos além do definido pelo Narrador. Testes de reação de NPCs têm +2 sucessos quando confrontados com sua arrogância.</p>"
+    },
+    "effects": [],
+    "folder": "yXg9V7NzUOzmoRLt",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "PU4cMrVAHOmnbZk2",
+    "_key": "!items!PU4cMrVAHOmnbZk2"
 }

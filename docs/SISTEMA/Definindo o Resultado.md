@@ -77,7 +77,7 @@ Nesse resultado, algo funciona.
 
 Mas não completamente.
 
-O personagem pode conseguir parte do que queria, abrir caminho, obter uma informação, evitar o pior ou alterar a cena a seu favor — porém com custos, limitações ou efeitos colaterais.
+O personagem pode conseguir parte do que queria, abrir caminho, obter uma informação, evitar o pior ou alterar a cena a seu favor - porém com custos, limitações ou efeitos colaterais.
 
 **O Narrador decide como esse sucesso incompleto se manifesta, podendo envolver:**
 

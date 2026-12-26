@@ -1,31 +1,31 @@
 {
-  "name": "Reflexos em Combate",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "cor",
-    "cost": 25,
-    "description": "<p>O personagem reage com rapidez excepcional em combate. Recebe +1 dado em testes de Combate (Esquiva) para se defender ativamente e em testes de Movimento (Iniciativa) para agir primeiro ou sacar rapidamente uma arma. Mesmo ao proteger aliados, nunca fica paralisado em situações defensivas, mantendo-se sempre pronto para reagir.</p>"
-  },
-  "effects": [],
-  "folder": "NVpoRmJQGxXuiA22",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "0kFhMRXACxGBuWOI",
-  "_key": "!items!0kFhMRXACxGBuWOI"
+    "name": "Reflexos em Combate",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "cor",
+        "cost": 25,
+        "description": "<p>O personagem reage com rapidez excepcional em combate. Recebe +1 dado em testes de Combate (Esquiva) para se defender ativamente e em testes de Movimento (Iniciativa) para agir primeiro ou sacar rapidamente uma arma. Mesmo ao proteger aliados, nunca fica paralisado em situações defensivas, mantendo-se sempre pronto para reagir.</p>"
+    },
+    "effects": [],
+    "folder": "NVpoRmJQGxXuiA22",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "0kFhMRXACxGBuWOI",
+    "_key": "!items!0kFhMRXACxGBuWOI"
 }

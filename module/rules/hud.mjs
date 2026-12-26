@@ -1,7 +1,6 @@
 /**
  * Resource-bar helpers for the sheet HUD (PV, PB, PC). Pure: no Foundry globals.
  */
-
 /** Clamp a resource value into a 0..100 fill percentage (one decimal). Negative values fill 0. */
 export function resourceBar(value, max) {
     const numericValue = Number.isFinite(Number(value)) ? Number(value) : 0;
@@ -14,5 +13,8 @@ export function resourceBar(value, max) {
     else if (ratio <= 0.5) state = 'mid';
     else if (ratio < 1) state = 'high';
     else state = 'full';
-    return { percent, state };
+    return {
+        percent,
+        state,
+    };
 }

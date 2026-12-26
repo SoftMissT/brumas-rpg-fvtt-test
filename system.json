@@ -2,16 +2,16 @@
     "id": "brumas-rpg",
     "title": "Brumas RPG",
     "description": "Sistema não oficial para Foundry VTT do Brumas RPG. Este material utiliza as regras e o sistema Brumas RPG, criado por Alex 'Cardhial' Devillart. Este é um material não oficial e não licenciado comercialmente.",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "license": "LICENSE",
     "readme": "README.md",
     "url": "https://github.com/SoftMissT/brumas-rpg-fvtt-test",
-    "manifest": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/latest/download/system.json",
-    "download": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/download/v0.0.2/brumas-rpg.zip",
+    "manifest": "https://raw.githubusercontent.com/SoftMissT/brumas-rpg-fvtt-test/main/system.json",
+    "download": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/download/v0.0.3/brumas-rpg.zip",
     "bugs": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/issues",
     "compatibility": {
-        "minimum": "13.350",
-        "verified": "13.350",
+        "minimum": "14",
+        "verified": "14.371",
         "maximum": "14.999"
     },
     "relationships": {
@@ -36,12 +36,22 @@
             "lang": "pt-BR",
             "name": "Português (Brasil)",
             "path": "lang/pt-br.json"
+        },
+        {
+            "lang": "es",
+            "name": "Español",
+            "path": "lang/es.json"
+        },
+        {
+            "lang": "ja",
+            "name": "日本語",
+            "path": "lang/ja.json"
         }
     ],
     "packs": [
         {
             "name": "talentos",
-            "label": "Brumas RPG — Talentos",
+            "label": "Brumas RPG - Talentos",
             "path": "packs/talentos",
             "type": "Item",
             "system": "brumas-rpg",
@@ -52,7 +62,7 @@
         },
         {
             "name": "conhecimentos",
-            "label": "Brumas RPG — Conhecimentos",
+            "label": "Brumas RPG - Conhecimentos",
             "path": "packs/conhecimentos",
             "type": "Item",
             "system": "brumas-rpg",
@@ -63,7 +73,7 @@
         },
         {
             "name": "vantagens",
-            "label": "Brumas RPG — Vantagens",
+            "label": "Brumas RPG - Vantagens",
             "path": "packs/vantagens",
             "type": "Item",
             "system": "brumas-rpg",
@@ -74,7 +84,7 @@
         },
         {
             "name": "desvantagens",
-            "label": "Brumas RPG — Desvantagens",
+            "label": "Brumas RPG - Desvantagens",
             "path": "packs/desvantagens",
             "type": "Item",
             "system": "brumas-rpg",
@@ -85,7 +95,7 @@
         },
         {
             "name": "armas",
-            "label": "Brumas RPG — Armas",
+            "label": "Brumas RPG - Armas",
             "path": "packs/armas",
             "type": "Item",
             "system": "brumas-rpg",
@@ -96,7 +106,7 @@
         },
         {
             "name": "armaduras",
-            "label": "Brumas RPG — Armaduras",
+            "label": "Brumas RPG - Armaduras",
             "path": "packs/armaduras",
             "type": "Item",
             "system": "brumas-rpg",
@@ -107,7 +117,7 @@
         },
         {
             "name": "escudos",
-            "label": "Brumas RPG — Escudos",
+            "label": "Brumas RPG - Escudos",
             "path": "packs/escudos",
             "type": "Item",
             "system": "brumas-rpg",
@@ -118,7 +128,7 @@
         },
         {
             "name": "poderes",
-            "label": "Brumas RPG — Poderes",
+            "label": "Brumas RPG - Poderes",
             "path": "packs/poderes",
             "type": "Item",
             "system": "brumas-rpg",
@@ -129,7 +139,7 @@
         },
         {
             "name": "macros",
-            "label": "Brumas RPG — Macros de Criação",
+            "label": "Brumas RPG - Macros de Criação",
             "path": "packs/macros",
             "type": "Macro",
             "system": "brumas-rpg",
@@ -166,7 +176,5 @@
             }
         }
     },
-    "primaryTokenAttribute": "resources.pv",
-    "url": "https://github.com/SoftMissT/brumas-rpg-fvtt-test",
-    "manifest": "https://raw.githubusercontent.com/SoftMissT/brumas-rpg-fvtt-test/main/system.json"
+    "primaryTokenAttribute": "resources.pv"
 }

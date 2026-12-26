@@ -28,7 +28,7 @@
       "portraitUpdated": "Character portrait updated.",
       "editModeOn": "Edit Mode",
       "inactive": "Inactive",
-      "inactiveBanner": "Character inactive — awaiting GM activation to roll tests and take actions.",
+      "inactiveBanner": "Character inactive - awaiting GM activation to roll tests and take actions.",
       "gmPanel": "GM Panel"
     },
     "Section": {
@@ -173,7 +173,7 @@
       "empty": "Nothing here yet.",
       "changeImage": "Change image",
       "rollAttack": "Roll Attack",
-      "emptyDrop": "Nothing here yet — drop an item onto the sheet.",
+      "emptyDrop": "Nothing here yet - drop an item onto the sheet.",
       "descriptionSaveHint": "Use the editor Save (disk) button or Ctrl+S to store the description.",
       "details": "View details"
     },
@@ -577,7 +577,7 @@
       "knowledgeTitle": "Create Knowledge",
       "equipmentTitle": "Create Item (Equipment)",
       "powerTitle": "Create Power",
-      "gmPanelTitle": "GM Panel — Character Management",
+      "gmPanelTitle": "GM Panel - Character Management",
       "selectCharacter": "Character",
       "noCharacters": "No player characters found in this world.",
       "enableEditMode": "Enable sheet edit mode",
@@ -587,7 +587,7 @@
       "addXp": "Add XP",
       "addPc": "Add Knowledge Points (PC)",
       "apply": "Apply changes",
-      "gmPanelApplied": "{actor} updated — Edit: {editMode}, Active: {active}, XP: {xp}, PC: {pc}."
+      "gmPanelApplied": "{actor} updated - Edit: {editMode}, Active: {active}, XP: {xp}, PC: {pc}."
     },
     "Detail": {
       "yes": "Yes",
@@ -644,6 +644,177 @@
       "traits": "Knowledge & Traits",
       "cards": "Cards",
       "notes": "Journal"
+    },
+    "Deck": {
+      "worldName": "Brumas RPG - Extra Action Deck",
+      "worldDescription": "Single shuffled draw deck containing all 25 official Brumas RPG Extra Action Cards.",
+      "discardName": "Brumas RPG - Extra Action Discard",
+      "discardDescription": "Discard pile linked to the Extra Action Deck. Automatically reshuffled when the deck runs empty.",
+      "canvasTitle": "Stage Extra Action Deck",
+      "shortTitle": "Deck",
+      "discardShort": "Discard",
+      "toggleCanvas": "Expand or collapse the stage deck",
+      "drawCard": "Draw Card",
+      "drawPending": "Draw Card (+{count})",
+      "shuffle": "Shuffle",
+      "recall": "Recall",
+      "openInBaralhos": "Open in Card Stacks",
+      "openShort": "Decks",
+      "shuffledNotice": "Extra Action Deck shuffled.",
+      "recalledNotice": "All cards recalled and reshuffled into the deck.",
+      "hubSummary": "All 25 Extra Action Cards are shuffled into a single draw deck in Card Stacks and on the stage. Player hand secrecy remains enforced."
+    },
+    "Hub": {
+      "title": "Brumas RPG Grimoire",
+      "subtitle": "Rulebook · Journal · Missions · Vault & Deck",
+      "shortLabel": "Grimoire (J)",
+      "openTooltip": "Open fullscreen Grimoire (shortcut J)",
+      "close": "Close (ESC)",
+      "navLabel": "Grimoire sections",
+      "searchPlaceholder": "Search the Rulebook...",
+      "chapters": "Chapters",
+      "noResults": "No chapter matches your search.",
+      "worldJournals": "World Journals",
+      "createJournal": "New Journal",
+      "newJournalName": "New Journal Entry",
+      "newJournalPage": "Notes",
+      "emptyJournals": "No journals visible in this world.",
+      "characterNotes": "Character Notes",
+      "emptyNotes": "No notes recorded on the active character.",
+      "compendiums": "System Compendiums",
+      "Tab": {
+        "rules": "Rulebook",
+        "diary": "Journal",
+        "missions": "Missions",
+        "dossier": "Dossier",
+        "shop": "Shop",
+        "vault": "Vault & Deck"
+      },
+      "sections": "Chapter Sections",
+      "readTime": "{minutes} min read",
+      "prevChapter": "Previous Chapter",
+      "nextChapter": "Next Chapter"
+    },
+    "Missions": {
+      "settingName": "Brumas RPG Mission Board",
+      "create": "New Mission",
+      "createTitle": "Create Mission",
+      "edit": "Edit Mission",
+      "editTitle": "Edit Mission",
+      "delete": "Delete Mission",
+      "save": "Save Mission",
+      "cancel": "Cancel",
+      "empty": "No missions in this filter.",
+      "Filter": {
+        "all": "All"
+      },
+      "Status": {
+        "active": "Active",
+        "completed": "Completed",
+        "archived": "Archived"
+      },
+      "Visibility": {
+        "public": "Visible to Players",
+        "gmOnly": "GM Only"
+      },
+      "Field": {
+        "title": "Title",
+        "status": "Status",
+        "visibility": "Visibility",
+        "reward": "Reward (XP / PC / Items)",
+        "summary": "Summary",
+        "objectives": "Objectives (one per line)"
+      }
+    },
+    "Keybinding": {
+      "openGrimorioHub": "Open Brumas Grimoire (Fullscreen)",
+      "openGrimorioHubHint": "Opens or closes the fullscreen interface with Rulebook, Journal, Missions and Vault."
+    },
+    "Bug": {
+      "dialogTitle": "Bug Report & Error Pipeline",
+      "journalName": "Brumas RPG - Bug Report",
+      "capturedCount": "Bugs/errors captured this session: {count}.",
+      "manualNote": "Manual note (optional)",
+      "manualPlaceholder": "Describe a visual or rule bug to include in the journal...",
+      "clearAfterExport": "Clear error queue after export",
+      "export": "Export to Journal",
+      "exportedNotice": "{count} entry(ies) exported to journal {journal}."
+    },
+    "Dossier": {
+      "settingName": "Brumas RPG Campaign Dossier",
+      "create": "New Dossier",
+      "createTitle": "New Dossier Entry",
+      "edit": "Edit Dossier",
+      "editTitle": "Edit Dossier Entry",
+      "delete": "Delete Dossier",
+      "save": "Save Dossier",
+      "createNpc": "Create World NPC",
+      "createNpcTitle": "Create NPC & Add to Dossier",
+      "toggleVisibility": "Toggle player visibility",
+      "empty": "No dossier entries match this filter.",
+      "Filter": {
+        "all": "All"
+      },
+      "Kind": {
+        "npc": "NPC",
+        "faction": "Faction",
+        "location": "Location",
+        "clue": "Clue"
+      },
+      "Field": {
+        "subtitle": "Role / Subtitle",
+        "faction": "Faction / Affiliation",
+        "linkedNpc": "Link NPC Sheet"
+      }
+    },
+    "WorldResource": {
+      "settingName": "World Custom Resource Bar (Brumas RPG)",
+      "sectionTitle": "World Resource Bar",
+      "configure": "Configure World Bar",
+      "dialogTitle": "Configure World Resource Bar",
+      "enabled": "Show custom resource bar on character sheets",
+      "disabled": "Disabled in this world",
+      "name": "Resource Name",
+      "abbr": "Abbreviation",
+      "color": "Bar Color",
+      "defaultMax": "Default Max",
+      "hint": "This bar appears below PV and PB on character sheets. The GM can customize it for Energy, Cosmo, Sanity, Mana or any setting resource.",
+      "save": "Save Bar",
+      "Color": {
+        "violet": "Violet (Cosmo / Occult)",
+        "cyan": "Cyan (Energy / Aura)",
+        "amber": "Amber (Vigor / Faith)",
+        "rose": "Crimson (Fury / Blood)",
+        "emerald": "Emerald (Nature / Stamina)"
+      }
+    },
+    "Shop": {
+      "openTooltip": "Open the Evolution Shop (XP & PC) in the Grimoire",
+      "availableXp": "Available XP",
+      "availablePc": "Knowledge Points",
+      "pcTitle": "Buy Knowledge Point (PC)",
+      "pcRuleDesc": "Starting PC is fixed at creation based on MD (2, or 3 with MD 3). Additional Knowledge Points are bought here in the Shop for 300 XP each.",
+      "talentsTitle": "Upgrade Talents",
+      "talentsSubtitle": "150 / 225 / 300 / 450 XP",
+      "knowledgesTitle": "Upgrade Knowledges",
+      "browseKnowledges": "Compendium",
+      "emptyKnowledges": "No Knowledges on this sheet yet. Drag one from the Compendium to learn it.",
+      "gmChecklistTitle": "Official Session XP Checklist",
+      "noActor": "Select or link a character to use the Evolution Shop.",
+      "upgradeTalentBtn": "Lv {next} ({cost} XP)",
+      "maxLevel": "Max",
+      "boughtPc": "+1 Knowledge Point (PC) purchased for 300 XP.",
+      "upgradedTalent": "Talent {talent} upgraded.",
+      "upgradedKnowledge": "Knowledge {knowledge} upgraded for 1 PC.",
+      "grantedXp": "+{amount} XP granted to {actor}.",
+      "XpAward": {
+        "participated": "Participated in the session",
+        "stayedFocused": "Stayed focused on the adventure proposal",
+        "helpedSafely": "Helped an ally in difficulty (without personal risk)",
+        "riskedToSave": "Took a risk to save another character",
+        "epicAction": "Performed an epic or memorable action",
+        "bestRoleplay": "Best roleplay of the session (group vote)"
+      }
     }
   }
 }

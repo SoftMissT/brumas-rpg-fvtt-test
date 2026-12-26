@@ -1,6 +1,6 @@
-# Brumas RPG — Rules digest (SPEC for the system bases)
+# Brumas RPG - Rules digest (SPEC for the system bases)
 
-Source of truth: `brpg.pdf` ("BrumasRPG — Livro de Regras", PROVISÓRIO, 22 pages, by Alex "Cardhial" Devillart).
+Source of truth: `brpg.pdf` ("BrumasRPG - Livro de Regras", PROVISÓRIO, 22 pages, by Alex "Cardhial" Devillart).
 Page numbers below are the PDF's footer numbers. Anything not in the PDF is listed under **Open doubts** and
 must NOT be implemented by guessing. `regras.json` / `/api/ai-knowledge` are the same export (identical `topics`)
 and are only a cross-check, never a source of new rules.
@@ -46,7 +46,7 @@ Preparation can reduce difficulty by 1, 2 or 3 (small / clear / decisive); never
 type is received. At 3 Chaos the Narrator may trigger a Chaotic Event; at 3 Inspiration the player may trigger an
 Inspiring Event; after triggering, the 3 coins are discarded.
 
-## 6. Extra Action Cards (p.13–14) — mechanic DEFERRED, only the trigger is computed
+## 6. Extra Action Cards (p.13–14) - mechanic DEFERRED, only the trigger is computed
 
 Draw when successes >= 3 AND successes / dice rolled >= 50% (works even on Partial Success). Max 3 cards in hand.
 Card list per Talent exists in the PDF; the deck is built by the Narrator. NOT part of the bases.

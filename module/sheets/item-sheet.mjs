@@ -3,34 +3,40 @@
  */
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
-
 export class BrumasItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     static DEFAULT_OPTIONS = {
         classes: ['brumas', 'sheet', 'item'],
-        position: { width: 560, height: 640 },
-        window: { resizable: true },
-        form: { submitOnChange: true },
+        position: {
+            width: 560,
+            height: 640,
+        },
+        window: {
+            resizable: true,
+        },
+        form: {
+            submitOnChange: true,
+        },
         actions: {
             setImage: BrumasItemSheet.#onSetImage,
         },
     };
-
     static PARTS = {
         sheet: {
             template: 'systems/brumas-rpg/templates/item/item-sheet.hbs',
             scrollable: [''],
         },
     };
-
     /** @override */
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
         const item = this.document;
         const config = CONFIG.BRUMAS;
         const category = item.system.category;
-
-        const option = (value, label, current) => ({ value, label, selected: current === value });
-
+        const option = (value, label, current) => ({
+            value,
+            label,
+            selected: current === value,
+        });
         return Object.assign(context, {
             item,
             system: item.system,
@@ -82,15 +88,19 @@ export class BrumasItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
             levelMax: config.knowledgeLevelMax,
         });
     }
-
     /** Open the FilePicker for the Item artwork (works with any element, keyboard accessible). */
     static #onSetImage() {
         const item = this.document;
         const picker = new foundry.applications.apps.FilePicker.implementation({
             type: 'image',
             current: item.img,
-            callback: (path) => item.update({ img: path }),
+            callback: (path) =>
+                item.update({
+                    img: path,
+                }),
         });
-        picker.render({ force: true });
+        picker.render({
+            force: true,
+        });
     }
 }

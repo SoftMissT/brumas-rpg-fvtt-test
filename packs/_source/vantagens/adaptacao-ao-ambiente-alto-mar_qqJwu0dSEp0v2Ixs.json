@@ -1,31 +1,31 @@
 {
-  "name": "Adaptação ao Ambiente Alto-Mar",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "cor",
-    "cost": 25,
-    "description": "<p>O personagem se adapta bem ao mar aberto, não sofrendo penalidades. Recebe +1 dado em testes de Movimento e Sobrevivência nesses ambientes, garantindo eficiência na navegação e sobrevivência em alto-mar.</p>"
-  },
-  "effects": [],
-  "folder": "NVpoRmJQGxXuiA22",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "qqJwu0dSEp0v2Ixs",
-  "_key": "!items!qqJwu0dSEp0v2Ixs"
+    "name": "Adaptação ao Ambiente Alto-Mar",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "cor",
+        "cost": 25,
+        "description": "<p>O personagem se adapta bem ao mar aberto, não sofrendo penalidades. Recebe +1 dado em testes de Movimento e Sobrevivência nesses ambientes, garantindo eficiência na navegação e sobrevivência em alto-mar.</p>"
+    },
+    "effects": [],
+    "folder": "NVpoRmJQGxXuiA22",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "qqJwu0dSEp0v2Ixs",
+    "_key": "!items!qqJwu0dSEp0v2Ixs"
 }

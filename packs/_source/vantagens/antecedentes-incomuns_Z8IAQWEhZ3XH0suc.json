@@ -1,31 +1,31 @@
 {
-  "name": "Antecedentes Incomuns",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "esp",
-    "cost": 20,
-    "description": "<p>O personagem possui um passado raro no universo da aventura. Se aprovada pelo Mestre, esta vantagem garante que o histórico incomum do personagem seja uma parte reconhecida e integrada à história do jogo.</p>"
-  },
-  "effects": [],
-  "folder": "7wRQLX8tKpc2vWOT",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "Z8IAQWEhZ3XH0suc",
-  "_key": "!items!Z8IAQWEhZ3XH0suc"
+    "name": "Antecedentes Incomuns",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "esp",
+        "cost": 20,
+        "description": "<p>O personagem possui um passado raro no universo da aventura. Se aprovada pelo Mestre, esta vantagem garante que o histórico incomum do personagem seja uma parte reconhecida e integrada à história do jogo.</p>"
+    },
+    "effects": [],
+    "folder": "7wRQLX8tKpc2vWOT",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "Z8IAQWEhZ3XH0suc",
+    "_key": "!items!Z8IAQWEhZ3XH0suc"
 }

@@ -1,5 +1,5 @@
 """
-Brumas RPG — Cartas de Ações Extras 3D em Relevo (Blender 5.x, no add-ons needed).
+Brumas RPG - Cartas de Ações Extras 3D em Relevo (Blender 5.x, no add-ons needed).
 
 Builds a physical beveled obsidian + brushed-gold tarot card for each of the 5 Talents
 (combat, movement, survival, social, occult) using the official card-back artwork in

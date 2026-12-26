@@ -1,0 +1,820 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "キャラクター",
+      "npc": "NPC"
+    },
+    "Item": {
+      "knowledge": "知識",
+      "peculiarity": "特性",
+      "equipment": "装備",
+      "power": "能力",
+      "talent": "才能"
+    }
+  },
+  "BRUMAS": {
+    "Sheet": {
+      "character": "Brumas RPG キャラクターシート",
+      "npc": "Brumas RPG NPCシート",
+      "item": "Brumas RPG アイテムシート",
+      "editPortrait": "ポートレートを変更",
+      "portraitUrl": "リンクからポートレートを設定 (Imgur)",
+      "portraitUrlShort": "画像リンク",
+      "portraitUrlTitle": "リンクからキャラクター画像を設定",
+      "portraitUrlField": "画像URL",
+      "portraitUrlPlaceholder": "https://i.imgur.com/...",
+      "portraitUrlHint": "Imgurリンク（ページまたはi.imgur.com）や直接の画像URLに対応。ポートレートをクリックしてファイル選択も可能です。",
+      "portraitUrlApply": "画像を使用",
+      "portraitUpdated": "キャラクター画像を更新しました。",
+      "editModeOn": "編集モード",
+      "inactive": "非アクティブ",
+      "inactiveBanner": "キャラクターは非アクティブです 判定や行動を行うにはGMの有効化が必要です。",
+      "gmPanel": "GMパネル"
+    },
+    "Section": {
+      "attributes": "能力値",
+      "talents": "才能",
+      "skills": "技能",
+      "resources": "リソース",
+      "coins": "運命のコイン",
+      "knowledge": "知識",
+      "peculiarities": "特性",
+      "equipment": "装備",
+      "details": "詳細",
+      "powers": "能力",
+      "talentsHint": "辞典から才能をシートへドラッグしてください"
+    },
+    "Attribute": {
+      "cor": {
+        "label": "肉体",
+        "abbr": "COR"
+      },
+      "md": {
+        "label": "知性/敏捷",
+        "abbr": "MD"
+      },
+      "esp": {
+        "label": "精神",
+        "abbr": "ESP"
+      },
+      "none": "なし",
+      "label": "能力値",
+      "or": "または"
+    },
+    "Talent": {
+      "combat": "戦闘",
+      "movement": "移動",
+      "survival": "生存",
+      "social": "社交",
+      "occult": "神秘",
+      "diceCount": "{count} d12",
+      "increase": "{talent}を上げる",
+      "decrease": "{talent}を下げる",
+      "skillsToggle": "技能 ({count})",
+      "emptyHint": "才能をここにドロップするか作成してください。",
+      "createDefault": "才能を作成",
+      "gmOnlyHint": "この才能をシートに追加できるのはGMのみです。"
+    },
+    "Skill": {
+      "fight": "格闘",
+      "parryBlock": "受け流し / 防御",
+      "weaponTwoHanded": "両手武器",
+      "trickery": "奇策",
+      "dodge": "回避",
+      "weaponOneHanded": "片手武器",
+      "aimPrecision": "照準 / 精密射撃",
+      "breakFree": "脱出",
+      "climbing": "登攀",
+      "swimming": "水泳",
+      "leapAcrobatics": "跳躍 / 軽業",
+      "runPursuit": "移動 / 疾走",
+      "drag": "牽引",
+      "driveRide": "運転 / 騎乗",
+      "stealth": "隠密",
+      "initiative": "イニシアチブ",
+      "forage": "狩猟 / 資源収集",
+      "orientation": "位置把握 / 偵察",
+      "shelterCamp": "避難所 / 野営",
+      "driveRideWild": "運転 / 騎乗",
+      "tracking": "追跡",
+      "firstAid": "応急処置",
+      "ingenuity": "工夫",
+      "camouflage": "迷彩",
+      "keenSenses": "鋭敏な感覚",
+      "provoke": "挑発 / 威嚇",
+      "intimidate": "抑止 / 威圧",
+      "stealObjects": "スリ / 隠匿",
+      "silverTongue": "弁舌",
+      "disguiseActing": "変装 / 演技",
+      "charmReadIntent": "魅力 / 意図を読む",
+      "diplomacyPolitics": "外交 / 政治",
+      "motivateLead": "鼓舞 / 統率",
+      "persistence": "粘り強さ",
+      "willResistControl": "意志 / 支配抵抗",
+      "faith": "信念 / 信仰",
+      "sanity": "正気",
+      "conjuration": "召喚・詠唱",
+      "premonition": "予知"
+    },
+    "Resource": {
+      "pv": {
+        "label": "生命点",
+        "abbr": "PV"
+      },
+      "pb": {
+        "label": "ボーナス点",
+        "abbr": "PB"
+      },
+      "pc": {
+        "label": "知識点",
+        "abbr": "PC"
+      },
+      "max": "最大",
+      "base": "初期",
+      "pcBase": "初期 {base}"
+    },
+    "Coin": {
+      "chaos": "混沌コイン",
+      "inspiration": "霊感コイン",
+      "triggerChaos": "混沌イベント発動 (-3)",
+      "triggerInspiration": "霊感イベント発動 (-3)",
+      "chaoticEvent": "混沌イベント発動",
+      "chaoticEventDesc": "混沌コイン3枚を消費。語り部はシーンの緊張に沿った困難な展開を導入します。",
+      "inspiringEvent": "霊感イベント発動",
+      "inspiringEventDesc": "霊感コイン3枚を消費。プレイヤーはキャラクターの動機に沿った有利な展開を語り部と交渉します。",
+      "capHint": "各最大3枚。同じコイン3枚でイベント発動"
+    },
+    "Field": {
+      "name": "名前",
+      "concept": "コンセプト",
+      "trade": "職業",
+      "notes": "メモ",
+      "xp": "XP",
+      "level": "レベル",
+      "cost": "コスト",
+      "kind": "種類",
+      "description": "説明",
+      "dice": "ダイス"
+    },
+    "Peculiarity": {
+      "kind": {
+        "advantage": "長所",
+        "disadvantage": "短所"
+      },
+      "title": "特性",
+      "balance": "特性バランス",
+      "balanceSummary": "長所 {advantages} PP · 短所 {disadvantages} PP · 差 {difference} PP",
+      "balanceHint": "長所は同値の短所で相殺する必要があります (p.18)。"
+    },
+    "Item": {
+      "create": "追加",
+      "edit": "編集",
+      "delete": "削除",
+      "empty": "まだ何もありません。",
+      "changeImage": "画像を変更",
+      "rollAttack": "攻撃ロール",
+      "emptyDrop": "まだ何もありません アイテムをシートにドロップしてください。",
+      "descriptionSaveHint": "説明を保存するにはエディタの保存ボタンまたはCtrl+Sを使用してください。",
+      "details": "詳細を見る"
+    },
+    "Warning": {
+      "aboveCreationMax": "{attribute}が{value}です：作成時に能力値は3を超えられません (p.15)。",
+      "creationTotal": "能力値合計が{total}です：作成時はちょうど5点を配分します (p.15)。",
+      "talentAboveCreationMax": "{talent}が{value}です：作成時の上限は3です (1 + 最大2点, p.16)。",
+      "talentCreationTotal": "才能合計が{total}です：作成時は合計8になります (各1 + 3点, p.16)。",
+      "peculiarityBalance": "特性が不均衡です：長所 {advantages} PP × 短所 {disadvantages} PP（差 {difference} PP; p.18）。"
+    },
+    "Roll": {
+      "roll": "ロール",
+      "rollTalent": "{talent}をロール",
+      "dialogTitle": "対立判定: {talent}",
+      "skill": "技能（ボーナス点の対象能力値）",
+      "difficulty": "初期難易度（必要成功数）",
+      "knowledge": "適用可能な知識（レベルごとに+1ダイス）",
+      "noKnowledge": "このキャラクターは知識を持っていません。",
+      "advantages": "適用可能な長所（各1〜3ダイス）",
+      "noAdvantages": "シートに長所がありません。ダイスを振るには長所（特性）を追加してください。",
+      "advantageDice": "長所ダイス",
+      "disadvantages": "適用される短所（+DN、語り部判断）",
+      "noDisadvantages": "シートに短所がありません。",
+      "disadvantageDn": "短所DN",
+      "dnAbbr": "DN",
+      "reduction": "難易度軽減（良案 / 準備）",
+      "reductionNone": "なし",
+      "reductionSmall": "−1（小さな有利）",
+      "reductionClear": "−2（明確な有利）",
+      "reductionDecisive": "−3（決定的な準備）",
+      "vitality": "生命状態",
+      "vitalityPenalty": "全ての対立判定に +{dn} DN",
+      "vitalityNoPenalty": "DNペナルティなし",
+      "finalDifficulty": "最終難易度",
+      "finalDifficultyHint": "初期 + 短所 + 生命状態 − 軽減（最小1）",
+      "narratorDice": "語り部からの追加ダイス",
+      "bonusPoint": "ボーナス点を1消費",
+      "bonusPointHint": "技能の能力値分だけダイスを追加します。ロール時にPBが自動消費されます。",
+      "successes": "成功",
+      "successTitleOne": "{count} 成功",
+      "successTitleMany": "{count} 成功",
+      "failures": "失敗",
+      "criticals": "クリティカル失敗",
+      "extraordinaries": "大成功",
+      "resultBlock": "結果",
+      "diceRolled": "出目",
+      "totalDice": "合計",
+      "difficultyShort": "難易度",
+      "difficultyBreakdown": "初期 {base} + 短所 {disadvantage} + 生命 {vitality} − 軽減 {reduction}",
+      "knowledgeNames": "知識",
+      "advantageNames": "長所",
+      "disadvantageNames": "短所",
+      "coinLine": "{coin}: {rolled}回出現、{gained}枚獲得。",
+      "coinsApplied": "シートに自動反映されました（各最大3枚）。",
+      "extraCard": "追加行動カードを1枚引けます (p.13)。",
+      "bonusSpent": "ボーナス点消費 ({attribute})：シートから差し引かれました。"
+    },
+    "Result": {
+      "criticalFailure": "致命的失敗",
+      "extraordinary": "驚異的成功",
+      "success": "成功",
+      "partial": "部分的成功",
+      "failure": "失敗"
+    },
+    "Difficulty": {
+      "basic": "基本",
+      "elevated": "高度",
+      "epic": "叙事詩",
+      "divine": "神話"
+    },
+    "DiceSource": {
+      "talent": "才能",
+      "knowledge": "知識",
+      "advantage": "長所",
+      "narrator": "語り部",
+      "bonus": "ボーナス"
+    },
+    "DiceSoNice": {
+      "category": "Brumas RPG",
+      "systemDark": "Brumas RPG（濃色シンボル）",
+      "systemLight": "Brumas RPG（明色シンボル）",
+      "talent": "Brumas 才能（紫）",
+      "knowledge": "Brumas 知識（黒）",
+      "advantage": "Brumas 長所（緑）",
+      "bonus": "Brumas ボーナス（黄）"
+    },
+    "Npc": {
+      "type": "種別 / 性質",
+      "lifeModifier": "生命倍率",
+      "absorption": "吸収",
+      "condition": "生命状態",
+      "incapacitated": "行動不能のため自発的行動不可",
+      "pressureAndResistance": "圧迫と抵抗",
+      "opposition": "圧迫と抵抗",
+      "pressure": "圧迫",
+      "effectivePressure": "実効圧迫",
+      "resistance": "抵抗",
+      "effectiveResistance": "実効抵抗",
+      "attacks": "攻撃",
+      "attackTalent": "才能",
+      "fullDamage": "完全ダメージ",
+      "partialDamage": "部分ダメージ",
+      "useAttack": "攻撃を使用",
+      "unnamedAttack": "名称未設定の攻撃",
+      "damageOnFailure": "基本ダメージ（リアクション失敗）",
+      "damageOnPartial": "基本ダメージ（部分成功）",
+      "noPressureDefined": "この才能の圧迫値が設定されていません。",
+      "incapacitatedAttackWarning": "このNPCは行動不能であり、自発的行動は行えません。",
+      "damageNotApplied": "ダメージは自動適用されません（吸収値を引いてから手動で適用してください）。",
+      "Condition": {
+        "healthy": "健康",
+        "bruised": "打撲",
+        "injured": "負傷",
+        "stunned": "朦朧",
+        "unconscious": "意識不明",
+        "severe": "重傷",
+        "critical": "危篤",
+        "dead": "死亡"
+      }
+    },
+    "Error": {
+      "unknownTalent": "不明な才能: {talent}。",
+      "skillRequired": "対立判定の技能を選択してください (p.16)。",
+      "skillTalentMismatch": "技能 {skill} は才能 {talent} に属していません。",
+      "unknownKnowledge": "このキャラクターに知識が見つかりません: {id}。",
+      "unknownAdvantage": "このキャラクターに長所が見つかりません: {id}。",
+      "unknownDisadvantage": "このキャラクターに短所が見つかりません: {id}。",
+      "npcOnly": "この操作はNPCアクター専用です。",
+      "unknownAttack": "このNPCに攻撃が見つかりません（インデックス {index}）。",
+      "characterOnly": "この操作はプレイヤーキャラクター専用です。",
+      "incapacitatedCannotRoll": "行動不能なキャラクターは自発的な対立判定を行えません。",
+      "armorOnly": "このアイテムは防具ではありません。",
+      "armorBroken": "この防具は破損しています（耐久0）。修理が必要です。",
+      "cardHandFull": "手札上限（3枚）に達しています。新しく引く前に1枚捨ててください。",
+      "unknownCard": "手札にカードが見つかりません（インデックス {index}）。",
+      "deadCannotPlayCard": "死亡状態（-10 PV以下）のキャラクターは追加行動カードを使用できません。",
+      "incapacitatedCannotPlayCard": "行動不能時に使用できるカードは「決意 (DETERMINAÇÃO)」のみです。",
+      "notEnoughCoins": "このイベントを発動するには同じコインが3枚必要です。",
+      "notEnoughXp": "この強化に必要なXPが不足しています。",
+      "talentItemMissing": "才能 {talent} がシートにありません。才能アイテムをドロップしてください。",
+      "notAttackItem": "このアイテムは武器でも能力でもありません。",
+      "knowledgeOnly": "このアイテムは知識ではありません。",
+      "notEnoughPc": "知識レベルを上げるPCが不足しています。",
+      "knowledgeMaxLevel": "この知識は既に最大レベル（達人）です。",
+      "portraitUrlInvalid": "無効なリンクです。直接の画像URLまたはImgurリンクを使用してください（アルバム不可）。",
+      "portraitLoadFailed": "そのリンクから画像を読み込めませんでした。",
+      "gmOnlyTalent": "才能の作成・直接変更はGMのみ可能です。",
+      "gmOnlyAction": "この操作はGM専用です。",
+      "characterInactive": "このキャラクターは非アクティブです。GMに有効化を依頼してください。",
+      "insufficientPb": "このロールを強化するためのボーナス点（PB）が不足しています。",
+      "noPendingCardDraw": "この才能で保留中のカード獲得はありません（対立判定で3成功以上かつ成功率50%以上が必要）。",
+      "gmOnlyChaos": "混沌イベントを発動できるのはGM（語り部）のみです。",
+      "notCardOwner": "このカードを確認・保持できるのはキャラクター所有者（またはGM）のみです。"
+    },
+    "Equipment": {
+      "category": "カテゴリ",
+      "quantity": "数量",
+      "durability": "耐久度",
+      "dnReducer": "DN軽減",
+      "knowledgeRequired": "必要知識",
+      "effect": "効果",
+      "armorResistance": "防具抵抗",
+      "Category": {
+        "item": "アイテム",
+        "consumable": "消耗品",
+        "weapon": "武器",
+        "armor": "防具",
+        "shield": "盾",
+        "tool": "道具"
+      },
+      "title": "装備",
+      "skill": "技能",
+      "damageDice": "ダメージ（ダイス）",
+      "damageDiceHint": "完全ダメージのダイス式（例: 2d6+1）。空欄の場合は固定の完全ダメージを使用します。",
+      "fullDamage": "完全ダメージ（固定）",
+      "partialDamage": "部分ダメージ",
+      "parryDifficulty": "受け流し/防御 (+DN)",
+      "absorption": "吸収",
+      "maxDurability": "最大耐久度",
+      "blockBonus": "防御ボーナス",
+      "requirement": "条件",
+      "resist": "抵抗",
+      "equipped": "装備中",
+      "broken": "破損",
+      "wear": "劣化 (-1 D)",
+      "repair": "修理",
+      "CategoryPlural": {
+        "item": "アイテム",
+        "consumable": "消耗品",
+        "weapon": "武器",
+        "armor": "防具",
+        "shield": "盾",
+        "tool": "道具"
+      }
+    },
+    "Power": {
+      "Kind": {
+        "magic": "魔法",
+        "special": "特殊能力"
+      },
+      "title": "能力"
+    },
+    "Xp": {
+      "buyPc": "+1 PC購入",
+      "Award": {
+        "participated": "セッション参加 (20 XP)",
+        "stayedFocused": "冒険に集中した (40 XP)",
+        "helpedSafely": "安全な範囲で困難を支援した (50 XP)",
+        "riskedToSave": "仲間を救うために危険を冒した (60 XP)",
+        "epicAction": "記憶に残る名場面・活躍をした (60 XP)",
+        "bestRoleplay": "セッション最優秀ロールプレイ (40 XP)"
+      },
+      "upgradeTalent": "+1 ({cost} XP)",
+      "upgradeKnowledge": "+1 レベル ({cost} PC)",
+      "buyPcCost": "+1 PC購入 ({cost} XP)"
+    },
+    "Cards": {
+      "title": "追加行動カード",
+      "talent": "才能",
+      "play": "使用",
+      "discard": "捨てる",
+      "pbRecovered": "ボーナス点更新: {value}/{max}。",
+      "List": {
+        "desestabilizar": {
+          "name": "体勢崩し",
+          "effect": "対象を転倒させ1ターン失わせる。次のターン、対象は防御に3成功が必要。同じ敵に再使用不可。"
+        },
+        "reflexo": {
+          "name": "反射神経",
+          "effect": "次の回避判定で2成功を保証する。"
+        },
+        "adrenalina": {
+          "name": "アドレナリン",
+          "effect": "ボーナス点を即座に1回復する。"
+        },
+        "derrubarObjeto": {
+          "name": "武装解除",
+          "effect": "敵の持つ武器や物品を弾き落とす。ダメージなし。同じ敵に再使用不可。"
+        },
+        "danoConcentrado": {
+          "name": "集中打撃",
+          "effect": "攻撃の成功数ごとに、ダメージ種別に応じたダメージダイス+1を追加する。"
+        },
+        "agilidade": {
+          "name": "俊敏",
+          "effect": "次の移動判定で1成功を保証する。"
+        },
+        "folegoExtra": {
+          "name": "二の息",
+          "effect": "任意の才能で追加の行動を1回行う。連続使用不可。"
+        },
+        "arrancada": {
+          "name": "疾走",
+          "effect": "判定なしで素早く移動し、追跡または離脱する。"
+        },
+        "sombra": {
+          "name": "影歩み",
+          "effect": "気づかれずに尾行または侵入する。すでに発見されている場合は無効。"
+        },
+        "acaoInstantanea": {
+          "name": "瞬時行動",
+          "effect": "イニシアチブ判定なしでシーン最初に動く。"
+        },
+        "engenhoso": {
+          "name": "機転",
+          "effect": "次の生存判定で1成功を保証するか、語り部の同意のもと有用な即席物を考案する。"
+        },
+        "percepcaoTotal": {
+          "name": "完全知覚",
+          "effect": "数ターンの間、音・匂い・細部に集中して追加情報を得る。場所を移すと終了。"
+        },
+        "cacaRecursos": {
+          "name": "資源探索",
+          "effect": "有用な物資や素材を発見する。エリアを変えると無効。"
+        },
+        "camuflado": {
+          "name": "擬装",
+          "effect": "隠れ場所を見つける（発見難易度3）。移動すると効果終了。"
+        },
+        "tratamentoTotal": {
+          "name": "完全治療",
+          "effect": "治療判定の成功ごとに+1d4 PVを回復し、対象の悪影響を取り除く。"
+        },
+        "sobPressao": {
+          "name": "重圧",
+          "effect": "威圧に対し対象に3成功を要求。達成するまでリアクション難易度+1。同じ相手に再使用不可。"
+        },
+        "chamarAtencao": {
+          "name": "注意喚起",
+          "effect": "敵や味方の注意を自分へ引きつけ、他者から逸らす。同じ敵に再使用不可。"
+        },
+        "decifrarIntencao": {
+          "name": "意図看破",
+          "effect": "対象の意図を見抜く。語り部は選んだ話題の情報を開示する。"
+        },
+        "motivacao": {
+          "name": "鼓舞",
+          "effect": "他キャラクター（PC/NPC）の才能判定に1成功を保証として与える。"
+        },
+        "trapaca": {
+          "name": "イカサマ",
+          "effect": "他プレイヤーの手札からランダムに1枚奪い、自分の手札に加える（上限3枚）。"
+        },
+        "determinacao": {
+          "name": "決意",
+          "effect": "痛みや混乱のペナルティを無効化。神秘の成功数を正のPVへ変換。-10 PV以下では使用不可。"
+        },
+        "vontadeSoberana": {
+          "name": "至高の意志",
+          "effect": "あらゆる影響を無効化。シーン終了まで意に反する行動を強制されない。"
+        },
+        "sorte": {
+          "name": "幸運",
+          "effect": "失敗した判定を振り直す（消費済みPBは戻らない）。"
+        },
+        "revelacao": {
+          "name": "啓示",
+          "effect": "周囲や誰かに作用する超常現象を感知する。精神支配下では使用不可。"
+        },
+        "revigorar": {
+          "name": "活力回復",
+          "effect": "ボーナス点をすべて回復する。"
+        }
+      },
+      "draw": "才能から引く:",
+      "slotEmpty": "空きスロット",
+      "card": "カード",
+      "played": "カード使用",
+      "guaranteedNote": "次の該当判定に保証成功 {count}。",
+      "pendingDrawHint": "追加行動カードの獲得権があります！クリックして引く:",
+      "drawGm": "カード付与 (GM)",
+      "earnRuleHint": "対立判定で3成功以上かつ成功率50%以上を達成すると追加行動カードを引けます。",
+      "surpriseTitle": "秘密の{talent}カード！",
+      "surpriseKicker": "追加行動カード",
+      "surpriseSub": "秘密のカードを獲得",
+      "earnedTitle": "追加行動カード獲得！",
+      "earnedPrompt": "カードを獲得しました。手札に加えますか？",
+      "handFullReplace": "手札が満杯です（3/3枚）。入れ替えるカードを選ぶか、新しいカードを捨ててください：",
+      "keepCard": "手札に加える",
+      "replaceAndKeep": "入れ替えて保持",
+      "discardNew": "新しいカードを捨てる",
+      "keptNotice": "手札に加えたカード: {card}。",
+      "keptNoticeGeneric": "カードを手札に加えました。",
+      "claimFromChat": "カードを確認して保持"
+    },
+    "Vitality": {
+      "incapacitated": "行動不能"
+    },
+    "TalentDesc": {
+      "combat": "攻撃、防御、武器、格闘、直接的な物理衝突。",
+      "movement": "疾走、登攀、水泳、隠密、イニシアチブ、移動全般。",
+      "survival": "追跡、資源収集、野営、知覚、環境適応。",
+      "social": "説得、威圧、外交、変装、統率、対人交渉。",
+      "occult": "意志、信仰、正気、召喚、予知、精神・神秘抵抗。"
+    },
+    "TalentItem": {
+      "key": "才能"
+    },
+    "Knowledge": {
+      "title": "知識",
+      "Rank": {
+        "1": "初心者",
+        "2": "実践者",
+        "3": "熟練者",
+        "4": "専門家",
+        "5": "達人"
+      },
+      "bonusDice": "+{dice} ダイス",
+      "nt": "NT (技術水準)",
+      "nf": "NF (幻想水準)",
+      "ns": "NS (社会水準)",
+      "highFantasy": "ハイファンタジー",
+      "noAttribute": "能力値なし"
+    },
+    "Drop": {
+      "hint": "シートにドロップしてアイテムを追加",
+      "added": "{item}をシートに追加しました。",
+      "duplicateTalent": "シートには既に才能 {talent} があります。",
+      "unknownTalent": "不明な才能: {key}。"
+    },
+    "Attack": {
+      "rawDamage": "基本ダメージ",
+      "fullBase": "基礎ダメージ",
+      "partialDamage": "部分ダメージ",
+      "damageDice": "ダメージダイス",
+      "partialMin": "部分成功下限",
+      "note": "基本ダメージ：吸収値を差し引き、手動で生命点に適用してください。"
+    },
+    "Macro": {
+      "create": "作成",
+      "cancel": "キャンセル",
+      "custom": "カスタム…",
+      "customHint": "カタログ項目を選ぶか、カスタムで下の欄を入力してください。",
+      "model": "テンプレート",
+      "created": "{item}をワールド（アイテムタブ）に作成しました。",
+      "nameRequired": "アイテム名を入力してください。",
+      "talent": "才能",
+      "talentTitle": "才能を作成",
+      "talentHint": "ワールドのアイテムタブに才能アイテムを作成します（レベル1〜5）。任意のシートへドラッグ可能。",
+      "peculiarityTitle": "特性を作成（長所または短所）",
+      "knowledgeTitle": "知識を作成",
+      "equipmentTitle": "アイテムを作成（装備）",
+      "powerTitle": "能力を作成",
+      "gmPanelTitle": "GMパネル キャラクター管理",
+      "selectCharacter": "キャラクター",
+      "noCharacters": "このワールドにプレイヤーキャラクターが見つかりません。",
+      "enableEditMode": "シート編集モードを有効化",
+      "enableEditModeHint": "能力値・コンセプト・職業・画像・アイテム作成編集のロックを解除します。",
+      "activateCharacter": "キャラクターを有効化",
+      "activateCharacterHint": "プレイヤーが判定・カード使用・イベント発動を行えるようにします。",
+      "addXp": "XPを追加",
+      "addPc": "知識点 (PC) を追加",
+      "apply": "変更を適用",
+      "gmPanelApplied": "{actor}を更新 編集: {editMode}, 有効: {active}, XP: {xp}, PC: {pc}。"
+    },
+    "Detail": {
+      "yes": "はい",
+      "no": "いいえ",
+      "openSheet": "シートを開く",
+      "close": "閉じる",
+      "facts": "詳細データ",
+      "howItWorks": "ルールの扱い",
+      "noDescription": "説明はありません。",
+      "skillsTitle": "才能の技能",
+      "talent": "才能",
+      "level": "レベル",
+      "dice": "追加ダイス",
+      "attribute": "能力値",
+      "ntnfns": "NT / NF / NS",
+      "highFantasy": "ハイファンタジー",
+      "kind": "カテゴリ",
+      "cost": "コスト",
+      "knowledgeRequired": "必要知識",
+      "damageDice": "ダメージダイス",
+      "fullDamage": "完全ダメージ（固定）",
+      "partialDamage": "部分ダメージ",
+      "parryDifficulty": "受け流し / 防御 (+DN)",
+      "absorption": "吸収",
+      "effectiveAbsorption": "実効吸収",
+      "durability": "耐久度",
+      "blockBonus": "防御ボーナス",
+      "dnReducer": "DN軽減",
+      "quantity": "数量",
+      "requirement": "条件",
+      "effect": "効果",
+      "resist": "抵抗",
+      "equipped": "装備中",
+      "hint": {
+        "generic": "セッション中に上記の詳細と説明を参照してください。",
+        "knowledge": "知識レベルごとに適用判定へ+1 d12を追加します。レベルアップには1 PC必要です（最大5）。",
+        "talent": "才能レベルは対立判定で振るd12の個数です。各技能はボーナス点でダイス変換する能力値を示します。",
+        "peculiarity": "特性は長所と短所に分かれPPコストを持ちます。長所合計と同値の短所で釣り合わせる必要があります。",
+        "equipment": "武器と能力は指定の才能・技能で攻撃ロールします。防具は吸収の半分以上のダメージで耐久-1、耐久0で実効吸収0になります。",
+        "power": "能力は指定の才能・技能と必要知識を使い、抵抗欄に従って処理されます。基本ダメージは攻撃ロールで算出されます。"
+      },
+      "skill": "技能"
+    },
+    "Popup": {
+      "title": "キャラクター保管庫",
+      "dockLabel": "ポップアップ展開",
+      "expand": "ポップアップで開く",
+      "searchPlaceholder": "名前・レベル・カテゴリで検索..."
+    },
+    "Tab": {
+      "navLabel": "シートタブ",
+      "talents": "才能",
+      "combat": "装備・能力",
+      "traits": "知識・特性",
+      "cards": "カード",
+      "notes": "日誌"
+    },
+    "Deck": {
+      "worldName": "Brumas RPG 追加行動カード山札",
+      "worldDescription": "公式の追加行動カード全25枚をシャッフルした統合山札。",
+      "discardName": "Brumas RPG 追加行動カード捨て札",
+      "discardDescription": "追加行動カード山札に連動する捨て札。山札が尽きると自動で再シャッフルされます。",
+      "canvasTitle": "盤面の追加行動カード山札",
+      "shortTitle": "山札",
+      "discardShort": "捨て札",
+      "toggleCanvas": "盤面の山札を展開または折りたたむ",
+      "drawCard": "カードを引く",
+      "drawPending": "カードを引く (+{count})",
+      "shuffle": "シャッフル",
+      "recall": "回収",
+      "openInBaralhos": "カードデッキを開く",
+      "openShort": "デッキ",
+      "shuffledNotice": "追加行動カード山札をシャッフルしました。",
+      "recalledNotice": "全カードを山札へ回収し再シャッフルしました。",
+      "hubSummary": "全25枚の追加行動カードは1つの山札にシャッフルされ、カードデッキタブと盤面ウィジェットに連動します。プレイヤーの手札秘匿は維持されます。"
+    },
+    "Hub": {
+      "title": "Brumas RPG グリモワール",
+      "subtitle": "ルールブック · 日誌 · ミッション · 保管庫＆山札",
+      "shortLabel": "グリモワール (J)",
+      "openTooltip": "グリモワールを全画面で開く（ショートカット J）",
+      "close": "閉じる (ESC)",
+      "navLabel": "グリモワールメニュー",
+      "searchPlaceholder": "ルールブックを検索...",
+      "chapters": "チャプター",
+      "noResults": "該当するチャプターが見つかりません。",
+      "worldJournals": "ワールド資料・日誌",
+      "createJournal": "新規日誌",
+      "newJournalName": "新しい日誌エントリー",
+      "newJournalPage": "メモ",
+      "emptyJournals": "表示可能な日誌がありません。",
+      "characterNotes": "キャラクターメモ",
+      "emptyNotes": "選択中のキャラクターにメモがありません。",
+      "compendiums": "システム辞典",
+      "Tab": {
+        "rules": "ルールブック",
+        "diary": "日誌",
+        "missions": "ミッション",
+        "dossier": "調査ファイル",
+        "shop": "ショップ",
+        "vault": "保管庫＆山札"
+      },
+      "sections": "章の目次",
+      "readTime": "読了目安 {minutes}分",
+      "prevChapter": "前のチャプター",
+      "nextChapter": "次のチャプター"
+    },
+    "Missions": {
+      "settingName": "Brumas RPG ミッションボード",
+      "create": "新規ミッション",
+      "createTitle": "ミッション作成",
+      "edit": "ミッション編集",
+      "editTitle": "ミッション編集",
+      "delete": "ミッション削除",
+      "save": "ミッション保存",
+      "cancel": "キャンセル",
+      "empty": "このフィルターにミッションはありません。",
+      "Filter": {
+        "all": "すべて"
+      },
+      "Status": {
+        "active": "進行中",
+        "completed": "完了",
+        "archived": "アーカイブ"
+      },
+      "Visibility": {
+        "public": "プレイヤーに公開",
+        "gmOnly": "GMのみ"
+      },
+      "Field": {
+        "title": "タイトル",
+        "status": "ステータス",
+        "visibility": "公開範囲",
+        "reward": "報酬 (XP / PC / アイテム)",
+        "summary": "概要",
+        "objectives": "目標（1行につき1件）"
+      }
+    },
+    "Keybinding": {
+      "openGrimorioHub": "Brumas グリモワールを開く（全画面）",
+      "openGrimorioHubHint": "ルールブック・日誌・ミッション・保管庫の全画面インターフェースを開閉します。"
+    },
+    "Bug": {
+      "dialogTitle": "バグ報告・エラーパイプライン",
+      "journalName": "Brumas RPG - バグ報告",
+      "capturedCount": "このセッションで記録されたエラー数: {count}件。",
+      "manualNote": "手動メモ（任意）",
+      "manualPlaceholder": "表示崩れやルールの不具合があれば記入してください...",
+      "clearAfterExport": "エクスポート後にキューをクリア",
+      "export": "日誌にエクスポート",
+      "exportedNotice": "{count}件の記録を日誌「{journal}」にエクスポートしました。"
+    },
+    "Dossier": {
+      "settingName": "Brumas RPG キャンペーン調査ファイル",
+      "create": "新規ファイル",
+      "createTitle": "新規調査ファイル作成",
+      "edit": "ファイル編集",
+      "editTitle": "調査ファイル編集",
+      "delete": "ファイル削除",
+      "save": "ファイル保存",
+      "createNpc": "ワールドにNPC作成",
+      "createNpcTitle": "NPC作成＆ファイル登録",
+      "toggleVisibility": "プレイヤー公開を切り替え",
+      "empty": "このフィルターに該当するファイルはありません。",
+      "Filter": {
+        "all": "すべて"
+      },
+      "Kind": {
+        "npc": "NPC",
+        "faction": "組織・派閥",
+        "location": "場所",
+        "clue": "手がかり"
+      },
+      "Field": {
+        "subtitle": "役割 / 肩書",
+        "faction": "所属 / 派閥",
+        "linkedNpc": "NPCシートを紐付け"
+      }
+    },
+    "WorldResource": {
+      "settingName": "ワールド共通リソースバー (Brumas RPG)",
+      "sectionTitle": "ワールドリソースバー",
+      "configure": "ワールドバー設定",
+      "dialogTitle": "ワールドリソースバーを設定",
+      "enabled": "キャラクターシートにカスタムバーを表示する",
+      "disabled": "このワールドでは無効",
+      "name": "リソース名",
+      "abbr": "略称",
+      "color": "バーの色",
+      "defaultMax": "基本最大値",
+      "hint": "PVとPBの下に表示される第3リソースバーです。GMがエネルギー・小宇宙・正気度・マナなど世界観に合わせて設定できます。",
+      "save": "バーを保存",
+      "Color": {
+        "violet": "バイオレット（小宇宙 / 神秘）",
+        "cyan": "シアン（エネルギー / オーラ）",
+        "amber": "アンバー（気力 / 信仰）",
+        "rose": "クリムゾン（憤怒 / 鮮血）",
+        "emerald": "エメラルド（自然 / スタミナ）"
+      }
+    },
+    "Shop": {
+      "openTooltip": "グリモワールの成長ショップ（XP・PC）を開く",
+      "availableXp": "所持XP",
+      "availablePc": "知識ポイント (PC)",
+      "pcTitle": "知識ポイント (PC) を購入",
+      "pcRuleDesc": "初期PCは作成時のMDで固定されます（2、MD 3なら3）。追加のPCはこのショップで300 XPごとに購入します。",
+      "talentsTitle": "才能の強化",
+      "talentsSubtitle": "150 / 225 / 300 / 450 XP",
+      "knowledgesTitle": "知識の強化",
+      "browseKnowledges": "辞典を開く",
+      "emptyKnowledges": "シートに知識がありません。辞典からドラッグして習得してください。",
+      "gmChecklistTitle": "公式セッションXPチェックリスト",
+      "noActor": "成長ショップを使うにはキャラクターを選択または紐付けてください。",
+      "upgradeTalentBtn": "Lv {next} ({cost} XP)",
+      "maxLevel": "最大",
+      "boughtPc": "300 XPで知識ポイント (PC) +1を購入しました。",
+      "upgradedTalent": "才能「{talent}」を強化しました。",
+      "upgradedKnowledge": "1 PCで知識「{knowledge}」を強化しました。",
+      "grantedXp": "{actor} に +{amount} XP を付与しました。",
+      "XpAward": {
+        "participated": "セッションに参加した",
+        "stayedFocused": "冒険のテーマに集中していた",
+        "helpedSafely": "危険なく仲間を助けた",
+        "riskedToSave": "危険を冒して仲間を救った",
+        "epicAction": "印象的で劇的な行動をとった",
+        "bestRoleplay": "セッション最優秀ロールプレイ（投票）"
+      }
+    }
+  }
+}

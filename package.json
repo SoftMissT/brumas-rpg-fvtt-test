@@ -1,16 +1,16 @@
 {
-  "name": "brumas-rpg",
-  "version": "0.0.2",
-  "private": true,
-  "description": "Foundry VTT system for BrumasRPG (development tooling only; no dependencies).",
-  "type": "module",
-  "scripts": {
-    "test": "node tools/validate.mjs && node --test tests/*.test.mjs",
-    "validate": "node tools/validate.mjs",
-    "catalog": "node tools/build-catalog.mjs",
-    "catalog:check": "node tools/build-catalog.mjs --check",
-    "packs:compile": "node tools/pack.mjs compile",
-    "packs:verify": "node tools/pack.mjs verify",
-    "packs:extract": "node tools/pack.mjs extract"
-  }
+    "name": "brumas-rpg",
+    "version": "0.0.3",
+    "private": true,
+    "description": "Foundry VTT system for BrumasRPG (development tooling only; no dependencies).",
+    "type": "module",
+    "scripts": {
+        "test": "node tools/validate.mjs && node --test tests/*.test.mjs",
+        "validate": "node tools/validate.mjs",
+        "catalog": "node tools/build-catalog.mjs",
+        "catalog:check": "node tools/build-catalog.mjs --check",
+        "packs:compile": "node tools/pack.mjs compile",
+        "packs:verify": "node tools/pack.mjs verify",
+        "packs:extract": "node tools/pack.mjs extract"
+    }
 }

@@ -1,31 +1,31 @@
 {
-  "name": "Obesidade",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "disadvantage",
-    "attribute": "cor",
-    "cost": 35,
-    "description": "<p>O personagem possui um peso extremamente acima da média, causando limitações físicas. Sempre que tentar se disfarçar ou passar despercebido, a situação exigirá +3 sucessos além do definido pelo Narrador. Sofre +2 sucessos em testes de Movimento (Natação), mas recebe +2 dados ao resistir a encontrões.</p>"
-  },
-  "effects": [],
-  "folder": "oIiQWS2PfstMxWLS",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "CUF6pKGpSR2Z2JrA",
-  "_key": "!items!CUF6pKGpSR2Z2JrA"
+    "name": "Obesidade",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "disadvantage",
+        "attribute": "cor",
+        "cost": 35,
+        "description": "<p>O personagem possui um peso extremamente acima da média, causando limitações físicas. Sempre que tentar se disfarçar ou passar despercebido, a situação exigirá +3 sucessos além do definido pelo Narrador. Sofre +2 sucessos em testes de Movimento (Natação), mas recebe +2 dados ao resistir a encontrões.</p>"
+    },
+    "effects": [],
+    "folder": "oIiQWS2PfstMxWLS",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "CUF6pKGpSR2Z2JrA",
+    "_key": "!items!CUF6pKGpSR2Z2JrA"
 }

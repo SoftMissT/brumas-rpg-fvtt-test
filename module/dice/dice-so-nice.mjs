@@ -18,12 +18,9 @@
  * normally when Dice So Nice is not installed or inactive.
  */
 import { SYSTEM_ID } from '../config.mjs';
-
 const ASSET_ROOT = `systems/${SYSTEM_ID}/assets/dice`;
-
 export const DSN_SYSTEM_DARK = 'brumas';
 export const DSN_SYSTEM_LIGHT = 'brumas-light';
-
 export const FACE_KEYS = Object.freeze([
     'critical-failure',
     'failure',
@@ -38,7 +35,6 @@ export const FACE_KEYS = Object.freeze([
     'success',
     'extraordinary',
 ]);
-
 export const DSN_COLORSETS = Object.freeze({
     talent: Object.freeze({
         id: 'brumas-talent',
@@ -77,7 +73,6 @@ export const DSN_COLORSETS = Object.freeze({
         edge: '#BF7E06',
     }),
 });
-
 /**
  * Dice sources without a colorset of their own, mapped to the colorset they reuse.
  * Narrator extra dice use the Advantage colorset: cor do Narrador pendente de decisão do operador.
@@ -85,14 +80,12 @@ export const DSN_COLORSETS = Object.freeze({
 export const DSN_SOURCE_ALIASES = Object.freeze({
     narrator: 'advantage',
 });
-
 /** Look of the Brumas dice, fixed for every player (players keep their own look for other dice). */
 export const DSN_LOCKED_STYLE = Object.freeze({
     texture: 'none',
     material: 'plastic',
     font: 'Signika',
 });
-
 /**
  * Build the 12 texture paths for a given subdirectory ("labels", "labels-light", "bump", "emissive").
  * @param {string} folder
@@ -101,7 +94,6 @@ export const DSN_LOCKED_STYLE = Object.freeze({
 export function buildFacePaths(folder) {
     return FACE_KEYS.map((key) => `${ASSET_ROOT}/${folder}/${key}.png`);
 }
-
 /**
  * Resolve the Dice So Nice appearance of a dice source, or null when no custom dice apply.
  * Every attribute is set (colors, system, texture, material, font) so the player's own Dice So Nice
@@ -123,7 +115,6 @@ export function getDiceAppearance(source) {
         ...DSN_LOCKED_STYLE,
     };
 }
-
 /**
  * Decorate Foundry roll terms with Dice So Nice appearance options based on each term's flavor.
  * Safe to call whether or not Dice So Nice is active (Foundry ignores unknown term options).
@@ -138,7 +129,6 @@ export function applyDiceAppearance(terms) {
         if (appearance) term.options.appearance = appearance;
     }
 }
-
 /**
  * Register Brumas RPG dice systems, d12 presets and colorsets on Dice So Nice.
  * @param {object} dice3d   The Dice3D instance passed by the `diceSoNiceReady` hook.
@@ -146,13 +136,14 @@ export function applyDiceAppearance(terms) {
  */
 export function registerDiceSoNice(dice3d, localize = (key) => game?.i18n?.localize?.(key) ?? key) {
     if (!dice3d) return;
-
     const category = localize('BRUMAS.DiceSoNice.category');
     const bumpMaps = buildFacePaths('bump');
     const emissiveMaps = buildFacePaths('emissive');
-
     dice3d.addSystem(
-        { id: DSN_SYSTEM_DARK, name: localize('BRUMAS.DiceSoNice.systemDark') },
+        {
+            id: DSN_SYSTEM_DARK,
+            name: localize('BRUMAS.DiceSoNice.systemDark'),
+        },
         'default'
     );
     dice3d.addDicePreset({
@@ -164,9 +155,11 @@ export function registerDiceSoNice(dice3d, localize = (key) => game?.i18n?.local
         emissiveIntensity: 0.75,
         system: DSN_SYSTEM_DARK,
     });
-
     dice3d.addSystem(
-        { id: DSN_SYSTEM_LIGHT, name: localize('BRUMAS.DiceSoNice.systemLight') },
+        {
+            id: DSN_SYSTEM_LIGHT,
+            name: localize('BRUMAS.DiceSoNice.systemLight'),
+        },
         'default'
     );
     dice3d.addDicePreset({
@@ -178,7 +171,6 @@ export function registerDiceSoNice(dice3d, localize = (key) => game?.i18n?.local
         emissiveIntensity: 0.75,
         system: DSN_SYSTEM_LIGHT,
     });
-
     // Hidden from the players' Dice So Nice colorset picker: the Brumas dice are fixed and are only
     // applied by the system to Conflict Tests and Armor Resistance (players edit only their other dice).
     // The two dice systems stay listed: Dice So Nice documents no visibility option for addSystem.

@@ -98,10 +98,10 @@
             {{#each talents}}
             <tr>
               <th scope="row">{{localize label}}</th>
-              <td><input type="number" name="{{pressurePath}}" value="{{pressure}}" min="1" max="12" step="1" placeholder="—" aria-label="{{localize label}} — {{localize 'BRUMAS.Npc.pressure'}}"></td>
-              <td class="brumas-npc-effective">{{#if effectivePressure}}{{effectivePressure}}{{else}}—{{/if}}</td>
-              <td><input type="number" name="{{resistancePath}}" value="{{resistance}}" min="1" max="12" step="1" placeholder="—" aria-label="{{localize label}} — {{localize 'BRUMAS.Npc.resistance'}}"></td>
-              <td class="brumas-npc-effective">{{#if effectiveResistance}}{{effectiveResistance}}{{else}}—{{/if}}</td>
+              <td><input type="number" name="{{pressurePath}}" value="{{pressure}}" min="1" max="12" step="1" placeholder="-" aria-label="{{localize label}} - {{localize 'BRUMAS.Npc.pressure'}}"></td>
+              <td class="brumas-npc-effective">{{#if effectivePressure}}{{effectivePressure}}{{else}}-{{/if}}</td>
+              <td><input type="number" name="{{resistancePath}}" value="{{resistance}}" min="1" max="12" step="1" placeholder="-" aria-label="{{localize label}} - {{localize 'BRUMAS.Npc.resistance'}}"></td>
+              <td class="brumas-npc-effective">{{#if effectiveResistance}}{{effectiveResistance}}{{else}}-{{/if}}</td>
             </tr>
             {{/each}}
           </tbody>

@@ -1,31 +1,31 @@
 {
-  "name": "Aptidão Mágica",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "esp",
-    "cost": 20,
-    "description": "<p>O personagem possui uma facilidade inata para compreender e aprender sobre magia e fenômenos ocultos. Recebe +1 dado em testes de Oculto (Pressentimento) para detectar energias ou magias no ambiente.</p>"
-  },
-  "effects": [],
-  "folder": "7wRQLX8tKpc2vWOT",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "1oOx0fgWdzpJ59fo",
-  "_key": "!items!1oOx0fgWdzpJ59fo"
+    "name": "Aptidão Mágica",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "esp",
+        "cost": 20,
+        "description": "<p>O personagem possui uma facilidade inata para compreender e aprender sobre magia e fenômenos ocultos. Recebe +1 dado em testes de Oculto (Pressentimento) para detectar energias ou magias no ambiente.</p>"
+    },
+    "effects": [],
+    "folder": "7wRQLX8tKpc2vWOT",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "1oOx0fgWdzpJ59fo",
+    "_key": "!items!1oOx0fgWdzpJ59fo"
 }

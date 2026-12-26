@@ -5,7 +5,7 @@
     <aside class="brumas-identity">
       <div class="brumas-portrait-shell">
         <div class="brumas-portrait-frame brumas-portrait-frame--tall">
-          <img class="brumas-portrait" src="{{actor.img}}" alt="{{actor.name}}" width="176" height="313"
+          <img class="brumas-portrait" src="{{actor.img}}" alt="{{actor.name}}" width="136" height="242"
                data-action="editImage" data-edit="img" title="{{localize 'BRUMAS.Sheet.editPortrait'}}">
         </div>
         {{#if canEditFields}}
@@ -16,6 +16,23 @@
         </button>
         {{/if}}
       </div>
+
+      <section class="brumas-panel brumas-panel--vitals brumas-vitals--spine" aria-label="{{localize 'BRUMAS.Section.attributes'}}">
+        <div class="brumas-attrs brumas-attrs--spine">
+          {{#each attributes}}
+          <label class="brumas-attr brumas-attr--crest">
+            <span class="brumas-attr-abbr">{{localize abbr}}</span>
+            {{#if ../canEditFields}}
+            <input class="brumas-attr-input" type="number" name="{{path}}" value="{{value}}" min="0" step="1"
+                   aria-label="{{localize label}}">
+            {{else}}
+            <span class="brumas-attr-value" aria-label="{{localize label}}">{{value}}</span>
+            {{/if}}
+            <span class="brumas-attr-label">{{localize label}}</span>
+          </label>
+          {{/each}}
+        </div>
+      </section>
 
       <div class="brumas-identity-header">
         {{#if canEditFields}}
@@ -66,11 +83,11 @@
         <dl class="brumas-identity-readout">
           <div>
             <dt>{{localize "BRUMAS.Field.concept"}}</dt>
-            <dd>{{#if system.concept}}{{system.concept}}{{else}}—{{/if}}</dd>
+            <dd>{{#if system.concept}}{{system.concept}}{{else}}-{{/if}}</dd>
           </div>
           <div>
             <dt>{{localize "BRUMAS.Field.trade"}}</dt>
-            <dd>{{#if system.trade}}{{system.trade}}{{else}}—{{/if}}</dd>
+            <dd>{{#if system.trade}}{{system.trade}}{{else}}-{{/if}}</dd>
           </div>
         </dl>
         {{/if}}
@@ -88,6 +105,23 @@
           <strong class="brumas-xp-value">{{system.xp}}</strong>
         </div>
         {{/if}}
+
+        <div class="brumas-pc-pill" data-resource="pc" title="{{localize pcResource.label}} ({{pcResource.footer}})">
+          <span class="brumas-label">{{localize pcResource.abbr}}</span>
+          <strong class="brumas-pc-value">{{pcResource.value}}</strong>
+        </div>
+
+        <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--xs brumas-shop-btn" data-action="openShop"
+                title="{{localize 'BRUMAS.Shop.openTooltip'}}">
+          <i class="fa-solid fa-store" aria-hidden="true"></i>
+          <span>{{localize "BRUMAS.Hub.Tab.shop"}}</span>
+        </button>
+
+        <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs brumas-grimorio-btn" data-action="openGrimorio"
+                title="{{localize 'BRUMAS.Hub.openTooltip'}}">
+          <i class="fa-solid fa-book-journal-whills" aria-hidden="true"></i>
+          <span>{{localize "BRUMAS.Hub.shortLabel"}}</span>
+        </button>
 
         {{#if isGM}}
         <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--xs brumas-gm-panel-btn" data-action="openGmPanel">
@@ -126,63 +160,50 @@
 
       <div class="brumas-bezel-shell brumas-hud-shell">
         <div class="brumas-bezel-core brumas-hud-band">
-          <section class="brumas-panel brumas-panel--vitals">
-            <header class="brumas-panel-head">
-              <h2>{{localize "BRUMAS.Section.attributes"}}</h2>
-              <span class="brumas-rule" aria-hidden="true"></span>
-            </header>
-            <div class="brumas-attrs">
-              {{#each attributes}}
-              <label class="brumas-attr">
-                {{#if ../canEditFields}}
-                <input class="brumas-attr-input" type="number" name="{{path}}" value="{{value}}" min="0" step="1"
-                       aria-label="{{localize label}}">
-                {{else}}
-                <span class="brumas-attr-value" aria-label="{{localize label}}">{{value}}</span>
-                {{/if}}
-                <span class="brumas-attr-abbr">{{localize abbr}}</span>
-                <span class="brumas-attr-label">{{localize label}}</span>
-              </label>
-              {{/each}}
-            </div>
-          </section>
-
           <section class="brumas-panel brumas-panel--resources">
             <header class="brumas-panel-head">
               <h2>{{localize "BRUMAS.Section.resources"}}</h2>
               <span class="brumas-rule" aria-hidden="true"></span>
+              {{#if isGM}}
+              <button type="button" class="brumas-icon-btn brumas-world-res-btn" data-action="configureWorldResource"
+                      aria-label="{{localize 'BRUMAS.WorldResource.configure'}}" title="{{localize 'BRUMAS.WorldResource.configure'}}">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+              </button>
+              {{/if}}
             </header>
             <div class="brumas-resources brumas-hud">
               {{#each resourceBars as |res|}}
-              <div class="brumas-res brumas-res--{{res.key}} brumas-res--barred brumas-bar-state--{{res.state}}" data-resource="{{res.key}}">
+              <div class="brumas-res brumas-res--{{res.key}} brumas-res--barred brumas-bar-state--{{res.state}}{{#if res.theme}} brumas-res-theme--{{res.theme}}{{/if}}" data-resource="{{res.key}}">
                 <div class="brumas-res-head">
                   <label class="brumas-res-label" for="{{res.inputId}}">
                     <i class="fa-solid {{res.icon}} brumas-res-icon" aria-hidden="true"></i>
-                    <span>{{localize res.label}}</span>
-                    <b>{{localize res.abbr}}</b>
+                    <span>{{res.displayLabel}}</span>
+                    <b>{{res.displayAbbr}}</b>
                   </label>
                   <span class="brumas-res-pool">
                     {{#if ../canEditResources}}
                     <input id="{{res.inputId}}" type="number" name="{{res.path}}" value="{{res.value}}"
                            {{#if res.inputMin}}min="{{res.inputMin}}"{{/if}} step="1"
-                           aria-label="{{localize res.label}}">
+                           aria-label="{{res.displayLabel}}">
                     {{else}}
                     <strong class="brumas-res-readout">{{res.value}}</strong>
                     {{/if}}
+                    {{#if res.editableMax}}
+                    <span class="brumas-res-slash">/</span>
+                    <input class="brumas-res-max-input" type="number" name="{{res.maxPath}}" value="{{res.max}}"
+                           min="1" max="999" step="1" aria-label="{{res.displayLabel}} Max">
+                    {{else}}
                     <span class="brumas-res-max">/ {{res.max}}</span>
+                    {{/if}}
                   </span>
                 </div>
-                <div class="brumas-bar brumas-bar--{{res.key}}" role="progressbar"
-                     aria-label="{{localize res.label}}" aria-valuemin="0" aria-valuemax="{{res.max}}"
+                <div class="brumas-bar brumas-bar--{{res.key}}{{#if res.theme}} brumas-bar-theme--{{res.theme}}{{/if}}" role="progressbar"
+                     aria-label="{{res.displayLabel}}" aria-valuemin="0" aria-valuemax="{{res.max}}"
                      aria-valuenow="{{res.ariaValue}}" aria-valuetext="{{res.valueText}}"
                      data-state="{{res.state}}" style="--br-fill: {{res.percent}}%">
                   <span class="brumas-bar-fill"></span>
                   <span class="brumas-bar-gloss" aria-hidden="true"></span>
                 </div>
-                {{#if res.footer}}<span class="brumas-res-foot">{{res.footer}}</span>{{/if}}
-                {{#if res.canBuy}}
-                <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--xs" data-action="buyPc">{{res.buyPcLabel}}</button>
-                {{/if}}
               </div>
               {{/each}}
             </div>

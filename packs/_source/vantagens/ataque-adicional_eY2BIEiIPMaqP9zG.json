@@ -1,31 +1,31 @@
 {
-  "name": "Ataque Adicional",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "cor",
-    "cost": 35,
-    "description": "<p>O personagem pode realizar um segundo ataque no mesmo turno. Para isso, deve declarar a ação antes da rolagem. O segundo ataque só ocorre se o primeiro superar a dificuldade imposta pelo Mestre em +1 sucesso. Caso o resultado seja exatamente igual à dificuldade, apenas o primeiro ataque é bem-sucedido.</p>"
-  },
-  "effects": [],
-  "folder": "NVpoRmJQGxXuiA22",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "eY2BIEiIPMaqP9zG",
-  "_key": "!items!eY2BIEiIPMaqP9zG"
+    "name": "Ataque Adicional",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "cor",
+        "cost": 35,
+        "description": "<p>O personagem pode realizar um segundo ataque no mesmo turno. Para isso, deve declarar a ação antes da rolagem. O segundo ataque só ocorre se o primeiro superar a dificuldade imposta pelo Mestre em +1 sucesso. Caso o resultado seja exatamente igual à dificuldade, apenas o primeiro ataque é bem-sucedido.</p>"
+    },
+    "effects": [],
+    "folder": "NVpoRmJQGxXuiA22",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "eY2BIEiIPMaqP9zG",
+    "_key": "!items!eY2BIEiIPMaqP9zG"
 }

@@ -13,7 +13,6 @@ export const EQUIPMENT_CATEGORY_ORDER = Object.freeze([
     'item',
 ]);
 export const POWER_KIND_ORDER = Object.freeze(['magic', 'special']);
-
 /**
  * Group `items` by `getKey(item)` in the given `order` (unknown keys last, alphabetical).
  * Empty groups are omitted.
@@ -36,9 +35,11 @@ export function groupByOrder(items, getKey, order = []) {
     };
     return [...buckets.entries()]
         .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
-        .map(([key, entries]) => ({ key, items: entries }));
+        .map(([key, entries]) => ({
+            key,
+            items: entries,
+        }));
 }
-
 /**
  * Group one Talent's skills by their attribute-tag signature ("COR ou MD"), preserving the
  * system list order of first appearance.
@@ -54,9 +55,16 @@ export function groupSkillsByTags(skills, talent) {
         const groupKey = skill.tags.join('+');
         if (!index.has(groupKey)) {
             index.set(groupKey, groups.length);
-            groups.push({ key: groupKey, tags: [...skill.tags], skills: [] });
+            groups.push({
+                key: groupKey,
+                tags: [...skill.tags],
+                skills: [],
+            });
         }
-        groups[index.get(groupKey)].skills.push({ key, ...skill });
+        groups[index.get(groupKey)].skills.push({
+            key,
+            ...skill,
+        });
     }
     return groups;
 }

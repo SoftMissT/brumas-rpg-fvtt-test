@@ -30,10 +30,10 @@ Sua função é tornar a interpretação dos resultados mais rápida, clara e in
 
 | Ícone e Resultado                                                                                                   | Função narrativa                                                                                                                               |
 | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![Falha Crítica](https://i.imgur.com/L4AXGa3_d.png?maxwidth=520&shape=thumb&fidelity=high) **1 — Falha Crítica**    | Soma **1 falha** e conta como **Moeda do Caos**. Se todos os dados rolados caírem nesse resultado, ocorre uma **Falha Crítica**.               |
-| ![Falha](https://i.imgur.com/bKa3Jp9_d.png?maxwidth=520&shape=thumb&fidelity=high) **2 a 7 — Falha**                | Soma **1 falha** e não contribui para o sucesso do personagem.                                                                                 |
-| ![Sucesso](https://i.imgur.com/Krlh6El_d.png?maxwidth=520&shape=thumb&fidelity=high) **8 a 11 — Sucesso**           | Soma **1 sucesso**. Um único sucesso já impede a falha total.                                                                                  |
-| ![Extraordinário](https://i.imgur.com/YoOuU1m_d.png?maxwidth=520&shape=thumb&fidelity=high) **12 — Extraordinário** | Soma **1 sucesso** e conta como **Moeda da Inspiração**. Se todos os dados rolados caírem nesse resultado, a ação se torna **Extraordinária**. |
+| ![Falha Crítica](https://i.imgur.com/L4AXGa3_d.png?maxwidth=520&shape=thumb&fidelity=high) **1 - Falha Crítica**    | Soma **1 falha** e conta como **Moeda do Caos**. Se todos os dados rolados caírem nesse resultado, ocorre uma **Falha Crítica**.               |
+| ![Falha](https://i.imgur.com/bKa3Jp9_d.png?maxwidth=520&shape=thumb&fidelity=high) **2 a 7 - Falha**                | Soma **1 falha** e não contribui para o sucesso do personagem.                                                                                 |
+| ![Sucesso](https://i.imgur.com/Krlh6El_d.png?maxwidth=520&shape=thumb&fidelity=high) **8 a 11 - Sucesso**           | Soma **1 sucesso**. Um único sucesso já impede a falha total.                                                                                  |
+| ![Extraordinário](https://i.imgur.com/YoOuU1m_d.png?maxwidth=520&shape=thumb&fidelity=high) **12 - Extraordinário** | Soma **1 sucesso** e conta como **Moeda da Inspiração**. Se todos os dados rolados caírem nesse resultado, a ação se torna **Extraordinária**. |
 
 ---
 

@@ -4,9 +4,13 @@
  *  - 3D Embossed Card-Back surprise reveal for other players when someone earns a card
  *  - Earned Card decision Pop-up for the rolling player (Keep / Replace 1 of 3 / Discard)
  */
-import { CARD_HAND_MAX, cardAccess, drawRandomCard } from '../rules/index.mjs';
+import { CARD_HAND_MAX, EXTRA_ACTION_CARDS, cardAccess, drawRandomCard } from '../rules/index.mjs';
 import { escapeHtml } from '../catalog/build.mjs';
-
+import {
+    drawTopCardSilentGM,
+    requestDrawFromWorldDeck,
+    returnCardToDiscard,
+} from '../cards/extra-deck.mjs';
 const SOCKET_CHANNEL = 'system.brumas-rpg';
 const OVERLAY_ID = 'brumas-tabletop-fx';
 
@@ -21,7 +25,6 @@ function getOverlayRoot() {
     }
     return root;
 }
-
 /**
  * Play the 3D Destiny Coin drop animation on the local tabletop.
  * Composite-only GPU animations (`transform` + `opacity`); pointer-events: none.
@@ -36,7 +39,6 @@ export function playCoinDropFx({ coinType = 'inspiration', actorName = '' } = {}
         type === 'chaos' ? 'BRUMAS.Coin.chaoticEvent' : 'BRUMAS.Coin.inspiringEvent'
     );
     const subtitle = actorName ? escapeHtml(actorName) : '';
-
     const stage = document.createElement('div');
     stage.className = `brumas-fx-coin-drop brumas-fx-coin-drop--${type}`;
     stage.innerHTML = `
@@ -51,23 +53,23 @@ export function playCoinDropFx({ coinType = 'inspiration', actorName = '' } = {}
       ${subtitle ? `<strong class="brumas-fx-actor">${subtitle}</strong>` : ''}
     </div>
   `;
-
     root.appendChild(stage);
     window.setTimeout(() => {
         stage.classList.add('brumas-fx-exit');
         window.setTimeout(() => stage.remove(), 480);
     }, 3200);
 }
-
 /**
  * Broadcast the Destiny Coin drop animation to ALL connected clients + play locally.
  * @param {{ coinType: "chaos"|"inspiration", actorName?: string }} payload
  */
 export function broadcastCoinDrop(payload) {
     playCoinDropFx(payload);
-    game.socket?.emit(SOCKET_CHANNEL, { type: 'coinDrop', ...payload });
+    game.socket?.emit(SOCKET_CHANNEL, {
+        type: 'coinDrop',
+        ...payload,
+    });
 }
-
 /**
  * Play the 3D embossed Card-Back surprise animation on the local tabletop.
  * Shows ONLY the official Talent card-back in embossed relief so the card stays secret.
@@ -81,7 +83,6 @@ export function playCardSurpriseFx({ talent = 'combat', actorName = '' } = {}) {
         ? game.i18n.localize(config.talents[talent].label)
         : talent;
     const root = getOverlayRoot();
-
     const stage = document.createElement('div');
     stage.className = `brumas-fx-card-surprise brumas-card-theme--${escapeHtml(talent)}`;
     stage.innerHTML = `
@@ -93,19 +94,20 @@ export function playCardSurpriseFx({ talent = 'combat', actorName = '' } = {}) {
       ${actorName ? `<strong class="brumas-fx-actor">${escapeHtml(actorName)}</strong>` : ''}
     </div>
   `;
-
     root.appendChild(stage);
     window.setTimeout(() => {
         stage.classList.add('brumas-fx-exit');
         window.setTimeout(() => stage.remove(), 480);
     }, 3400);
 }
-
 /**
  * Broadcast the embossed Card-Back surprise to OTHER connected players on the table.
  * @param {{ talent: string, actorName?: string }} payload
  */
-export function broadcastCardSurprise({ talent, actorName = '' } = {}) {
+export function broadcastCardSurprise({ talent, actorName = '', playLocal = true } = {}) {
+    if (playLocal) {
+        playCardSurpriseFx({ talent, actorName });
+    }
     game.socket?.emit(SOCKET_CHANNEL, {
         type: 'cardSurprise',
         talent,
@@ -113,22 +115,34 @@ export function broadcastCardSurprise({ talent, actorName = '' } = {}) {
         senderId: game.user?.id ?? null,
     });
 }
-
 /**
  * Register the system socket listener on `ready`.
  */
 export function registerTabletopFx() {
-    game.socket?.on(SOCKET_CHANNEL, (payload) => {
+    game.socket?.on(SOCKET_CHANNEL, async (payload) => {
         if (!payload || typeof payload !== 'object') return;
         if (payload.type === 'coinDrop') {
             playCoinDropFx(payload);
         } else if (payload.type === 'cardSurprise') {
             if (payload.senderId && payload.senderId === game.user?.id) return;
             playCardSurpriseFx(payload);
+        } else if (payload.type === 'deckDrawRequest' && game.user?.isGM) {
+            const firstActiveGM = game.users?.find((u) => u.isGM && u.active);
+            if (firstActiveGM && firstActiveGM.id !== game.user.id) return;
+            const result = await drawTopCardSilentGM(payload.talent);
+            game.socket?.emit(SOCKET_CHANNEL, {
+                type: 'deckDrawResult',
+                requestId: payload.requestId,
+                targetUserId: payload.requesterUserId,
+                result,
+            });
+        } else if (payload.type === 'deckReturnDiscard' && game.user?.isGM) {
+            const firstActiveGM = game.users?.find((u) => u.isGM && u.active);
+            if (firstActiveGM && firstActiveGM.id !== game.user.id) return;
+            await returnCardToDiscard(payload.cardId);
         }
     });
 }
-
 /**
  * Show the embossed card-back surprise to the table, while giving the owner a Pop-up to reveal and decide
  * whether to keep/replace/discard (max 3).
@@ -151,20 +165,25 @@ export async function promptEarnedCard(actor, talent) {
     if (!isGM && !(actor.system.pendingCardDraws ?? []).includes(talent)) return null;
     const config = CONFIG.BRUMAS;
     const i18n = game.i18n;
-    const card = drawRandomCard(talent);
+    const drawn = await requestDrawFromWorldDeck(talent);
+    const card =
+        drawn?.cardId && EXTRA_ACTION_CARDS[drawn.cardId]
+            ? EXTRA_ACTION_CARDS[drawn.cardId]
+            : drawRandomCard(talent);
+    const cardTalent = card.talent ?? talent;
     const cardCfg = config.extraActionCards[card.id];
-    const backImg = config.cardBacks?.[talent] ?? config.cardBacks?.combat;
-    const talentLabel = i18n.localize(config.talents[talent].label);
-    const talentIcon = config.icons.talents[talent];
-
+    const backImg = config.cardBacks?.[cardTalent] ?? config.cardBacks?.combat;
+    const talentLabel = i18n.localize(config.talents[cardTalent].label);
+    const talentIcon = config.icons.talents[cardTalent];
     // Broadcast embossed card-back surprise ON THE TABLETOP (stage) to all other players and the GM.
     // Never posts the card identity to chat so the GM and other players cannot know which card it is.
-    broadcastCardSurprise({ talent, actorName: actor.name });
-
+    broadcastCardSurprise({
+        talent: cardTalent,
+        actorName: actor.name,
+    });
     // Build Pop-up for the rolling player: reveal the card + Keep / Replace (if 3/3) / Discard.
     const hand = [...(actor.system.cards ?? [])];
     const isFull = hand.length >= CARD_HAND_MAX;
-
     let replaceSection = '';
     if (isFull) {
         const options = hand
@@ -181,9 +200,8 @@ export async function promptEarnedCard(actor, talent) {
       </div>
     `;
     }
-
     const content = `
-    <div class="brumas-earned-popup brumas-card-theme--${escapeHtml(talent)}">
+    <div class="brumas-earned-popup brumas-card-theme--${escapeHtml(cardTalent)}">
       <div class="brumas-earned-stage">
         <div class="brumas-earned-card-flip">
           <div class="brumas-earned-face brumas-earned-face--back">
@@ -207,11 +225,14 @@ export async function promptEarnedCard(actor, talent) {
       ${replaceSection}
     </div>
   `;
-
     const choice = await foundry.applications.api.DialogV2.wait({
         classes: ['brumas', 'brumas-dialog', 'brumas-earned-dialog'],
-        window: { title: i18n.localize('BRUMAS.Cards.earnedTitle') },
-        position: { width: 440 },
+        window: {
+            title: i18n.localize('BRUMAS.Cards.earnedTitle'),
+        },
+        position: {
+            width: 440,
+        },
         content,
         buttons: [
             {
@@ -225,32 +246,39 @@ export async function promptEarnedCard(actor, talent) {
                     const formData = button.form
                         ? new foundry.applications.ux.FormDataExtended(button.form).object
                         : {};
-                    return { action: 'keep', replaceIndex: Number(formData.replaceIndex ?? 0) };
+                    return {
+                        action: 'keep',
+                        replaceIndex: Number(formData.replaceIndex ?? 0),
+                    };
                 },
             },
             {
                 action: 'discard',
                 icon: 'fa-solid fa-trash',
                 label: i18n.localize('BRUMAS.Cards.discardNew'),
-                callback: () => ({ action: 'discard' }),
+                callback: () => ({
+                    action: 'discard',
+                }),
             },
         ],
         rejectClose: false,
     });
-
     // Consume one pending draw for this talent if present. Re-read after the dialog: a second claim
     // (chat button while the Pop-up was open) may already have consumed it.
     const pending = [...(actor.system.pendingCardDraws ?? [])];
     const pendingIdx = pending.indexOf(talent);
-    if (!isGM && pendingIdx === -1) return { kept: false };
+    if (!isGM && pendingIdx === -1)
+        return {
+            kept: false,
+        };
     const patch = {};
     if (pendingIdx !== -1) {
         pending.splice(pendingIdx, 1);
         patch['system.pendingCardDraws'] = pending;
     }
-
     if (choice?.action === 'keep') {
         const nextHand = [...(actor.system.cards ?? [])];
+        let replacedId = null;
         if (nextHand.length >= CARD_HAND_MAX) {
             const idx =
                 Number.isInteger(choice.replaceIndex) &&
@@ -258,21 +286,29 @@ export async function promptEarnedCard(actor, talent) {
                 choice.replaceIndex < nextHand.length
                     ? choice.replaceIndex
                     : 0;
+            replacedId = nextHand[idx];
             nextHand[idx] = card.id;
         } else {
             nextHand.push(card.id);
         }
         patch['system.cards'] = nextHand;
         await actor.update(patch);
+        if (replacedId) await returnCardToDiscard(replacedId);
         // The card name only ever reaches the owning player's own screen.
         ui.notifications.info(
             isGM
                 ? i18n.localize('BRUMAS.Cards.keptNoticeGeneric')
-                : i18n.format('BRUMAS.Cards.keptNotice', { card: i18n.localize(cardCfg.label) })
+                : i18n.format('BRUMAS.Cards.keptNotice', {
+                      card: i18n.localize(cardCfg.label),
+                  })
         );
-        return { kept: true };
+        return {
+            kept: true,
+        };
     }
-
     if (Object.keys(patch).length > 0) await actor.update(patch);
-    return { kept: false };
+    await returnCardToDiscard(card.id);
+    return {
+        kept: false,
+    };
 }

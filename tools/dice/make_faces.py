@@ -3,7 +3,7 @@
 
 Extracts the official Brumas RPG symbols from tools/dice/sources/*.png:
   1        -> critical-failure  (skull / Chaos Coin)
-  2..7     -> failure           (blank transparent face — no symbol)
+  2..7     -> failure           (blank transparent face - no symbol)
   8..11    -> success           (serif "1")
   12       -> extraordinary     (lightning bolt / Inspiration Coin)
 

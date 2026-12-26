@@ -1,31 +1,31 @@
 {
-  "name": "Avareza",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "disadvantage",
-    "attribute": "esp",
-    "cost": 25,
-    "description": "<p>O personagem é obcecado por preservar suas riquezas e sempre busca a melhor negociação. Sempre que precisar gastar dinheiro sem um benefício imediato ou negociar de forma justa, a situação exigirá +1 sucesso além do definido pelo Narrador. Para evitar essa compulsão, pode fazer um teste de Oculto (Vontade) Dificuldade 2.</p>"
-  },
-  "effects": [],
-  "folder": "686CVwnC8gv00G40",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "H8ygC6ckgn6WLGjE",
-  "_key": "!items!H8ygC6ckgn6WLGjE"
+    "name": "Avareza",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "disadvantage",
+        "attribute": "esp",
+        "cost": 25,
+        "description": "<p>O personagem é obcecado por preservar suas riquezas e sempre busca a melhor negociação. Sempre que precisar gastar dinheiro sem um benefício imediato ou negociar de forma justa, a situação exigirá +1 sucesso além do definido pelo Narrador. Para evitar essa compulsão, pode fazer um teste de Oculto (Vontade) Dificuldade 2.</p>"
+    },
+    "effects": [],
+    "folder": "686CVwnC8gv00G40",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "H8ygC6ckgn6WLGjE",
+    "_key": "!items!H8ygC6ckgn6WLGjE"
 }

@@ -596,12 +596,12 @@ function main() {
 
     if (options.check && changed.length) {
         console.error(
-            `catalog: OUT OF DATE (${changed.length} file(s)) — run node tools/build-catalog.mjs`
+            `catalog: OUT OF DATE (${changed.length} file(s)) - run node tools/build-catalog.mjs`
         );
         process.exit(1);
     }
     console.log(
-        `catalog: OK (${summary})${changed.length ? ` — ${changed.length} file(s) written` : ' — up to date'}`
+        `catalog: OK (${summary})${changed.length ? ` - ${changed.length} file(s) written` : ' - up to date'}`
     );
 }
 

@@ -1,31 +1,31 @@
 {
-  "name": "Aparência Horrível",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "disadvantage",
-    "attribute": "cor",
-    "cost": 45,
-    "description": "<p>O personagem possui traços extremamente repulsivos, causando forte rejeição e desconforto. Sempre que fizer um teste social onde sua aparência possa influenciar a reação alheia, a situação exigirá +3 sucessos além do definido pelo Narrador.</p>"
-  },
-  "effects": [],
-  "folder": "oIiQWS2PfstMxWLS",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "QIwarZb8qi1zctgv",
-  "_key": "!items!QIwarZb8qi1zctgv"
+    "name": "Aparência Horrível",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "disadvantage",
+        "attribute": "cor",
+        "cost": 45,
+        "description": "<p>O personagem possui traços extremamente repulsivos, causando forte rejeição e desconforto. Sempre que fizer um teste social onde sua aparência possa influenciar a reação alheia, a situação exigirá +3 sucessos além do definido pelo Narrador.</p>"
+    },
+    "effects": [],
+    "folder": "oIiQWS2PfstMxWLS",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "QIwarZb8qi1zctgv",
+    "_key": "!items!QIwarZb8qi1zctgv"
 }

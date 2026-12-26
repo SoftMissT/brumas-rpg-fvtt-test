@@ -12,7 +12,7 @@ created: 2026-05-27
 updated: 2026-05-27
 ---
 
-# LOG — Comparação Brumas RPG
+# LOG - Comparação Brumas RPG
 
 > Duas versões do sistema Brumas RPG foram encontradas dentro da campanha "Saint Seiya O Último Cosmo". Ambas foram movidas para cá para comparação e definição da versão canônica.
 
@@ -24,7 +24,7 @@ updated: 2026-05-27
 | `Brumas/` | `03 - Campanhas/Saint Seiya O último cosmo/Sistema/Brumas/` | A revisar |
 | `versão_ativa_a_definir/` | `SISTEMA/` (raiz do vault) | Candidata a canônica |
 
-## Ajuste — Regras Ativas Identificadas
+## Ajuste - Regras Ativas Identificadas
 
 Após orientação do usuário (2026-05-27), as **regras ativas do Brumas RPG** são as que estavam em `duplicatas_a_comparar/Brumas RPG/`:
 
@@ -32,9 +32,9 @@ Após orientação do usuário (2026-05-27), as **regras ativas do Brumas RPG** 
 |---|---|---|
 | `duplicatas/Brumas RPG/` | Movido para raiz de `08 - Sistemas/Brumas RPG/` | ✅ Ativo |
 | `duplicatas/Brumas/` | Movido para `99 - Arquivo/Brumas - duplicata antiga/` | ✅ Arquivado |
-| `versão_ativa_a_definir/` | **Conteúdo nativo SSFU** — NÃO é Brumas RPG | ✅ Distribuído |
+| `versão_ativa_a_definir/` | **Conteúdo nativo SSFU** - NÃO é Brumas RPG | ✅ Distribuído |
 
-## Resolução — `versão_ativa_a_definir/`
+## Resolução - `versão_ativa_a_definir/`
 
 O conteúdo foi redistribuído dentro de `08 - Sistemas/`:
 

@@ -1,27 +1,27 @@
 {
-  "name": "Criar Peculiaridade",
-  "type": "script",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "command": "game.brumas.macros.createPeculiarity();",
-  "scope": "global",
-  "author": null,
-  "folder": null,
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "K7o4Z4B32NSuzBzR",
-  "_key": "!macros!K7o4Z4B32NSuzBzR"
+    "name": "Criar Peculiaridade",
+    "type": "script",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "command": "game.brumas.macros.createPeculiarity();",
+    "scope": "global",
+    "author": null,
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "K7o4Z4B32NSuzBzR",
+    "_key": "!macros!K7o4Z4B32NSuzBzR"
 }

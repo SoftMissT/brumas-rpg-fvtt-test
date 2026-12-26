@@ -1,31 +1,31 @@
 {
-  "name": "Camaleão Social",
-  "type": "peculiarity",
-  "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-  "system": {
-    "kind": "advantage",
-    "attribute": "esp",
-    "cost": 20,
-    "description": "<p>O personagem sabe se portar diante de indivíduos de status superior, não sofrendo penalidades por diferenças de Hierarquia. Recebe +1 dado em testes de Social (Diplomacia) ao interagir com figuras de autoridade.</p>"
-  },
-  "effects": [],
-  "folder": "7wRQLX8tKpc2vWOT",
-  "sort": 0,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
-  "_stats": {
-    "compendiumSource": null,
-    "coreVersion": "14.367",
-    "createdTime": 1797724800000,
-    "duplicateSource": null,
-    "exportSource": null,
-    "lastModifiedBy": null,
-    "modifiedTime": 1797724800000,
-    "systemId": "brumas-rpg",
-    "systemVersion": "0.0.1"
-  },
-  "_id": "kk60EvTUNsUvoF1S",
-  "_key": "!items!kk60EvTUNsUvoF1S"
+    "name": "Camaleão Social",
+    "type": "peculiarity",
+    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
+    "system": {
+        "kind": "advantage",
+        "attribute": "esp",
+        "cost": 20,
+        "description": "<p>O personagem sabe se portar diante de indivíduos de status superior, não sofrendo penalidades por diferenças de Hierarquia. Recebe +1 dado em testes de Social (Diplomacia) ao interagir com figuras de autoridade.</p>"
+    },
+    "effects": [],
+    "folder": "7wRQLX8tKpc2vWOT",
+    "sort": 0,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "14.367",
+        "createdTime": 1797724800000,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": null,
+        "modifiedTime": 1797724800000,
+        "systemId": "brumas-rpg",
+        "systemVersion": "0.0.1"
+    },
+    "_id": "kk60EvTUNsUvoF1S",
+    "_key": "!items!kk60EvTUNsUvoF1S"
 }

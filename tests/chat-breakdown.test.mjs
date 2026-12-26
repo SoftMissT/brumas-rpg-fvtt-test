@@ -107,10 +107,16 @@ test("chat cards: no roll formula or roll HTML, bot blocks via the shared partia
   assert.doesNotMatch(actor, /\.render\(\)/, "no roll.render() into the chat content");
   assert.match(actor, /roll\.toMessage\(/, "the Roll stays attached to the message (Dice So Nice)");
 
-  for (const lang of ["lang/pt-br.json", "lang/en.json"]) {
+  for (const lang of ["lang/pt-br.json", "lang/en.json", "lang/es.json", "lang/ja.json"]) {
     const roll = JSON.parse(read(lang)).BRUMAS.Roll;
     assert.equal(roll.coinsNotApplied, undefined, `${lang}: stale "not applied" text removed`);
     assert.ok(roll.coinsApplied);
   }
   assert.equal(JSON.parse(read("lang/pt-br.json")).BRUMAS.Roll.coinsApplied, "Aplicadas à ficha automaticamente (máx. 3 de cada).");
+
+  const css = read("styles/brumas.css");
+  const portraitBlock = css.match(/\.brumas-chat\s+\.brumas-chat-portrait\s*\{[^}]*\}/);
+  assert.ok(portraitBlock, "chat portrait CSS rule exists");
+  assert.match(portraitBlock[0], /object-fit:\s*cover/, "chat portrait uses object-fit: cover");
+  assert.match(portraitBlock[0], /object-position:\s*top\s+center/, "chat portrait anchors to top center so vertical portraits keep the head visible");
 });

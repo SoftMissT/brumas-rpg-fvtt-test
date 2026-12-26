@@ -1,5 +1,5 @@
 """
-Brumas RPG — Moedas do Destino 3D (Blender 5.x, no add-ons needed).
+Brumas RPG - Moedas do Destino 3D (Blender 5.x, no add-ons needed).
 
 Builds the Chaos (obsidian + violet glow skull) and Inspiration (golden + lightning) coins,
 animates a full 360 degree flip, saves the source .blend and renders transparent PNG frames
