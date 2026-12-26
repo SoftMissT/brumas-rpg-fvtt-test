@@ -4,12 +4,13 @@
  *  - 3D Embossed Card-Back surprise reveal for other players when someone earns a card
  *  - Earned Card decision Pop-up for the rolling player (Keep / Replace 1 of 3 / Discard)
  */
-import { CARD_HAND_MAX, EXTRA_ACTION_CARDS, cardAccess, drawRandomCard } from '../rules/index.mjs';
+import { CARD_HAND_MAX, EXTRA_ACTION_CARDS, cardAccess, isTalentKey } from '../rules/index.mjs';
 import { escapeHtml } from '../catalog/build.mjs';
 import {
     drawTopCardSilentGM,
     requestDrawFromWorldDeck,
     returnCardToDiscard,
+    returnDrawnToDeck,
 } from '../cards/extra-deck.mjs';
 const SOCKET_CHANNEL = 'system.brumas-rpg';
 const OVERLAY_ID = 'brumas-tabletop-fx';
@@ -140,9 +141,30 @@ export function registerTabletopFx() {
             const firstActiveGM = game.users?.find((u) => u.isGM && u.active);
             if (firstActiveGM && firstActiveGM.id !== game.user.id) return;
             await returnCardToDiscard(payload.cardId);
+        } else if (payload.type === 'deckUndraw' && game.user?.isGM) {
+            const firstActiveGM = game.users?.find((u) => u.isGM && u.active);
+            if (firstActiveGM && firstActiveGM.id !== game.user.id) return;
+            await returnDrawnToDeck(payload.cardId);
         }
     });
 }
+/**
+ * Give back a card that was drawn from the world deck but not kept. The GM does it directly; a player asks the GM over
+ * the socket. A card from the no-GM fallback never left the deck, so there is nothing to give back.
+ * @param {{cardId: string, fromDeck?: boolean}|null} drawn
+ */
+async function giveBackDrawnCard(drawn) {
+    if (!drawn?.fromDeck || !drawn.cardId) return;
+    if (game.user?.isGM) {
+        await returnDrawnToDeck(drawn.cardId);
+        return;
+    }
+    game.socket?.emit(SOCKET_CHANNEL, {
+        type: 'deckUndraw',
+        cardId: drawn.cardId,
+    });
+}
+
 /**
  * Show the embossed card-back surprise to the table, while giving the owner a Pop-up to reveal and decide
  * whether to keep/replace/discard (max 3).
@@ -154,6 +176,8 @@ export function registerTabletopFx() {
  */
 export async function promptEarnedCard(actor, talent) {
     if (!actor || actor.type !== 'character') return null;
+    // Operator rule: the GM never draws, reveals or keeps an Extra Action Card (no pop-up, no silent draw from here).
+    if (game.user?.isGM) return null;
     const isGM = Boolean(game.user?.isGM);
     const access = cardAccess({
         isGM,
@@ -163,14 +187,20 @@ export async function promptEarnedCard(actor, talent) {
     if (!access.canReveal) return null;
     // A player may only reveal a draw that is actually pending for this Talent.
     if (!isGM && !(actor.system.pendingCardDraws ?? []).includes(talent)) return null;
+    // An invalid Talent never draws (no suit to draw from): warn and keep whatever is pending.
+    if (!isTalentKey(talent)) {
+        ui.notifications.warn(game.i18n.localize('BRUMAS.Error.invalidCardTalent'));
+        return null;
+    }
     const config = CONFIG.BRUMAS;
     const i18n = game.i18n;
     const drawn = await requestDrawFromWorldDeck(talent);
-    const card =
-        drawn?.cardId && EXTRA_ACTION_CARDS[drawn.cardId]
-            ? EXTRA_ACTION_CARDS[drawn.cardId]
-            : drawRandomCard(talent);
-    const cardTalent = card.talent ?? talent;
+    if (!drawn?.cardId || !EXTRA_ACTION_CARDS[drawn.cardId]) {
+        ui.notifications.warn(i18n.localize('BRUMAS.Error.noCardAvailable'));
+        return null;
+    }
+    const card = EXTRA_ACTION_CARDS[drawn.cardId];
+    const cardTalent = card.talent;
     const cardCfg = config.extraActionCards[card.id];
     const backImg = config.cardBacks?.[cardTalent] ?? config.cardBacks?.combat;
     const talentLabel = i18n.localize(config.talents[cardTalent].label);
@@ -263,14 +293,24 @@ export async function promptEarnedCard(actor, talent) {
         ],
         rejectClose: false,
     });
+    // Closed with X (or Escape) means "decide later": the pending draw stays, and the card goes back into its deck
+    // so the next claim draws fairly.
+    if (!choice) {
+        await giveBackDrawnCard(drawn);
+        return {
+            kept: false,
+        };
+    }
     // Consume one pending draw for this talent if present. Re-read after the dialog: a second claim
     // (chat button while the Pop-up was open) may already have consumed it.
     const pending = [...(actor.system.pendingCardDraws ?? [])];
     const pendingIdx = pending.indexOf(talent);
-    if (!isGM && pendingIdx === -1)
+    if (!isGM && pendingIdx === -1) {
+        await giveBackDrawnCard(drawn);
         return {
             kept: false,
         };
+    }
     const patch = {};
     if (pendingIdx !== -1) {
         pending.splice(pendingIdx, 1);

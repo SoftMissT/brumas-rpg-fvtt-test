@@ -1,4 +1,4 @@
-<div class="brumas-hub-shell" role="dialog" aria-modal="true" aria-label="{{localize 'BRUMAS.Hub.title'}}">
+<div class="brumas-hub-shell" role="dialog" aria-label="{{localize 'BRUMAS.Hub.title'}}">
   <header class="brumas-hub-topbar">
     <div class="brumas-hub-brand">
       <i class="fa-solid fa-book-journal-whills" aria-hidden="true"></i>
@@ -10,9 +10,9 @@
 
     <div class="brumas-hub-search-wrap">
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input type="search" class="brumas-hub-search" data-hub-search value="{{query}}"
-             placeholder="{{localize 'BRUMAS.Hub.searchPlaceholder'}}"
-             aria-label="{{localize 'BRUMAS.Hub.searchPlaceholder'}}">
+      <input type="search" class="brumas-hub-search" data-hub-search id="brumas-hub-search" name="hubSearch" value="{{query}}"
+             placeholder="{{localize searchPlaceholder}}"{{#if searchDisabled}} disabled{{/if}}
+             aria-label="{{localize searchPlaceholder}}">
     </div>
 
     <div class="brumas-hub-top-actions">
@@ -22,6 +22,10 @@
         <span>{{actor.name}}</span>
       </button>
       {{/if}}
+      <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="showWelcome">
+        <i class="fa-solid fa-hand-sparkles" aria-hidden="true"></i>
+        <span>{{localize "BRUMAS.Welcome.reopen"}}</span>
+      </button>
       <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--sm" data-action="closeHub">
         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         <span>{{localize "BRUMAS.Hub.close"}}</span>
@@ -32,6 +36,7 @@
   <div class="brumas-hub-body">
     <nav class="brumas-hub-nav" role="tablist" aria-label="{{localize 'BRUMAS.Hub.navLabel'}}">
       {{#each tabs as |tab|}}
+      {{#if tab.groupHead}}<span class="brumas-hub-nav-group" aria-hidden="true">{{localize tab.groupHead}}</span>{{/if}}
       <button type="button" role="tab" aria-selected="{{#if tab.active}}true{{else}}false{{/if}}"
               class="brumas-hub-nav-btn{{#if tab.active}} brumas-hub-nav-btn--active{{/if}}"
               data-action="switchHubTab" data-tab="{{tab.key}}">
@@ -123,6 +128,82 @@
       </section>
       {{/if}}
 
+      {{!-- TAB: DIFICULDADE (calculadora + tabela oficial; o JS atualiza resultado e destaque sem re-renderizar) --}}
+      {{#if isDifficulty}}
+      <section class="brumas-hub-difficulty" data-hub-difficulty>
+        <div class="brumas-hub-panel brumas-diff-calc">
+          <header class="brumas-hub-panel-head">
+            <h2>{{localize "BRUMAS.Difficulty.calcTitle"}}</h2>
+            {{#if isGM}}
+            <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="editDifficultyLevels">
+              <i class="fa-solid fa-pen" aria-hidden="true"></i>
+              <span>{{localize "BRUMAS.Difficulty.edit"}}</span>
+            </button>
+            {{/if}}
+          </header>
+          <div class="brumas-diff-fields">
+            <label class="brumas-field brumas-diff-field" for="brumas-diff-level">
+              <span class="brumas-label">{{localize "BRUMAS.Difficulty.levelLabel"}}</span>
+              <select id="brumas-diff-level" class="brumas-diff-input" name="difficulty">
+                {{#each difficulty.levels as |opt|}}
+                <option value="{{opt.value}}"{{#if opt.selected}} selected{{/if}}>{{opt.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+            <label class="brumas-field brumas-diff-field" for="brumas-diff-dice">
+              <span class="brumas-label">{{localize "BRUMAS.Difficulty.diceLabel"}}</span>
+              <input id="brumas-diff-dice" class="brumas-diff-input" name="dice" type="number" inputmode="numeric"
+                     min="1" max="{{difficulty.diceMax}}" step="1" value="{{difficulty.dice}}">
+            </label>
+          </div>
+          <div class="brumas-diff-result" aria-live="polite">
+            <span class="brumas-eyebrow">{{localize "BRUMAS.Difficulty.result"}}</span>
+            <div class="brumas-diff-result-main">
+              <span class="brumas-diff-chance-label">{{localize "BRUMAS.Difficulty.chance"}}</span>
+              <strong class="brumas-diff-percent" data-diff-percent>{{difficulty.odds.percentLabel}}</strong>
+              <span class="brumas-chip brumas-chip--gold" data-diff-band>{{difficulty.odds.bandLabel}}</span>
+            </div>
+            <p class="brumas-diff-needs" data-diff-needs>{{difficulty.odds.needsLabel}}</p>
+          </div>
+        </div>
+
+        <div class="brumas-hub-panel brumas-diff-table-panel">
+          <header class="brumas-hub-panel-head">
+            <h2>{{localize "BRUMAS.Difficulty.title"}}</h2>
+          </header>
+          <div class="brumas-diff-table-wrap">
+            <table class="brumas-diff-table">
+              <caption class="brumas-diff-caption">{{localize "BRUMAS.Difficulty.tableCaption"}}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="brumas-diff-corner">{{localize "BRUMAS.Difficulty.levelLabel"}}</th>
+                  {{#each difficulty.columns as |dice|}}
+                  <th scope="col" class="brumas-diff-dice-head">{{dice}}</th>
+                  {{/each}}
+                </tr>
+              </thead>
+              <tbody>
+                {{#each difficulty.rows as |row|}}
+                <tr class="brumas-diff-row brumas-diff-row--{{row.value}}{{#if row.selected}} brumas-diff-row--selected{{/if}}" data-diff-row="{{row.value}}">
+                  <th scope="row" class="brumas-diff-rowhead">
+                    <span class="brumas-diff-level-num">{{row.value}}</span>
+                    <span class="brumas-diff-level-name">{{row.name}}</span>
+                    <span class="brumas-diff-level-desc">{{row.description}}</span>
+                  </th>
+                  {{#each row.cells as |cell|}}
+                  <td class="brumas-diff-cell{{#if cell.empty}} brumas-diff-cell--empty{{/if}}{{#if cell.selected}} brumas-diff-cell--selected{{/if}}"
+                      data-diff-cell data-level="{{row.value}}" data-dice="{{cell.dice}}"{{#if cell.selected}} aria-current="true"{{/if}}>{{cell.label}}</td>
+                  {{/each}}
+                </tr>
+                {{/each}}
+              </tbody>
+            </table>
+          </div>
+          <p class="brumas-diff-note">{{localize "BRUMAS.Difficulty.note"}}</p>
+        </div>
+      </section>
+      {{/if}}
+
       {{!-- TAB 2: DIÁRIO --}}
       {{#if isDiary}}
       <section class="brumas-hub-diary">
@@ -161,6 +242,63 @@
           <p class="brumas-empty">{{localize "BRUMAS.Hub.emptyNotes"}}</p>
           {{/if}}
         </div>
+      </section>
+      {{/if}}
+
+      {{!-- TAB: LORE DO MUNDO (entradas de Diário na pasta de Lore; players só abrem) --}}
+      {{#if isLore}}
+      <section class="brumas-hub-lore">
+        <header class="brumas-hub-panel-head">
+          <h2>{{localize "BRUMAS.Lore.title"}} <span class="brumas-chip">{{loreTotal}}</span></h2>
+          {{#if isGM}}
+          <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--xs" data-action="createLoreEntry">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>{{localize "BRUMAS.Lore.create"}}</span>
+          </button>
+          {{/if}}
+        </header>
+
+        {{#if loreRows.length}}
+        <ul class="brumas-lore-list">
+          {{#each loreRows as |row|}}
+          <li class="brumas-lore-row{{#if row.isGmOnly}} brumas-lore-row--secret{{/if}}">
+            <div class="brumas-lore-thumb">
+              {{#if row.img}}
+              <img src="{{row.img}}" alt="" loading="lazy" referrerpolicy="no-referrer">
+              {{else}}
+              <i class="fa-solid fa-scroll" aria-hidden="true"></i>
+              {{/if}}
+            </div>
+            <div class="brumas-lore-info">
+              <strong class="brumas-lore-name">{{row.name}}</strong>
+              <span class="brumas-lore-meta">{{row.pagesLabel}}</span>
+            </div>
+            {{#if ../isGM}}
+            <span class="brumas-chip{{#if row.isGmOnly}} brumas-chip--danger{{else}} brumas-chip--gold{{/if}}">{{localize row.visibilityLabel}}</span>
+            {{/if}}
+            <div class="brumas-lore-actions">
+              <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--xs" data-action="openJournal" data-journal-id="{{row.id}}"
+                      aria-label="{{localize 'BRUMAS.Lore.open'}}: {{row.name}}">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                <span>{{localize "BRUMAS.Lore.open"}}</span>
+              </button>
+              {{#if ../isGM}}
+              <button type="button" class="brumas-icon-btn" data-action="toggleLoreVisibility" data-journal-id="{{row.id}}"
+                      aria-label="{{localize 'BRUMAS.Lore.toggleVisibility'}}: {{row.name}}" title="{{localize 'BRUMAS.Lore.toggleVisibility'}}">
+                <i class="fa-solid {{#if row.isGmOnly}}fa-eye-slash{{else}}fa-eye{{/if}}" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="brumas-icon-btn brumas-icon-btn--danger" data-action="deleteLoreEntry" data-journal-id="{{row.id}}"
+                      aria-label="{{localize 'BRUMAS.Lore.delete'}}: {{row.name}}" title="{{localize 'BRUMAS.Lore.delete'}}">
+                <i class="fa-solid fa-trash" aria-hidden="true"></i>
+              </button>
+              {{/if}}
+            </div>
+          </li>
+          {{/each}}
+        </ul>
+        {{else}}
+        <p class="brumas-empty">{{localize "BRUMAS.Lore.empty"}}</p>
+        {{/if}}
       </section>
       {{/if}}
 
@@ -454,35 +592,33 @@
       {{!-- TAB 6: ACERVO & BARALHO --}}
       {{#if isVault}}
       <section class="brumas-hub-vault">
+        {{!-- Read-only rules catalog: everyone reads it, the GM included. No counts, no hand, no draw. --}}
+        <div class="brumas-hub-panel brumas-hub-rules-panel">
+          <header class="brumas-hub-panel-head">
+            <h2>{{localize "BRUMAS.Deck.rulesTitle"}}</h2>
+          </header>
+          <p class="brumas-hub-reader-summary">{{localize "BRUMAS.Deck.rulesHint"}}</p>
+          {{> "systems/brumas-rpg/templates/shared/card-rules.hbs" groups=cardRuleGroups}}
+        </div>
+
+        {{!-- Players only: the world deck status and their own pending draw. The GM has no deck panel at all. --}}
+        {{#unless isGM}}
         <div class="brumas-hub-panel brumas-hub-deck-panel">
           <header class="brumas-hub-panel-head">
             <h2>{{localize "BRUMAS.Deck.worldName"}}</h2>
             <span class="brumas-chip brumas-chip--gold">{{deck.available}} / {{deck.total}}</span>
           </header>
           <p class="brumas-hub-reader-summary">{{localize "BRUMAS.Deck.hubSummary"}}</p>
+          {{#if canDrawPending}}
           <div class="brumas-hub-deck-actions">
-            {{#if canDrawPending}}
             <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--sm" data-action="hubDrawCard">
               <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
               <span>{{localize "BRUMAS.Deck.drawCard"}} (+{{pendingCount}})</span>
             </button>
-            {{/if}}
-            {{#if isGM}}
-            <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="hubShuffleDeck">
-              <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
-              <span>{{localize "BRUMAS.Deck.shuffle"}}</span>
-            </button>
-            <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="hubRecallDeck">
-              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-              <span>{{localize "BRUMAS.Deck.recall"}}</span>
-            </button>
-            <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--sm" data-action="hubOpenDeck">
-              <i class="fa-solid fa-cards" aria-hidden="true"></i>
-              <span>{{localize "BRUMAS.Deck.openInBaralhos"}}</span>
-            </button>
-            {{/if}}
           </div>
+          {{/if}}
         </div>
+        {{/unless}}
 
         <div class="brumas-hub-panel">
           <header class="brumas-hub-panel-head">

@@ -37,7 +37,7 @@ import {
 	canUpgradeKnowledge,
 	canUpgradeTalent,
 	cardAccess,
-	cardHandView,
+	cardsPanelView,
 	groupByOrder,
 	groupSkillsByTags,
 	peculiarityBalance,
@@ -53,6 +53,8 @@ const {
 	ActorSheetV2
 } = foundry.applications.sheets;
 export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+	/** Filled coin pips per type at the last render (null before the first). Drives the one-shot pip pop. */
+	#coinFilled = null;
 	static DEFAULT_OPTIONS = {
 		classes: ['brumas', 'sheet', 'actor', 'character'],
 		position: {
@@ -60,7 +62,7 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 			height: 928
 		},
 		window: {
-			resizable: true
+			resizable: false
 		},
 		form: {
 			submitOnChange: true
@@ -96,7 +98,16 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 	static PARTS = {
 		sheet: {
 			template: 'systems/brumas-rpg/templates/actor/character-sheet.hbs',
-			scrollable: [''],
+			// Foundry restores scroll per selector (first match only): one entry per scroll container.
+			scrollable: [
+				'.brumas-talents',
+				'[data-roster="equipment"] .brumas-tab-scroll',
+				'[data-roster="powers"] .brumas-tab-scroll',
+				'[data-roster="knowledge"] .brumas-tab-scroll',
+				'[data-roster="peculiarities"] .brumas-tab-scroll',
+				'.brumas-panel--cards',
+				'.brumas-panel--notes',
+			],
 		},
 	};
 	/** @override */
@@ -320,10 +331,14 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 		});
 		const freshCardIndex = this._freshCardIndex ?? null;
 		this._freshCardIndex = null;
+		// Operator rule: the GM gets no view of the hand (not even its size); the Cartas tab shows the rules catalog.
 		const {
 			cards,
-			cardSlots
-		} = cardHandView(system.cards, {
+			cardSlots,
+			ruleGroups: cardRuleGroups
+		} = cardsPanelView({
+			isGM,
+			handIds: system.cards,
 			config,
 			canSeeHand: canRevealCards,
 			freshIndex: freshCardIndex,
@@ -390,7 +405,7 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 		}, (_, index) => ({
 			filled: index < held
 		}));
-		const pendingDraws = (system.pendingCardDraws ?? []).map((key, index) => ({
+		const pendingDraws = isGM ? [] : (system.pendingCardDraws ?? []).map((key, index) => ({
 			index,
 			key,
 			label: config.talents[key]?.label ?? key,
@@ -419,7 +434,7 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 			key: 'cards',
 			label: 'BRUMAS.Tab.cards',
 			icon: 'fa-layer-group',
-			badge: pendingDraws.length > 0 ? `+${pendingDraws.length}` : `${cards.length}/${CARD_HAND_MAX}`,
+			badge: isGM ? null : (pendingDraws.length > 0 ? `+${pendingDraws.length}` : `${cards.length}/${CARD_HAND_MAX}`),
 			alert: pendingDraws.length > 0,
 			active: activeTab === 'cards',
 		}, {
@@ -466,7 +481,6 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 			canTriggerInspiration: canPlay && system.coins.inspiration >= COIN_CAP,
 			pendingDraws,
 			hasPendingDraws: pendingDraws.length > 0 && cards.length < CARD_HAND_MAX,
-			canManualDrawCard: isGM && cards.length < CARD_HAND_MAX,
 			activeTab,
 			isTabTalents: activeTab === 'talents',
 			isTabCombat: activeTab === 'combat',
@@ -498,7 +512,7 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 			talents,
 			cards,
 			cardSlots,
-			canDrawCard: cards.length < CARD_HAND_MAX,
+			cardRuleGroups,
 			cardHandMax: CARD_HAND_MAX,
 			knowledge,
 			knowledgeGroups,
@@ -580,9 +594,34 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 		}));
 		return created;
 	}
+	/**
+	 * Coin pips: a pip that just became filled pops once. Only pips that moved from empty to filled since the last
+	 * render get the class, so a plain re-render or a decrease does not replay anything.
+	 */
+	#popNewCoinPips() {
+		const root = this.element;
+		if (!root) return;
+		const filledNow = {};
+		for (const type of ['chaos', 'inspiration']) {
+			const pips = [...root.querySelectorAll(`.brumas-coin--${type} .brumas-coin-pip`)];
+			const filled = pips.filter((pip) => pip.classList.contains('brumas-coin-pip--on')).length;
+			filledNow[type] = filled;
+			const previous = this.#coinFilled?.[type];
+			if (previous === undefined) continue;
+			for (const pip of pips.slice(previous, filled)) pip.classList.add('brumas-coin-pip--pop');
+		}
+		this.#coinFilled = filledNow;
+	}
+	/** @override */
+	async _onClose(options) {
+		// The sheet instance outlives its window: forget the pip counts so reopening does not pop coins gained meanwhile.
+		this.#coinFilled = null;
+		return super._onClose?.(options);
+	}
 	/** @override */
 	async _onRender(context, options) {
 		await super._onRender(context, options);
+		this.#popNewCoinPips();
 		const element = this.element;
 		if (!element) return;
 		// DragDrop does not expose dragleave callbacks on ActorSheetV2: clear the highlight here.
@@ -761,7 +800,9 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 	/** @this {BrumasActorSheet} */
 	static async #onDrawCard(event, target) {
 		try {
-			await this.document.drawExtraCard(target.dataset.talent);
+			const drawn = await this.document.drawExtraCard(target.dataset.talent);
+			// null: nothing was drawn (invalid Talent or empty suit, already warned); keep the hand as it is.
+			if (!drawn) return;
 			this._freshCardIndex = this.document.system.cards.length - 1;
 			await this.render();
 		} catch (err) {

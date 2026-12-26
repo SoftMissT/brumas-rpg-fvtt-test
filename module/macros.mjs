@@ -72,7 +72,7 @@ function customHint() {
     return `<p class="hint">${escapeHtml(localize('BRUMAS.Macro.customHint'))}</p>`;
 }
 async function promptDialog(titleKey, content, submitLabel) {
-    return foundry.applications.api.DialogV2.wait({
+    const result = await foundry.applications.api.DialogV2.wait({
         classes: ['brumas', 'brumas-dialog'],
         window: {
             title: localize(titleKey),
@@ -94,6 +94,8 @@ async function promptDialog(titleKey, content, submitLabel) {
         ],
         rejectClose: false,
     });
+    // DialogV2 troca o `null` do Cancelar pela string da ação ('cancel'), que é truthy: só objeto vale como envio.
+    return result && typeof result === 'object' ? result : null;
 }
 async function createWorldItem(itemData) {
     const created = await CONFIG.Item.documentClass.create(itemData);
@@ -595,7 +597,7 @@ export async function manageCharacter(targetActor = null) {
         ],
         rejectClose: false,
     });
-    if (!data) return null;
+    if (!data || typeof data !== 'object') return null;
     const actor = allActors.find((a) => a.id === String(data.actorId ?? '')) ?? initialActor;
     const editMode = Boolean(data.editMode);
     const active = Boolean(data.active);

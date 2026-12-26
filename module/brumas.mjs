@@ -18,12 +18,18 @@ import { BrumasRoll } from './rolls/brumas-roll.mjs';
 import { BrumasActorSheet } from './sheets/actor-sheet.mjs';
 import { BrumasNpcSheet } from './sheets/npc-sheet.mjs';
 import { BrumasItemSheet } from './sheets/item-sheet.mjs';
-import { BrumasGrimorioHubSheet, toggleGrimorioHub } from './sheets/grimorio-hub-sheet.mjs';
+import {
+    BrumasGrimorioHubSheet,
+    refreshOpenGrimorioHub,
+    toggleGrimorioHub,
+} from './sheets/grimorio-hub-sheet.mjs';
 import * as rules from './rules/index.mjs';
 import * as macros from './macros.mjs';
 import * as fx from './fx/tabletop-fx.mjs';
 import * as deck from './cards/extra-deck.mjs';
 import { mountTabletopDeck } from './fx/tabletop-deck.mjs';
+import { installCardLockout } from './fx/card-lockout.mjs';
+import { maybeShowWelcomeSplash } from './fx/welcome-splash.mjs';
 import * as bugs from './fx/bug-monitor.mjs';
 const TEMPLATES = [
     'systems/brumas-rpg/templates/actor/character-sheet.hbs',
@@ -39,11 +45,14 @@ const TEMPLATES = [
     'systems/brumas-rpg/templates/dialog/item-detail.hbs',
     'systems/brumas-rpg/templates/dialog/collection-popup.hbs',
     'systems/brumas-rpg/templates/app/grimorio-hub.hbs',
+    'systems/brumas-rpg/templates/shared/card-rules.hbs',
 ];
 Hooks.once('init', () => {
     bugs.installBugMonitor();
     console.log('Brumas RPG | init');
     CONFIG.BRUMAS = BRUMAS;
+    // GM lockout for the Extra Action Card decks: from init, so the sidebar is filtered from its first render.
+    installCardLockout();
     // Document classes and data models (types are declared in system.json documentTypes).
     CONFIG.Actor.documentClass = BrumasActor;
     Object.assign(CONFIG.Actor.dataModels, {
@@ -77,12 +86,14 @@ Hooks.once('init', () => {
         label: 'BRUMAS.Sheet.item',
     });
     // World settings (campaign mission board & dossier for the fullscreen Grimório Hub).
+    // onChange refreshes an open hub on every client, so a mission or dossier edit shows up without reopening it.
     game.settings.register(SYSTEM_ID, 'missions', {
         name: 'BRUMAS.Missions.settingName',
         scope: 'world',
         config: false,
         type: Array,
         default: [],
+        onChange: refreshOpenGrimorioHub,
     });
     game.settings.register(SYSTEM_ID, 'dossier', {
         name: 'BRUMAS.Dossier.settingName',
@@ -90,6 +101,7 @@ Hooks.once('init', () => {
         config: false,
         type: Array,
         default: [],
+        onChange: refreshOpenGrimorioHub,
     });
     game.settings.register(SYSTEM_ID, 'worldResource', {
         name: 'BRUMAS.WorldResource.settingName',
@@ -98,12 +110,43 @@ Hooks.once('init', () => {
         type: Object,
         default: { ...rules.DEFAULT_WORLD_RESOURCE },
     });
+    // Difficulty tab: GM-written texts per level ({ [level]: { name, description } }); empty = built-in defaults.
+    game.settings.register(SYSTEM_ID, 'difficultyLevels', {
+        name: 'BRUMAS.Difficulty.settingName',
+        scope: 'world',
+        config: false,
+        type: Object,
+        default: {},
+        onChange: refreshOpenGrimorioHub,
+    });
+    // Lore (journal entries in the lore folder) and the Diário list: keep an open hub current on every client.
+    for (const hook of [
+        'createJournalEntry',
+        'updateJournalEntry',
+        'deleteJournalEntry',
+        'createJournalEntryPage',
+        'updateJournalEntryPage',
+        'deleteJournalEntryPage',
+        'createFolder',
+        'updateFolder',
+        'deleteFolder',
+    ]) {
+        Hooks.on(hook, refreshOpenGrimorioHub);
+    }
     // Keybinding: `J` opens/toggles the fullscreen Grimório Hub.
     game.keybindings.register(SYSTEM_ID, 'openGrimorioHub', {
         name: 'BRUMAS.Keybinding.openGrimorioHub',
         hint: 'BRUMAS.Keybinding.openGrimorioHubHint',
         editable: [{ key: 'KeyJ' }],
         onDown: () => {
+            // Typing a J in any text field (the hub search included) must not toggle the hub.
+            const focused = document.activeElement;
+            if (
+                ['INPUT', 'TEXTAREA', 'SELECT'].includes(focused?.tagName) ||
+                focused?.isContentEditable
+            ) {
+                return false;
+            }
             toggleGrimorioHub();
             return true;
         },
@@ -125,8 +168,12 @@ Hooks.once('ready', async () => {
     console.log('Brumas RPG | ready');
     fx.registerTabletopFx();
     await deck.ensureExtraActionDecks();
+    // Earlier versions left the decks readable by players (OBSERVER). Idempotent: a no-op once fixed.
+    await deck.migrateExtraDeckOwnership();
     mountTabletopDeck();
     bugs.flushPendingBugsOnReady();
+    // Welcome splash: once per user per world, after the canvas and sidebars have settled.
+    maybeShowWelcomeSplash();
 });
 /** Whether the current user may claim (and so see) an earned card of this actor: only a non-GM owner. */
 function canClaimCard(actor) {

@@ -1,23 +1,24 @@
 <div align="center">
 
-# Brumas RPG - Foundry VTT System
+<img src="assets/branding/cover.webp" alt="Brumas RPG para Foundry VTT" width="100%" />
 
-**Sistema não oficial para Foundry VTT do [Brumas RPG](https://brumasrpg.com.br/), o RPG narrativo D12 criado por Alex "Cardhial" Devillart.**  
-*Unofficial Foundry VTT system for [Brumas RPG](https://brumasrpg.com.br/), the narrative D12 tabletop RPG created by Alex "Cardhial" Devillart.*
+# Brumas RPG para Foundry VTT
+
+**Sistema não oficial do [Brumas RPG](https://brumasrpg.com.br/), o RPG narrativo de d12 criado por Alex "Cardhial" Devillart.**  
+*Unofficial Foundry VTT system for [Brumas RPG](https://brumasrpg.com.br/), the narrative d12 tabletop RPG created by Alex "Cardhial" Devillart.*
 
 [![CI](https://github.com/SoftMissT/brumas-rpg-fvtt-test/actions/workflows/ci.yml/badge.svg)](https://github.com/SoftMissT/brumas-rpg-fvtt-test/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/SoftMissT/brumas-rpg-fvtt-test?style=for-the-badge&color=ba35f2&label=Release)](https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/latest)
 [![Foundry VTT](https://img.shields.io/badge/Foundry%20VTT-v14%20--%20v14.999-ff6400?style=for-the-badge&logo=foundryvirtualtabletop&logoColor=white)](https://foundryvtt.com/)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-e2bd6c?style=for-the-badge)](LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-pt--BR%20%7C%20en%20%7C%20es%20%7C%20ja-3b82f6?style=for-the-badge)](lang/pt-br.json)
-[![Tests](https://img.shields.io/badge/Tests-140%20passing-22c55e?style=for-the-badge)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-199%20passing-22c55e?style=for-the-badge)](tests/)
 [![Dice So Nice](https://img.shields.io/badge/Dice%20So%20Nice-Custom%203D%20d12-ffcc3a?style=for-the-badge)](docs/dice-faces.md)
 [![Runtime Deps](https://img.shields.io/badge/Runtime%20Deps-Zero%20(ESM)-14121f?style=for-the-badge)](package.json)
 
 <p>
   <a href="#português-brasil">🇧🇷 Português (Brasil)</a> ·
   <a href="#english">🇺🇸 English</a> ·
-  <a href="#visual-showcase">🖼️ Visual Showcase</a> ·
   <a href="#licensing--credits">📜 Licenciamento & Créditos</a>
 </p>
 
@@ -25,22 +26,107 @@
 
 ---
 
-## Visual Showcase
+# 🇧🇷 Português (Brasil)
 
-### Ficha de Personagem - "Grimório Obsidiana" (`798×928`, 5 Abas Jogáveis)
-![Ficha de Personagem - Aba Talentos](docs/screenshots/sheet-talents.png)
+## Instalação (Foundry VTT v14 a v14.999)
 
-### Acervo Expansível & Painel do Mestre
-| Acervo Expansível com Busca e Abas | Macro Painel do Mestre (Edição, Ativação, XP e PC) |
-| :---: | :---: |
-| ![Pop-up do Acervo](docs/screenshots/collection-popup.png) | ![Painel do Mestre](docs/screenshots/gm-panel.png) |
+**Opção 1: URL do manifesto (recomendado).** No Foundry, vá em **Game Systems → Install System**, cole a URL abaixo em **Manifest URL** e clique em **Install**:
 
-### Cartas 3D em Relevo, Moedas do Destino & Dados d12
-![5 Cartas 3D em Relevo](docs/screenshots/cards-3d-showcase.png)
+```text
+https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/latest/download/system.json
+```
 
-| Drop 3D das Moedas no Palco (Toda a Mesa) | Dados Customizados d12 (Dice So Nice) |
-| :---: | :---: |
-| ![Moedas Caindo no Tabletop](docs/screenshots/fx-coin-drop.png) | ![Dados Customizados d12](docs/dice-preview.png) |
+Depois crie um mundo escolhendo **Brumas RPG**. Opcional e recomendado: ative o módulo **Dice So Nice!** para os d12 3D do sistema.
+
+**Opção 2: ZIP.** Baixe `brumas-rpg.zip` em [Releases](https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/latest) e extraia em `<User Data>/Data/systems/brumas-rpg`. O nome da pasta precisa ser exatamente `brumas-rpg`.
+
+**Opção 3: desenvolvimento.** Crie um link para a pasta do repositório:
+
+```powershell
+New-Item -ItemType Junction -Path "<User Data>\Data\systems\brumas-rpg" -Target "D:\caminho\para\brumas-rpg-fvtt-test"
+```
+
+> Ao mudar `system.json` (estilos, imagens), reinicie o servidor do Foundry: ele só lê o manifesto na partida.
+
+---
+
+## Primeira entrada no mundo
+
+Na primeira vez que o **Mestre** ou um **jogador** entra no mundo, o sistema mostra uma tela de boas-vindas, uma vez por usuário. Ela explica o papel de cada um e pode ser reaberta pelo botão **Rever boas-vindas** do Grimório.
+
+<div align="center">
+  <img src="docs/screenshots/welcome.webp" alt="Tela de boas-vindas do Brumas RPG" width="760" />
+</div>
+
+---
+
+## A ficha de personagem (798×928)
+
+Janela de tamanho fixo, no estilo das fichas de D&D: cabeçalho com nome, conceito, ofício, condição, XP e PC; atributos **COR**, **MD** e **ESP** em blocos grandes na lateral; PV, PB e a barra do mundo numa faixa compacta; e abas **Talentos**, **Equip. & Poderes**, **Conhec. & Peculiar.**, **Cartas** e **Diário**. Só a área da aba rola.
+
+<div align="center">
+  <img src="docs/screenshots/sheet-talents.webp" alt="Ficha de personagem 798x928" width="560" />
+</div>
+
+- **PV (`10 + COR×3`):** barra de 5 cores, pode ficar negativa até a morte em `-10`.
+- **PB (`3 + ESP`):** descontado automaticamente nos testes.
+- **Barra do mundo:** terceira barra que o Mestre configura (nome, sigla, cor, máximo), para Energia, Cosmo, Sanidade, Mana e o que a mesa precisar.
+- **Modo Jogo e Modo Edição:** o jogador evolui pelas regras oficiais; o Mestre libera edição estrutural, ativa o personagem e dá XP e PC pelo **Painel do Mestre**.
+
+---
+
+## O Grimório (tecla `J`)
+
+Aperte **`J`** a qualquer momento para abrir o Grimório em tela cheia. Ele fica sempre abaixo das janelas do Foundry, então fichas, diálogos e diários abrem por cima. `Esc` fecha o Grimório, ou só a janela que estiver por cima dele.
+
+<div align="center">
+  <img src="docs/screenshots/hub-rules.webp" alt="Grimório: Livro de Regras" width="100%" />
+</div>
+
+| Grupo | Aba | O que faz |
+|---|---|---|
+| Consulta | **Livro de Regras** | Manual oficial em 19 capítulos, com busca sem acento e salto por seção. |
+| Consulta | **Dificuldade** | Tabela de Dificuldade Atribuída e calculadora (veja abaixo). |
+| Mesa | **Diário** | Diários visíveis ao usuário e anotações do personagem. |
+| Mesa | **Lore** | Entradas de Lore do mundo, feitas com Diários nativos do Foundry. |
+| Mesa | **Missões** | Quadro de missões com objetivos marcáveis. |
+| Mesa | **Dossiê** | NPCs, facções, locais e pistas; o Mestre cria o NPC no mundo já ligado ao dossiê. |
+| Personagem | **Loja** | `300 XP` por `+1 PC`; Talentos por XP; Conhecimentos por PC; checklist de XP do Mestre. |
+| Personagem | **Acervo & Baralho** | Compêndios e **Regras das Cartas** (as 25 cartas por naipe, só com o texto da regra). O baralho e a mão são só dos jogadores. |
+
+### Ferramentas do Mestre
+
+O Mestre cria, edita, esconde e apaga **Lore**, **Missões** e **Dossiê** direto no Grimório. Cada item é **Público** (todos veem) ou **Somente Mestre**. Entradas de Lore ficam numa pasta do sistema e abrem no editor de Diário do Foundry, com imagens e permissões por página.
+
+<div align="center">
+  <img src="docs/screenshots/hub-lore.webp" alt="Grimório: Lore" width="100%" />
+  <img src="docs/screenshots/hub-missions.webp" alt="Grimório: Missões" width="100%" />
+</div>
+
+### Tabela de Dificuldade
+
+A tabela mostra a chance de obter **pelo menos N sucessos** com a quantidade de d12 do jogador (sucesso = `8` a `12`). O Mestre escolhe a dificuldade e os dados, e a célula acende com a chance e uma leitura rápida (de impossível a quase certo). Os valores são calculados por código e conferidos contra a tabela oficial; como na planilha original, ficam truncados em uma casa decimal.
+
+O Mestre também pode **editar o nome e a descrição de cada nível** para montar a tabela da própria mesa. Os jogadores veem a tabela e usam a calculadora, sem editar.
+
+<div align="center">
+  <img src="docs/screenshots/hub-difficulty.webp" alt="Grimório: Dificuldade" width="100%" />
+</div>
+
+---
+
+## Regras automatizadas
+
+- **Teste de Conflito (d12):** `8–11` = 1 Sucesso; `12` = 1 Sucesso + 1 Moeda da Inspiração; `1` = Falha + 1 Moeda do Caos; todos `1` = Falha Crítica; todos `12` = Sucesso Extraordinário. O diálogo pergunta Vantagens, Desvantagens, Conhecimentos e Pontos de Bônus, e o chat mostra o resultado no layout do bot oficial.
+- **Moedas do Destino (máx. 3 de cada):** ao juntar 3, o Mestre dispara o **Evento Caótico** e o jogador o **Evento Inspirador**, com moedas 3D caindo no palco para toda a mesa.
+- **Cartas de Ações Extras (5 naipes, um por Talento):** com **3+ sucessos e pelo menos metade dos dados**, o jogador compra uma carta **do naipe do Talento testado**: Combate, Movimento, Sobrevivência, Social ou Oculto. O saque respeita o embaralhamento do baralho daquele naipe.
+- **Sigilo da carta:** o Mestre **não mexe em nada das cartas e não vê nada delas**: sem baralho no palco, sem contador, sem botão de embaralhar, recolher ou sacar, sem a mão de ninguém, e os baralhos somem da barra lateral do Foundry. Ele só lê a **regra de cada carta**, no Grimório e na aba Cartas da ficha. Só o dono da ficha vê a face da própria carta; os outros veem apenas a animação do verso e o naipe. O saque roda no navegador do Mestre como automação, sem nada na tela, no chat nem no log. Limite do Foundry: o servidor entrega esses documentos a todos os clientes, então quem abrir o console do navegador (inclusive o Mestre) consegue ler dados de cartas e mãos. O sigilo vale para a interface, não contra quem inspeciona o navegador.
+
+## Compêndios, macros e monitor de bugs
+
+- **9 compêndios:** `talentos` (5), `conhecimentos` (71), `vantagens` (61), `desvantagens` (57), `armas` (16), `armaduras` (9), `escudos` (3), `poderes` (6) e `macros` (7).
+- **Monitor de bugs** (`game.brumas.macros.exportBugJournal`): captura erros de execução com data, hora e pilha, remove segredos e grava num Diário exclusivo do Mestre.
+- **Idiomas:** português (Brasil), English, Español e 日本語.
 
 <div align="center">
   <img src="assets/coins/chaos-coin-preview.gif" alt="Moeda do Caos 3D" width="96" />
@@ -52,139 +138,88 @@
   <img src="assets/cards/card-3d-occult-preview.gif" alt="Carta 3D Oculto" width="96" />
 </div>
 
----
+<div align="center">
+  <img src="docs/screenshots/cards-3d-showcase.png" alt="5 Cartas 3D em relevo, uma por Talento" width="100%" />
+</div>
 
-# 🇧🇷 Português (Brasil)
-
-## Como Instalar no Foundry VTT (v14 a v14.999)
-
-### Opção 1: Instalação via URL de Manifesto (Recomendado)
-1. Abra o **Foundry VTT (v14+)** e acesse **Game Systems** -> **Install System**.
-2. No campo **Manifest URL** (rodapé da janela), cole a URL abaixo e clique em **Install**:
-   ```text
-   https://raw.githubusercontent.com/SoftMissT/brumas-rpg-fvtt-test/main/system.json
-   ```
-3. Crie um novo mundo selecionando **Brumas RPG** como sistema.
-4. *(Opcional recomendado)* Instale e ative o módulo **Dice So Nice!** para usar os dados 3D d12 customizados do Brumas RPG.
-
-### Opção 2: Instalação Manual via ZIP (Release)
-1. Baixe o arquivo `brumas-rpg.zip` na página de [Releases](https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/latest).
-2. Extraia o conteúdo na pasta `<User Data>/Data/systems/brumas-rpg` (o nome da pasta precisa ser exatamente `brumas-rpg`).
-3. Reinicie o Foundry VTT e crie seu mundo.
-
-### Opção 3: Instalação para Desenvolvimento (Link Local)
-```powershell
-New-Item -ItemType Junction -Path "<User Data>\Data\systems\brumas-rpg" -Target "D:\caminho\para\brumas-rpg-fvtt-test"
-```
-
----
-
-## Guia Rápido do Sistema
-
-### 1. Ficha de Personagem (`798×928`)
-- **Identidade & Atributos:** retrato vertical 9:16 (upload local ou link de imagem), medalhões de **COR**, **MD** e **ESP** logo abaixo do retrato, Condição de Vitalidade, Conceito, Ofício, **XP**, badge compacto de **PC** (valor inicial fixo baseado no `MD`), atalho **Loja**, atalho **Grimório (`J`)** e **Painel GM**.
-- **Barras de Recurso:**
-  - **PV (`10 + COR×3`):** barra com 5 níveis dinâmicos de cor conforme o percentual de vida (pode ficar negativo até morte em `-10 PV`).
-  - **PB (`3 + ESP`):** Pontos de Bônus gastos automaticamente nos testes.
-  - **Barra de Recurso do Mundo (Configurável pelo Mestre):** 3ª barra totalmente personalizável pelo Mestre (nome, sigla, cor, máximo padrão e ativar/desativar) para adaptar ao cenário (Energia, Cosmo, Sanidade, Mana, Fôlego, etc.).
-- **5 Abas Jogáveis:** **Talentos**, **Equip. & Poderes**, **Conhec. & Peculiar.**, **Cartas** e **Diário**.
-- **Modo Jogo vs. Modo Edição:** no Modo Jogo, o jogador evolui e joga pelas regras oficiais; o Mestre controla desbloqueio estrutural, ativação, XP e PC pelo **Painel do Mestre**.
-
-### 2. Grimório em Tela Cheia (Tecla `J`)
-Pressione **`J`** em qualquer momento na mesa (ou clique no botão **Grimório** na ficha/palco) para abrir a interface em tela cheia com **6 módulos**:
-1. **Livro de Regras:** manual oficial completo com **19 capítulos** organizados em 5 partes, busca instantânea sem acento, salto rápido por seção e navegação de página anterior/próxima.
-2. **Diário:** lista dos Diários visíveis na mesa + anotações do personagem ativo.
-3. **Missões:** quadro de missões da campanha com objetivos marcáveis e controle de visibilidade (**Pública** ou **Somente Mestre**).
-4. **Dossiê:** fichas editoriais de NPCs, Facções, Locais e Pistas com filtro, visibilidade e botão para o Mestre **Criar NPC no Mundo** já vinculado ao Dossiê.
-5. **Loja de Evolução (XP & PC):**
-   - Comprar **+1 PC por 300 XP** (regra oficial).
-   - Evoluir **Talentos com XP** (`150 / 225 / 300 / 450 XP`).
-   - Evoluir **Conhecimentos com PC** (`1 PC` por nível, até Nível 5 Mestre).
-   - **Checklist Oficial de XP da Sessão (GM):** concessão rápida de `20 / 40 / 50 / 60 / 60 / 40 XP` + configuração da **Barra de Recurso do Mundo**.
-6. **Acervo & Baralho:** acesso rápido a todos os compêndios e controles do baralho de Cartas de Ações Extras.
-
-### 3. Testes de Conflito, Moedas do Destino & Cartas de Ações Extras
-- **Sistema d12:** `8–11` = 1 Sucesso; `12` = 1 Sucesso + 1 Moeda da Inspiração; `1` = Falha + 1 Moeda do Caos; todos `1` = Falha Crítica; todos `12` = Sucesso Extraordinário.
-- **Moedas do Destino (máx. 3 de cada):** ao juntar 3, o Mestre dispara **Evento Caótico** e o Jogador dispara **Evento Inspirador**, exibindo moedas 3D caindo no palco para toda a mesa.
-- **Cartas de Ações Extras (5 Baralhos por Talento):** com **3+ sucessos e >= 50% de aproveitamento** (mesmo em Sucesso Parcial), o jogador ganha o direito de sacar uma carta do **baralho daquele Talento** (Combate, Movimento, Sobrevivência, Social ou Oculto).
-  - O baralho físico animado fica no canto esquerdo do palco; ao comprar, **apenas o dono da ficha vê a face** (sigilo absoluto), enquanto todos os outros jogadores e o Mestre veem a animação 3D do verso no palco.
-
-### 4. Compêndios, Macros & Monitor Automático de Bugs
-- **9 Compêndios:** `talentos` (5), `conhecimentos` (71), `vantagens` (61), `desvantagens` (57), `armas` (16), `armaduras` (9), `escudos` (3), `poderes` (6) e `macros` (7).
-- **Monitor Automático de Bugs (`game.brumas.macros.exportBugJournal`):** captura automaticamente erros de runtime/hooks com data, hora e pipeline de stack, faz sanitização de segredos e grava automaticamente em um Jornal exclusivo do Mestre (`auto-flush`).
-
-### 5. Idiomas Suportados
-- Português (Brasil) (`pt-BR`)
-- English (`en`)
-- Español (`es`)
-- 日本語 (`ja`)
+| Moedas do Destino caindo no palco | Dados d12 do sistema (Dice So Nice) | Painel do Mestre |
+| :---: | :---: | :---: |
+| ![Moedas no tabletop](docs/screenshots/fx-coin-drop.png) | ![Dados d12](docs/dice-preview.png) | ![Painel do Mestre](docs/screenshots/gm-panel.png) |
 
 ---
 
 # 🇺🇸 English
 
-## How to Install in Foundry VTT (v14 to v14.999)
+## Installation (Foundry VTT v14 to v14.999)
 
-### Option 1: Install via Manifest URL (Recommended)
-1. Open **Foundry VTT (v14+)** and go to **Game Systems** -> **Install System**.
-2. Paste the URL below into **Manifest URL** at the bottom and click **Install**:
-   ```text
-   https://raw.githubusercontent.com/SoftMissT/brumas-rpg-fvtt-test/main/system.json
-   ```
-3. Create a new World selecting **Brumas RPG** as the game system.
-4. *(Recommended)* Install and enable **Dice So Nice!** for the custom 3D d12 textures and official colorsets.
+**Option 1: Manifest URL (recommended).** In Foundry, open **Game Systems → Install System**, paste this URL into **Manifest URL** and click **Install**:
 
-### Option 2: Manual ZIP Install (Release)
-1. Download `brumas-rpg.zip` from the [Latest Release](https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/latest).
-2. Extract it into `<User Data>/Data/systems/brumas-rpg` (the folder name must match the system id `brumas-rpg`).
-3. Restart Foundry VTT and launch your world.
+```text
+https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/latest/download/system.json
+```
 
-### Option 3: Local Development Link
+Then create a world and pick **Brumas RPG**. Optional but recommended: enable **Dice So Nice!** for the system's 3D d12s.
+
+**Option 2: ZIP.** Download `brumas-rpg.zip` from [Releases](https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/latest) and extract it to `<User Data>/Data/systems/brumas-rpg`. The folder name must be exactly `brumas-rpg`.
+
+**Option 3: development.** Link the repository folder:
+
 ```powershell
 New-Item -ItemType Junction -Path "<User Data>\Data\systems\brumas-rpg" -Target "D:\path\to\brumas-rpg-fvtt-test"
 ```
 
+> If you change `system.json` (styles, media), restart the Foundry server: it only reads the manifest at startup.
+
+## First visit
+
+The first time the **GM** or a **player** joins the world, a welcome screen appears, once per user. It explains each role and can be reopened with **Rever boas-vindas** in the Grimoire.
+
+## The character sheet (798×928)
+
+A fixed-size window in the style of D&D sheets: header with name, concept, trade, condition, XP and PC; **COR**, **MD** and **ESP** as large blocks on the side; PV, PB and the world bar in one compact strip; tabs for **Talents**, **Gear & Powers**, **Knowledge & Traits**, **Cards** and **Journal**. Only the tab area scrolls.
+
+- **PV (`10 + COR×3`):** 5-colour bar, can go negative down to death at `-10`.
+- **PB (`3 + ESP`):** deducted automatically on tests.
+- **World bar:** a third bar the GM configures (name, abbreviation, colour, maximum) for Energy, Cosmo, Sanity, Mana and so on.
+- **Play Mode and Edit Mode:** players follow the official rules; the GM unlocks structural edits, activates the character and awards XP and PC from the **GM Panel**.
+
+## The Grimoire (`J` key)
+
+Press **`J`** at any time to open the fullscreen Grimoire. It always sits below Foundry windows, so sheets, dialogs and journals open on top of it. `Esc` closes the Grimoire, or only the window above it.
+
+| Group | Tab | What it does |
+|---|---|---|
+| Reference | **Rulebook** | The official manual in 19 chapters, with accent-insensitive search and section jumps. |
+| Reference | **Difficulty** | The Assigned Difficulty table and a calculator (below). |
+| Table | **Journal** | Journals the user can see, plus the character's notes. |
+| Table | **Lore** | World lore entries, built on native Foundry Journal Entries. |
+| Table | **Missions** | Mission board with checkable objectives. |
+| Table | **Dossier** | NPCs, factions, places and clues; the GM can create the NPC in the world already linked to the dossier. |
+| Character | **Shop** | `300 XP` for `+1 PC`; Talents with XP; Knowledges with PC; GM XP checklist. |
+| Character | **Vault & Deck** | Compendiums and **Card Rules** (all 25 cards by suit, rule text only). The deck and hands belong to the players. |
+
+**GM tools.** The GM creates, edits, hides and deletes **Lore**, **Missions** and **Dossier** entries right in the Grimoire. Each item is **Public** or **GM only**. Lore entries live in a system folder and open in Foundry's own Journal editor, with images and per-page permissions.
+
+**Difficulty table.** It shows the chance of getting **at least N successes** with the player's number of d12 (success = `8` to `12`). The GM picks a difficulty and a dice count, and the matching cell lights up with the chance and a quick reading (from impossible to almost certain). Values are computed in code and checked against the official table; like the original sheet they are truncated to one decimal. The GM can also **edit each level's name and description** to build the table for their own game. Players see the table and use the calculator, without editing.
+
+## Automated rules
+
+- **Conflict Test (d12):** `8–11` = 1 Success; `12` = 1 Success + 1 Inspiration Coin; `1` = Failure + 1 Chaos Coin; all `1` = Critical Failure; all `12` = Extraordinary Success. The dialog asks for Advantages, Disadvantages, Knowledges and Bonus Points, and chat shows the result in the official bot's layout.
+- **Destiny Coins (cap 3 each):** at 3, the GM triggers the **Chaotic Event** and the player the **Inspiring Event**, with 3D coins falling across the tabletop for everyone.
+- **Extra Action Cards (5 suits, one per Talent):** with **3+ successes and at least half your dice**, the player draws a card **from the suit of the tested Talent**: Combat, Movement, Survival, Social or Occult. Draws respect that suit's shuffle.
+- **Card secrecy:** the GM **touches and sees nothing about the cards**: no deck on the tabletop, no counter, no shuffle, recall or draw buttons, no one's hand, and the decks are removed from Foundry's sidebar. The GM only reads each card's **rule text**, in the Grimoire and on the sheet's Cards tab. Only the owner sees the face of their own card; others only see the card-back animation and the suit. Draws run on the GM's browser as automation, with nothing on screen, in chat or in the log. Foundry limit: the server sends those documents to every client, so anyone who opens the browser console (the GM included) can read card and hand data. Secrecy holds for the interface, not against someone inspecting the browser.
+
+## Compendiums, macros and bug monitor
+
+- **9 compendiums:** `talentos` (5), `conhecimentos` (71), `vantagens` (61), `desvantagens` (57), `armas` (16), `armaduras` (9), `escudos` (3), `poderes` (6) and `macros` (7).
+- **Bug monitor** (`game.brumas.macros.exportBugJournal`): captures runtime errors with timestamp and stack, redacts secrets and writes to a GM-only Journal.
+- **Languages:** Português (Brasil), English, Español and 日本語.
+
 ---
 
-## System Guide
+## Development and verification
 
-### 1. Character Sheet (`798×928`)
-- **Identity & Attributes:** vertical 9:16 portrait (local file or URL), sculpted **COR / MD / ESP** medallions right below the portrait, Vitality Condition badge, Concept, Trade, **XP**, compact read-only **PC** pill (derived from `MD` at creation), **Shop** shortcut, **Grimoire (`J`)** button and **GM Panel**.
-- **Resource Bars:**
-  - **PV (`10 + COR×3`):** 5-tier dynamic color health bar (supports negative PV down to death at `-10 PV`).
-  - **PB (`3 + ESP`):** Bonus Points automatically deducted on Conflict Tests.
-  - **GM-Configurable World Resource Bar:** 3rd bar customizable per world by the GM (enabled toggle, name, abbreviation, color theme, default max) for Energy, Cosmo, Sanity, Mana, Stamina, etc.
-- **5 Playable Tabs:** **Talents**, **Gear & Powers**, **Knowledge & Traits**, **Cards**, and **Journal**.
-- **Play Mode vs. Edit Mode:** players follow official rules in Play Mode while the GM controls structural edits, activation, XP and PC through the **GM Panel** macro.
-
-### 2. Fullscreen Grimoire Hub (`J` Keybinding)
-Press **`J`** at any time to open the fullscreen hub with **6 modules**:
-1. **Rulebook:** complete **19-chapter** Brumas RPG manual grouped into 5 parts, accent-insensitive full-text search, in-chapter section jump pills, and previous/next chapter navigation.
-2. **Journal:** world Journal Entries visible to the user plus active character notes.
-3. **Missions:** campaign mission board with toggleable objectives and visibility control (**Public** or **GM Only**).
-4. **Dossier:** editorial cards for NPCs, Factions, Locations and Clues, plus a GM **Create World NPC** workflow linked straight to the Dossier.
-5. **Evolution Shop (XP & PC):**
-   - Buy **+1 PC for 300 XP**.
-   - Upgrade **Talents with XP** (`150 / 225 / 300 / 450 XP`).
-   - Upgrade **Knowledges with PC** (`1 PC` per rank, up to Level 5 Master).
-   - **GM Session XP Checklist:** 1-click official XP awards (`20 / 40 / 50 / 60 / 60 / 40 XP`) + **World Resource Bar** settings.
-6. **Vault & Deck:** compendium launchers and Extra Action Deck controls.
-
-### 3. Conflict Tests, Destiny Coins & Extra Action Cards
-- **d12 Core:** `8–11` = 1 Success; `12` = 1 Success + 1 Inspiration Coin; `1` = Failure + 1 Chaos Coin; all `1` = Critical Failure; all `12` = Extraordinary Success.
-- **3D Destiny Coins (cap 3 each):** GM triggers **Chaotic Events**; Players trigger **Inspiring Events**, broadcasting 3D spinning coins across the tabletop to every connected client.
-- **Extra Action Cards (5 Per-Talent Shuffled Decks):** scoring **3+ successes and >= 50%** (even on Partial Success) earns a card draw from **that Talent's shuffled deck** (Combat, Movement, Survival, Social or Occult).
-  - The animated 3D stack sits on the left side of the stage; **only the owning player ever sees the card face**, while the GM and other players see the 3D card-back animation on the tabletop.
-
-### 4. Compendiums, Macros & Auto-Flush Bug Monitor
-- **9 Compendium Packs:** 233 official items across Talents, Knowledges, Advantages, Disadvantages, Weapons, Armors, Shields, Powers + 7 GM/Utility Macros.
-- **Automatic Bug Monitor (`game.brumas.macros.exportBugJournal`):** captures runtime/hook errors with timestamp and stack pipeline, redacts sensitive tokens, and auto-flushes to a GM-only Journal.
-
----
-
-## Development & Verification
-
-Zero runtime dependencies. Node 22+ is sufficient (`@foundryvtt/foundryvtt-cli` is dev-only for LevelDB pack compilation).
+Zero runtime dependencies. Node 22+ is enough (`@foundryvtt/foundryvtt-cli` is dev-only, for compiling the LevelDB packs).
 
 ```sh
 npm test                     # node tools/validate.mjs && node --test tests/*.test.mjs
@@ -201,6 +236,6 @@ npm run packs:verify         # verify LevelDB packs match JSON sources
 
 > "Este material utiliza as regras e o sistema Brumas RPG, criado por Alex 'Cardhial' Devillart. Este é um material não oficial e não licenciado comercialmente."
 
-- **Rules & Intellectual Property:** **Alex "Cardhial" Devillart** - Portal BrumasRPG (<https://brumasrpg.com.br/>).
-- **Official Licensing (Licenciamento Aberto Controlado):** <https://brumasrpg.com.br/licenciamento> (saved in [docs/licenciamento-brumas.md](docs/licenciamento-brumas.md)).
-- System code, styles, SVG icons, Blender 3D assets and catalog compilation: original work for this repository under [LICENSE](LICENSE).
+- **Rules and intellectual property:** **Alex "Cardhial" Devillart**, Portal BrumasRPG (<https://brumasrpg.com.br/>).
+- **Official licensing (Licenciamento Aberto Controlado):** <https://brumasrpg.com.br/licenciamento> (saved in [docs/licenciamento-brumas.md](docs/licenciamento-brumas.md)).
+- System code, styles, SVG icons, Blender 3D assets and catalog compilation: original work of this repository under [LICENSE](LICENSE).

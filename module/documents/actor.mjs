@@ -20,7 +20,6 @@ import {
     cardAccess,
     canUpgradeKnowledge,
     canUpgradeTalent,
-    drawRandomCard,
     damageFormulaFor,
     isTalentKey,
     npcAttackRawDamage,
@@ -725,11 +724,19 @@ export class BrumasActor extends foundry.documents.Actor {
     /*  Extra Action Cards                          */
     /* -------------------------------------------- */
     /**
-     * Draw a random Extra Action Card from a Talent's deck into this character's hand (max 3).
+     * Draw an Extra Action Card of a Talent (its suit only) into this character's hand (max 3).
+     * Returns null, without changing the hand or the pending draw, when the Talent is invalid or the suit has no
+     * card left (a warning is shown in both cases).
      * @param {string} talent
+     * @returns {Promise<object|null>}  the card definition drawn
      */
     async drawExtraCard(talent) {
         const i18n = game.i18n;
+        // Operator rule: the GM never draws, plays or discards Extra Action Cards (defence in depth: the UI hides these).
+        if (game.user?.isGM) {
+            ui.notifications.warn(i18n.localize('BRUMAS.Lockout.restricted'));
+            return null;
+        }
         if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
         const hand = [...(this.system.cards ?? [])];
         if (hand.length >= CARD_HAND_MAX) {
@@ -740,11 +747,16 @@ export class BrumasActor extends foundry.documents.Actor {
         if (game.user && !game.user.isGM && pendingIdx === -1) {
             throw new Error(i18n.localize('BRUMAS.Error.noPendingCardDraw'));
         }
+        if (!isTalentKey(talent)) {
+            ui.notifications.warn(i18n.localize('BRUMAS.Error.invalidCardTalent'));
+            return null;
+        }
         const drawn = await requestDrawFromWorldDeck(talent);
-        const card =
-            drawn?.cardId && EXTRA_ACTION_CARDS[drawn.cardId]
-                ? EXTRA_ACTION_CARDS[drawn.cardId]
-                : drawRandomCard(talent);
+        if (!drawn?.cardId || !EXTRA_ACTION_CARDS[drawn.cardId]) {
+            ui.notifications.warn(i18n.localize('BRUMAS.Error.noCardAvailable'));
+            return null;
+        }
+        const card = EXTRA_ACTION_CARDS[drawn.cardId];
         hand.push(card.id);
         const patch = {
             'system.cards': hand,
@@ -767,6 +779,10 @@ export class BrumasActor extends foundry.documents.Actor {
     async playExtraCard(index) {
         const i18n = game.i18n;
         const config = CONFIG.BRUMAS;
+        if (game.user?.isGM) {
+            ui.notifications.warn(i18n.localize('BRUMAS.Lockout.restricted'));
+            return null;
+        }
         if (this.type !== 'character') throw new Error(i18n.localize('BRUMAS.Error.characterOnly'));
         const hand = [...(this.system.cards ?? [])];
         const cardId = hand[index];
@@ -843,6 +859,10 @@ export class BrumasActor extends foundry.documents.Actor {
      * @param {number} index
      */
     async discardExtraCard(index) {
+        if (game.user?.isGM) {
+            ui.notifications.warn(game.i18n.localize('BRUMAS.Lockout.restricted'));
+            return;
+        }
         const hand = [...(this.system.cards ?? [])];
         if (index < 0 || index >= hand.length) return;
         const [removed] = hand.splice(index, 1);

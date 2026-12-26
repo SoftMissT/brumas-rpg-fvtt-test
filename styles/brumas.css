@@ -34,6 +34,13 @@
     --br-font-ui: 'Signika', 'Segoe UI', system-ui, sans-serif;
     --br-radius: 12px;
     --br-radius-sm: 7px;
+    /* Motion tokens (Phase 6): micro = press and hover feedback, state = tab and panel changes,
+       enter = overlays. Entrances ease out, exits ease in. Reduced motion is handled further down. */
+    --br-dur-micro: 140ms;
+    --br-dur-state: 220ms;
+    --br-dur-enter: 320ms;
+    --br-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --br-ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 /* --------------------------------------------------------------------------
    Window shells
@@ -201,7 +208,8 @@
         background-color 130ms ease,
         border-color 130ms ease,
         color 130ms ease,
-        box-shadow 130ms ease;
+        box-shadow 130ms ease,
+        transform var(--br-dur-micro) var(--br-ease-out);
 }
 .brumas .brumas-btn--sm {
     min-height: 26px;
@@ -274,7 +282,8 @@
     transition:
         color 130ms ease,
         border-color 130ms ease,
-        background-color 130ms ease;
+        background-color 130ms ease,
+        transform var(--br-dur-micro) var(--br-ease-out);
 }
 .brumas .brumas-icon-btn:hover {
     color: var(--br-gold-light);
@@ -3811,7 +3820,7 @@
     background: transparent;
     cursor: pointer;
     transition:
-        transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform var(--br-dur-micro) var(--br-ease-out),
         background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
         color 200ms cubic-bezier(0.22, 1, 0.36, 1),
         border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -3820,8 +3829,12 @@
     color: var(--br-text);
     background: rgba(255, 255, 255, 0.08);
 }
+/* Hover lift (1px) comes before the press rule, so a pressed tab keeps its scale. */
+.brumas .brumas-sheet-tab:hover {
+    transform: translateY(-1px);
+}
 .brumas .brumas-sheet-tab:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
 }
 .brumas .brumas-sheet-tab--active,
 .brumas .brumas-sheet-tab--active:hover,
@@ -4328,15 +4341,34 @@
     background-image: url('../assets/cards/card-3d-occult-sheet.png');
 }
 /* --------------------------------------------------------------------------
-   Motion preferences
+   Motion preferences (reduce). Written with !important so it beats every
+   animation rule in this file whatever its order. Looping decoration stops,
+   one-shot motion is removed and state changes are instant. The resting state
+   of each element is its final, visible state: nothing relies on an animation
+   fill to show content. The window root is excluded, so Foundry close and
+   minimize never wait on a transitionend that does not come.
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
     .brumas *,
+    .brumas *::before,
+    .brumas *::after,
     .brumas-chat *,
-    .brumas-roll-dialog * {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
+    .brumas-chat *::before,
+    .brumas-chat *::after,
+    .brumas-roll-dialog *,
+    .brumas-roll-dialog *::before,
+    .brumas-roll-dialog *::after,
+    .brumas-tabletop-fx *,
+    .brumas-tabletop-fx *::before,
+    .brumas-tabletop-fx *::after,
+    .brumas-canvas-deck *,
+    .brumas-canvas-deck *::before,
+    .brumas-canvas-deck *::after,
+    .brumas-welcome *,
+    .brumas-welcome *::before,
+    .brumas-welcome *::after {
+        animation: none !important;
+        transition: none !important;
         scroll-behavior: auto !important;
     }
 }
@@ -4930,22 +4962,31 @@
    Fullscreen Grimório Hub (Keybinding `J`) - 100vw x 100vh
    -------------------------------------------------------------------------- */
 
-.brumas-grimorio-fullscreen {
+/* Fullscreen Grimório: covers the canvas, sidebar and #ui panels (their z-index is at most --z-index-ui = 60).
+ * Foundry ApplicationV2 windows and dialogs start at --z-index-window (100) and only go up, so the hub sits one
+ * step below them: every window, dialog and notification opens above the hub. Explicit 100% size (no 100vw,
+ * which counts the scrollbar and leaves a strip uncovered) and no transform, so Foundry cannot shift it. */
+.brumas.brumas-grimorio-fullscreen {
     position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
     max-width: 100vw;
     max-height: 100vh;
     margin: 0;
     padding: 0;
     border: none;
     border-radius: 0;
-    z-index: 120;
+    transform: none;
+    overflow: hidden;
+    z-index: calc(var(--z-index-window) - 1);
     background:
         radial-gradient(90% 70% at 12% 0%, rgba(186, 53, 242, 0.16), transparent 60%),
         radial-gradient(80% 60% at 92% 100%, rgba(226, 189, 108, 0.12), transparent 60%),
-        rgba(9, 8, 15, 0.97);
+        #09080f;
     color: var(--br-text);
     font-family: var(--br-font-ui);
 }
@@ -4962,6 +5003,8 @@
     grid-template-rows: auto minmax(0, 1fr);
     width: 100%;
     height: 100%;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .brumas-hub-topbar {
@@ -4971,7 +5014,7 @@
     gap: 1rem;
     padding: 0.75rem 1.25rem;
     border-bottom: 1px solid rgba(226, 189, 108, 0.24);
-    background: rgba(14, 12, 24, 0.92);
+    background: #0e0c18;
 }
 
 .brumas-hub-brand {
@@ -5031,15 +5074,18 @@
     display: grid;
     grid-template-columns: 15.5rem minmax(0, 1fr);
     min-height: 0;
+    overflow: hidden;
 }
 
 .brumas-hub-nav {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
+    min-height: 0;
     padding: 0.9rem 0.75rem;
     border-right: 1px solid rgba(226, 189, 108, 0.18);
-    background: rgba(13, 11, 22, 0.88);
+    background: #0d0b16;
+    overflow-y: auto;
 }
 
 .brumas-hub-nav-btn {
@@ -5075,6 +5121,7 @@
 }
 
 .brumas-hub-main {
+    min-height: 0;
     overflow-y: auto;
     padding: 1.1rem 1.4rem 1.6rem;
 }
@@ -5083,7 +5130,7 @@
     display: grid;
     grid-template-columns: 18rem minmax(0, 1fr);
     gap: 1.1rem;
-    align-items: start;
+    align-items: stretch;
 }
 
 .brumas-hub-chapters,
@@ -5093,7 +5140,7 @@
     padding: 0.9rem 1.05rem;
     border: 1px solid rgba(226, 189, 108, 0.2);
     border-radius: 14px;
-    background: rgba(20, 17, 32, 0.92);
+    background: #141120;
 }
 
 .brumas-hub-chapter-list {
@@ -5672,24 +5719,28 @@
 /* --------------------------------------------------------------------------
    Editorial Rulebook Reader (Grimorio J - Full Manual)
    -------------------------------------------------------------------------- */
+/* Chapter list and reader each scroll on their own: both fill the rules grid (height from the grid, no
+ * vh arithmetic) and take min-height:0 so a long list never pushes the topbar or the reader out of view. */
 .brumas-hub-rules {
     display: grid;
     grid-template-columns: 290px minmax(0, 1fr);
     gap: 1.35rem;
-    align-items: start;
+    align-items: stretch;
     height: 100%;
     min-height: 0;
 }
 
 .brumas-hub-chapters {
-    position: sticky;
-    top: 0;
-    max-height: calc(100vh - 8.2rem);
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.9rem 0.75rem 1rem;
     border-radius: 14px;
     border: 1px solid rgba(226, 189, 108, 0.18);
-    background: linear-gradient(180deg, rgba(16, 13, 28, 0.92), rgba(10, 8, 19, 0.96));
+    background: linear-gradient(180deg, #100d1c, #0a0813);
     scrollbar-width: thin;
     scrollbar-color: rgba(226, 189, 108, 0.3) transparent;
 }
@@ -5708,6 +5759,11 @@
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
+}
+
+.brumas-hub-chapter-groups > *,
+.brumas-hub-chapter-list > li {
+    flex-shrink: 0;
 }
 
 .brumas-hub-part-title {
@@ -5733,8 +5789,10 @@
 
 .brumas-hub-chapter-btn {
     width: 100%;
+    height: auto;
+    flex-shrink: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.5rem;
     padding: 0.44rem 0.55rem;
     border: 1px solid transparent;
@@ -5786,22 +5844,25 @@
     flex-shrink: 0;
 }
 
+/* Titles wrap to two or more lines instead of being cut with an ellipsis. */
 .brumas-hub-chapter-label {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    white-space: normal;
 }
 
 .brumas-hub-reader {
-    max-height: calc(100vh - 8.2rem);
+    height: 100%;
+    min-height: 0;
+    max-height: none;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 1.75rem 2.2rem 2.6rem;
     border-radius: 16px;
     border: 1px solid rgba(226, 189, 108, 0.2);
     background:
         radial-gradient(ellipse at top right, rgba(226, 189, 108, 0.06), transparent 52%),
-        linear-gradient(180deg, rgba(16, 14, 27, 0.96), rgba(11, 9, 20, 0.98));
+        linear-gradient(180deg, #100e1b, #0b0914);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.05),
         0 18px 42px rgba(0, 0, 0, 0.42);
@@ -5869,7 +5930,8 @@
     transition:
         background-color 150ms ease,
         border-color 150ms ease,
-        color 150ms ease;
+        color 150ms ease,
+        transform var(--br-dur-micro) var(--br-ease-out);
 }
 
 .brumas-codex-toc-pill:hover {
@@ -6119,12 +6181,1173 @@
 @media (max-width: 960px) {
     .brumas-hub-rules {
         grid-template-columns: 1fr;
+        height: auto;
     }
     .brumas-hub-chapters {
-        position: static;
+        height: auto;
         max-height: 15rem;
     }
     .brumas-hub-reader {
+        height: auto;
         padding: 1.2rem 1.15rem 2rem;
     }
+}
+
+/* -------------------------------------------------------------------------
+   Grimório: Dificuldade Atribuída, Lore do Mundo e nav com oito abas
+   ------------------------------------------------------------------------- */
+
+/* Eight tabs in a scrollable flex column: a tab must keep its height instead of squeezing (lesson #3). */
+.brumas-hub-nav > .brumas-hub-nav-btn {
+    flex-shrink: 0;
+}
+
+/* ---- Dificuldade Atribuída ---- */
+
+/* One column: the calculator on top, then the table (it scrolls sideways in its own box). */
+.brumas-hub-difficulty {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.brumas-diff-calc,
+.brumas-diff-table-panel {
+    min-width: 0;
+}
+
+/* Calculator: header on the first row, then level, dice and result side by side when there is room. */
+.brumas-diff-calc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.8rem 1rem;
+    align-items: start;
+}
+
+.brumas-diff-calc > .brumas-hub-panel-head {
+    grid-column: 1 / -1;
+}
+
+.brumas-diff-fields {
+    display: contents;
+}
+
+/* Specific enough to beat the generic `.brumas input` rules (lesson #4), without any override flag. */
+.brumas select.brumas-diff-input,
+.brumas input.brumas-diff-input {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid rgba(226, 189, 108, 0.3);
+    border-radius: var(--br-radius-sm);
+    background: rgba(10, 9, 18, 0.9);
+    color: var(--br-text);
+    font-family: var(--br-font-ui);
+    font-size: 0.92rem;
+}
+
+.brumas input.brumas-diff-input:focus-visible,
+.brumas select.brumas-diff-input:focus-visible {
+    outline: 2px solid var(--br-focus);
+    outline-offset: 1px;
+}
+
+.brumas-diff-result {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid rgba(226, 189, 108, 0.28);
+    border-radius: var(--br-radius-sm);
+    background: rgba(226, 189, 108, 0.06);
+}
+
+.brumas-diff-result-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.7rem;
+}
+
+.brumas-diff-chance-label {
+    font-size: 0.8rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-diff-percent {
+    font-family: var(--br-font-display);
+    font-size: 2rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--br-gold-light);
+}
+
+.brumas-diff-needs {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-diff-note {
+    margin: 0.7rem 0 0;
+    font-size: 0.8rem;
+    color: var(--br-text-dim);
+}
+
+/* The 13-column table scrolls sideways inside its own box; the hub body never gets a fixed height. */
+.brumas-diff-table-wrap {
+    overflow-x: auto;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: var(--br-radius-sm);
+}
+
+.brumas-diff-table {
+    width: 100%;
+    min-width: 58rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.brumas-diff-caption {
+    caption-side: top;
+    padding: 0.45rem 0.6rem;
+    text-align: left;
+    font-size: 0.74rem;
+    color: var(--br-text-faint);
+}
+
+.brumas-diff-table th,
+.brumas-diff-table td {
+    padding: 0.42rem 0.36rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(226, 189, 108, 0.12);
+    border-right: 1px solid rgba(226, 189, 108, 0.08);
+}
+
+.brumas-diff-corner,
+.brumas-diff-dice-head {
+    color: var(--br-gold-light);
+    font-weight: 700;
+    background: #14121f;
+}
+
+/* Tone per level: green (1) to red (9), the same reading order as the official table. */
+.brumas-diff-row--1 { --diff-tone: hsl(130 60% 45%); }
+.brumas-diff-row--2 { --diff-tone: hsl(114 60% 45%); }
+.brumas-diff-row--3 { --diff-tone: hsl(98 62% 46%); }
+.brumas-diff-row--4 { --diff-tone: hsl(81 70% 48%); }
+.brumas-diff-row--5 { --diff-tone: hsl(65 80% 50%); }
+.brumas-diff-row--6 { --diff-tone: hsl(49 88% 52%); }
+.brumas-diff-row--7 { --diff-tone: hsl(33 88% 52%); }
+.brumas-diff-row--8 { --diff-tone: hsl(16 82% 50%); }
+.brumas-diff-row--9 { --diff-tone: hsl(0 78% 50%); }
+
+/* Scoped under the table so it beats `.brumas-diff-table th` (centred) on specificity. */
+.brumas-diff-table .brumas-diff-rowhead {
+    min-width: 14rem;
+    text-align: left;
+    background: #100e1b;
+}
+
+.brumas-diff-row--selected > .brumas-diff-rowhead {
+    background: rgba(226, 189, 108, 0.12);
+}
+
+.brumas-diff-level-num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    font-weight: 700;
+    color: #09080f;
+    background: var(--diff-tone, var(--br-gold));
+}
+
+.brumas-diff-level-name {
+    font-family: var(--br-font-display);
+    font-size: 0.95rem;
+    color: var(--br-gold-light);
+}
+
+.brumas-diff-level-desc {
+    display: block;
+    margin-top: 0.12rem;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--br-text-dim);
+}
+
+.brumas-diff-cell {
+    min-width: 3.1rem;
+    color: var(--br-text);
+    background: color-mix(in srgb, var(--diff-tone, var(--br-gold)) 14%, transparent);
+}
+
+.brumas-diff-cell--empty {
+    background: transparent;
+}
+
+/* Selected cell: outline, bold and aria-current, so the position is not conveyed by colour alone. */
+.brumas-diff-cell--selected {
+    font-weight: 700;
+    color: #fff;
+    outline: 2px solid var(--br-focus);
+    outline-offset: -2px;
+    background: color-mix(in srgb, var(--diff-tone, var(--br-gold)) 55%, transparent);
+}
+
+/* Editor dialog: the nine rows scroll inside the dialog on short screens. */
+.brumas-diff-edit-hint {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    color: var(--br-text-dim);
+}
+
+.brumas-diff-edit-list {
+    display: grid;
+    gap: 0.6rem;
+    max-height: min(60vh, 32rem);
+    overflow-y: auto;
+    padding-right: 0.3rem;
+}
+
+.brumas-diff-edit-row {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: var(--br-radius-sm);
+    background: rgba(10, 9, 18, 0.5);
+}
+
+.brumas-diff-edit-title {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-family: var(--br-font-display);
+    font-size: 0.95rem;
+    color: var(--br-gold-light);
+}
+
+/* ---- Lore do Mundo ---- */
+
+.brumas-lore-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.brumas-lore-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: var(--br-radius-sm);
+    background: rgba(20, 18, 31, 0.7);
+}
+
+.brumas-lore-row--secret {
+    border-style: dashed;
+    border-color: rgba(255, 107, 125, 0.35);
+}
+
+.brumas-lore-row > * {
+    flex-shrink: 0;
+}
+
+.brumas-lore-thumb {
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    overflow: hidden;
+    border-radius: 8px;
+    color: var(--br-gold);
+    background: rgba(10, 9, 18, 0.85);
+}
+
+.brumas-lore-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.brumas-lore-info {
+    display: grid;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.15rem;
+}
+
+.brumas-lore-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--br-font-display);
+    font-size: 1rem;
+    color: var(--br-gold-light);
+}
+
+.brumas-lore-meta {
+    font-size: 0.74rem;
+    color: var(--br-text-faint);
+}
+
+.brumas-lore-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* ==========================================================================
+   Phase 5 - Ficha de personagem em 798x928 (estrutura de ficha D&D 5e).
+   Cabecalho compacto em duas linhas, rail de atributos empilhados (o retrato
+   encolhe primeiro), recursos e moedas em faixas e abas com altura fixa:
+   so o conteudo das abas rola. Escopo .brumas .brumas-character (0,3,0).
+   ========================================================================== */
+.brumas .brumas-character {
+    overflow: hidden;
+    gap: 0.45rem;
+    padding: 0.5rem 0.6rem 0.6rem;
+}
+.brumas .brumas-character > .brumas-status-banner {
+    min-height: 1.75rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+}
+
+/* Header: row 1 = name | stats | tools; row 2 = concept/trade | condition and mode chips. */
+.brumas .brumas-character .brumas-sheet-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 0.5rem;
+    row-gap: 0.3rem;
+    align-items: center;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--br-line);
+}
+.brumas .brumas-character .brumas-head-id {
+    display: contents;
+}
+.brumas .brumas-character .brumas-name {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+.brumas .brumas-character h1.brumas-name--display {
+    margin: 0;
+    font-size: 1.65rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.brumas .brumas-character .brumas-head-line {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.9rem;
+    min-width: 0;
+}
+.brumas .brumas-character .brumas-identity-readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.brumas .brumas-character .brumas-identity-readout > div {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.35rem;
+}
+.brumas .brumas-character .brumas-identity-readout dt {
+    font-size: 0.7rem;
+    color: var(--br-text-dim);
+}
+.brumas .brumas-character .brumas-identity-readout dd {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--br-text);
+}
+.brumas .brumas-character .brumas-field {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.brumas .brumas-character .brumas-field input {
+    width: 11rem;
+    min-height: 1.6rem;
+}
+.brumas .brumas-character .brumas-identity-badges {
+    grid-column: 2 / span 2;
+    grid-row: 2;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+}
+.brumas .brumas-character .brumas-head-stats {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.brumas .brumas-character .brumas-xp,
+.brumas .brumas-character .brumas-pc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 1.75rem;
+    padding: 0 0.45rem;
+    border: 1px solid var(--br-line);
+    border-radius: 7px;
+    background: var(--br-panel-2);
+    font-variant-numeric: tabular-nums;
+}
+.brumas .brumas-character .brumas-xp input {
+    width: 3.4rem;
+    min-height: 1.5rem;
+    text-align: center;
+}
+.brumas .brumas-character .brumas-head-tools {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    gap: 0.3rem;
+}
+.brumas .brumas-character .brumas-head-tool {
+    width: 1.75rem;
+    height: 1.75rem;
+    min-width: 1.75rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--br-line);
+    border-radius: 7px;
+    background: var(--br-panel-2);
+    color: var(--br-gold-light);
+}
+
+/* Body: rail (176px) and board. Both fill the remaining height; only the tab panes scroll. */
+.brumas .brumas-character > .brumas-spread {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0.6rem;
+}
+.brumas .brumas-character .brumas-identity,
+.brumas .brumas-character .brumas-board {
+    align-self: stretch;
+    min-height: 0;
+}
+.brumas .brumas-character .brumas-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+/* The portrait is the item that gives up height when the window is short (fixed rail items keep their size). */
+.brumas .brumas-character .brumas-portrait-shell {
+    flex: 0 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.brumas .brumas-character .brumas-portrait-frame--tall {
+    flex: 0 1 auto;
+    min-height: 0;
+    width: 8.75rem;
+    max-width: 100%;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+}
+.brumas .brumas-character .brumas-portrait-frame--tall img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.brumas .brumas-character .brumas-attrs--spine {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+.brumas .brumas-character .brumas-attr--crest {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3.2rem;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 0.4rem;
+    min-height: 3.1rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--br-line);
+    border-radius: 8px;
+    background: var(--br-panel-2);
+}
+.brumas .brumas-character .brumas-attr-abbr {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--br-gold-light);
+}
+.brumas .brumas-character .brumas-attr-label {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 0.74rem;
+    color: var(--br-text-dim);
+}
+.brumas .brumas-character .brumas-attr-value,
+.brumas .brumas-character .brumas-attr-input {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: stretch;
+    text-align: center;
+    font-family: var(--br-font-display);
+    font-size: 1.9rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--br-gold-light);
+}
+.brumas .brumas-character .brumas-attr-input {
+    width: 100%;
+    min-height: 2.2rem;
+    padding: 0;
+    background: transparent;
+}
+.brumas .brumas-character .brumas-vault-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 0 0 auto;
+}
+.brumas .brumas-character .brumas-vault-dock-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.brumas .brumas-character .brumas-vault-pill {
+    min-height: 1.6rem;
+    padding: 0.15rem 0.45rem;
+}
+
+/* Main column: resources strip, coins row, tab bar, tab stage. */
+.brumas .brumas-character .brumas-board {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.brumas .brumas-character .brumas-panel--resources,
+.brumas .brumas-character .brumas-panel--coins {
+    padding: 0.4rem 0.6rem 0.5rem;
+}
+.brumas .brumas-character .brumas-panel--resources .brumas-panel-head,
+.brumas .brumas-character .brumas-panel--coins .brumas-panel-head {
+    margin-bottom: 0.25rem;
+}
+.brumas .brumas-character .brumas-resources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3rem 0.6rem;
+}
+/* PV always spans the row; PB spans it too when no world resource follows it. */
+.brumas .brumas-character .brumas-res--pv,
+.brumas .brumas-character .brumas-res--pb:last-child {
+    grid-column: 1 / -1;
+}
+.brumas .brumas-character .brumas-res-head {
+    min-height: 1.75rem;
+}
+.brumas .brumas-character .brumas-res-pool input {
+    min-height: 1.6rem;
+    font-variant-numeric: tabular-nums;
+}
+.brumas .brumas-character .brumas-bar {
+    height: 0.9rem;
+}
+.brumas .brumas-character .brumas-coins {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+.brumas .brumas-character .brumas-coin {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+}
+/* The sprite itself is resized (its frames are percentages of its box): nothing is cropped. */
+.brumas .brumas-character .brumas-coin-visual {
+    position: relative;
+    flex: 0 0 2.6rem;
+    width: 2.6rem;
+    height: 2.6rem;
+}
+.brumas .brumas-character .brumas-coin-3d {
+    width: 2.6rem;
+    height: 2.6rem;
+}
+.brumas .brumas-character .brumas-coin-body {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.brumas .brumas-character .brumas-coin-head {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.brumas .brumas-character .brumas-coin-input {
+    width: 3.4rem;
+    min-height: 1.6rem;
+}
+
+.brumas .brumas-character .brumas-sheet-tabs {
+    display: flex;
+    gap: 0.25rem;
+    min-width: 0;
+}
+.brumas .brumas-character .brumas-sheet-tab {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 1.9rem;
+    gap: 0.3rem;
+    padding: 0.15rem 0.35rem;
+    font-size: 0.72rem;
+}
+.brumas .brumas-character .brumas-sheet-tab > span:not(.brumas-sheet-tab-badge) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.brumas .brumas-character .brumas-tab-stage {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.brumas .brumas-character .brumas-tab-pane {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.brumas .brumas-character .brumas-tab-pane[hidden] {
+    display: none;
+}
+.brumas .brumas-character .brumas-tab-pane > .brumas-bezel-shell,
+.brumas .brumas-character .brumas-tab-pane .brumas-bezel-core {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+/* Two rosters side by side: the grid row fills the pane, each roster list scrolls on its own. */
+.brumas .brumas-character .brumas-tab-pane > .brumas-tab-split {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0.5rem;
+}
+.brumas .brumas-character .brumas-vault-card {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.brumas .brumas-character .brumas-vault-card > .brumas-bezel-core {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.brumas .brumas-character .brumas-tab-pane .brumas-panel {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0.6rem;
+}
+.brumas .brumas-character .brumas-pane-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--br-gold-dim) transparent;
+}
+.brumas .brumas-character .brumas-panel--notes > .brumas-field--notes {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+.brumas .brumas-character .brumas-field--notes > .brumas-label {
+    text-align: left;
+}
+.brumas .brumas-character .brumas-field--notes textarea {
+    flex: 1 1 0;
+    min-height: 0;
+    resize: none;
+}
+
+/* Talents: tight rows (crest | name, dice, level and pips | roll), pericias disclosure below. */
+.brumas .brumas-character .brumas-talents {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.brumas .brumas-character .brumas-talent {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+    grid-template-areas:
+        "crest main act"
+        "skills skills skills";
+    align-items: center;
+    column-gap: 0.5rem;
+    row-gap: 0.1rem;
+    padding: 0.35rem 0.3rem;
+    border-bottom: 1px solid var(--br-line);
+}
+.brumas .brumas-character .brumas-talent-crest { grid-area: crest; }
+.brumas .brumas-character .brumas-talent-main {
+    grid-area: main;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.6rem;
+    row-gap: 0.1rem;
+}
+.brumas .brumas-character .brumas-talent-actions { grid-area: act; display: flex; gap: 0.3rem; }
+.brumas .brumas-character .brumas-talent-title {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    min-width: 0;
+}
+.brumas .brumas-character .brumas-talent-title h3 {
+    margin: 0;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.brumas .brumas-character .brumas-talent-levelrow {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.brumas .brumas-character .brumas-skills { grid-area: skills; }
+.brumas .brumas-character .brumas-skills > summary {
+    min-height: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+.brumas .brumas-character .brumas-talent-info {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+.brumas .brumas-character .brumas-step {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+}
+
+/* ==========================================================================
+   Phase 5 - Grimório (hub): topbar em grid (busca centralizada), nav com
+   colunas fixas (icone | rotulo | badge), cabecalhos de grupo, capitulos em
+   grid de 3 colunas (numero | icone | titulo), medida de leitura de 68ch e
+   as secoes de aba (Lore, Missoes, Dossie) com a mesma moldura de painel.
+   Escopo .brumas-hub-shell (0,2,0): vence as regras anteriores de mesma forca.
+   ========================================================================== */
+.brumas-hub-shell .brumas-hub-topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 26rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+}
+.brumas-hub-shell .brumas-hub-brand {
+    min-width: 0;
+}
+.brumas-hub-shell .brumas-hub-search-wrap {
+    flex: none;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: center;
+}
+.brumas-hub-shell .brumas-hub-top-actions {
+    justify-self: end;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.brumas-hub-shell .brumas-hub-nav {
+    gap: 0.15rem;
+    padding: 0.7rem 0.6rem;
+}
+.brumas-hub-shell .brumas-hub-nav-group {
+    display: block;
+    margin: 0.75rem 0 0.2rem;
+    padding: 0 0.6rem;
+    font-family: var(--br-font-ui);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--br-gold);
+}
+.brumas-hub-shell .brumas-hub-nav > .brumas-hub-nav-group:first-child {
+    margin-top: 0.1rem;
+}
+.brumas-hub-shell .brumas-hub-nav-btn {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.45rem;
+    width: 100%;
+    min-height: 2.6rem;
+    padding: 0.4rem 0.6rem;
+    justify-content: normal;
+    text-align: left;
+    font-size: 0.86rem;
+}
+.brumas-hub-shell .brumas-hub-nav-btn > i {
+    justify-self: center;
+    width: 1.5rem;
+    text-align: center;
+}
+.brumas-hub-shell .brumas-hub-nav-btn > span:not(.brumas-hub-nav-badge) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.brumas-hub-shell .brumas-hub-nav-badge {
+    justify-self: end;
+    margin-left: 0;
+}
+.brumas-hub-shell .brumas-hub-nav-btn--active {
+    box-shadow: inset 3px 0 0 var(--br-gold);
+}
+
+.brumas-hub-shell .brumas-hub-chapter-btn {
+    display: grid;
+    grid-template-columns: 1.9rem 1.1rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.45rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.5rem 0.35rem 0.4rem;
+    line-height: 1.3;
+}
+.brumas-hub-shell .brumas-hub-chapter-num {
+    justify-self: start;
+    min-width: 0;
+    text-align: left;
+}
+.brumas-hub-shell .brumas-hub-chapter-btn > i {
+    justify-self: center;
+    width: auto;
+}
+.brumas-hub-shell .brumas-hub-chapter-label {
+    align-self: center;
+}
+
+.brumas-hub-shell .brumas-codex-prose {
+    max-width: 68ch;
+}
+.brumas-hub-shell .brumas-codex-meta {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.8rem;
+}
+.brumas-hub-shell .brumas-codex-meta .brumas-codex-sep {
+    display: none;
+}
+
+.brumas-hub-shell .brumas-hub-main {
+    scrollbar-width: thin;
+    scrollbar-color: var(--br-gold-dim) transparent;
+}
+/* Tab sections without their own frame get the same panel frame as .brumas-hub-panel. */
+.brumas-hub-shell .brumas-hub-lore,
+.brumas-hub-shell .brumas-hub-missions,
+.brumas-hub-shell .brumas-hub-dossier {
+    padding: 0.9rem 1.05rem;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: 14px;
+    background: #141120;
+}
+/* Journal rows and compendium cards: name left, count right, same row rhythm as the nav. */
+.brumas-hub-shell .brumas-hub-journal-btn {
+    justify-content: flex-start;
+    text-align: left;
+}
+.brumas-hub-shell .brumas-hub-pack-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    text-align: left;
+}
+.brumas-hub-shell .brumas-hub-pack-name {
+    min-width: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Phase 6: motion. Transform and opacity carry the motion. The only other
+   animated property is text-decoration-color, on a single completion span.
+   Durations come from the tokens in :root and entrances ease out. One-shot
+   classes are added by JS on a single event (hub tab change, objective
+   toggle, calculator change, newly filled coin pip), so re-renders of the
+   same state do not replay them. Reduced motion: see the block near the top.
+   ========================================================================== */
+
+/* Hub: the active tab panel enters once, when the tab really changed. */
+@keyframes brumas-hub-panel-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.brumas-hub-main > .brumas-hub-panel--enter {
+    animation: brumas-hub-panel-enter var(--br-dur-state) var(--br-ease-out) backwards;
+}
+
+/* Hub buttons, tabs and icon controls: transitions for the press and lift only (layout is never touched). */
+.brumas-hub-nav-btn,
+.brumas-hub-chapter-btn {
+    transition:
+        background-color var(--br-dur-micro) var(--br-ease-out),
+        border-color var(--br-dur-micro) var(--br-ease-out),
+        color var(--br-dur-micro) var(--br-ease-out),
+        transform var(--br-dur-micro) var(--br-ease-out);
+}
+.brumas-hub-obj-toggle,
+.brumas-hub-journal-btn,
+.brumas-hub-pack-card {
+    transition: transform var(--br-dur-micro) var(--br-ease-out);
+}
+.brumas-hub-nav-btn:not(:disabled):hover,
+.brumas-hub-chapter-btn:not(:disabled):hover,
+.brumas-hub-journal-btn:not(:disabled):hover,
+.brumas-hub-pack-card:not(:disabled):hover,
+.brumas .brumas-btn:not(:disabled):hover,
+.brumas .brumas-icon-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+.brumas-hub-nav-btn:not(:disabled):active,
+.brumas-hub-chapter-btn:not(:disabled):active,
+.brumas-hub-obj-toggle:not(:disabled):active,
+.brumas-hub-journal-btn:not(:disabled):active,
+.brumas-hub-pack-card:not(:disabled):active,
+.brumas-codex-toc-pill:not(:disabled):active,
+.brumas-codex-pager:not(:disabled):active,
+.brumas .brumas-btn:not(:disabled):active,
+.brumas .brumas-icon-btn:not(:disabled):active {
+    transform: scale(0.97);
+}
+/* Keyboard ring on every control above. The window-wide rule only covers the sheet body and the roll dialog. */
+.brumas-hub-nav-btn:focus-visible,
+.brumas-hub-chapter-btn:focus-visible,
+.brumas-hub-obj-toggle:focus-visible,
+.brumas-hub-journal-btn:focus-visible,
+.brumas-hub-pack-card:focus-visible,
+.brumas-codex-toc-pill:focus-visible,
+.brumas-codex-pager:focus-visible,
+.brumas .brumas-btn:focus-visible,
+.brumas .brumas-icon-btn:focus-visible,
+.brumas .brumas-sheet-tab:focus-visible {
+    outline: 2px solid var(--br-focus);
+    outline-offset: 2px;
+}
+
+/* Calculator: the newly selected cell gets one ring pulse, and the percent fades in when it changes.
+   The ring sits inside the cell and only animates opacity and scale, so no edge is pushed out. */
+.brumas-diff-cell--pulse {
+    position: relative;
+}
+.brumas-diff-cell--pulse::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 2px solid var(--br-focus);
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    animation: brumas-diff-ring 420ms var(--br-ease-out);
+}
+@keyframes brumas-diff-ring {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    35% {
+        opacity: 1;
+        transform: scale(0.97);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+.brumas-diff-fade {
+    animation: brumas-diff-fade var(--br-dur-state) var(--br-ease-out);
+}
+@keyframes brumas-diff-fade {
+    from {
+        opacity: 0.35;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Objectives: the strike is drawn on the text span (the GM text sits in an inline-flex button, which does not
+   inherit the row's decoration). The check pops on every toggle; the strike fades in only on completion. */
+.brumas-hub-objective--done {
+    text-decoration: none;
+}
+.brumas-hub-objective--done > span,
+.brumas-hub-objective--done .brumas-hub-obj-toggle > span {
+    text-decoration: line-through;
+}
+.brumas-hub-objective--tick > i,
+.brumas-hub-objective--tick .brumas-hub-obj-toggle > i {
+    animation: brumas-obj-check var(--br-dur-state) var(--br-ease-out) backwards;
+}
+.brumas-hub-objective--done.brumas-hub-objective--tick > span,
+.brumas-hub-objective--done.brumas-hub-objective--tick .brumas-hub-obj-toggle > span {
+    animation: brumas-obj-strike var(--br-dur-enter) var(--br-ease-out) backwards;
+}
+@keyframes brumas-obj-check {
+    from {
+        opacity: 0.4;
+        transform: scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@keyframes brumas-obj-strike {
+    from {
+        text-decoration-color: transparent;
+    }
+    to {
+        text-decoration-color: currentColor;
+    }
+}
+
+/* Coin pips: a pip that just became filled pops once. JS adds the class only to those pips. */
+.brumas .brumas-coin-pip--pop {
+    animation: brumas-coin-pip-pop var(--br-dur-state) var(--br-ease-out) backwards;
+}
+@keyframes brumas-coin-pip-pop {
+    from {
+        transform: scale(1.35);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+/* ---- Regras das Cartas (catálogo somente leitura: hub Acervo e Cartas da ficha/popup) ---- */
+.brumas-card-rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.8rem;
+}
+
+.brumas-card-rules-suit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid rgba(226, 189, 108, 0.2);
+    border-radius: 10px;
+    background: rgba(14, 12, 24, 0.82);
+}
+
+.brumas-card-rules-suit-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.brumas-card-rules-suit-head h3 {
+    margin: 0;
+    border: none;
+    font-family: var(--br-font-display);
+    font-size: 1rem;
+    color: var(--br-gold-light);
+}
+
+.brumas-card-rules-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.brumas-card-rules-name {
+    display: block;
+    color: var(--br-text);
+}
+
+.brumas-card-rules-effect {
+    margin: 0.12rem 0 0;
+    color: var(--br-text-dim);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.brumas-hub-rules-panel {
+    grid-column: 1 / -1;
+}
+
+/* The GM has no deck panel: the compendiums take the full row under the catalog, not half of it. */
+.brumas-hub-rules-panel + .brumas-hub-panel:last-child {
+    grid-column: 1 / -1;
 }

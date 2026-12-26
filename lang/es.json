@@ -242,7 +242,69 @@
       "basic": "Básico",
       "elevated": "Elevado",
       "epic": "Épico",
-      "divine": "Divino"
+      "divine": "Divino",
+      "title": "Dificultad asignada",
+      "calcTitle": "Calculadora",
+      "levelLabel": "Dificultad",
+      "diceLabel": "Dados d12",
+      "result": "Resultado",
+      "needs": "Necesita {count} éxito(s) (8–12 en un d12)",
+      "chance": "Probabilidad de éxito",
+      "note": "Éxito = 8 a 12 en un d12. Probabilidad de obtener al menos N éxitos. Valores truncados a 1 decimal, como en la tabla oficial.",
+      "tableCaption": "Probabilidad, en porcentaje, de obtener al menos N éxitos, por dificultad y cantidad de dados d12",
+      "edit": "Editar niveles",
+      "editTitle": "Editar niveles de dificultad",
+      "editHint": "Deja un campo vacío para usar el texto predeterminado.",
+      "restore": "Restaurar predeterminados",
+      "restoreConfirm": "¿Borrar todos los textos personalizados y volver a los niveles predeterminados?",
+      "fieldDescription": "Descripción",
+      "settingName": "Niveles de dificultad (Director)",
+      "Band": {
+        "impossible": "Imposible",
+        "desperate": "Desesperado",
+        "risky": "Arriesgado",
+        "balanced": "Equilibrado",
+        "likely": "Probable",
+        "almostSure": "Casi seguro"
+      },
+      "Level": {
+        "easy": {
+          "name": "Fácil",
+          "description": "Esfuerzo humano básico"
+        },
+        "moderate": {
+          "name": "Moderado",
+          "description": "Situaciones más complejas"
+        },
+        "hard": {
+          "name": "Difícil",
+          "description": "Desafíos extremos para humanos"
+        },
+        "heroic": {
+          "name": "Heroico",
+          "description": "El límite de lo humanamente posible"
+        },
+        "enhanced": {
+          "name": "Mejorado",
+          "description": "Desafíos para seres mejorados"
+        },
+        "superhuman": {
+          "name": "Sobrehumano",
+          "description": "Hazañas para superhéroes o metahumanos"
+        },
+        "legendary": {
+          "name": "Legendario",
+          "description": "Hazañas casi imposibles para superhéroes"
+        },
+        "supernatural": {
+          "name": "Sobrenatural",
+          "description": "Conflictos contra entidades o dioses"
+        },
+        "epic": {
+          "name": "Épico",
+          "description": "Desafíos cósmicos o cataclísmicos"
+        }
+      }
     },
     "DiceSource": {
       "talent": "Talento",
@@ -325,6 +387,8 @@
       "characterInactive": "Este personaje está inactivo. Pide al DJ que lo active.",
       "insufficientPb": "Puntos de Bonificación (PB) insuficientes para potenciar esta tirada.",
       "noPendingCardDraw": "No tienes robo de Carta pendiente para este Talento (logra 3+ éxitos y >=50% en una Prueba de Conflicto).",
+      "invalidCardTalent": "Palo no válido para robar una Carta de Acción Extra. No se robó ninguna carta.",
+      "noCardAvailable": "No hay Carta de Acción Extra disponible en este palo ahora (todas están en la mano o en el descarte).",
       "gmOnlyChaos": "Solo el Director de Juego (Narrador) puede activar un Evento Caótico.",
       "notCardOwner": "Solo el propietario de este personaje (o el DJ) puede revelar y guardar esta carta."
     },
@@ -662,7 +726,11 @@
       "openShort": "Barajas",
       "shuffledNotice": "Baraja de Acciones Extras mezclada.",
       "recalledNotice": "Todas las cartas fueron recogidas y mezcladas nuevamente en la baraja.",
-      "hubSummary": "Las 25 Cartas de Acciones Extras están mezcladas en una única baraja de robo en Barajas y en el tablero. El secreto de la mano del jugador se mantiene intacto."
+      "chooserTitle": "Abrir mazo de Acciones Extra",
+      "chooserPrompt": "Elige el palo del mazo que quieres abrir.",
+      "hubSummary": "Las 25 Cartas de Acciones Extras están mezcladas en una única baraja de robo en Barajas y en el tablero. El secreto de la mano del jugador se mantiene intacto.",
+      "rulesTitle": "Reglas de las Cartas",
+      "rulesHint": "Consulta de solo lectura: el texto de cada carta. Las cartas en juego pertenecen a los jugadores."
     },
     "Hub": {
       "title": "Grimorio Brumas RPG",
@@ -688,12 +756,22 @@
         "missions": "Misiones",
         "dossier": "Dossier",
         "shop": "Tienda",
-        "vault": "Archivo y Baraja"
+        "vault": "Archivo y Baraja",
+        "lore": "Lore",
+        "difficulty": "Dificultad"
+      },
+      "Group": {
+        "consult": "Consulta",
+        "table": "Mesa",
+        "character": "Personaje"
       },
       "sections": "Secciones del Capítulo",
       "readTime": "{minutes} min de lectura",
       "prevChapter": "Capítulo Anterior",
-      "nextChapter": "Siguiente Capítulo"
+      "nextChapter": "Siguiente Capítulo",
+      "searchDossier": "Buscar en el Dosier...",
+      "searchLore": "Buscar en el Lore...",
+      "searchUnavailable": "La búsqueda funciona en Reglas, Dosier y Lore"
     },
     "Missions": {
       "settingName": "Tablero de Misiones de Brumas RPG",
@@ -815,6 +893,38 @@
         "epicAction": "Realizó una acción épica o memorable",
         "bestRoleplay": "Mejor interpretación de la sesión (votación)"
       }
+    },
+    "Welcome": {
+      "kicker": "Bienvenido(a), {name}",
+      "title": "Las Brumas te esperan",
+      "lead": "Este mundo usa Brumas RPG: d12, Prueba de Conflicto, Monedas del Destino y Cartas de Acciones Extra.",
+      "gmLine": "Eres el Narrador. En el Grimorio (J) creas lore, misiones, dosier y PNJ, y otorgas XP al final de la sesión.",
+      "playerLine": "Eres jugador. Tu ficha guarda Talentos, Conocimientos y tu mano de cartas, que solo tú ves.",
+      "tipGrimorio": "Abre el Grimorio: reglas, tabla de dificultad, lore, misiones y tienda de XP.",
+      "tipRoll": "Tira desde un Talento de la ficha: el diálogo pregunta Ventajas, Conocimientos y Puntos de Bonificación.",
+      "tipCards": "Con 3+ éxitos y al menos la mitad de los dados, robas una carta del palo del Talento probado.",
+      "start": "Comenzar",
+      "openGrimorio": "Abrir el Grimorio",
+      "artAlt": "Juega Brumas RPG, tu imaginación es el límite",
+      "reopen": "Ver bienvenida otra vez"
+    },
+    "Lore": {
+      "title": "Lore del mundo",
+      "folderName": "Lore del mundo",
+      "create": "Nueva entrada de lore",
+      "open": "Abrir",
+      "toggleVisibility": "Cambiar visibilidad",
+      "delete": "Eliminar",
+      "deleteTitle": "Eliminar entrada de lore",
+      "deleteConfirm": "\"{name}\" se eliminará y no se puede recuperar.",
+      "empty": "Todavía no hay entradas de lore visibles.",
+      "pages": "{count} página(s)",
+      "imageField": "Imagen (ruta o URL, opcional)",
+      "invalidImage": "Imagen no válida: use una ruta del sistema o un enlace https://.",
+      "nameRequired": "Escribe un nombre para la entrada."
+    },
+    "Lockout": {
+      "restricted": "Las Cartas de Acción Extra son privadas de los jugadores."
     }
   }
 }

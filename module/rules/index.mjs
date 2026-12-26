@@ -21,3 +21,5 @@ export * from './missions.mjs';
 export * from './bug-logger.mjs';
 export * from './dossier.mjs';
 export * from './world-resource.mjs';
+export * from './difficulty.mjs';
+export * from './lore.mjs';

@@ -6,7 +6,7 @@
             data-action="switchSection" data-section="{{tab.key}}">
       <i class="fa-solid {{tab.icon}}" aria-hidden="true"></i>
       <span>{{localize tab.label}}</span>
-      <span class="brumas-popup-tab-count">{{tab.count}}</span>
+      {{#unless tab.noCount}}<span class="brumas-popup-tab-count">{{tab.count}}</span>{{/unless}}
     </button>
     {{/each}}
   </nav>
@@ -212,14 +212,9 @@
     {{/if}}
 
     {{#if isCards}}
-      {{#if canDrawCard}}
-      <div class="brumas-draw-row brumas-draw-row--popup">
-        <span class="brumas-label">{{localize "BRUMAS.Cards.draw"}}</span>
-        {{#each talents}}
-        <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="drawCard" data-talent="{{key}}"><img src="{{img}}" alt="" width="16" height="16">{{localize label}}</button>
-        {{/each}}
-      </div>
-      {{/if}}
+      {{#if isGM}}
+      {{> "systems/brumas-rpg/templates/shared/card-rules.hbs" groups=cardRuleGroups}}
+      {{else}}
       <ol class="brumas-hand brumas-hand--popup">
         {{#each cardSlots as |slot|}}
         {{#if slot}}
@@ -260,6 +255,7 @@
         {{/if}}
         {{/each}}
       </ol>
+      {{/if}}
     {{/if}}
   </div>
 </section>

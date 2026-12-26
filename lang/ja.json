@@ -242,7 +242,69 @@
       "basic": "基本",
       "elevated": "高度",
       "epic": "叙事詩",
-      "divine": "神話"
+      "divine": "神話",
+      "title": "割り当て難易度",
+      "calcTitle": "計算機",
+      "levelLabel": "難易度",
+      "diceLabel": "d12のダイス数",
+      "result": "結果",
+      "needs": "{count}回の成功が必要（d12の8〜12）",
+      "chance": "成功確率",
+      "note": "成功 = d12で8〜12。少なくともN回成功する確率。公式表と同じく小数第1位で切り捨て。",
+      "tableCaption": "難易度とd12の数ごとに、少なくともN回成功する確率（%）",
+      "edit": "レベルを編集",
+      "editTitle": "難易度レベルの編集",
+      "editHint": "空欄の場合は標準の文言が使われます。",
+      "restore": "標準に戻す",
+      "restoreConfirm": "独自の文言をすべて削除して標準のレベルに戻しますか？",
+      "fieldDescription": "説明",
+      "settingName": "難易度レベル（GM）",
+      "Band": {
+        "impossible": "不可能",
+        "desperate": "絶望的",
+        "risky": "危険",
+        "balanced": "互角",
+        "likely": "有望",
+        "almostSure": "ほぼ確実"
+      },
+      "Level": {
+        "easy": {
+          "name": "簡単",
+          "description": "基本的な人間の努力"
+        },
+        "moderate": {
+          "name": "中程度",
+          "description": "より複雑な状況"
+        },
+        "hard": {
+          "name": "困難",
+          "description": "人間にとっての極限の挑戦"
+        },
+        "heroic": {
+          "name": "英雄的",
+          "description": "人間に可能な限界"
+        },
+        "enhanced": {
+          "name": "強化",
+          "description": "強化された存在への挑戦"
+        },
+        "superhuman": {
+          "name": "超人",
+          "description": "スーパーヒーローやメタヒューマンの偉業"
+        },
+        "legendary": {
+          "name": "伝説級",
+          "description": "スーパーヒーローにとってほぼ不可能な偉業"
+        },
+        "supernatural": {
+          "name": "超自然",
+          "description": "実体や神々との対決"
+        },
+        "epic": {
+          "name": "叙事詩的",
+          "description": "宇宙的または大災害級の挑戦"
+        }
+      }
     },
     "DiceSource": {
       "talent": "才能",
@@ -325,6 +387,8 @@
       "characterInactive": "このキャラクターは非アクティブです。GMに有効化を依頼してください。",
       "insufficientPb": "このロールを強化するためのボーナス点（PB）が不足しています。",
       "noPendingCardDraw": "この才能で保留中のカード獲得はありません（対立判定で3成功以上かつ成功率50%以上が必要）。",
+      "invalidCardTalent": "エクストラアクションカードを引くための組札が無効です。カードは引かれませんでした。",
+      "noCardAvailable": "現在この組札に引けるエクストラアクションカードはありません（すべて手札か捨て札にあります）。",
       "gmOnlyChaos": "混沌イベントを発動できるのはGM（語り部）のみです。",
       "notCardOwner": "このカードを確認・保持できるのはキャラクター所有者（またはGM）のみです。"
     },
@@ -662,7 +726,11 @@
       "openShort": "デッキ",
       "shuffledNotice": "追加行動カード山札をシャッフルしました。",
       "recalledNotice": "全カードを山札へ回収し再シャッフルしました。",
-      "hubSummary": "全25枚の追加行動カードは1つの山札にシャッフルされ、カードデッキタブと盤面ウィジェットに連動します。プレイヤーの手札秘匿は維持されます。"
+      "chooserTitle": "エクストラアクションデッキを開く",
+      "chooserPrompt": "開く山札の組札を選んでください。",
+      "hubSummary": "全25枚の追加行動カードは1つの山札にシャッフルされ、カードデッキタブと盤面ウィジェットに連動します。プレイヤーの手札秘匿は維持されます。",
+      "rulesTitle": "カードのルール",
+      "rulesHint": "閲覧専用：各カードのルール文です。プレイ中のカードはプレイヤーの手にあります。"
     },
     "Hub": {
       "title": "Brumas RPG グリモワール",
@@ -688,12 +756,22 @@
         "missions": "ミッション",
         "dossier": "調査ファイル",
         "shop": "ショップ",
-        "vault": "保管庫＆山札"
+        "vault": "保管庫＆山札",
+        "lore": "ロア",
+        "difficulty": "難易度"
+      },
+      "Group": {
+        "consult": "参照",
+        "table": "卓",
+        "character": "キャラクター"
       },
       "sections": "章の目次",
       "readTime": "読了目安 {minutes}分",
       "prevChapter": "前のチャプター",
-      "nextChapter": "次のチャプター"
+      "nextChapter": "次のチャプター",
+      "searchDossier": "資料を検索...",
+      "searchLore": "設定を検索...",
+      "searchUnavailable": "検索はルール、資料、設定で使えます"
     },
     "Missions": {
       "settingName": "Brumas RPG ミッションボード",
@@ -815,6 +893,38 @@
         "epicAction": "印象的で劇的な行動をとった",
         "bestRoleplay": "セッション最優秀ロールプレイ（投票）"
       }
+    },
+    "Welcome": {
+      "kicker": "ようこそ、{name}",
+      "title": "霧があなたを待っている",
+      "lead": "このワールドはブルマスRPGを使用します：d12、コンフリクト判定、運命のコイン、追加アクションカード。",
+      "gmLine": "あなたはナレーターです。グリモワール（J）で設定、ミッション、資料、NPCを作成し、セッション終了時にXPを与えます。",
+      "playerLine": "あなたはプレイヤーです。シートには才能、知識、そしてあなただけが見られる手札があります。",
+      "tipGrimorio": "グリモワールを開く：ルール、難易度表、設定、ミッション、XPショップ。",
+      "tipRoll": "シートの才能から判定：ダイアログが有利、知識、ボーナスポイントを尋ねます。",
+      "tipCards": "3以上の成功かつダイスの半分以上なら、判定した才能のスートからカードを1枚引きます。",
+      "start": "はじめる",
+      "openGrimorio": "グリモワールを開く",
+      "artAlt": "ブルマスRPGを遊ぼう、想像力こそが限界",
+      "reopen": "ようこそ画面をもう一度"
+    },
+    "Lore": {
+      "title": "世界の伝承",
+      "folderName": "世界の伝承",
+      "create": "新しい伝承の項目",
+      "open": "開く",
+      "toggleVisibility": "公開範囲を切り替え",
+      "delete": "削除",
+      "deleteTitle": "伝承の項目を削除",
+      "deleteConfirm": "「{name}」を削除します。元に戻せません。",
+      "empty": "閲覧できる伝承の項目はまだありません。",
+      "pages": "{count}ページ",
+      "imageField": "画像（パスまたはURL、任意）",
+      "invalidImage": "画像が無効です。システム内のパスか https:// のリンクを使ってください。",
+      "nameRequired": "項目の名前を入力してください。"
+    },
+    "Lockout": {
+      "restricted": "追加アクションカードはプレイヤーだけが見られます。"
     }
   }
 }

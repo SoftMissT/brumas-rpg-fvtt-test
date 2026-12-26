@@ -4,17 +4,19 @@
  * hover fan-out, idle breathing, riffle-shuffle animation, draw-flight animation,
  * and sleek micro-controls that expand on hover/click.
  */
+import { SYSTEM_ID } from '../config.mjs';
 import { escapeHtml } from '../catalog/build.mjs';
-import {
-    getDeckStatus,
-    getExtraActionDeck,
-    recallWorldDeck,
-    shuffleWorldDeck,
-} from '../cards/extra-deck.mjs';
+import { getDeckStatus } from '../cards/extra-deck.mjs';
+import { isExtraDeckRole } from '../rules/index.mjs';
 import { promptEarnedCard } from './tabletop-fx.mjs';
 const DOCK_ID = 'brumas-canvas-deck';
 let menuOpen = false;
 let hooksRegistered = false;
+/** Last markup written to the dock. Identical markup is not written again (no restarted animations). */
+let lastMarkup = null;
+let renderTimer = null;
+/** End time of the running pulse animation; the dock is not rebuilt until it ends. */
+let pulseUntil = 0;
 /** Resolve the current player's active character (assigned character or owned PJ with pending draw). */
 function resolvePlayerActor() {
     if (game.user?.character?.type === 'character') return game.user.character;
@@ -27,11 +29,49 @@ function pulseDeckAnim(host, className, durationMs = 680) {
     host.classList.remove(className);
     void host.offsetWidth;
     host.classList.add(className);
+    pulseUntil = Math.max(pulseUntil, Date.now() + durationMs);
     window.setTimeout(() => host.classList.remove(className), durationMs);
+}
+/**
+ * Debounced refresh of the dock: one render per burst of document updates instead of one per update.
+ * @param {number} [delay=120]  milliseconds
+ */
+export function scheduleTabletopDeckRender(delay = 120) {
+    window.clearTimeout(renderTimer);
+    renderTimer = window.setTimeout(() => {
+        renderTimer = null;
+        renderTabletopDeck();
+    }, delay);
+}
+/**
+ * Only the Extra Action Deck / Discard Pile documents, their cards, and character actors change what the dock shows.
+ * @param {object} doc  the Foundry document of a document hook
+ * @returns {boolean}
+ */
+export function isDeckRelevantDocument(doc) {
+    if (!doc) return false;
+    if (doc.documentName === 'Card') {
+        return isExtraDeckRole(doc.parent?.getFlag?.(SYSTEM_ID, 'role'));
+    }
+    if (doc.documentName === 'Cards') return isExtraDeckRole(doc.getFlag?.(SYSTEM_ID, 'role'));
+    if (doc.documentName === 'Actor') return doc.type === 'character';
+    return false;
 }
 /** Render or refresh the physical left-side canvas deck in-place. */
 export function renderTabletopDeck() {
     if (typeof document === 'undefined' || !game.ready) return;
+    // Operator rule: the GM never sees the deck (no counters, no controls). Remove any dock left from before.
+    if (game.user?.isGM) {
+        document.getElementById(DOCK_ID)?.remove();
+        lastMarkup = null;
+        return;
+    }
+    // A pulse animation is running: rebuild after it ends, so its child animations are not restarted.
+    const pulseLeft = pulseUntil - Date.now();
+    if (pulseLeft > 0) {
+        scheduleTabletopDeckRender(pulseLeft + 20);
+        return;
+    }
     let host = document.getElementById(DOCK_ID);
     if (!host) {
         host = document.createElement('aside');
@@ -41,10 +81,9 @@ export function renderTabletopDeck() {
         document.body.appendChild(host);
     }
     const status = getDeckStatus();
-    const isGM = Boolean(game.user?.isGM);
     const actor = resolvePlayerActor();
     const pending = actor?.system?.pendingCardDraws ?? [];
-    const hasPending = !isGM && pending.length > 0;
+    const hasPending = pending.length > 0;
     const pendingTalent = hasPending ? pending[0] : null;
     const topBackImg = pendingTalent ? (CONFIG.BRUMAS?.cardBacks?.[pendingTalent] ?? '') : '';
     const i18n = game.i18n;
@@ -57,7 +96,7 @@ export function renderTabletopDeck() {
               count: pending.length,
           })
         : i18n.localize('BRUMAS.Deck.canvasTitle');
-    host.innerHTML = `
+    const markup = `
       <div class="brumas-deck-stage">
         <button type="button" class="brumas-deck-pile" data-deck-action="${primaryAction}"
                 aria-label="${escapeHtml(stackTitle)}" title="${escapeHtml(stackTitle)}">
@@ -91,25 +130,6 @@ export function renderTabletopDeck() {
                      </button>`
                   : ''
           }
-          ${
-              isGM
-                  ? `<button type="button" class="brumas-deck-fab" data-deck-action="shuffle"
-                             aria-label="${escapeHtml(i18n.localize('BRUMAS.Deck.shuffle'))}"
-                             title="${escapeHtml(i18n.localize('BRUMAS.Deck.shuffle'))}">
-                       <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
-                     </button>
-                     <button type="button" class="brumas-deck-fab" data-deck-action="recall"
-                             aria-label="${escapeHtml(i18n.localize('BRUMAS.Deck.recall'))}"
-                             title="${escapeHtml(i18n.localize('BRUMAS.Deck.recall'))}">
-                       <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-                     </button>
-                     <button type="button" class="brumas-deck-fab" data-deck-action="openDeck"
-                             aria-label="${escapeHtml(i18n.localize('BRUMAS.Deck.openInBaralhos'))}"
-                             title="${escapeHtml(i18n.localize('BRUMAS.Deck.openInBaralhos'))}">
-                       <i class="fa-solid fa-clone" aria-hidden="true"></i>
-                     </button>`
-                  : ''
-          }
           <button type="button" class="brumas-deck-fab brumas-deck-fab--accent" data-deck-action="openHub"
                   aria-label="${escapeHtml(i18n.localize('BRUMAS.Hub.openTooltip'))}"
                   title="${escapeHtml(i18n.localize('BRUMAS.Hub.openTooltip'))}">
@@ -118,6 +138,10 @@ export function renderTabletopDeck() {
         </div>
       </div>
     `;
+    if (markup !== lastMarkup) {
+        host.innerHTML = markup;
+        lastMarkup = markup;
+    }
     host.onclick = async (event) => {
         const btn = event.target.closest?.('[data-deck-action]');
         if (!btn) return;
@@ -135,14 +159,6 @@ export function renderTabletopDeck() {
                 }
                 pulseDeckAnim(host, 'brumas-deck-drawing', 520);
                 await promptEarnedCard(targetActor, nextTalent);
-            } else if (action === 'shuffle') {
-                pulseDeckAnim(host, 'brumas-deck-shuffling', 720);
-                await shuffleWorldDeck();
-            } else if (action === 'recall') {
-                pulseDeckAnim(host, 'brumas-deck-shuffling', 720);
-                await recallWorldDeck();
-            } else if (action === 'openDeck') {
-                getExtraActionDeck()?.sheet?.render(true);
             } else if (action === 'openHub') {
                 await game.brumas?.hub?.toggle({
                     tab: 'vault',
@@ -168,6 +184,8 @@ export function mountTabletopDeck() {
         'deleteCard',
         'updateActor',
     ]) {
-        Hooks.on(hook, () => renderTabletopDeck());
+        Hooks.on(hook, (document) => {
+            if (isDeckRelevantDocument(document)) scheduleTabletopDeckRender();
+        });
     }
 }

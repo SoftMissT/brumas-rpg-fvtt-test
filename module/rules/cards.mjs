@@ -3,6 +3,7 @@
  * Pure functions and immutable catalog: no Foundry globals.
  */
 import { assertInteger } from './validate-input.mjs';
+import { TALENT_KEYS } from './talents.mjs';
 /** Minimum successes to draw a card (p.13). */
 export const CARD_MIN_SUCCESSES = 3;
 /** Maximum Extra Action Cards a character may hold in hand (p.13). */
@@ -320,4 +321,42 @@ export function cardHandView(cardIds, { config, canSeeHand = false, freshIndex =
         cards,
         cardSlots,
     };
+}
+/**
+ * Read-only rules catalog: the 25 Extra Action Cards grouped by suit (Talent), in catalog order. Only i18n keys and
+ * the Talent icon: no hand, deck, count or drawn state. Everyone may read it, the GM included.
+ * @param {object} config  CONFIG.BRUMAS (talents, icons, extraActionCards).
+ * @returns {Array<{talentKey: string, label: string, icon: string, cards: Array<{name: string, effect: string}>}>}
+ */
+export function buildCardRulesCatalog(config) {
+    return TALENT_KEYS.map((talentKey) => ({
+        talentKey,
+        label: config.talents[talentKey].label,
+        icon: config.icons.talents[talentKey],
+        cards: Object.values(EXTRA_ACTION_CARDS)
+            .filter((card) => card.talent === talentKey)
+            .map((card) => ({
+                name: config.extraActionCards[card.id].label,
+                effect: config.extraActionCards[card.id].effect,
+            })),
+    }));
+}
+/**
+ * View of the Extra Action Cards panel (character sheet Cartas tab and collection pop-up).
+ * Operator rule: the GM never sees the hand: not its cards, its size, its empty slots or the pending draws. The GM
+ * gets the rules catalog only, so the GM result does not depend on the hand at all.
+ * @param {object} args
+ * @param {boolean} [args.isGM=false]
+ * @param {string[]} [args.handIds=[]]          `actor.system.cards`.
+ * @param {object} args.config                  CONFIG.BRUMAS.
+ * @param {boolean} [args.canSeeHand=false]     See `cardAccess`.
+ * @param {number|null} [args.freshIndex=null]  Slot that plays the flip-in animation.
+ * @returns {{rulesOnly: boolean, cards: object[], cardSlots: Array<object|null>, ruleGroups: object[]|null}}
+ */
+export function cardsPanelView({ isGM = false, handIds = [], config, canSeeHand = false, freshIndex = null } = {}) {
+    if (isGM) {
+        return { rulesOnly: true, cards: [], cardSlots: [], ruleGroups: buildCardRulesCatalog(config) };
+    }
+    const { cards, cardSlots } = cardHandView(handIds, { config, canSeeHand, freshIndex });
+    return { rulesOnly: false, cards, cardSlots, ruleGroups: null };
 }

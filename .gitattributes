@@ -1,0 +1,9 @@
+# Os compêndios compilados são bancos LevelDB: o git nunca pode converter quebras de linha neles.
+# Sem isto, `core.autocrlf=true` (padrão no Windows) grava o CURRENT com CRLF e o Foundry
+# (e `npm run packs:verify`) falha com "Database failed to open".
+packs/*/CURRENT -text
+packs/*/LOG -text
+packs/*/LOG.old -text
+packs/*/MANIFEST-* binary
+packs/*/*.ldb binary
+packs/*/*.log binary

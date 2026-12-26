@@ -13,7 +13,7 @@ import {
     TALENT_KEYS,
     canUpgradeKnowledge,
     cardAccess,
-    cardHandView,
+    cardsPanelView,
     groupByOrder,
     peculiarityBalance,
 } from '../rules/index.mjs';
@@ -55,7 +55,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             wearArmor: BrumasCollectionSheet.#onWearArmor,
             repairArmor: BrumasCollectionSheet.#onRepairArmor,
             upgradeKnowledge: BrumasCollectionSheet.#onUpgradeKnowledge,
-            drawCard: BrumasCollectionSheet.#onDrawCard,
             playCard: BrumasCollectionSheet.#onPlayCard,
             discardCard: BrumasCollectionSheet.#onDiscardCard,
         },
@@ -200,7 +199,10 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             label: config.powerKinds[group.key]?.label ?? `BRUMAS.Power.Kind.${group.key}`,
             count: group.items.length,
         }));
-        const { cards, cardSlots } = cardHandView(system.cards, {
+        // Operator rule: the GM gets the rules catalog only, never the hand (see cardsPanelView).
+        const { cards, cardSlots, ruleGroups: cardRuleGroups } = cardsPanelView({
+            isGM,
+            handIds: system.cards,
             config,
             canSeeHand: canRevealCards,
         });
@@ -242,7 +244,8 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
                 key: 'cards',
                 label: 'BRUMAS.Cards.title',
                 icon: 'fa-layer-group',
-                count: cards.length,
+                count: isGM ? null : cards.length,
+                noCount: isGM,
                 active: this.section === 'cards',
             },
         ];
@@ -274,7 +277,7 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
             powerGroups,
             cards,
             cardSlots,
-            canDrawCard: isGM && cards.length < CARD_HAND_MAX,
+            cardRuleGroups,
             cardHandMax: CARD_HAND_MAX,
             talents,
         };
@@ -400,15 +403,6 @@ export class BrumasCollectionSheet extends HandlebarsApplicationMixin(Applicatio
         if (!item) return;
         try {
             await this.actor.upgradeKnowledgeWithPc(item.id);
-            await this.render();
-        } catch (err) {
-            ui.notifications.error(err.message);
-        }
-    }
-    /** @this {BrumasCollectionSheet} */
-    static async #onDrawCard(event, target) {
-        try {
-            await this.actor.drawExtraCard(target.dataset.talent);
             await this.render();
         } catch (err) {
             ui.notifications.error(err.message);

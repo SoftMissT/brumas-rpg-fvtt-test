@@ -242,7 +242,69 @@
       "basic": "Básico",
       "elevated": "Elevado",
       "epic": "Épico",
-      "divine": "Divino"
+      "divine": "Divino",
+      "title": "Dificuldade Atribuída",
+      "calcTitle": "Calculadora",
+      "levelLabel": "Dificuldade",
+      "diceLabel": "Dados d12",
+      "result": "Resultado",
+      "needs": "Precisa de {count} sucesso(s) (8–12 no d12)",
+      "chance": "Chance de sucesso",
+      "note": "Sucesso = 8 a 12 no d12. Chance de obter pelo menos N sucessos. Valores truncados em 1 casa, como na tabela oficial.",
+      "tableCaption": "Chance, em porcentagem, de obter pelo menos N sucessos, por Dificuldade e quantidade de dados d12",
+      "edit": "Editar níveis",
+      "editTitle": "Editar níveis de Dificuldade",
+      "editHint": "Deixe um campo vazio para usar o texto padrão.",
+      "restore": "Restaurar padrão",
+      "restoreConfirm": "Apagar todos os textos personalizados e voltar aos níveis padrão?",
+      "fieldDescription": "Descrição",
+      "settingName": "Níveis de Dificuldade (Mestre)",
+      "Band": {
+        "impossible": "Impossível",
+        "desperate": "Desesperado",
+        "risky": "Arriscado",
+        "balanced": "Equilibrado",
+        "likely": "Provável",
+        "almostSure": "Quase certo"
+      },
+      "Level": {
+        "easy": {
+          "name": "Fácil",
+          "description": "Feito humano básico"
+        },
+        "moderate": {
+          "name": "Moderado",
+          "description": "Situações mais complexas"
+        },
+        "hard": {
+          "name": "Difícil",
+          "description": "Desafios extremos para humanos"
+        },
+        "heroic": {
+          "name": "Heróico",
+          "description": "Limite do humanamente possível"
+        },
+        "enhanced": {
+          "name": "Aprimorado",
+          "description": "Desafios para seres aprimorados"
+        },
+        "superhuman": {
+          "name": "Super-Humano",
+          "description": "Feitos para supers ou metahumanos"
+        },
+        "legendary": {
+          "name": "Lendário",
+          "description": "Feitos quase impossíveis para supers"
+        },
+        "supernatural": {
+          "name": "Sobrenatural",
+          "description": "Conflitos contra entidades ou deuses"
+        },
+        "epic": {
+          "name": "Épico",
+          "description": "Desafios cósmicos ou cataclísmicos"
+        }
+      }
     },
     "DiceSource": {
       "talent": "Talento",
@@ -325,6 +387,8 @@
       "characterInactive": "Este personagem está inativo. Peça ao Mestre para ativá-lo.",
       "insufficientPb": "Pontos de Bônus (PB) insuficientes para reforçar esta rolagem.",
       "noPendingCardDraw": "Você não possui saque pendente de Carta para este Talento (obtenha 3+ sucessos e ≥50% em um Teste de Conflito).",
+      "invalidCardTalent": "Naipe inválido para sacar uma Carta de Ação Extra. Nenhuma carta foi sacada.",
+      "noCardAvailable": "Não há Carta de Ação Extra disponível neste naipe agora (todas estão na mão ou no descarte).",
       "gmOnlyChaos": "Somente o Mestre (Narrador) pode ativar um Evento Caótico.",
       "notCardOwner": "Somente o dono deste personagem (ou o Mestre) pode revelar e guardar esta carta."
     },
@@ -662,7 +726,11 @@
       "openShort": "Baralhos",
       "shuffledNotice": "Baralho de Ações Extras embaralhado.",
       "recalledNotice": "Todas as cartas foram recolhidas e reembaralhadas no baralho.",
-      "hubSummary": "Todas as 25 Cartas de Ações Extras ficam embaralhadas em um único baralho de compras nos Baralhos e no palco. O sigilo da mão do jogador permanece intacto."
+      "chooserTitle": "Abrir baralho de Ações Extras",
+      "chooserPrompt": "Escolha o naipe do baralho que deseja abrir.",
+      "hubSummary": "Todas as 25 Cartas de Ações Extras ficam embaralhadas em um único baralho de compras nos Baralhos e no palco. O sigilo da mão do jogador permanece intacto.",
+      "rulesTitle": "Regras das Cartas",
+      "rulesHint": "Consulta somente leitura: o texto de cada carta. As cartas em jogo ficam com os jogadores."
     },
     "Hub": {
       "title": "Grimório Brumas RPG",
@@ -688,12 +756,22 @@
         "missions": "Missões",
         "dossier": "Dossiê",
         "shop": "Loja",
-        "vault": "Acervo & Baralho"
+        "vault": "Acervo & Baralho",
+        "lore": "Lore",
+        "difficulty": "Dificuldade"
+      },
+      "Group": {
+        "consult": "Consulta",
+        "table": "Mesa",
+        "character": "Personagem"
       },
       "sections": "Seções do Capítulo",
       "readTime": "{minutes} min de leitura",
       "prevChapter": "Capítulo Anterior",
-      "nextChapter": "Próximo Capítulo"
+      "nextChapter": "Próximo Capítulo",
+      "searchDossier": "Buscar no Dossiê...",
+      "searchLore": "Buscar no Lore...",
+      "searchUnavailable": "A busca funciona em Regras, Dossiê e Lore"
     },
     "Missions": {
       "settingName": "Quadro de Missões do Brumas RPG",
@@ -815,6 +893,38 @@
         "epicAction": "Realizou uma ação épica ou memorável",
         "bestRoleplay": "Melhor interpretação da sessão (votação)"
       }
+    },
+    "Welcome": {
+      "kicker": "Bem-vindo(a), {name}",
+      "title": "As Brumas te esperam",
+      "lead": "Este mundo usa o Brumas RPG: d12, Teste de Conflito, Moedas do Destino e Cartas de Ações Extras.",
+      "gmLine": "Você é o Narrador. No Grimório (J) você cria lore, missões, dossiê e NPCs, e concede XP no fim da sessão.",
+      "playerLine": "Você é jogador. Sua ficha guarda Talentos, Conhecimentos e a sua mão de cartas, que só você vê.",
+      "tipGrimorio": "Abre o Grimório: regras, tabela de dificuldade, lore, missões e loja de XP.",
+      "tipRoll": "Role pelo Talento da ficha: o diálogo pergunta Vantagens, Conhecimentos e Pontos de Bônus.",
+      "tipCards": "Com 3+ sucessos e pelo menos metade dos dados, você compra uma carta do naipe do Talento testado.",
+      "start": "Começar",
+      "openGrimorio": "Abrir o Grimório",
+      "artAlt": "Jogue Brumas RPG, sua imaginação é o limite",
+      "reopen": "Rever boas-vindas"
+    },
+    "Lore": {
+      "title": "Lore do Mundo",
+      "folderName": "Lore do Mundo",
+      "create": "Nova entrada de Lore",
+      "open": "Abrir",
+      "toggleVisibility": "Alternar visibilidade",
+      "delete": "Excluir",
+      "deleteTitle": "Excluir entrada de Lore",
+      "deleteConfirm": "\"{name}\" será excluída e não pode ser recuperada.",
+      "empty": "Nenhuma entrada de Lore visível ainda.",
+      "pages": "{count} página(s)",
+      "imageField": "Imagem (caminho ou URL, opcional)",
+      "invalidImage": "Imagem inválida: use um caminho do sistema ou um link https://.",
+      "nameRequired": "Informe um nome para a entrada."
+    },
+    "Lockout": {
+      "restricted": "As Cartas de Ação Extra são privadas dos jogadores."
     }
   }
 }

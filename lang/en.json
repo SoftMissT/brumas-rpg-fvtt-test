@@ -242,7 +242,69 @@
       "basic": "Basic",
       "elevated": "Elevated",
       "epic": "Epic",
-      "divine": "Divine"
+      "divine": "Divine",
+      "title": "Assigned Difficulty",
+      "calcTitle": "Calculator",
+      "levelLabel": "Difficulty",
+      "diceLabel": "d12 dice",
+      "result": "Result",
+      "needs": "Needs {count} success(es) (8–12 on a d12)",
+      "chance": "Chance of success",
+      "note": "Success = 8 to 12 on a d12. Chance of getting at least N successes. Values truncated to 1 decimal, as in the official table.",
+      "tableCaption": "Chance, in percent, of getting at least N successes, by Difficulty and number of d12 dice",
+      "edit": "Edit levels",
+      "editTitle": "Edit Difficulty levels",
+      "editHint": "Leave a field empty to use the default text.",
+      "restore": "Restore defaults",
+      "restoreConfirm": "Erase all custom texts and go back to the default levels?",
+      "fieldDescription": "Description",
+      "settingName": "Difficulty levels (GM)",
+      "Band": {
+        "impossible": "Impossible",
+        "desperate": "Desperate",
+        "risky": "Risky",
+        "balanced": "Balanced",
+        "likely": "Likely",
+        "almostSure": "Almost certain"
+      },
+      "Level": {
+        "easy": {
+          "name": "Easy",
+          "description": "Basic human effort"
+        },
+        "moderate": {
+          "name": "Moderate",
+          "description": "More complex situations"
+        },
+        "hard": {
+          "name": "Hard",
+          "description": "Extreme challenges for humans"
+        },
+        "heroic": {
+          "name": "Heroic",
+          "description": "The limit of what is humanly possible"
+        },
+        "enhanced": {
+          "name": "Enhanced",
+          "description": "Challenges for enhanced beings"
+        },
+        "superhuman": {
+          "name": "Superhuman",
+          "description": "Feats for supers or metahumans"
+        },
+        "legendary": {
+          "name": "Legendary",
+          "description": "Near-impossible feats for supers"
+        },
+        "supernatural": {
+          "name": "Supernatural",
+          "description": "Conflicts against entities or gods"
+        },
+        "epic": {
+          "name": "Epic",
+          "description": "Cosmic or cataclysmic challenges"
+        }
+      }
     },
     "DiceSource": {
       "talent": "Talent",
@@ -325,6 +387,8 @@
       "characterInactive": "This character is inactive. Ask the GM to activate it.",
       "insufficientPb": "Not enough Bonus Points (PB) to boost this roll.",
       "noPendingCardDraw": "You have no pending Card draw for this Talent (score 3+ successes and >=50% on a Conflict Test).",
+      "invalidCardTalent": "Invalid suit to draw an Extra Action Card. No card was drawn.",
+      "noCardAvailable": "No Extra Action Card is available in this suit right now (all are in hand or in the discard pile).",
       "gmOnlyChaos": "Only the Gamemaster (Narrator) can trigger a Chaotic Event.",
       "notCardOwner": "Only this character's owner (or the GM) can reveal and keep this card."
     },
@@ -662,7 +726,11 @@
       "openShort": "Decks",
       "shuffledNotice": "Extra Action Deck shuffled.",
       "recalledNotice": "All cards recalled and reshuffled into the deck.",
-      "hubSummary": "All 25 Extra Action Cards are shuffled into a single draw deck in Card Stacks and on the stage. Player hand secrecy remains enforced."
+      "chooserTitle": "Open Extra Action deck",
+      "chooserPrompt": "Choose the suit of the deck to open.",
+      "hubSummary": "All 25 Extra Action Cards are shuffled into a single draw deck in Card Stacks and on the stage. Player hand secrecy remains enforced.",
+      "rulesTitle": "Card Rules",
+      "rulesHint": "Read-only reference: the rule text of each card. Cards in play belong to the players."
     },
     "Hub": {
       "title": "Brumas RPG Grimoire",
@@ -688,12 +756,22 @@
         "missions": "Missions",
         "dossier": "Dossier",
         "shop": "Shop",
-        "vault": "Vault & Deck"
+        "vault": "Vault & Deck",
+        "lore": "Lore",
+        "difficulty": "Difficulty"
+      },
+      "Group": {
+        "consult": "Reference",
+        "table": "Table",
+        "character": "Character"
       },
       "sections": "Chapter Sections",
       "readTime": "{minutes} min read",
       "prevChapter": "Previous Chapter",
-      "nextChapter": "Next Chapter"
+      "nextChapter": "Next Chapter",
+      "searchDossier": "Search the Dossier...",
+      "searchLore": "Search the Lore...",
+      "searchUnavailable": "Search works in Rulebook, Dossier and Lore"
     },
     "Missions": {
       "settingName": "Brumas RPG Mission Board",
@@ -815,6 +893,38 @@
         "epicAction": "Performed an epic or memorable action",
         "bestRoleplay": "Best roleplay of the session (group vote)"
       }
+    },
+    "Welcome": {
+      "kicker": "Welcome, {name}",
+      "title": "The Mists await you",
+      "lead": "This world runs Brumas RPG: d12 pools, Conflict Tests, Destiny Coins and Extra Action Cards.",
+      "gmLine": "You are the Narrator. In the Grimoire (J) you create lore, missions, dossier entries and NPCs, and award XP at the end of the session.",
+      "playerLine": "You are a player. Your sheet holds your Talents, Knowledges and your hand of cards, which only you can see.",
+      "tipGrimorio": "Opens the Grimoire: rules, difficulty table, lore, missions and the XP shop.",
+      "tipRoll": "Roll from a Talent on your sheet: the dialog asks for Advantages, Knowledges and Bonus Points.",
+      "tipCards": "With 3+ successes and at least half your dice, you draw a card from the tested Talent's suit.",
+      "start": "Begin",
+      "openGrimorio": "Open the Grimoire",
+      "artAlt": "Play Brumas RPG, your imagination is the limit",
+      "reopen": "Show welcome again"
+    },
+    "Lore": {
+      "title": "World Lore",
+      "folderName": "World Lore",
+      "create": "New lore entry",
+      "open": "Open",
+      "toggleVisibility": "Toggle visibility",
+      "delete": "Delete",
+      "deleteTitle": "Delete lore entry",
+      "deleteConfirm": "\"{name}\" will be deleted and cannot be recovered.",
+      "empty": "No lore entries visible yet.",
+      "pages": "{count} page(s)",
+      "imageField": "Image (path or URL, optional)",
+      "invalidImage": "Invalid image: use a system path or an https:// link.",
+      "nameRequired": "Enter a name for the entry."
+    },
+    "Lockout": {
+      "restricted": "Extra Action Cards are private to the players."
     }
   }
 }

@@ -25,23 +25,75 @@ import {
     filterDossierForUser,
     filterMissionsForUser,
     groupCodexByPart,
+    buildCardRulesCatalog,
     toggleMissionObjective,
     upsertDossierEntry,
     upsertMission,
 } from '../rules/index.mjs';
-import {
-    getDeckStatus,
-    getExtraActionDeck,
-    recallWorldDeck,
-    shuffleWorldDeck,
-} from '../cards/extra-deck.mjs';
+import { getDeckStatus } from '../cards/extra-deck.mjs';
 import { promptEarnedCard } from '../fx/tabletop-fx.mjs';
 import { escapeHtml } from '../catalog/build.mjs';
 import { getWorldResourceConfig, promptWorldResourceConfig } from './world-resource-dialog.mjs';
+import {
+    DIFFICULTY_LEVELS,
+    DIFFICULTY_MAX_DICE,
+    buildDifficultyTable,
+    describeOdds,
+    normalizeCustomLevels,
+} from '../rules/difficulty.mjs';
+import {
+    buildLoreEntryData,
+    filterLoreRows,
+    isLoreFolder,
+    loreFolderFlags,
+    nextVisibility,
+    normalizeLoreDraft,
+    ownershipDefaultFor,
+    sortLoreRows,
+    toLoreRow,
+    visibilityFromOwnership,
+} from '../rules/lore.mjs';
+import { isWelcomeSplashOpen, showWelcomeSplash } from '../fx/welcome-splash.mjs';
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MISSIONS_SETTING = 'missions';
 const DOSSIER_SETTING = 'dossier';
+const DIFFICULTY_SETTING = 'difficultyLevels';
+/** Hub tab keys, in nav order. The single source for the active-tab check, the switch action and the nav. */
+const HUB_TAB_KEYS = Object.freeze([
+    'rules',
+    'difficulty',
+    'diary',
+    'lore',
+    'missions',
+    'dossier',
+    'shop',
+    'vault',
+]);
+/** Nav groups (Consulta / Mesa / Personagem). Presentation only: tab keys and actions are unchanged. */
+const HUB_NAV_GROUPS = Object.freeze({
+    rules: 'consult',
+    difficulty: 'consult',
+    diary: 'table',
+    lore: 'table',
+    missions: 'table',
+    dossier: 'table',
+    shop: 'character',
+    vault: 'character',
+});
 let hubInstance = null;
+/** Abas em que a busca do topo filtra algo, com a chave i18n do placeholder de cada uma. */
+const SEARCH_PLACEHOLDERS = Object.freeze({
+    rules: 'BRUMAS.Hub.searchPlaceholder',
+    dossier: 'BRUMAS.Hub.searchDossier',
+    lore: 'BRUMAS.Hub.searchLore',
+});
+/**
+ * DialogV2 devolve a string da ação ('cancel') quando o callback do Cancelar retorna `null`.
+ * Só um objeto (o FormData do botão de salvar) conta como envio do formulário.
+ */
+function isFormResult(data) {
+    return Boolean(data) && typeof data === 'object';
+}
 
 function resolveActiveActor(explicitActor = null) {
     if (explicitActor?.type === 'character') return explicitActor;
@@ -50,6 +102,140 @@ function resolveActiveActor(explicitActor = null) {
     if (controlled?.type === 'character' && controlled.isOwner) return controlled;
     return game.actors?.find((a) => a.type === 'character' && a.isOwner) ?? null;
 }
+/**
+ * Whether any other framed Foundry window (ApplicationV2 with a frame, camera pop-outs excepted, or a rendered
+ * ApplicationV1 window) is open. Frameless core UI (sidebar, hotbar) is not a window and does not count.
+ * @param {ApplicationV2} hub
+ * @returns {boolean}
+ */
+function hasOtherFramedWindow(hub) {
+    const CameraPopout = foundry.applications.apps?.av?.CameraPopout;
+    for (const app of foundry.applications.instances?.values?.() ?? []) {
+        if (app === hub || !app.rendered || !app.hasFrame) continue;
+        if (CameraPopout && app instanceof CameraPopout) continue;
+        return true;
+    }
+    return Object.values(ui.windows ?? {}).some((app) => app?.rendered);
+}
+
+/** The world's Lore folder (a JournalEntry folder flagged `role: 'lore'`), or null. Never creates anything. */
+function findLoreFolder() {
+    return game.folders?.contents?.find((folder) => isLoreFolder(folder)) ?? null;
+}
+
+/** GM only, called from the create action: the Lore folder, made on first use. */
+async function ensureLoreFolder() {
+    const existing = findLoreFolder();
+    if (existing) return existing;
+    return foundry.documents.Folder.create({
+        name: game.i18n.localize('BRUMAS.Lore.folderName'),
+        type: 'JournalEntry',
+        flags: loreFolderFlags(),
+    });
+}
+
+/**
+ * Whether a journal entry sits in a Lore folder (any folder flagged as Lore, so duplicated or imported lore
+ * folders still work). These are the only entries the Lore tab may change.
+ */
+function isLoreEntry(entry) {
+    return isLoreFolder(entry?.folder);
+}
+
+/** Plain data for lore.mjs from a JournalEntry. Each page carries whether the current user can observe it. */
+function loreEntryData(entry) {
+    const observer = CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER;
+    const entryObservable = Boolean(entry.testUserPermission?.(game.user, observer));
+    return {
+        id: entry.id,
+        name: entry.name,
+        ownership: { default: entry.ownership?.default ?? CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE },
+        pages: (entry.pages?.contents ?? []).map((page) => ({
+            type: page.type,
+            src: page.src ?? null,
+            sort: page.sort ?? 0,
+            observable:
+                typeof page.testUserPermission === 'function'
+                    ? Boolean(page.testUserPermission(game.user, observer))
+                    : entryObservable,
+        })),
+    };
+}
+
+/** Percent with the locale's decimal mark and one decimal. Values are already truncated, so this never rounds. */
+function formatPercent(value) {
+    const lang = game.i18n?.lang || 'pt-BR';
+    const number = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return `${number.format(value)}%`;
+}
+
+/** Level names and descriptions: the GM's text when it is set, otherwise the localized default. */
+function difficultyTexts(stored) {
+    const i18n = game.i18n;
+    const custom = normalizeCustomLevels(stored);
+    return DIFFICULTY_LEVELS.map((level) => ({
+        value: level.value,
+        name: custom[level.value].name || i18n.localize(`BRUMAS.Difficulty.Level.${level.key}.name`),
+        description:
+            custom[level.value].description ||
+            i18n.localize(`BRUMAS.Difficulty.Level.${level.key}.description`),
+    }));
+}
+
+/** Result card text for one calculator state. */
+function oddsView({ percent, band }, level) {
+    const i18n = game.i18n;
+    return {
+        percentLabel: formatPercent(percent),
+        bandLabel: i18n.localize(`BRUMAS.Difficulty.Band.${band}`),
+        needsLabel: i18n.format('BRUMAS.Difficulty.needs', { count: level }),
+    };
+}
+
+/** Everything the Difficulty tab renders for the given calculator state and the GM's stored texts. */
+function buildDifficultyContext(state, stored) {
+    const texts = difficultyTexts(stored);
+    const table = buildDifficultyTable();
+    return {
+        dice: state.dice,
+        diceMax: DIFFICULTY_MAX_DICE,
+        levels: texts.map((t) => ({
+            value: t.value,
+            label: `${t.value}. ${t.name}`,
+            selected: t.value === state.level,
+        })),
+        columns: table.diceColumns,
+        rows: table.rows.map((row, index) => ({
+            value: row.value,
+            name: texts[index].name,
+            description: texts[index].description,
+            selected: row.value === state.level,
+            cells: row.cells.map((cell) => ({
+                dice: cell.dice,
+                empty: cell.percent === null,
+                label: cell.percent === null ? '' : formatPercent(cell.percent),
+                selected: row.value === state.level && cell.dice === state.dice,
+            })),
+        })),
+        odds: oddsView(describeOdds({ dice: state.dice, difficulty: state.level }), state.level),
+    };
+}
+
+/**
+ * Restarts a one-shot CSS class on an element that stays in the DOM: remove it, force a reflow, add it back.
+ * Only used for changes that do not re-render the hub, so the animation runs once per change.
+ */
+function restartMotionClass(el, className) {
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+}
+
+/** True when the user asked the system for reduced motion. */
+function prefersReducedMotion() {
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+}
+
 export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     constructor(options = {}) {
         super(options);
@@ -58,7 +244,15 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         this._query = '';
         this._missionFilter = 'all';
         this._dossierFilter = 'all';
+        // Difficulty calculator: kept on the instance so a re-render never resets what the user picked.
+        this._difficulty = { level: DIFFICULTY_LEVELS[0].value, dice: 4 };
         this._actor = options.actor ?? null;
+        // Search: re-render debounced; focus and caret are carried over (see #rerenderSearch).
+        this._searchTimer = null;
+        this._searchState = null;
+        // Chapter list: scroll the active chapter into view on open and on selection; reader back to top on selection.
+        this._scrollActiveChapter = true;
+        this._resetReaderScroll = false;
     }
     static DEFAULT_OPTIONS = {
         id: 'brumas-grimorio-hub',
@@ -76,6 +270,11 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             jumpCodexSection: BrumasGrimorioHubSheet.#onJumpCodexSection,
             openJournal: BrumasGrimorioHubSheet.#onOpenJournal,
             createJournal: BrumasGrimorioHubSheet.#onCreateJournal,
+            createLoreEntry: BrumasGrimorioHubSheet.#onCreateLoreEntry,
+            toggleLoreVisibility: BrumasGrimorioHubSheet.#onToggleLoreVisibility,
+            deleteLoreEntry: BrumasGrimorioHubSheet.#onDeleteLoreEntry,
+            editDifficultyLevels: BrumasGrimorioHubSheet.#onEditDifficultyLevels,
+            showWelcome: BrumasGrimorioHubSheet.#onShowWelcome,
             openActorSheet: BrumasGrimorioHubSheet.#onOpenActorSheet,
             filterMissions: BrumasGrimorioHubSheet.#onFilterMissions,
             createMission: BrumasGrimorioHubSheet.#onCreateMission,
@@ -96,15 +295,13 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             shopGrantXp: BrumasGrimorioHubSheet.#onShopGrantXp,
             hubConfigureWorldResource: BrumasGrimorioHubSheet.#onConfigureWorldResource,
             hubDrawCard: BrumasGrimorioHubSheet.#onHubDrawCard,
-            hubShuffleDeck: BrumasGrimorioHubSheet.#onHubShuffleDeck,
-            hubRecallDeck: BrumasGrimorioHubSheet.#onHubRecallDeck,
-            hubOpenDeck: BrumasGrimorioHubSheet.#onHubOpenDeck,
         },
     };
     static PARTS = {
         hub: {
             template: 'systems/brumas-rpg/templates/app/grimorio-hub.hbs',
-            scrollable: ['.brumas-hub-main'],
+            // Each region keeps its own scroll position across re-renders (the chapter list and reader included).
+            scrollable: ['.brumas-hub-main', '.brumas-hub-chapters', '.brumas-hub-reader'],
         },
     };
     /** @override */
@@ -112,11 +309,7 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         const i18n = game.i18n;
         const isGM = Boolean(game.user?.isGM);
         const actor = resolveActiveActor(this._actor);
-        const activeTab = ['rules', 'diary', 'missions', 'dossier', 'shop', 'vault'].includes(
-            this._activeTab
-        )
-            ? this._activeTab
-            : 'rules';
+        const activeTab = HUB_TAB_KEYS.includes(this._activeTab) ? this._activeTab : 'rules';
         // 1. Rules Codex (complete compiled Brumas RPG manual)
         const chapters = filterCodexChapters(this._query);
         const selectedIndex = Math.max(
@@ -202,9 +395,11 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
                 type: p.metadata.type,
                 count: p.index?.size ?? 0,
             }));
-        const deck = getDeckStatus();
-        const pendingDraws = actor?.system?.pendingCardDraws ?? [];
+        // Operator rule: the GM gets no deck status and no pending draws (null / empty), only the rules catalog.
+        const deck = isGM ? null : getDeckStatus();
+        const pendingDraws = isGM ? [] : (actor?.system?.pendingCardDraws ?? []);
         const canDrawPending = !isGM && pendingDraws.length > 0;
+        const cardRuleGroups = buildCardRulesCatalog(CONFIG.BRUMAS);
         // 5. Shop (XP -> PC & Talents, PC -> Knowledges, GM XP checklist & World Resource)
         const worldResource = getWorldResourceConfig();
         const actorXp = actor?.system?.xp ?? 0;
@@ -264,6 +459,29 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             amount,
             label: `BRUMAS.Shop.XpAward.${key}`,
         }));
+        // 2b. Lore do Mundo: journal entries in the Lore folder that this user can observe, sorted by name.
+        const loreAll = sortLoreRows(
+            (game.journal?.contents ?? [])
+                .filter(
+                    (entry) =>
+                        isLoreEntry(entry) &&
+                        entry.testUserPermission?.(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER)
+                )
+                .map((entry) => toLoreRow(loreEntryData(entry))),
+            i18n.lang
+        );
+        const loreRows = filterLoreRows(loreAll, activeTab === 'lore' ? this._query : '').map(
+            (row) => ({
+                ...row,
+                visibilityLabel: `BRUMAS.Missions.Visibility.${row.visibility}`,
+                pagesLabel: i18n.format('BRUMAS.Lore.pages', { count: row.pagesCount }),
+            })
+        );
+        // 2c. Difficulty calculator and table (state on the instance; GM texts from the world setting).
+        const difficulty = buildDifficultyContext(
+            this._difficulty,
+            game.settings?.get?.(SYSTEM_ID, DIFFICULTY_SETTING) ?? {}
+        );
         const tabs = [
             {
                 key: 'rules',
@@ -272,11 +490,24 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
                 active: activeTab === 'rules',
             },
             {
+                key: 'difficulty',
+                icon: 'fa-scale-balanced',
+                label: 'BRUMAS.Hub.Tab.difficulty',
+                active: activeTab === 'difficulty',
+            },
+            {
                 key: 'diary',
                 icon: 'fa-feather-pointed',
                 label: 'BRUMAS.Hub.Tab.diary',
                 active: activeTab === 'diary',
                 badge: journals.length || null,
+            },
+            {
+                key: 'lore',
+                icon: 'fa-scroll',
+                label: 'BRUMAS.Hub.Tab.lore',
+                active: activeTab === 'lore',
+                badge: loreAll.length || null,
             },
             {
                 key: 'missions',
@@ -304,11 +535,20 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
                 icon: 'fa-layer-group',
                 label: 'BRUMAS.Hub.Tab.vault',
                 active: activeTab === 'vault',
-                badge: canDrawPending
-                    ? `+${pendingDraws.length}`
-                    : `${deck.available}/${deck.total}`,
+                badge: isGM
+                    ? null
+                    : canDrawPending
+                      ? `+${pendingDraws.length}`
+                      : `${deck.available}/${deck.total}`,
             },
         ];
+        // Each group heading is rendered once, before the first tab of its group.
+        tabs.forEach((tab, index) => {
+            tab.group = HUB_NAV_GROUPS[tab.key];
+            tab.groupHead = index === 0 || tabs[index - 1].group !== tab.group
+                ? `BRUMAS.Hub.Group.${tab.group}`
+                : null;
+        });
         return {
             isGM,
             actor,
@@ -316,12 +556,20 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             tabs,
             activeTab,
             isRules: activeTab === 'rules',
+            isDifficulty: activeTab === 'difficulty',
             isDiary: activeTab === 'diary',
+            isLore: activeTab === 'lore',
+            loreRows,
+            loreTotal: loreAll.length,
+            difficulty,
             isMissions: activeTab === 'missions',
             isDossier: activeTab === 'dossier',
             isShop: activeTab === 'shop',
             isVault: activeTab === 'vault',
             query: this._query,
+            // A busca só filtra Regras, Dossiê e Lore: nas outras abas fica desativada, com o motivo no placeholder.
+            searchPlaceholder: SEARCH_PLACEHOLDERS[activeTab] ?? 'BRUMAS.Hub.searchUnavailable',
+            searchDisabled: !SEARCH_PLACEHOLDERS[activeTab],
             chapters: chapters.map((c) => ({
                 ...c,
                 active: selectedChapter?.id === c.id,
@@ -360,37 +608,130 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             deck,
             canDrawPending,
             pendingCount: pendingDraws.length,
+            cardRuleGroups,
         };
     }
     /** @override */
     _onRender(context, options) {
         super._onRender?.(context, options);
-        const search = this.element?.querySelector('[data-hub-search]');
-        if (search) {
-            search.addEventListener('input', (ev) => {
-                this._query = ev.currentTarget.value ?? '';
-                this.render({
-                    force: false,
-                });
-            });
-        }
-        if (!this._escHandler) {
-            this._escHandler = (ev) => {
-                if (ev.key === 'Escape' && this.rendered) {
-                    ev.preventDefault();
-                    this.close();
-                }
-            };
-            window.addEventListener('keydown', this._escHandler);
-        }
+        this.#applyTabEnter(context);
+        this.#bindSearch();
+        this.#applyChapterScroll();
+        this.#bindDifficulty();
+        this.#bindEscape();
     }
     /** @override */
     async _onClose(options) {
+        clearTimeout(this._searchTimer);
+        this._searchTimer = null;
+        this._renderedTab = undefined;
         if (this._escHandler) {
-            window.removeEventListener('keydown', this._escHandler);
+            window.removeEventListener('keydown', this._escHandler, { capture: true });
             this._escHandler = null;
         }
         return super._onClose?.(options);
+    }
+    /**
+     * Search input: `_query` follows every keystroke, but the re-render waits until typing pauses (200 ms), so the
+     * input is not replaced under the user's fingers. Focus and caret are restored after that re-render.
+     */
+    #bindSearch() {
+        const search = this.element?.querySelector('[data-hub-search]');
+        if (!search) return;
+        if (this._searchState) {
+            const state = this._searchState;
+            this._searchState = null;
+            if (state.focused) {
+                search.focus({ preventScroll: true });
+                const end = search.value.length;
+                search.setSelectionRange(Math.min(state.start ?? end, end), Math.min(state.end ?? end, end));
+            }
+        }
+        search.addEventListener('input', (ev) => {
+            this._query = ev.currentTarget.value ?? '';
+            clearTimeout(this._searchTimer);
+            this._searchTimer = setTimeout(() => {
+                this._searchTimer = null;
+                this.#rerenderSearch();
+            }, 200);
+        });
+    }
+    /** Re-render after the search debounce, remembering whether the input had focus and where the caret was. */
+    #rerenderSearch() {
+        const search = this.element?.querySelector('[data-hub-search]');
+        this._searchState = search
+            ? {
+                  focused: search === document.activeElement,
+                  start: search.selectionStart,
+                  end: search.selectionEnd,
+              }
+            : null;
+        this.render({
+            force: false,
+        });
+    }
+    /**
+     * Chapter list and reader after a render. The list is only centred on the active chapter when it changed
+     * (open or selection), so a plain re-render keeps the reader's position. Selecting a chapter resets the reader.
+     */
+    #applyChapterScroll() {
+        const reader = this.element?.querySelector('.brumas-hub-reader');
+        if (reader && this._resetReaderScroll) reader.scrollTop = 0;
+        this._resetReaderScroll = false;
+        const list = this.element?.querySelector('.brumas-hub-chapters');
+        const active = this.element?.querySelector('.brumas-hub-chapter-btn--active');
+        if (list && active && this._scrollActiveChapter) {
+            const listBox = list.getBoundingClientRect();
+            const activeBox = active.getBoundingClientRect();
+            list.scrollTop += activeBox.top - listBox.top - (listBox.height - activeBox.height) / 2;
+        }
+        this._scrollActiveChapter = false;
+    }
+    /**
+     * A real tab change plays the new panel's entrance once. The hub re-renders its whole DOM on every action, so
+     * the class is applied only when the active tab differs from the one last rendered (not on search or saves).
+     */
+    #applyTabEnter(context) {
+        const tab = context?.activeTab;
+        const previous = this._renderedTab;
+        this._renderedTab = tab;
+        if (previous === undefined || previous === tab) return;
+        this.element?.querySelector('.brumas-hub-main > :first-child')?.classList.add('brumas-hub-panel--enter');
+    }
+    /** Marks the objective row toggled by the GM, after its re-render, so the check and the strike animate once. */
+    #tickObjective(missionId, index) {
+        const buttons = this.element?.querySelectorAll('[data-action="toggleObjective"]') ?? [];
+        for (const btn of buttons) {
+            if (btn.dataset.missionId !== missionId || Number(btn.dataset.objectiveIndex) !== index) continue;
+            btn.closest('.brumas-hub-objective')?.classList.add('brumas-hub-objective--tick');
+            return;
+        }
+    }
+    /**
+     * Escape closes the hub only when it is the topmost thing the user is dealing with. A framed window or dialog
+     * above the hub (they all open above it) keeps Escape: core and the dialog close it. Registered in the capture
+     * phase so this decision is taken before core's dismiss handler runs.
+     */
+    #bindEscape() {
+        if (this._escHandler) return;
+        this._escHandler = (ev) => {
+            if (ev.key !== 'Escape' || !this.rendered) return;
+            // The welcome splash is above the hub and takes this key (its own listener runs after this one).
+            if (isWelcomeSplashOpen()) return;
+            if (hasOtherFramedWindow(this)) return;
+            const focused = document.activeElement;
+            if (
+                focused &&
+                !this.element?.contains(focused) &&
+                ['INPUT', 'TEXTAREA', 'SELECT'].includes(focused.tagName)
+            ) {
+                return;
+            }
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            this.close();
+        };
+        window.addEventListener('keydown', this._escHandler, { capture: true });
     }
     /* -------------------------------------------- */
     /*  Actions                                     */
@@ -402,7 +743,7 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
     /** @this {BrumasGrimorioHubSheet} */
     static #onSwitchHubTab(event, target) {
         const next = target.dataset.tab;
-        if (!['rules', 'diary', 'missions', 'dossier', 'shop', 'vault'].includes(next)) return;
+        if (!HUB_TAB_KEYS.includes(next)) return;
         this._activeTab = next;
         this.render({
             force: false,
@@ -413,12 +754,11 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         const id = target.dataset.chapter;
         if (!id) return;
         this._activeChapter = id;
+        // The reader is reset and the list centred in _onRender, after the DOM is replaced (not in a rAF).
+        this._resetReaderScroll = true;
+        this._scrollActiveChapter = true;
         this.render({
             force: false,
-        });
-        requestAnimationFrame(() => {
-            const reader = this.element?.querySelector('.brumas-hub-reader');
-            if (reader) reader.scrollTop = 0;
         });
     }
     /** @this {BrumasGrimorioHubSheet} */
@@ -426,7 +766,7 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         const secId = target.dataset.sectionId;
         if (!secId || !this.element) return;
         const heading = this.element.querySelector(`#${CSS.escape(secId)}`);
-        heading?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        heading?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
     }
     /** @this {BrumasGrimorioHubSheet} */
     static #onOpenJournal(event, target) {
@@ -486,9 +826,11 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         const all = game.settings.get(SYSTEM_ID, MISSIONS_SETTING) ?? [];
         const next = toggleMissionObjective(all, missionId, index);
         await game.settings.set(SYSTEM_ID, MISSIONS_SETTING, next);
-        this.render({
+        // Awaited, so the row is marked on the DOM that stays on screen (the settings onChange may also re-render).
+        await this.render({
             force: false,
         });
+        this.#tickObjective(missionId, index);
     }
     /** @this {BrumasGrimorioHubSheet} */
     static async #onDeleteMission(event, target) {
@@ -609,7 +951,7 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             ],
             rejectClose: false,
         });
-        if (!data || !String(data.name ?? '').trim()) return;
+        if (!isFormResult(data) || !String(data.name ?? '').trim()) return;
         const img = String(data.img ?? '').trim() || 'icons/svg/mystery-man.svg';
         const created = await foundry.documents.Actor.create({
             name: String(data.name).trim(),
@@ -721,7 +1063,7 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             ],
             rejectClose: false,
         });
-        if (!data) return;
+        if (!isFormResult(data)) return;
         const all = game.settings.get(SYSTEM_ID, DOSSIER_SETTING) ?? [];
         await game.settings.set(
             SYSTEM_ID,
@@ -820,6 +1162,8 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
     }
     /** @this {BrumasGrimorioHubSheet} */
     static async #onHubDrawCard() {
+        // Operator rule: the GM never draws an Extra Action Card (players claim their own pending draws only).
+        if (game.user?.isGM) return;
         const actor = resolveActiveActor(this._actor);
         const talent = actor?.system?.pendingCardDraws?.[0];
         if (!actor || !talent) {
@@ -832,22 +1176,267 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         });
     }
     /** @this {BrumasGrimorioHubSheet} */
-    static async #onHubShuffleDeck() {
-        await shuffleWorldDeck();
-        this.render({
-            force: false,
-        });
+    static #onShowWelcome() {
+        showWelcomeSplash({ remember: false });
     }
     /** @this {BrumasGrimorioHubSheet} */
-    static async #onHubRecallDeck() {
-        await recallWorldDeck();
-        this.render({
-            force: false,
-        });
+    static async #onCreateLoreEntry() {
+        if (!game.user?.isGM) return;
+        const draft = await this.#promptLoreEntry();
+        if (!draft) return;
+        const folder = await ensureLoreFolder();
+        const entry = await foundry.documents.JournalEntry.create(
+            buildLoreEntryData({
+                draft,
+                folderId: folder.id,
+                textPageName: game.i18n.localize('BRUMAS.Hub.newJournalPage'),
+            })
+        );
+        entry?.sheet?.render(true);
+        this.render({ force: false });
     }
     /** @this {BrumasGrimorioHubSheet} */
-    static #onHubOpenDeck() {
-        getExtraActionDeck()?.sheet?.render(true);
+    static async #onToggleLoreVisibility(event, target) {
+        if (!game.user?.isGM) return;
+        const entry = game.journal?.get(target.dataset.journalId);
+        if (!entry || !isLoreEntry(entry)) return;
+        const next = nextVisibility(visibilityFromOwnership(entry.ownership?.default));
+        // Only the default level changes, so per-user ownership on the entry is kept.
+        await entry.update({ 'ownership.default': ownershipDefaultFor(next) });
+    }
+    /** @this {BrumasGrimorioHubSheet} */
+    static async #onDeleteLoreEntry(event, target) {
+        if (!game.user?.isGM) return;
+        const entry = game.journal?.get(target.dataset.journalId);
+        if (!entry || !isLoreEntry(entry)) return;
+        const i18n = game.i18n;
+        const confirmed = await foundry.applications.api.DialogV2.confirm({
+            classes: ['brumas', 'brumas-dialog'],
+            window: { title: i18n.localize('BRUMAS.Lore.deleteTitle') },
+            content: `<p>${escapeHtml(i18n.format('BRUMAS.Lore.deleteConfirm', { name: entry.name }))}</p>`,
+            yes: { label: i18n.localize('BRUMAS.Lore.delete'), icon: 'fa-solid fa-trash' },
+            no: { label: i18n.localize('BRUMAS.Missions.cancel'), icon: 'fa-solid fa-xmark' },
+            rejectClose: false,
+        });
+        if (confirmed !== true) return;
+        await entry.delete();
+    }
+    /** @this {BrumasGrimorioHubSheet} */
+    static async #onEditDifficultyLevels() {
+        if (!game.user?.isGM) return;
+        await this.#promptDifficultyEditor();
+    }
+    /** Lore entry dialog (GM). Resolves to the normalized draft, or null when cancelled or invalid. */
+    async #promptLoreEntry() {
+        const i18n = game.i18n;
+        const content = `
+          <div class="brumas-mission-form">
+            <label class="brumas-field">
+              <span class="brumas-label">${escapeHtml(i18n.localize('BRUMAS.Field.name'))}</span>
+              <input type="text" name="name" maxlength="80" required>
+            </label>
+            <label class="brumas-field">
+              <span class="brumas-label">${escapeHtml(i18n.localize('BRUMAS.Lore.imageField'))}</span>
+              <input type="text" name="image" placeholder="https://... ou systems/...">
+            </label>
+            <label class="brumas-field">
+              <span class="brumas-label">${escapeHtml(i18n.localize('BRUMAS.Missions.Field.visibility'))}</span>
+              <select name="visibility">
+                <option value="gmOnly" selected>${escapeHtml(i18n.localize('BRUMAS.Missions.Visibility.gmOnly'))}</option>
+                <option value="public">${escapeHtml(i18n.localize('BRUMAS.Missions.Visibility.public'))}</option>
+              </select>
+            </label>
+          </div>
+        `;
+        const data = await foundry.applications.api.DialogV2.wait({
+            classes: ['brumas', 'brumas-dialog'],
+            window: { title: i18n.localize('BRUMAS.Lore.create') },
+            position: { width: 460 },
+            content,
+            buttons: [
+                {
+                    action: 'create',
+                    icon: 'fa-solid fa-scroll',
+                    label: i18n.localize('BRUMAS.Macro.create'),
+                    default: true,
+                    callback: (event, button) =>
+                        new foundry.applications.ux.FormDataExtended(button.form).object,
+                },
+                {
+                    action: 'cancel',
+                    type: 'button',
+                    icon: 'fa-solid fa-xmark',
+                    label: i18n.localize('BRUMAS.Missions.cancel'),
+                    // `false`, not null: a null callback result falls back to the button's action name (truthy).
+                    callback: () => false,
+                },
+            ],
+            rejectClose: false,
+        });
+        if (!data || typeof data !== 'object') return null;
+        const parsed = normalizeLoreDraft(data);
+        if (!parsed.ok) {
+            ui.notifications.warn(
+                i18n.localize(
+                    parsed.error === 'name' ? 'BRUMAS.Lore.nameRequired' : 'BRUMAS.Lore.invalidImage'
+                )
+            );
+            return null;
+        }
+        return parsed.draft;
+    }
+    /** GM: edits the nine level names and descriptions. Empty fields fall back to the built-in text. */
+    async #promptDifficultyEditor() {
+        const i18n = game.i18n;
+        const stored = game.settings.get(SYSTEM_ID, DIFFICULTY_SETTING) ?? {};
+        const custom = normalizeCustomLevels(stored);
+        const rows = DIFFICULTY_LEVELS.map((level) => {
+            const defaultName = i18n.localize(`BRUMAS.Difficulty.Level.${level.key}.name`);
+            const defaultDescription = i18n.localize(
+                `BRUMAS.Difficulty.Level.${level.key}.description`
+            );
+            return `
+              <div class="brumas-diff-edit-row">
+                <h3 class="brumas-diff-edit-title">${level.value}. ${escapeHtml(defaultName)}</h3>
+                <label class="brumas-field">
+                  <span class="brumas-label">${escapeHtml(i18n.localize('BRUMAS.Field.name'))}</span>
+                  <input type="text" name="${level.value}.name" maxlength="40"
+                         value="${escapeHtml(custom[level.value].name)}" placeholder="${escapeHtml(defaultName)}">
+                </label>
+                <label class="brumas-field">
+                  <span class="brumas-label">${escapeHtml(i18n.localize('BRUMAS.Difficulty.fieldDescription'))}</span>
+                  <input type="text" name="${level.value}.description" maxlength="160"
+                         value="${escapeHtml(custom[level.value].description)}" placeholder="${escapeHtml(defaultDescription)}">
+                </label>
+              </div>
+            `;
+        }).join('');
+        const content = `
+          <p class="brumas-diff-edit-hint">${escapeHtml(i18n.localize('BRUMAS.Difficulty.editHint'))}</p>
+          <div class="brumas-diff-edit-list">${rows}</div>
+        `;
+        const result = await foundry.applications.api.DialogV2.wait({
+            classes: ['brumas', 'brumas-dialog', 'brumas-diff-editor'],
+            window: { title: i18n.localize('BRUMAS.Difficulty.editTitle') },
+            position: { width: 560 },
+            content,
+            buttons: [
+                {
+                    action: 'save',
+                    icon: 'fa-solid fa-check',
+                    label: i18n.localize('BRUMAS.Missions.save'),
+                    default: true,
+                    callback: (event, button) => ({
+                        mode: 'save',
+                        values: foundry.utils.expandObject(
+                            new foundry.applications.ux.FormDataExtended(button.form).object
+                        ),
+                    }),
+                },
+                {
+                    action: 'restore',
+                    icon: 'fa-solid fa-rotate-left',
+                    label: i18n.localize('BRUMAS.Difficulty.restore'),
+                    callback: () => ({ mode: 'restore' }),
+                },
+                {
+                    action: 'cancel',
+                    type: 'button',
+                    icon: 'fa-solid fa-xmark',
+                    label: i18n.localize('BRUMAS.Missions.cancel'),
+                    callback: () => false,
+                },
+            ],
+            rejectClose: false,
+        });
+        if (!result || typeof result !== 'object') return;
+        if (result.mode === 'restore') {
+            const confirmed = await foundry.applications.api.DialogV2.confirm({
+                classes: ['brumas', 'brumas-dialog'],
+                window: { title: i18n.localize('BRUMAS.Difficulty.restore') },
+                content: `<p>${escapeHtml(i18n.localize('BRUMAS.Difficulty.restoreConfirm'))}</p>`,
+                yes: { label: i18n.localize('BRUMAS.Difficulty.restore'), icon: 'fa-solid fa-rotate-left' },
+                no: { label: i18n.localize('BRUMAS.Missions.cancel'), icon: 'fa-solid fa-xmark' },
+                rejectClose: false,
+            });
+            if (confirmed === true) await game.settings.set(SYSTEM_ID, DIFFICULTY_SETTING, {});
+            return;
+        }
+        if (result.mode === 'save') {
+            await game.settings.set(
+                SYSTEM_ID,
+                DIFFICULTY_SETTING,
+                normalizeCustomLevels(result.values)
+            );
+        }
+    }
+    /**
+     * Calculator inputs. Changes update the result card and the table highlight in place: the hub is not
+     * re-rendered, so the input keeps its focus while the user types. Out-of-range typing is ignored and
+     * clamped only on `change`.
+     */
+    #bindDifficulty() {
+        const root = this.element?.querySelector('[data-hub-difficulty]');
+        if (!root) return;
+        const levelSelect = root.querySelector('#brumas-diff-level');
+        const diceInput = root.querySelector('#brumas-diff-dice');
+        levelSelect?.addEventListener('change', (ev) => {
+            const value = Number(ev.currentTarget.value);
+            if (!DIFFICULTY_LEVELS.some((level) => level.value === value)) return;
+            this._difficulty.level = value;
+            this.#updateDifficultyView();
+        });
+        diceInput?.addEventListener('input', (ev) => {
+            const value = Math.trunc(Number(ev.currentTarget.value));
+            if (!Number.isFinite(value) || value < 1 || value > DIFFICULTY_MAX_DICE) return;
+            this._difficulty.dice = value;
+            this.#updateDifficultyView();
+        });
+        diceInput?.addEventListener('change', (ev) => {
+            // Number('') is 0, so an empty field must be read as "no value" and fall back to the last valid one.
+            const raw = String(ev.currentTarget.value ?? '').trim();
+            const typed = raw === '' ? Number.NaN : Math.trunc(Number(raw));
+            const value = Number.isFinite(typed)
+                ? Math.min(Math.max(typed, 1), DIFFICULTY_MAX_DICE)
+                : this._difficulty.dice;
+            this._difficulty.dice = value;
+            ev.currentTarget.value = String(value);
+            this.#updateDifficultyView();
+        });
+    }
+    /** Writes the result card and moves the table highlight from `_difficulty`, without re-rendering. */
+    #updateDifficultyView() {
+        const root = this.element?.querySelector('[data-hub-difficulty]');
+        if (!root) return;
+        const { level, dice } = this._difficulty;
+        const odds = oddsView(describeOdds({ dice, difficulty: level }), level);
+        const setText = (selector, text, { fade = false } = {}) => {
+            const el = root.querySelector(selector);
+            if (!el) return;
+            const changed = el.textContent !== text;
+            el.textContent = text;
+            if (fade && changed) restartMotionClass(el, 'brumas-diff-fade');
+        };
+        setText('[data-diff-percent]', odds.percentLabel, { fade: true });
+        setText('[data-diff-band]', odds.bandLabel);
+        setText('[data-diff-needs]', odds.needsLabel);
+        let newlySelected = null;
+        for (const cell of root.querySelectorAll('[data-diff-cell]')) {
+            const wasSelected = cell.classList.contains('brumas-diff-cell--selected');
+            const selected = Number(cell.dataset.level) === level && Number(cell.dataset.dice) === dice;
+            cell.classList.toggle('brumas-diff-cell--selected', selected);
+            if (selected) cell.setAttribute('aria-current', 'true');
+            else cell.removeAttribute('aria-current');
+            if (selected && !wasSelected) newlySelected = cell;
+        }
+        // Pulse only when the selection really moved: `change` after `input` with the same value must not replay it.
+        if (newlySelected) {
+            for (const cell of root.querySelectorAll('.brumas-diff-cell--pulse')) cell.classList.remove('brumas-diff-cell--pulse');
+            restartMotionClass(newlySelected, 'brumas-diff-cell--pulse');
+        }
+        for (const row of root.querySelectorAll('[data-diff-row]')) {
+            row.classList.toggle('brumas-diff-row--selected', Number(row.dataset.diffRow) === level);
+        }
     }
     async #promptMissionDialog(existing) {
         const i18n = game.i18n;
@@ -916,7 +1505,7 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             ],
             rejectClose: false,
         });
-        if (!data) return;
+        if (!isFormResult(data)) return;
         const lines = String(data.objectives ?? '')
             .split(/\r?\n/)
             .map((line) => line.trim())
@@ -939,6 +1528,14 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         const all = game.settings.get(SYSTEM_ID, MISSIONS_SETTING) ?? [];
         await game.settings.set(SYSTEM_ID, MISSIONS_SETTING, upsertMission(all, draft));
         this.render({
+            force: false,
+        });
+    }
+}
+/** Re-render the open hub (called when a world setting it shows changes, on every client). */
+export function refreshOpenGrimorioHub() {
+    if (hubInstance?.rendered) {
+        hubInstance.render({
             force: false,
         });
     }

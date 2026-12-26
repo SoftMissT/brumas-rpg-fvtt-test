@@ -1,6 +1,112 @@
 <section class="brumas-sheet-body brumas-character brumas-sheet--horizontal" data-edit-mode="{{#if editMode}}true{{else}}false{{/if}}" data-active="{{#if isActive}}true{{else}}false{{/if}}">
   <div class="brumas-drop-banner" aria-hidden="true">{{localize "BRUMAS.Drop.hint"}}</div>
 
+  <header class="brumas-sheet-head">
+    <div class="brumas-head-id">
+      {{#if canEditFields}}
+      <input class="brumas-name" type="text" name="name" value="{{actor.name}}"
+             aria-label="{{localize 'BRUMAS.Field.name'}}" placeholder="{{localize 'BRUMAS.Field.name'}}"
+             spellcheck="false" autocomplete="off">
+      {{else}}
+      <h1 class="brumas-name brumas-name--display" title="{{actor.name}}">{{actor.name}}</h1>
+      {{/if}}
+
+      <div class="brumas-head-line">
+        {{#if canEditFields}}
+        <label class="brumas-field brumas-field--concept">
+          <span class="brumas-label">{{localize "BRUMAS.Field.concept"}}</span>
+          <input type="text" name="system.concept" value="{{system.concept}}">
+        </label>
+        <label class="brumas-field brumas-field--trade">
+          <span class="brumas-label">{{localize "BRUMAS.Field.trade"}}</span>
+          <input type="text" name="system.trade" value="{{system.trade}}">
+        </label>
+        {{else}}
+        <dl class="brumas-identity-readout">
+          <div>
+            <dt>{{localize "BRUMAS.Field.concept"}}</dt>
+            <dd>{{#if system.concept}}{{system.concept}}{{else}}-{{/if}}</dd>
+          </div>
+          <div>
+            <dt>{{localize "BRUMAS.Field.trade"}}</dt>
+            <dd>{{#if system.trade}}{{system.trade}}{{else}}-{{/if}}</dd>
+          </div>
+        </dl>
+        {{/if}}
+      </div>
+
+      <div class="brumas-identity-badges">
+        <span class="brumas-condition brumas-condition--{{conditionKey}}" title="{{localize 'BRUMAS.Npc.condition'}}">
+          <span class="brumas-condition-dot" aria-hidden="true"></span>
+          <span>{{localize conditionLabel}}</span>
+          {{#if incapacitated}}
+          <span class="brumas-chip brumas-chip--danger">{{localize "BRUMAS.Vitality.incapacitated"}}</span>
+          {{else if conditionDnModifier}}
+          <span class="brumas-chip brumas-chip--warn">+{{conditionDnModifier}} DN</span>
+          {{/if}}
+        </span>
+
+        {{#if editMode}}
+        <span class="brumas-mode-pill brumas-mode-pill--edit">
+          <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
+          <span>{{localize "BRUMAS.Sheet.editModeOn"}}</span>
+        </span>
+        {{/if}}
+        {{#unless isActive}}
+        <span class="brumas-mode-pill brumas-mode-pill--inactive">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          <span>{{localize "BRUMAS.Sheet.inactive"}}</span>
+        </span>
+        {{/unless}}
+      </div>
+    </div>
+
+    <div class="brumas-head-stats">
+      {{#if canEditFields}}
+      <label class="brumas-xp">
+        <span class="brumas-label">{{localize "BRUMAS.Field.xp"}}</span>
+        <input type="number" name="system.xp" value="{{system.xp}}" min="0" step="1">
+      </label>
+      {{else}}
+      <div class="brumas-xp brumas-xp--readonly">
+        <span class="brumas-label">{{localize "BRUMAS.Field.xp"}}</span>
+        <strong class="brumas-xp-value">{{system.xp}}</strong>
+      </div>
+      {{/if}}
+
+      <div class="brumas-pc-pill" data-resource="pc" title="{{localize pcResource.label}} ({{pcResource.footer}})">
+        <span class="brumas-label">{{localize pcResource.abbr}}</span>
+        <strong class="brumas-pc-value">{{pcResource.value}}</strong>
+      </div>
+    </div>
+
+    <div class="brumas-head-tools">
+      <button type="button" class="brumas-icon-btn brumas-head-tool brumas-shop-btn" data-action="openShop"
+              aria-label="{{localize 'BRUMAS.Hub.Tab.shop'}}" title="{{localize 'BRUMAS.Shop.openTooltip'}}">
+        <i class="fa-solid fa-store" aria-hidden="true"></i>
+      </button>
+
+      <button type="button" class="brumas-icon-btn brumas-head-tool brumas-grimorio-btn" data-action="openGrimorio"
+              aria-label="{{localize 'BRUMAS.Hub.shortLabel'}}" title="{{localize 'BRUMAS.Hub.openTooltip'}}">
+        <i class="fa-solid fa-book-journal-whills" aria-hidden="true"></i>
+      </button>
+
+      {{#if isGM}}
+      <button type="button" class="brumas-icon-btn brumas-head-tool brumas-gm-panel-btn" data-action="openGmPanel"
+              aria-label="{{localize 'BRUMAS.Sheet.gmPanel'}}" title="{{localize 'BRUMAS.Sheet.gmPanel'}}">
+        <i class="fa-solid fa-crown" aria-hidden="true"></i>
+      </button>
+      {{/if}}
+    </div>
+  </header>
+
+  {{#unless isActive}}
+  <div class="brumas-status-banner" role="alert">
+    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+    <span>{{localize "BRUMAS.Sheet.inactiveBanner"}}</span>
+  </div>
+  {{/unless}}
+
   <div class="brumas-spread">
     <aside class="brumas-identity">
       <div class="brumas-portrait-shell">
@@ -34,103 +140,6 @@
         </div>
       </section>
 
-      <div class="brumas-identity-header">
-        {{#if canEditFields}}
-        <input class="brumas-name" type="text" name="name" value="{{actor.name}}"
-               aria-label="{{localize 'BRUMAS.Field.name'}}" placeholder="{{localize 'BRUMAS.Field.name'}}"
-               spellcheck="false" autocomplete="off">
-        {{else}}
-        <h1 class="brumas-name brumas-name--display">{{actor.name}}</h1>
-        {{/if}}
-
-        <div class="brumas-identity-badges">
-          <span class="brumas-condition brumas-condition--{{conditionKey}}" title="{{localize 'BRUMAS.Npc.condition'}}">
-            <span class="brumas-condition-dot" aria-hidden="true"></span>
-            <span>{{localize conditionLabel}}</span>
-            {{#if incapacitated}}
-            <span class="brumas-chip brumas-chip--danger">{{localize "BRUMAS.Vitality.incapacitated"}}</span>
-            {{else if conditionDnModifier}}
-            <span class="brumas-chip brumas-chip--warn">+{{conditionDnModifier}} DN</span>
-            {{/if}}
-          </span>
-
-          {{#if editMode}}
-          <span class="brumas-mode-pill brumas-mode-pill--edit">
-            <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
-            <span>{{localize "BRUMAS.Sheet.editModeOn"}}</span>
-          </span>
-          {{/if}}
-          {{#unless isActive}}
-          <span class="brumas-mode-pill brumas-mode-pill--inactive">
-            <i class="fa-solid fa-lock" aria-hidden="true"></i>
-            <span>{{localize "BRUMAS.Sheet.inactive"}}</span>
-          </span>
-          {{/unless}}
-        </div>
-      </div>
-
-      <div class="brumas-identity-fields">
-        {{#if canEditFields}}
-        <label class="brumas-field brumas-field--concept">
-          <span class="brumas-label">{{localize "BRUMAS.Field.concept"}}</span>
-          <input type="text" name="system.concept" value="{{system.concept}}">
-        </label>
-        <label class="brumas-field brumas-field--trade">
-          <span class="brumas-label">{{localize "BRUMAS.Field.trade"}}</span>
-          <input type="text" name="system.trade" value="{{system.trade}}">
-        </label>
-        {{else}}
-        <dl class="brumas-identity-readout">
-          <div>
-            <dt>{{localize "BRUMAS.Field.concept"}}</dt>
-            <dd>{{#if system.concept}}{{system.concept}}{{else}}-{{/if}}</dd>
-          </div>
-          <div>
-            <dt>{{localize "BRUMAS.Field.trade"}}</dt>
-            <dd>{{#if system.trade}}{{system.trade}}{{else}}-{{/if}}</dd>
-          </div>
-        </dl>
-        {{/if}}
-      </div>
-
-      <div class="brumas-identity-meta">
-        {{#if canEditFields}}
-        <label class="brumas-xp">
-          <span class="brumas-label">{{localize "BRUMAS.Field.xp"}}</span>
-          <input type="number" name="system.xp" value="{{system.xp}}" min="0" step="1">
-        </label>
-        {{else}}
-        <div class="brumas-xp brumas-xp--readonly">
-          <span class="brumas-label">{{localize "BRUMAS.Field.xp"}}</span>
-          <strong class="brumas-xp-value">{{system.xp}}</strong>
-        </div>
-        {{/if}}
-
-        <div class="brumas-pc-pill" data-resource="pc" title="{{localize pcResource.label}} ({{pcResource.footer}})">
-          <span class="brumas-label">{{localize pcResource.abbr}}</span>
-          <strong class="brumas-pc-value">{{pcResource.value}}</strong>
-        </div>
-
-        <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--xs brumas-shop-btn" data-action="openShop"
-                title="{{localize 'BRUMAS.Shop.openTooltip'}}">
-          <i class="fa-solid fa-store" aria-hidden="true"></i>
-          <span>{{localize "BRUMAS.Hub.Tab.shop"}}</span>
-        </button>
-
-        <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs brumas-grimorio-btn" data-action="openGrimorio"
-                title="{{localize 'BRUMAS.Hub.openTooltip'}}">
-          <i class="fa-solid fa-book-journal-whills" aria-hidden="true"></i>
-          <span>{{localize "BRUMAS.Hub.shortLabel"}}</span>
-        </button>
-
-        {{#if isGM}}
-        <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--xs brumas-gm-panel-btn" data-action="openGmPanel">
-          <i class="fa-solid fa-crown" aria-hidden="true"></i>
-          <span>{{localize "BRUMAS.Sheet.gmPanel"}}</span>
-        </button>
-        {{/if}}
-      </div>
-
       <nav class="brumas-vault-dock" aria-label="{{localize 'BRUMAS.Popup.dockLabel'}}">
         <span class="brumas-eyebrow">{{localize "BRUMAS.Popup.dockLabel"}}</span>
         <div class="brumas-vault-dock-list">
@@ -151,127 +160,114 @@
     </aside>
 
     <div class="brumas-board">
-      {{#unless isActive}}
-      <div class="brumas-status-banner" role="alert">
-        <i class="fa-solid fa-lock" aria-hidden="true"></i>
-        <span>{{localize "BRUMAS.Sheet.inactiveBanner"}}</span>
-      </div>
-      {{/unless}}
-
-      <div class="brumas-bezel-shell brumas-hud-shell">
-        <div class="brumas-bezel-core brumas-hud-band">
-          <section class="brumas-panel brumas-panel--resources">
-            <header class="brumas-panel-head">
-              <h2>{{localize "BRUMAS.Section.resources"}}</h2>
-              <span class="brumas-rule" aria-hidden="true"></span>
-              {{#if isGM}}
-              <button type="button" class="brumas-icon-btn brumas-world-res-btn" data-action="configureWorldResource"
-                      aria-label="{{localize 'BRUMAS.WorldResource.configure'}}" title="{{localize 'BRUMAS.WorldResource.configure'}}">
-                <i class="fa-solid fa-sliders" aria-hidden="true"></i>
-              </button>
-              {{/if}}
-            </header>
-            <div class="brumas-resources brumas-hud">
-              {{#each resourceBars as |res|}}
-              <div class="brumas-res brumas-res--{{res.key}} brumas-res--barred brumas-bar-state--{{res.state}}{{#if res.theme}} brumas-res-theme--{{res.theme}}{{/if}}" data-resource="{{res.key}}">
-                <div class="brumas-res-head">
-                  <label class="brumas-res-label" for="{{res.inputId}}">
-                    <i class="fa-solid {{res.icon}} brumas-res-icon" aria-hidden="true"></i>
-                    <span>{{res.displayLabel}}</span>
-                    <b>{{res.displayAbbr}}</b>
-                  </label>
-                  <span class="brumas-res-pool">
-                    {{#if ../canEditResources}}
-                    <input id="{{res.inputId}}" type="number" name="{{res.path}}" value="{{res.value}}"
-                           {{#if res.inputMin}}min="{{res.inputMin}}"{{/if}} step="1"
-                           aria-label="{{res.displayLabel}}">
-                    {{else}}
-                    <strong class="brumas-res-readout">{{res.value}}</strong>
-                    {{/if}}
-                    {{#if res.editableMax}}
-                    <span class="brumas-res-slash">/</span>
-                    <input class="brumas-res-max-input" type="number" name="{{res.maxPath}}" value="{{res.max}}"
-                           min="1" max="999" step="1" aria-label="{{res.displayLabel}} Max">
-                    {{else}}
-                    <span class="brumas-res-max">/ {{res.max}}</span>
-                    {{/if}}
-                  </span>
-                </div>
-                <div class="brumas-bar brumas-bar--{{res.key}}{{#if res.theme}} brumas-bar-theme--{{res.theme}}{{/if}}" role="progressbar"
-                     aria-label="{{res.displayLabel}}" aria-valuemin="0" aria-valuemax="{{res.max}}"
-                     aria-valuenow="{{res.ariaValue}}" aria-valuetext="{{res.valueText}}"
-                     data-state="{{res.state}}" style="--br-fill: {{res.percent}}%">
-                  <span class="brumas-bar-fill"></span>
-                  <span class="brumas-bar-gloss" aria-hidden="true"></span>
-                </div>
-              </div>
-              {{/each}}
+      <section class="brumas-panel brumas-panel--resources">
+        <header class="brumas-panel-head">
+          <h2>{{localize "BRUMAS.Section.resources"}}</h2>
+          {{#if isGM}}
+          <button type="button" class="brumas-icon-btn brumas-world-res-btn" data-action="configureWorldResource"
+                  aria-label="{{localize 'BRUMAS.WorldResource.configure'}}" title="{{localize 'BRUMAS.WorldResource.configure'}}">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+          </button>
+          {{/if}}
+        </header>
+        <div class="brumas-resources brumas-hud">
+          {{#each resourceBars as |res|}}
+          <div class="brumas-res brumas-res--{{res.key}} brumas-res--barred brumas-bar-state--{{res.state}}{{#if res.theme}} brumas-res-theme--{{res.theme}}{{/if}}" data-resource="{{res.key}}">
+            <div class="brumas-res-head">
+              <label class="brumas-res-label" for="{{res.inputId}}">
+                <i class="fa-solid {{res.icon}} brumas-res-icon" aria-hidden="true"></i>
+                <span>{{res.displayLabel}}</span>
+                <b>{{res.displayAbbr}}</b>
+              </label>
+              <span class="brumas-res-pool">
+                {{#if ../canEditResources}}
+                <input id="{{res.inputId}}" type="number" name="{{res.path}}" value="{{res.value}}"
+                       {{#if res.inputMin}}min="{{res.inputMin}}"{{/if}} step="1"
+                       aria-label="{{res.displayLabel}}">
+                {{else}}
+                <strong class="brumas-res-readout">{{res.value}}</strong>
+                {{/if}}
+                {{#if res.editableMax}}
+                <span class="brumas-res-slash">/</span>
+                <input class="brumas-res-max-input" type="number" name="{{res.maxPath}}" value="{{res.max}}"
+                       min="1" max="999" step="1" aria-label="{{res.displayLabel}} Max">
+                {{else}}
+                <span class="brumas-res-max">/ {{res.max}}</span>
+                {{/if}}
+              </span>
             </div>
-          </section>
-
-          <section class="brumas-panel brumas-panel--coins">
-            <header class="brumas-panel-head">
-              <h2>{{localize "BRUMAS.Section.coins"}}</h2>
-              <span class="brumas-rule" aria-hidden="true"></span>
-              <span class="brumas-panel-hint">{{localize "BRUMAS.Coin.capHint"}}</span>
-            </header>
-            <div class="brumas-coins">
-              <div class="brumas-coin brumas-coin--chaos">
-                <div class="brumas-coin-visual" aria-hidden="true">
-                  <span class="brumas-coin-3d brumas-coin-3d--chaos"></span>
-                  <span class="brumas-coin-glow"></span>
-                </div>
-                <div class="brumas-coin-body">
-                  <div class="brumas-coin-head">
-                    <label class="brumas-coin-label" for="brumas-coin-chaos">
-                      <span>{{localize "BRUMAS.Coin.chaos"}}</span>
-                    </label>
-                    <span class="brumas-coin-pips" aria-hidden="true">
-                      {{#each chaosPips as |pip|}}<span class="brumas-coin-pip{{#if pip.filled}} brumas-coin-pip--on{{/if}}"></span>{{/each}}
-                    </span>
-                    {{#if canEditResources}}
-                    <input id="brumas-coin-chaos" class="brumas-coin-input" type="number" name="system.coins.chaos"
-                           value="{{system.coins.chaos}}" min="0" max="{{coinCap}}" step="1"
-                           aria-label="{{localize 'BRUMAS.Coin.chaos'}}">
-                    {{else}}
-                    <strong class="brumas-coin-readout">{{system.coins.chaos}}/{{coinCap}}</strong>
-                    {{/if}}
-                  </div>
-                  {{#if canTriggerChaos}}
-                  <button type="button" class="brumas-btn brumas-btn--danger brumas-btn--sm" data-action="triggerCoinEvent" data-coin="chaos">{{localize "BRUMAS.Coin.triggerChaos"}}</button>
-                  {{/if}}
-                </div>
-              </div>
-              <div class="brumas-coin brumas-coin--inspiration">
-                <div class="brumas-coin-visual" aria-hidden="true">
-                  <span class="brumas-coin-3d brumas-coin-3d--inspiration"></span>
-                  <span class="brumas-coin-glow"></span>
-                </div>
-                <div class="brumas-coin-body">
-                  <div class="brumas-coin-head">
-                    <label class="brumas-coin-label" for="brumas-coin-inspiration">
-                      <span>{{localize "BRUMAS.Coin.inspiration"}}</span>
-                    </label>
-                    <span class="brumas-coin-pips" aria-hidden="true">
-                      {{#each inspirationPips as |pip|}}<span class="brumas-coin-pip{{#if pip.filled}} brumas-coin-pip--on{{/if}}"></span>{{/each}}
-                    </span>
-                    {{#if canEditResources}}
-                    <input id="brumas-coin-inspiration" class="brumas-coin-input" type="number" name="system.coins.inspiration"
-                           value="{{system.coins.inspiration}}" min="0" max="{{coinCap}}" step="1"
-                           aria-label="{{localize 'BRUMAS.Coin.inspiration'}}">
-                    {{else}}
-                    <strong class="brumas-coin-readout">{{system.coins.inspiration}}/{{coinCap}}</strong>
-                    {{/if}}
-                  </div>
-                  {{#if canTriggerInspiration}}
-                  <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--sm" data-action="triggerCoinEvent" data-coin="inspiration">{{localize "BRUMAS.Coin.triggerInspiration"}}</button>
-                  {{/if}}
-                </div>
-              </div>
+            <div class="brumas-bar brumas-bar--{{res.key}}{{#if res.theme}} brumas-bar-theme--{{res.theme}}{{/if}}" role="progressbar"
+                 aria-label="{{res.displayLabel}}" aria-valuemin="0" aria-valuemax="{{res.max}}"
+                 aria-valuenow="{{res.ariaValue}}" aria-valuetext="{{res.valueText}}"
+                 data-state="{{res.state}}" style="--br-fill: {{res.percent}}%">
+              <span class="brumas-bar-fill"></span>
+              <span class="brumas-bar-gloss" aria-hidden="true"></span>
             </div>
-          </section>
+          </div>
+          {{/each}}
         </div>
-      </div>
+      </section>
+
+      <section class="brumas-panel brumas-panel--coins">
+        <header class="brumas-panel-head">
+          <h2>{{localize "BRUMAS.Section.coins"}}</h2>
+          <span class="brumas-panel-hint">{{localize "BRUMAS.Coin.capHint"}}</span>
+        </header>
+        <div class="brumas-coins">
+          <div class="brumas-coin brumas-coin--chaos">
+            <div class="brumas-coin-visual" aria-hidden="true">
+              <span class="brumas-coin-3d brumas-coin-3d--chaos"></span>
+              <span class="brumas-coin-glow"></span>
+            </div>
+            <div class="brumas-coin-body">
+              <div class="brumas-coin-head">
+                <label class="brumas-coin-label" for="brumas-coin-chaos">
+                  <span>{{localize "BRUMAS.Coin.chaos"}}</span>
+                </label>
+                <span class="brumas-coin-pips" aria-hidden="true">
+                  {{#each chaosPips as |pip|}}<span class="brumas-coin-pip{{#if pip.filled}} brumas-coin-pip--on{{/if}}"></span>{{/each}}
+                </span>
+                {{#if canEditResources}}
+                <input id="brumas-coin-chaos" class="brumas-coin-input" type="number" name="system.coins.chaos"
+                       value="{{system.coins.chaos}}" min="0" max="{{coinCap}}" step="1"
+                       aria-label="{{localize 'BRUMAS.Coin.chaos'}}">
+                {{else}}
+                <strong class="brumas-coin-readout">{{system.coins.chaos}}/{{coinCap}}</strong>
+                {{/if}}
+              </div>
+              {{#if canTriggerChaos}}
+              <button type="button" class="brumas-btn brumas-btn--danger brumas-btn--sm" data-action="triggerCoinEvent" data-coin="chaos">{{localize "BRUMAS.Coin.triggerChaos"}}</button>
+              {{/if}}
+            </div>
+          </div>
+          <div class="brumas-coin brumas-coin--inspiration">
+            <div class="brumas-coin-visual" aria-hidden="true">
+              <span class="brumas-coin-3d brumas-coin-3d--inspiration"></span>
+              <span class="brumas-coin-glow"></span>
+            </div>
+            <div class="brumas-coin-body">
+              <div class="brumas-coin-head">
+                <label class="brumas-coin-label" for="brumas-coin-inspiration">
+                  <span>{{localize "BRUMAS.Coin.inspiration"}}</span>
+                </label>
+                <span class="brumas-coin-pips" aria-hidden="true">
+                  {{#each inspirationPips as |pip|}}<span class="brumas-coin-pip{{#if pip.filled}} brumas-coin-pip--on{{/if}}"></span>{{/each}}
+                </span>
+                {{#if canEditResources}}
+                <input id="brumas-coin-inspiration" class="brumas-coin-input" type="number" name="system.coins.inspiration"
+                       value="{{system.coins.inspiration}}" min="0" max="{{coinCap}}" step="1"
+                       aria-label="{{localize 'BRUMAS.Coin.inspiration'}}">
+                {{else}}
+                <strong class="brumas-coin-readout">{{system.coins.inspiration}}/{{coinCap}}</strong>
+                {{/if}}
+              </div>
+              {{#if canTriggerInspiration}}
+              <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--sm" data-action="triggerCoinEvent" data-coin="inspiration">{{localize "BRUMAS.Coin.triggerInspiration"}}</button>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <nav class="brumas-sheet-tabs" role="tablist" aria-label="{{localize 'BRUMAS.Tab.navLabel'}}">
         {{#each sheetTabs as |tab|}}
@@ -296,7 +292,7 @@
                   <span class="brumas-rule" aria-hidden="true"></span>
                   <span class="brumas-panel-hint">{{localize "BRUMAS.Section.talentsHint"}}</span>
                 </header>
-                <ol class="brumas-talents brumas-talents--spacious">
+                <ol class="brumas-talents brumas-talents--spacious brumas-pane-scroll">
                   {{#each talents}}
                   {{#if hasItem}}
                   <li class="brumas-talent draggable" data-item-id="{{itemId}}" data-talent-key="{{key}}">
@@ -388,7 +384,7 @@
                       {{/if}}
                     </div>
                   </header>
-                  <div class="brumas-tab-scroll">
+                  <div class="brumas-tab-scroll brumas-pane-scroll">
                     {{#each equipmentGroups as |group|}}
                     <section class="brumas-category" data-category="{{group.key}}">
                       <h3 class="brumas-category-title">
@@ -464,7 +460,7 @@
                       {{/if}}
                     </div>
                   </header>
-                  <div class="brumas-tab-scroll">
+                  <div class="brumas-tab-scroll brumas-pane-scroll">
                     {{#each powerGroups as |group|}}
                     <section class="brumas-category" data-category="{{group.key}}">
                       <h3 class="brumas-category-title">
@@ -525,7 +521,7 @@
                       {{/if}}
                     </div>
                   </header>
-                  <div class="brumas-tab-scroll">
+                  <div class="brumas-tab-scroll brumas-pane-scroll">
                     {{#each knowledgeGroups as |group|}}
                     <section class="brumas-category" data-category="{{group.key}}">
                       <h3 class="brumas-category-title">
@@ -590,7 +586,7 @@
                     <span class="brumas-balance-values">{{balanceLabel}}</span>
                   </div>
                   {{/if}}
-                  <div class="brumas-tab-scroll">
+                  <div class="brumas-tab-scroll brumas-pane-scroll">
                     {{#each peculiarityGroups as |group|}}
                     <section class="brumas-category brumas-category--{{group.tone}}" data-category="{{group.key}}">
                       <h3 class="brumas-category-title">
@@ -637,9 +633,9 @@
         <div class="brumas-tab-pane" data-tab-pane="cards" {{#unless isTabCards}}hidden{{/unless}}>
           <div class="brumas-bezel-shell brumas-cards-shell">
             <div class="brumas-bezel-core">
-              <section class="brumas-panel brumas-panel--cards">
+              <section class="brumas-panel brumas-panel--cards brumas-pane-scroll">
                 <header class="brumas-panel-head">
-                  <h2>{{localize "BRUMAS.Cards.title"}} <span class="brumas-panel-count">{{cards.length}}/{{cardHandMax}}</span></h2>
+                  <h2>{{localize "BRUMAS.Cards.title"}}{{#unless isGM}} <span class="brumas-panel-count">{{cards.length}}/{{cardHandMax}}</span>{{/unless}}</h2>
                   <span class="brumas-rule" aria-hidden="true"></span>
                   <button type="button" class="brumas-icon-btn brumas-expand-btn" data-action="openCollection" data-section="cards"
                           aria-label="{{localize 'BRUMAS.Popup.expand'}}: {{localize 'BRUMAS.Cards.title'}}" title="{{localize 'BRUMAS.Popup.expand'}}">
@@ -647,6 +643,9 @@
                   </button>
                 </header>
 
+                {{#if isGM}}
+                {{> "systems/brumas-rpg/templates/shared/card-rules.hbs" groups=cardRuleGroups}}
+                {{else}}
                 {{#if hasPendingDraws}}
                 <div class="brumas-pending-draws">
                   <span class="brumas-label">{{localize "BRUMAS.Cards.pendingDrawHint"}}</span>
@@ -658,13 +657,6 @@
                     </button>
                     {{/each}}
                   </div>
-                </div>
-                {{else if canManualDrawCard}}
-                <div class="brumas-draw-row">
-                  <span class="brumas-label">{{localize "BRUMAS.Cards.drawGm"}}</span>
-                  {{#each talents}}
-                  <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="drawCard" data-talent="{{key}}"><img src="{{img}}" alt="" width="16" height="16">{{localize label}}</button>
-                  {{/each}}
                 </div>
                 {{else}}
                 <p class="brumas-hint">{{localize "BRUMAS.Cards.earnRuleHint"}}</p>
@@ -708,6 +700,7 @@
                   {{/if}}
                   {{/each}}
                 </ol>
+                {{/if}}
               </section>
             </div>
           </div>
@@ -717,7 +710,7 @@
         <div class="brumas-tab-pane" data-tab-pane="notes" {{#unless isTabNotes}}hidden{{/unless}}>
           <div class="brumas-bezel-shell brumas-notes-shell">
             <div class="brumas-bezel-core">
-              <section class="brumas-panel brumas-panel--notes">
+              <section class="brumas-panel brumas-panel--notes brumas-pane-scroll">
                 <header class="brumas-panel-head">
                   <h2>{{localize "BRUMAS.Section.details"}}</h2>
                   <span class="brumas-rule" aria-hidden="true"></span>

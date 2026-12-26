@@ -82,7 +82,7 @@ export async function promptWorldResourceConfig() {
         rejectClose: false,
     });
 
-    if (!data) return null;
+    if (!data || typeof data !== 'object') return null;
     const next = normalizeWorldResourceConfig({
         enabled: Boolean(data.enabled),
         name: data.name,
