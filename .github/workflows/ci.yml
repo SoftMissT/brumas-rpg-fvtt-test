@@ -2,15 +2,23 @@ name: CI
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "ci/**"]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   validate-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      # Este repositório usa o formato de objetos SHA-256. O actions/checkout cria um repositório
+      # SHA-1 e não acha o commit ("couldn't find remote ref"), então o checkout é feito na mão.
+      - name: Checkout repository (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}" || git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git checkout --detach FETCH_HEAD
+          git log -1 --format='checkout: %H'
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
