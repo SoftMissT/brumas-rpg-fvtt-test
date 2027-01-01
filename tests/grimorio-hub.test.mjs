@@ -42,6 +42,26 @@ test('Codex covers the official BrumasRPG Portal topics in order', () => {
     assert.ok(CODEX_CHAPTERS.every((c) => c.html && c.html.length > 100 && c.part && c.number));
 });
 
+test('Custom dice chapter shows the official Imgur face images and color GIFs', () => {
+    const chapter = CODEX_CHAPTERS.find((c) => c.id === 'custom-dice');
+    assert.ok(chapter);
+    for (const url of [
+        'L4AXGa3_d.png',
+        'bKa3Jp9_d.png',
+        'Krlh6El_d.png',
+        'YoOuU1m_d.png',
+        'R3OFmqz.gif',
+        'Cpsd4PB.gif',
+        'Sk609Ho.gif',
+        'coWKh8j.gif',
+    ]) {
+        assert.ok(chapter.html.includes(`https://i.imgur.com/${url}`), `missing ${url}`);
+    }
+    assert.match(chapter.html, /class="brumas-codex-inline-icon"[^>]+src="https:\/\/i\.imgur\.com\/L4AXGa3_d\.png/);
+    assert.match(chapter.html, /class="brumas-codex-dice-gif"[^>]+src="https:\/\/i\.imgur\.com\/R3OFmqz\.gif"/);
+    assert.doesNotMatch(chapter.html, /!\[/, 'raw markdown image syntax in HTML');
+});
+
 test('Codex search ignores accents and excludes internal vault connections', () => {
     for (const chapter of CODEX_CHAPTERS) {
         assert.doesNotMatch(chapter.html, /conexões|conectado por|saint seiya|\.soul\b/i, chapter.title);

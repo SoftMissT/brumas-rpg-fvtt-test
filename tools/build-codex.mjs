@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+
 /**
  * Compila os resumos de docs/manual/*.md para o Livro de Regras do Grimório (J).
  * Referência: https://brumasrpg.com.br/api/ai-knowledge
@@ -8,13 +9,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE_DIR = join(ROOT, 'docs', 'manual');
 const OUT_FILE = join(ROOT, 'module', 'rules', 'codex-manual.mjs');
-
 const OFFICIAL_MANUAL = 'https://brumasrpg.com.br/manual-brumasrpg';
-
 const MANUAL_MANIFEST = [
     {
         id: 'what-is-brumas',
@@ -124,10 +122,15 @@ function stripHeadingNoise(text) {
 
 function renderInline(text) {
     let out = escapeHtml(text);
-    // Local system icons ![alt](systems/brumas-rpg/...)
+    // Markdown images: local system icons and official Imgur illustrations (dice faces / color GIFs)
     out = out.replace(
-        /!\[([^\]]*)\]\((systems\/brumas-rpg\/[a-zA-Z0-9_./-]+)\)/g,
-        '<img class="brumas-codex-inline-icon" src="$2" alt="$1" />'
+        /!\[([^\]]*)\]\(((?:systems\/brumas-rpg\/[a-zA-Z0-9_./-]+|https:\/\/i\.imgur\.com\/[^\s)]+))\)/g,
+        (match, alt, src) => {
+            const cls = /\.gif(?:[?#]|$)/i.test(src)
+                ? 'brumas-codex-dice-gif'
+                : 'brumas-codex-inline-icon';
+            return `<img class="${cls}" src="${src}" alt="${alt}" />`;
+        }
     );
     // Color swatch [color:#RRGGBB]
     out = out.replace(
@@ -152,27 +155,24 @@ function parseTable(lines, startIndex) {
         rows.push(lines[i].trim());
         i++;
     }
-    if (rows.length < 2) return { html: '', nextIndex: startIndex + 1 };
-
+    if (rows.length < 2)
+        return {
+            html: '',
+            nextIndex: startIndex + 1,
+        };
     const splitCells = (row) =>
         row
             .replace(/^\|/, '')
             .replace(/\|$/, '')
             .split('|')
             .map((cell) => cell.trim());
-
     const headers = splitCells(rows[0]);
     const isSeparator = /^[\s|:-]+$/.test(rows[1]);
     const bodyRows = (isSeparator ? rows.slice(2) : rows.slice(1)).map(splitCells);
-
     const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h)}</th>`).join('')}</tr></thead>`;
     const tbody = `<tbody>${bodyRows
-        .map(
-            (cols) =>
-                `<tr>${cols.map((c) => `<td>${renderInline(c)}</td>`).join('')}</tr>`
-        )
+        .map((cols) => `<tr>${cols.map((c) => `<td>${renderInline(c)}</td>`).join('')}</tr>`)
         .join('')}</tbody>`;
-
     return {
         html: `<div class="brumas-codex-table-wrap"><table class="brumas-codex-table">${thead}${tbody}</table></div>`,
         nextIndex: i,
@@ -187,16 +187,13 @@ function markdownToCodex(markdown, chapterId) {
     let summary = '';
     const bullets = [];
     let i = 0;
-
     while (i < lines.length) {
         const line = lines[i];
         const trimmed = line.trim();
-
         if (!trimmed || /^---+$/.test(trimmed)) {
             i++;
             continue;
         }
-
         // Fenced code block
         if (trimmed.startsWith('```')) {
             const codeLines = [];
@@ -211,7 +208,6 @@ function markdownToCodex(markdown, chapterId) {
             );
             continue;
         }
-
         // Headings (H2..H4)
         const headingMatch = trimmed.match(/^(#{2,4})\s+(.+)$/);
         if (headingMatch) {
@@ -222,7 +218,10 @@ function markdownToCodex(markdown, chapterId) {
                     let slug = `${chapterId}-${slugify(cleanTitle) || toc.length + 1}`;
                     while (usedSlugs.has(slug)) slug += '-2';
                     usedSlugs.add(slug);
-                    toc.push({ id: slug, label: cleanTitle });
+                    toc.push({
+                        id: slug,
+                        label: cleanTitle,
+                    });
                     blocks.push(
                         `<h2 id="${slug}" class="brumas-codex-h2">${renderInline(cleanTitle)}</h2>`
                     );
@@ -235,7 +234,6 @@ function markdownToCodex(markdown, chapterId) {
             i++;
             continue;
         }
-
         // Table
         if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|/.test(lines[i + 1])) {
             const { html, nextIndex } = parseTable(lines, i);
@@ -243,7 +241,6 @@ function markdownToCodex(markdown, chapterId) {
             i = nextIndex;
             continue;
         }
-
         // Blockquote or Obsidian Callout
         if (trimmed.startsWith('>')) {
             const quoteLines = [];
@@ -276,11 +273,12 @@ function markdownToCodex(markdown, chapterId) {
             } else {
                 const joined = quoteLines.filter(Boolean).join(' ');
                 if (!summary && joined.length > 24) summary = joined.replace(/\*\*/g, '');
-                blocks.push(`<blockquote class="brumas-codex-quote">${renderInline(joined)}</blockquote>`);
+                blocks.push(
+                    `<blockquote class="brumas-codex-quote">${renderInline(joined)}</blockquote>`
+                );
             }
             continue;
         }
-
         // Unordered list
         if (/^[-*]\s+/.test(trimmed)) {
             const items = [];
@@ -295,7 +293,6 @@ function markdownToCodex(markdown, chapterId) {
             );
             continue;
         }
-
         // Ordered list
         if (/^\d+\.\s+/.test(trimmed)) {
             const items = [];
@@ -308,7 +305,6 @@ function markdownToCodex(markdown, chapterId) {
             );
             continue;
         }
-
         // Paragraph
         const paraLines = [];
         while (
@@ -331,7 +327,6 @@ function markdownToCodex(markdown, chapterId) {
             blocks.push(`<p class="brumas-codex-p">${renderInline(paragraph)}</p>`);
         }
     }
-
     const html = blocks.join('\n');
     const plain = markdown
         .replace(/```[\s\S]*?```/g, ' ')
@@ -340,7 +335,6 @@ function markdownToCodex(markdown, chapterId) {
         .trim();
     const words = plain ? plain.split(/\s+/).length : 0;
     const readMinutes = Math.max(1, Math.round(words / 200));
-
     return {
         html,
         toc,
@@ -374,7 +368,6 @@ function buildAll() {
             searchText: parsed.searchText,
         };
     });
-
     const out = `/**
  * Auto-generated from docs/manual/*.md by tools/build-codex.mjs.
  * BrumasRPG rules reference for the fullscreen Grimório Hub (J).
@@ -382,11 +375,9 @@ function buildAll() {
  */
 export const CODEX_MANUAL_CHAPTERS = Object.freeze(${JSON.stringify(chapters, null, 2)});
 `;
-
     writeFileSync(OUT_FILE, out, 'utf8');
     console.log(
         `codex: OK (${chapters.length} chapters compiled -> module/rules/codex-manual.mjs, ${Math.round(out.length / 1024)} KB)`
     );
 }
-
 buildAll();

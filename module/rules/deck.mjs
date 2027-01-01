@@ -125,7 +125,10 @@ function buildCardPayload(card, index, config, localize) {
         config?.cardBacks?.[card.talent] ??
         config?.cardBacks?.combat ??
         'systems/brumas-rpg/assets/cards/back-combat.jpg';
-    const faceImg = config?.icons?.talents?.[card.talent] ?? backImg;
+    const faceImg =
+        config?.cardFaces?.[card.id] ??
+        config?.icons?.talents?.[card.talent] ??
+        backImg;
     return {
         name,
         type: 'base',

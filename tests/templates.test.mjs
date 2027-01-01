@@ -148,9 +148,12 @@ test("character sheet: HUD resource bars, category groups, grouped skills, 3D co
   assert.match(charTemplate, /class="brumas-hand-slot brumas-hand-slot--filled brumas-card-theme--\{\{slot\.talentKey\}\}/);
   assert.match(charTemplate, /brumas-hand-slot--fresh/);
   assert.match(charTemplate, /class="brumas-card-inner"/);
+  assert.match(charTemplate, /class="brumas-card-face-img" src="\{\{slot\.faceImg\}\}"/);
   assert.match(extraCard, /brumas-card-face brumas-card-face--chat/);
   assert.match(extraCard, /brumas-card-theme--\{\{talentKey\}\}/);
+  assert.match(extraCard, /class="brumas-card-face-img brumas-card-face-img--chat" src="\{\{faceImg\}\}"/);
   assert.match(actor, /talentKey: card\.talent/);
+  assert.match(actor, /faceImg: config\.cardFaces\?\.\[card\.id\]/);
   assert.match(actor, /guaranteedNote:/);
   assert.match(sheet, /_freshCardIndex/);
 });

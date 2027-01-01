@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+
 /**
  * Gera os catálogos do sistema e as fontes dos compêndios a partir de docs/SISTEMA (markdowns oficiais
  * do operador): Lista de Conhecimentos, Lista de Vantagens, LISTA DE DESVANTAGEM, Ofício ou Classe
@@ -15,7 +16,6 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
 import {
     buildArmorItem,
     buildKnowledgeItem,
@@ -25,14 +25,11 @@ import {
     buildTalentItem,
     buildWeaponItem,
 } from '../module/catalog/build.mjs';
-
 export { escapeHtml, textToHtml } from '../module/catalog/build.mjs';
-
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = join(ROOT, 'docs', 'SISTEMA');
 const CATALOG_DIR = join(ROOT, 'module', 'catalog');
 const SOURCE_PACKS = join(ROOT, 'packs', '_source');
-
 export const TALENT_KEYS = ['combat', 'movement', 'survival', 'social', 'occult'];
 const TALENT_BY_NAME = {
     combate: 'combat',
@@ -41,8 +38,19 @@ const TALENT_BY_NAME = {
     social: 'social',
     oculto: 'occult',
 };
-const ATTRIBUTE_BY_SECTION = { corpo: 'cor', mente: 'md', espirito: 'esp', muscle: 'cor' };
-const KNOWLEDGE_RANK = { iniciante: 1, praticante: 2, experiente: 3, especialista: 4, mestre: 5 };
+const ATTRIBUTE_BY_SECTION = {
+    corpo: 'cor',
+    mente: 'md',
+    espirito: 'esp',
+    muscle: 'cor',
+};
+const KNOWLEDGE_RANK = {
+    iniciante: 1,
+    praticante: 2,
+    experiente: 3,
+    especialista: 4,
+    mestre: 5,
+};
 const SKILL_BY_NAME = {
     'armas (duas maos)': 'weaponTwoHanded',
     'armas (uma mao)': 'weaponOneHanded',
@@ -50,11 +58,9 @@ const SKILL_BY_NAME = {
     luta: 'fight',
     conjuracao: 'conjuration',
 };
-
 /* -------------------------------------------- */
 /*  Text helpers                                */
 /* -------------------------------------------- */
-
 export function readSource(file) {
     return readFileSync(join(SOURCE, file), 'utf8').replace(/\r\n/g, '\n');
 }
@@ -84,11 +90,9 @@ function cleanLines(lines) {
         .replace(/\n{3,}/g, '\n\n')
         .trim();
 }
-
 /* -------------------------------------------- */
 /*  Callout parser                              */
 /* -------------------------------------------- */
-
 /**
  * Walk a markdown file collecting callout blocks with the current H2/H3 section context.
  * @param {string} file
@@ -121,16 +125,20 @@ export function parseCallouts(file) {
             if (!/^>/.test(next)) break;
             body.push(next.replace(/^>\s?/, ''));
         }
-        callouts.push({ type: opening[1], title: stripMd(opening[3]), lines: body, h2, h3 });
+        callouts.push({
+            type: opening[1],
+            title: stripMd(opening[3]),
+            lines: body,
+            h2,
+            h3,
+        });
         index = cursor - 1;
     }
     return callouts;
 }
-
 /* -------------------------------------------- */
 /*  Catalog parsers                             */
 /* -------------------------------------------- */
-
 export function parseKnowledge() {
     return parseCallouts('Lista de Conhecimentos.md')
         .filter((callout) => ['corpo', 'mente', 'espirito'].includes(callout.type))
@@ -180,11 +188,16 @@ function parsePeculiarityFile(file, kind) {
         }
         const description = cleanLines(descriptionLines);
         if (!callout.title || !description) continue;
-        entries.push({ name: callout.title, attribute, cost, description, kind });
+        entries.push({
+            name: callout.title,
+            attribute,
+            cost,
+            description,
+            kind,
+        });
     }
     return entries;
 }
-
 export const parseAdvantages = () => parsePeculiarityFile('Lista de Vantagens.md', 'advantage');
 export const parseDisadvantages = () =>
     parsePeculiarityFile('LISTA DE DESVANTAGEM.md', 'disadvantage');
@@ -192,27 +205,41 @@ export const parseDisadvantages = () =>
 function parseTalentUsage(value) {
     const clean = stripMd(value);
     const match = clean.match(/^(.+?)\s*\\\s*(.+?)\s*(?:\((`?\w+`?|[A-Za-z]+)\))?\s*\.?$/);
-    if (!match) return { talent: null, skill: clean, attribute: null };
+    if (!match)
+        return {
+            talent: null,
+            skill: clean,
+            attribute: null,
+        };
     const talent = TALENT_BY_NAME[normalize(match[1])] ?? null;
     const skill = match[2].replace(/`/g, '').trim();
     const attribute = (match[3] ?? '').replace(/`/g, '').toLowerCase() || null;
-    return { talent, skill, attribute };
+    return {
+        talent,
+        skill,
+        attribute,
+    };
 }
 
 function parseKnowledgeRequirement(value) {
     const clean = stripMd(value).replace(/\.$/, '').trim();
     const match = clean.match(/^(.*?)\s*\((?:N[ií]vel\s+)?([^()]+)\)$/i);
-    if (!match) return { knowledgeRequired: clean, knowledgeLevel: 0 };
+    if (!match)
+        return {
+            knowledgeRequired: clean,
+            knowledgeLevel: 0,
+        };
     const level = KNOWLEDGE_RANK[normalize(match[2])] ?? 0;
-    return { knowledgeRequired: match[1].trim(), knowledgeLevel: level };
+    return {
+        knowledgeRequired: match[1].trim(),
+        knowledgeLevel: level,
+    };
 }
-
 export function parseEquipment() {
     const weapons = [];
     const armors = [];
     const shields = [];
     const powers = [];
-
     for (const callout of parseCallouts('Ofício ou Classe.md')) {
         const attribute = ATTRIBUTE_BY_SECTION[callout.type];
         if (!attribute) continue;
@@ -230,7 +257,6 @@ export function parseEquipment() {
         if (!name) continue;
         const description = cleanLines(flavor);
         const section = callout.h3;
-
         if (/Armaduras/i.test(section)) {
             const ad = (fields['A/D'] ?? '').match(/(\d+)\s*\/\s*(\d+)/);
             armors.push({
@@ -291,9 +317,13 @@ export function parseEquipment() {
             });
         }
     }
-    return { weapons, armors, shields, powers };
+    return {
+        weapons,
+        armors,
+        shields,
+        powers,
+    };
 }
-
 /** Talent table from "Criando Personagem de Jogador" (### Talentos disponíveis). */
 export function parseTalents() {
     const text = readSource('Criando Personagem de Jogador.md');
@@ -309,11 +339,15 @@ export function parseTalents() {
         if (cells.length !== 2 || !cells[0] || cells[0] === 'Talento' || /^-+$/.test(cells[0]))
             continue;
         const key = TALENT_BY_NAME[normalize(cells[0])];
-        if (key) talents.push({ key, name: cells[0], description: cells[1] });
+        if (key)
+            talents.push({
+                key,
+                name: cells[0],
+                description: cells[1],
+            });
     }
     return TALENT_KEYS.map((key) => talents.find((talent) => talent.key === key)).filter(Boolean);
 }
-
 export function parseCatalogs() {
     const { weapons, armors, shields, powers } = parseEquipment();
     return {
@@ -327,11 +361,9 @@ export function parseCatalogs() {
         powers,
     };
 }
-
 /* -------------------------------------------- */
 /*  Module catalog writers                      */
 /* -------------------------------------------- */
-
 const freezeNote =
     '// Generated from docs/SISTEMA by tools/build-catalog.mjs. Do not edit by hand.\n';
 const js = (value) => JSON.stringify(value, null, 2);
@@ -341,16 +373,17 @@ function writeIfChanged(file, content, changed, options) {
     if (current === content) return;
     changed.push(file);
     if (!options.check) {
-        mkdirSync(dirname(file), { recursive: true });
+        mkdirSync(dirname(file), {
+            recursive: true,
+        });
         writeFileSync(file, content, 'utf8');
     }
 }
-
 /* -------------------------------------------- */
 /*  Compendium source writers                   */
 /* -------------------------------------------- */
-
 const BASE62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+
 function stableId(seed) {
     const digest = createHash('sha256').update(seed).digest();
     let id = '';
@@ -369,9 +402,7 @@ function slugify(text) {
             .slice(0, 56) || 'item'
     );
 }
-
 const STATS_TIME = Date.UTC(2026, 11, 20);
-
 const statsBlock = () => ({
     compendiumSource: null,
     coreVersion: '14.367',
@@ -383,7 +414,6 @@ const statsBlock = () => ({
     systemId: 'brumas-rpg',
     systemVersion: '0.0.1',
 });
-
 /** Attribute-group folders that mirror the system lists (Corpo, Mente, Espírito). */
 const ATTRIBUTE_FOLDERS = [
     ['cor', 'Corpo', '#a83246'],
@@ -418,14 +448,15 @@ function itemSource(pack, built, folder = null) {
         effects: [],
         folder,
         sort: 0,
-        ownership: { default: 0 },
+        ownership: {
+            default: 0,
+        },
         flags: {},
         _stats: statsBlock(),
         _id: id,
         _key: `!items!${id}`,
     };
 }
-
 export const PACKS = [
     'talentos',
     'conhecimentos',
@@ -436,10 +467,8 @@ export const PACKS = [
     'escudos',
     'poderes',
 ];
-
 /** Macro compendium (static authored sources in packs/_source/macros, compiled like the Item packs). */
 export const MACRO_PACK = 'macros';
-
 /**
  * Build the JSON sources of each compendium pack from the parsed catalogs.
  * Uses the same pure builders as the creation macros (module/catalog/build.mjs).
@@ -447,7 +476,6 @@ export const MACRO_PACK = 'macros';
  */
 export function buildPackSources(catalogs) {
     const packs = Object.fromEntries(PACKS.map((pack) => [pack, []]));
-
     /** Add attribute folders (Corpo / Mente / Espírito) plus items placed inside them. */
     const grouped = (pack, entries, getAttribute, build) => {
         const used = ATTRIBUTE_FOLDERS.filter(([key]) =>
@@ -466,7 +494,6 @@ export function buildPackSources(catalogs) {
             );
         }
     };
-
     grouped(
         'talentos',
         catalogs.talents,
@@ -515,19 +542,17 @@ export function buildPackSources(catalogs) {
         () => null,
         (power) => buildPowerItem(power)
     );
-
     return packs;
 }
-
 /* -------------------------------------------- */
 /*  Entry point                                 */
 /* -------------------------------------------- */
-
 function main() {
-    const options = { check: process.argv.includes('--check') };
+    const options = {
+        check: process.argv.includes('--check'),
+    };
     const catalogs = parseCatalogs();
     const changed = [];
-
     writeIfChanged(
         join(CATALOG_DIR, 'talents.mjs'),
         `${freezeNote}export const TALENT_CATALOG = ${js(catalogs.talents)};\n`,
@@ -561,7 +586,6 @@ function main() {
         changed,
         options
     );
-
     const packs = buildPackSources(catalogs);
     for (const pack of PACKS) {
         const dir = join(SOURCE_PACKS, pack);
@@ -582,7 +606,6 @@ function main() {
         for (const [file, content] of expected)
             writeIfChanged(join(dir, file), content, changed, options);
     }
-
     const summary = [
         `talents ${catalogs.talents.length}`,
         `knowledge ${catalogs.knowledge.length}`,
@@ -593,7 +616,6 @@ function main() {
         `shields ${catalogs.shields.length}`,
         `powers ${catalogs.powers.length}`,
     ].join(', ');
-
     if (options.check && changed.length) {
         console.error(
             `catalog: OUT OF DATE (${changed.length} file(s)) - run node tools/build-catalog.mjs`
@@ -604,7 +626,6 @@ function main() {
         `catalog: OK (${summary})${changed.length ? ` - ${changed.length} file(s) written` : ' - up to date'}`
     );
 }
-
 if (process.argv[1] && join(process.argv[1]) === fileURLToPath(import.meta.url)) {
     main();
 }

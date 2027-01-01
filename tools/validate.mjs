@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+
 /**
  * Static validation of the Brumas RPG system (no Foundry runtime, no dependencies).
  *
@@ -18,31 +19,31 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, extname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
-
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SYSTEM_ID = 'brumas-rpg';
-
 /** Directories that are not part of the system (tooling, VCS, indexes). */
 const SKIP_DIRS = new Set(['.git', '.gitnexus', '.claude', 'node_modules']);
 /** Root files that are not part of the system (rules export kept out of the repo). */
 const SKIP_ROOT_FILES = new Set(['regras.json']);
-
-const EXPECTED_COMPATIBILITY = { minimum: '14', verified: '14.371', maximum: '14.999' };
+const EXPECTED_COMPATIBILITY = {
+    minimum: '14',
+    verified: '14.371',
+    maximum: '14.999',
+};
 const EXPECTED_TYPES = {
     Actor: ['character', 'npc'],
     Item: ['talent', 'knowledge', 'peculiarity', 'equipment', 'power'],
 };
-
 const KEY_PATTERN = '(?:BRUMAS|TYPES)\\.[A-Za-z0-9_.]*[A-Za-z0-9_]';
-
 const errors = [];
 const fail = (message) => errors.push(message);
 const rel = (file) => relative(ROOT, file).split(sep).join('/');
-
 /** Recursively list files, skipping non-system folders. */
 function walk(dir) {
     const files = [];
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    for (const entry of readdirSync(dir, {
+        withFileTypes: true,
+    })) {
         const full = join(dir, entry.name);
         if (entry.isDirectory()) {
             if (!SKIP_DIRS.has(entry.name)) files.push(...walk(full));
@@ -52,7 +53,6 @@ function walk(dir) {
     }
     return files;
 }
-
 /** Flatten a nested lang object into dotted keys. */
 function flatten(node, prefix = '', out = new Map()) {
     for (const [key, value] of Object.entries(node)) {
@@ -63,7 +63,6 @@ function flatten(node, prefix = '', out = new Map()) {
     }
     return out;
 }
-
 /** Collect every string value starting with "BRUMAS." from a nested config object. */
 function configKeys(node, out = new Set()) {
     if (typeof node === 'string') {
@@ -73,10 +72,8 @@ function configKeys(node, out = new Set()) {
     }
     return out;
 }
-
 const files = walk(ROOT);
 const byExt = (ext) => files.filter((file) => extname(file) === ext);
-
 // 1. JSON parses -------------------------------------------------------------------------------
 const json = new Map();
 for (const file of byExt('.json')) {
@@ -88,7 +85,6 @@ for (const file of byExt('.json')) {
         fail(`${rel(file)}: invalid JSON (${err.message})`);
     }
 }
-
 // 2. Manifest ----------------------------------------------------------------------------------
 const manifest = json.get('system.json');
 if (!manifest) {
@@ -109,7 +105,6 @@ if (!manifest) {
     }
     if (existsSync(join(ROOT, 'template.json')))
         fail('template.json must not exist (types live in system.json documentTypes)');
-
     const manifestPaths = [
         ...(manifest.esmodules ?? []),
         ...(manifest.scripts ?? []),
@@ -122,7 +117,6 @@ if (!manifest) {
             fail(`system.json: listed path does not exist: ${path}`);
     }
 }
-
 // 3. Language parity ---------------------------------------------------------------------------
 const languages = (manifest?.languages ?? [])
     .filter((language) => json.has(language.path))
@@ -132,7 +126,6 @@ const languages = (manifest?.languages ?? [])
         keys: flatten(json.get(language.path)),
     }));
 if (languages.length < 2) fail('expected at least two languages (en and pt-BR) in system.json');
-
 for (const { path, keys } of languages) {
     for (const [key, value] of keys) {
         if (typeof value !== 'string' || value.trim() === '')
@@ -146,13 +139,11 @@ for (let i = 1; i < languages.length; i++) {
     for (const key of b.keys.keys())
         if (!a.keys.has(key)) fail(`${a.path}: missing key ${key} (present in ${b.path})`);
 }
-
 // 4. Keys used must exist in every language ---------------------------------------------------
 const usedKeys = new Map(); // key -> first place it was seen
 const use = (key, where) => {
     if (!usedKeys.has(key)) usedKeys.set(key, where);
 };
-
 for (const file of byExt('.hbs')) {
     for (const match of readFileSync(file, 'utf8').matchAll(new RegExp(KEY_PATTERN, 'g')))
         use(match[0], rel(file));
@@ -177,7 +168,6 @@ for (const [key, where] of usedKeys) {
         if (!keys.has(key)) fail(`${path}: missing key ${key} (used in ${where})`);
     }
 }
-
 // 5. Template paths referenced from module/ exist ---------------------------------------------
 const templateRef = new RegExp(`systems/${SYSTEM_ID}/(templates/[^"'\`\\s]+?\\.hbs)`, 'g');
 for (const file of moduleFiles) {
@@ -186,15 +176,15 @@ for (const file of moduleFiles) {
             fail(`${rel(file)}: referenced template does not exist: ${match[1]}`);
     }
 }
-
 // 6. node --check ------------------------------------------------------------------------------
 const mjsFiles = byExt('.mjs');
 for (const file of mjsFiles) {
-    const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+    const result = spawnSync(process.execPath, ['--check', file], {
+        encoding: 'utf8',
+    });
     if (result.status !== 0)
         fail(`${rel(file)}: node --check failed\n${(result.stderr || result.stdout).trim()}`);
 }
-
 // Report ---------------------------------------------------------------------------------------
 const summary = [
     `${json.size} JSON files`,
@@ -203,7 +193,6 @@ const summary = [
     `${byExt('.hbs').length} templates`,
     `${mjsFiles.length} .mjs files checked`,
 ].join(', ');
-
 if (errors.length) {
     console.error(`validate: FAILED (${errors.length} problem${errors.length === 1 ? '' : 's'})`);
     for (const error of errors) console.error(`  - ${error}`);

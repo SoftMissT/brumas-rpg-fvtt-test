@@ -60,6 +60,7 @@ test("cardHandView for the owning player reveals name and effect; empty slots st
   assert.equal(cardSlots[0].id, "reflexo");
   assert.equal(cardSlots[0].name, BRUMAS.extraActionCards.reflexo.label);
   assert.equal(cardSlots[0].effect, BRUMAS.extraActionCards.reflexo.effect);
+  assert.equal(cardSlots[0].faceImg, BRUMAS.cardFaces.reflexo);
   assert.equal(cardSlots[0].talentKey, "combat");
   assert.deepEqual(cardHandView(undefined, { config: BRUMAS }).cardSlots, [null, null, null]);
 });

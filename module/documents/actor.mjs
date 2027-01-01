@@ -835,6 +835,7 @@ export class BrumasActor extends foundry.documents.Actor {
         const content = await foundry.applications.handlebars.renderTemplate(EXTRA_CARD_TEMPLATE, {
             talentKey: card.talent,
             talentIcon: config.icons.talents[card.talent],
+            faceImg: config.cardFaces?.[card.id] ?? '',
             cardName: i18n.localize(cardConfig.label),
             talentLabel: i18n.localize(config.talents[card.talent].label),
             cardEffect: i18n.localize(cardConfig.effect),

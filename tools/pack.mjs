@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+
 /**
  * Ferramenta de compendios do Brumas RPG (somente desenvolvimento).
  *
@@ -22,15 +23,12 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CLI_NAME = '@foundryvtt/foundryvtt-cli';
 const SKIP_COPY = new Set(['LOCK', 'LOG', 'LOG.old']);
-
 /* -------------------------------------------- */
 /*  CLI loading                                 */
 /* -------------------------------------------- */
-
 /**
  * Locate the installed CLI. Order: local node_modules, FVTT_CLI_PATH, global npm root.
  * @returns {Promise<{cli: object, ClassicLevel: Function, origin: string}>}
@@ -46,13 +44,19 @@ async function loadCli() {
         /* not installed locally */
     }
     if (process.env.FVTT_CLI_PATH)
-        candidates.push({ dir: process.env.FVTT_CLI_PATH, origin: 'FVTT_CLI_PATH' });
+        candidates.push({
+            dir: process.env.FVTT_CLI_PATH,
+            origin: 'FVTT_CLI_PATH',
+        });
     try {
         const globalRoot = execSync('npm root -g', {
             encoding: 'utf8',
             stdio: ['ignore', 'pipe', 'ignore'],
         }).trim();
-        candidates.push({ dir: path.join(globalRoot, ...CLI_NAME.split('/')), origin: 'global' });
+        candidates.push({
+            dir: path.join(globalRoot, ...CLI_NAME.split('/')),
+            origin: 'global',
+        });
     } catch {
         /* npm unavailable */
     }
@@ -67,18 +71,21 @@ async function loadCli() {
             console.warn(
                 `[pack] usando ${CLI_NAME} ${pkg.version} (${origin}: ${dir}). Rode "npm install" para instalar localmente.`
             );
-        return { cli, ClassicLevel, origin, version: pkg.version };
+        return {
+            cli,
+            ClassicLevel,
+            origin,
+            version: pkg.version,
+        };
     }
     console.error(
         `[pack] ${CLI_NAME} nao encontrado. Instale com "npm install" (devDependency) ou defina FVTT_CLI_PATH.`
     );
     process.exit(1);
 }
-
 /* -------------------------------------------- */
 /*  Helpers                                     */
 /* -------------------------------------------- */
-
 /** Parse argv into { command, packs, opts }. */
 function parseArgs(argv) {
     const [command, ...rest] = argv;
@@ -96,9 +103,12 @@ function parseArgs(argv) {
             }
         } else packs.push(arg);
     }
-    return { command, packs, opts };
+    return {
+        command,
+        packs,
+        opts,
+    };
 }
-
 /** Read compendium declarations from system.json, optionally filtered by name. */
 export function readPackDeclarations(filter = []) {
     const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'system.json'), 'utf8'));
@@ -113,7 +123,6 @@ export function readPackDeclarations(filter = []) {
         throw new Error(`Pack(s) nao declarado(s) em system.json: ${unknown.join(', ')}`);
     return declared.filter((p) => filter.includes(p.name));
 }
-
 /** Lowercase ASCII slug for readable, stable file names. */
 export function slugify(text) {
     return (
@@ -126,7 +135,6 @@ export function slugify(text) {
             .slice(0, 60) || 'doc'
     );
 }
-
 /** File name used for each extracted primary document. */
 function sourceFileName(doc) {
     const isFolder = doc._key?.startsWith('!folders!');
@@ -136,16 +144,18 @@ function sourceFileName(doc) {
 function makeTempDir(label) {
     return fs.mkdtempSync(path.join(os.tmpdir(), `brumas-${label}-`));
 }
-
 /** Copy a LevelDB directory (without LOCK/LOG files) so the original is never opened. */
 function copyPackDir(src, dest) {
-    fs.mkdirSync(dest, { recursive: true });
-    for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    fs.mkdirSync(dest, {
+        recursive: true,
+    });
+    for (const entry of fs.readdirSync(src, {
+        withFileTypes: true,
+    })) {
         if (!entry.isFile() || SKIP_COPY.has(entry.name)) continue;
         fs.copyFileSync(path.join(src, entry.name), path.join(dest, entry.name));
     }
 }
-
 /** Read every key/value of a LevelDB pack through a temporary copy (the given dir is never opened). */
 async function readRawPack(ClassicLevel, dir) {
     const work = makeTempDir('read');
@@ -166,10 +176,12 @@ async function readRawPack(ClassicLevel, dir) {
         }
         return entries;
     } finally {
-        fs.rmSync(work, { recursive: true, force: true });
+        fs.rmSync(work, {
+            recursive: true,
+            force: true,
+        });
     }
 }
-
 /** Read all JSON sources of a pack directory, keyed by _key. */
 export function readSourceDir(dir) {
     const docs = new Map();
@@ -188,7 +200,6 @@ export function readSourceDir(dir) {
     }
     return docs;
 }
-
 /** Deep equality for JSON values (object key order ignored, array order kept); returns the first differing path or null. */
 export function firstDifference(a, b, at = '') {
     if (a === b) return null;
@@ -210,7 +221,6 @@ export function firstDifference(a, b, at = '') {
     }
     return null;
 }
-
 /** Compare two Maps of JSON values; returns a list of human-readable differences. */
 function compareMaps(left, right, labels = ['a', 'b']) {
     const problems = [];
@@ -224,7 +234,6 @@ function compareMaps(left, right, labels = ['a', 'b']) {
     for (const k of right.keys()) if (!left.has(k)) problems.push(`${k}: ausente em ${labels[0]}`);
     return problems;
 }
-
 /** Count raw LevelDB entries by collection (e.g. items, folders, items.effects). */
 export function countByCollection(keys) {
     const counts = {};
@@ -234,7 +243,6 @@ export function countByCollection(keys) {
     }
     return counts;
 }
-
 /**
  * Fail if a LevelDB directory appears to be open by another process (Foundry running).
  * On Windows, LevelDB keeps LOCK open without write sharing, so opening it read/write fails.
@@ -253,30 +261,35 @@ function assertNotLocked(dir) {
         if (fd !== undefined) fs.closeSync(fd);
     }
 }
-
 /* -------------------------------------------- */
 /*  Core operations                             */
 /* -------------------------------------------- */
-
 /** Extract a LevelDB pack (through a temp copy) into an empty directory. */
 async function extractInto(cli, packDir, outDir) {
     const copy = path.join(makeTempDir('copy'), path.basename(packDir));
     copyPackDir(packDir, copy);
-    fs.mkdirSync(outDir, { recursive: true });
+    fs.mkdirSync(outDir, {
+        recursive: true,
+    });
     await cli.extractPack(copy, outDir, {
         transformName: async (doc) => sourceFileName(doc),
-        jsonOptions: { space: 2 },
+        jsonOptions: {
+            space: 2,
+        },
     });
-    fs.rmSync(path.dirname(copy), { recursive: true, force: true });
+    fs.rmSync(path.dirname(copy), {
+        recursive: true,
+        force: true,
+    });
 }
-
 /** Compile a source directory into a brand-new LevelDB directory. */
 async function compileInto(cli, sourceDir, outDir) {
     if (fs.existsSync(outDir) && fs.readdirSync(outDir).length)
         throw new Error(`Destino de compilacao nao vazio: ${outDir}`);
-    await cli.compilePack(sourceDir, outDir, { recursive: false });
+    await cli.compilePack(sourceDir, outDir, {
+        recursive: false,
+    });
 }
-
 /** Replace target pack directory contents with a compiled directory, guarding against locks. */
 function swapPackDir(compiledDir, targetDir) {
     if (!fs.existsSync(targetDir)) {
@@ -289,13 +302,18 @@ function swapPackDir(compiledDir, targetDir) {
     try {
         copyPackDir(compiledDir, targetDir);
     } catch (err) {
-        fs.rmSync(targetDir, { recursive: true, force: true });
+        fs.rmSync(targetDir, {
+            recursive: true,
+            force: true,
+        });
         fs.renameSync(parked, targetDir);
         throw err;
     }
-    fs.rmSync(parked, { recursive: true, force: true });
+    fs.rmSync(parked, {
+        recursive: true,
+        force: true,
+    });
 }
-
 async function cmdExtract(cli, packs, { packsRoot, sourceRoot }) {
     for (const pack of packs) {
         const packDir = path.resolve(packsRoot, path.basename(pack.path));
@@ -303,17 +321,24 @@ async function cmdExtract(cli, packs, { packsRoot, sourceRoot }) {
         const tmpOut = path.join(makeTempDir('extract'), pack.name);
         await extractInto(cli, packDir, tmpOut);
         const docs = readSourceDir(tmpOut);
-        fs.rmSync(target, { recursive: true, force: true });
-        fs.mkdirSync(target, { recursive: true });
+        fs.rmSync(target, {
+            recursive: true,
+            force: true,
+        });
+        fs.mkdirSync(target, {
+            recursive: true,
+        });
         for (const f of fs.readdirSync(tmpOut))
             fs.copyFileSync(path.join(tmpOut, f), path.join(target, f));
-        fs.rmSync(path.dirname(tmpOut), { recursive: true, force: true });
+        fs.rmSync(path.dirname(tmpOut), {
+            recursive: true,
+            force: true,
+        });
         console.log(
             `[pack] extract ${pack.name}: ${docs.size} documentos -> ${path.relative(ROOT, target) || target}`
         );
     }
 }
-
 async function cmdCompile(cli, ClassicLevel, packs, { packsRoot, sourceRoot }) {
     for (const pack of packs) {
         const sourceDir = path.join(sourceRoot, pack.name);
@@ -332,11 +357,13 @@ async function cmdCompile(cli, ClassicLevel, packs, { packsRoot, sourceRoot }) {
             );
         const counts = countByCollection((await readRawPack(ClassicLevel, compiled)).keys());
         swapPackDir(compiled, path.resolve(packsRoot, path.basename(pack.path)));
-        fs.rmSync(work, { recursive: true, force: true });
+        fs.rmSync(work, {
+            recursive: true,
+            force: true,
+        });
         console.log(`[pack] compile ${pack.name}: ${JSON.stringify(counts)}`);
     }
 }
-
 async function cmdVerify(cli, ClassicLevel, packs, { packsRoot, sourceRoot }) {
     let failed = false;
     for (const pack of packs) {
@@ -347,7 +374,10 @@ async function cmdVerify(cli, ClassicLevel, packs, { packsRoot, sourceRoot }) {
         const original = await readRawPack(ClassicLevel, packDir);
         const rebuilt = await readRawPack(ClassicLevel, compiled);
         const problems = compareMaps(original, rebuilt, ['pack', 'source']);
-        fs.rmSync(work, { recursive: true, force: true });
+        fs.rmSync(work, {
+            recursive: true,
+            force: true,
+        });
         if (problems.length) {
             failed = true;
             console.error(
@@ -360,11 +390,9 @@ async function cmdVerify(cli, ClassicLevel, packs, { packsRoot, sourceRoot }) {
     }
     if (failed) process.exitCode = 1;
 }
-
 /* -------------------------------------------- */
 /*  Entry point                                 */
 /* -------------------------------------------- */
-
 async function main() {
     const { command, packs: names, opts } = parseArgs(process.argv.slice(2));
     const commands = ['extract', 'compile', 'verify'];
@@ -387,7 +415,6 @@ async function main() {
     else if (command === 'compile') await cmdCompile(cli, ClassicLevel, packs, roots);
     else await cmdVerify(cli, ClassicLevel, packs, roots);
 }
-
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     main().catch((err) => {
         console.error(`[pack] ${err.message}`);

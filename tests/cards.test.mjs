@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -54,6 +54,16 @@ test("p.13-14: complete catalog has 25 cards (5 per Talent) and max hand is 3", 
     const drawn = drawRandomCard(talent, () => 0);
     assert.equal(drawn.talent, talent);
   }
+});
+
+test("p.13-14: every Extra Action Card ships its front face image", () => {
+  for (const id of Object.keys(EXTRA_ACTION_CARDS)) {
+    const face = BRUMAS.cardFaces[id];
+    assert.ok(face, `missing CONFIG.BRUMAS.cardFaces.${id}`);
+    assert.match(face, /^systems\/brumas-rpg\/assets\/cards\/faces\/[A-Za-z]+\.webp$/);
+    assert.ok(existsSync(join(ROOT, face.replace(/^systems\/brumas-rpg\//, ""))), `missing ${face}`);
+  }
+  assert.equal(Object.keys(BRUMAS.cardFaces).length, 25);
 });
 
 test("Portal rules: dead characters cannot play any card; incapacitated characters can only play Determinação", () => {

@@ -169,11 +169,12 @@ test('rules catalog: 25 cards in five suits, in suit order, with localized name 
         for (const card of group.cards) {
             assert.match(card.name, /^BRUMAS\./, 'name is an i18n key');
             assert.match(card.effect, /^BRUMAS\./, 'effect is an i18n key');
+            assert.match(card.faceImg, /^systems\/brumas-rpg\/assets\/cards\/faces\/.+\.webp$/);
         }
     }
-    // Only names and rule text: no id, hand, count or drawn state can leak through the catalog.
+    // Only names, rule text and public face art: no hand, count or drawn state can leak through the catalog.
     assert.deepEqual(Object.keys(catalog[0]).sort(), ['cards', 'icon', 'label', 'talentKey']);
-    assert.deepEqual(Object.keys(catalog[0].cards[0]).sort(), ['effect', 'name']);
+    assert.deepEqual(Object.keys(catalog[0].cards[0]).sort(), ['effect', 'faceImg', 'name']);
 });
 
 test('GM panel view is identical for any hand and carries no hand data', () => {
@@ -274,6 +275,7 @@ renderTest('hub vault: the GM sees the catalog and no deck status, whatever the 
         assert.ok(!gmLoaded.includes(`data-action="${action}"`), `GM has no ${action}`);
     }
     assert.match(gmLoaded, /brumas-card-rules/, 'the GM reads the rules catalog');
+    assert.match(gmLoaded, /class="brumas-card-rules-face" src="systems\/brumas-rpg\/assets\/cards\/faces\//);
     for (const group of catalog) {
         assert.ok(gmLoaded.includes(`[${group.label}]`), `suit ${group.talentKey} listed`);
         for (const card of group.cards) assert.ok(gmLoaded.includes(`[${card.name}]`), `card ${card.name} listed`);

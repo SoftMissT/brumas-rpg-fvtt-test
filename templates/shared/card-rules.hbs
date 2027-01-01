@@ -10,8 +10,13 @@
     <ul class="brumas-card-rules-list">
       {{#each group.cards as |card|}}
       <li class="brumas-card-rules-item">
-        <strong class="brumas-card-rules-name">{{localize card.name}}</strong>
-        <p class="brumas-card-rules-effect">{{localize card.effect}}</p>
+        {{#if card.faceImg}}
+        <img class="brumas-card-rules-face" src="{{card.faceImg}}" alt="{{localize card.name}}" loading="lazy">
+        {{/if}}
+        <div class="brumas-card-rules-text">
+          <strong class="brumas-card-rules-name">{{localize card.name}}</strong>
+          <p class="brumas-card-rules-effect">{{localize card.effect}}</p>
+        </div>
       </li>
       {{/each}}
     </ul>

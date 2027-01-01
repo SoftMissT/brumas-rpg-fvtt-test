@@ -236,4 +236,12 @@ export const BRUMAS = {
             TALENTS.map((key) => [key, `systems/${SYSTEM_ID}/assets/cards/back-${key}.jpg`])
         )
     ),
+    cardFaces: Object.freeze(
+        Object.fromEntries(
+            Object.keys(EXTRA_ACTION_CARDS).map((id) => [
+                id,
+                `systems/${SYSTEM_ID}/assets/cards/faces/${id}.webp`,
+            ])
+        )
+    ),
 };

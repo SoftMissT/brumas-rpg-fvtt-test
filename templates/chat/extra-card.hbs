@@ -1,5 +1,9 @@
 <div class="brumas-chat brumas-extra-card-chat brumas-card-chat brumas-card-theme--{{talentKey}}">
   <article class="brumas-card-face brumas-card-face--chat">
+    {{#if faceImg}}
+    <img class="brumas-card-face-img brumas-card-face-img--chat" src="{{faceImg}}" alt="{{cardName}}" loading="lazy">
+    <p class="brumas-card-effect brumas-sr-only">{{cardEffect}}</p>
+    {{else}}
     <header class="brumas-card-head">
       <span class="brumas-card-talent">
         <img class="brumas-card-talent-icon" src="{{talentIcon}}" alt="" width="18" height="18">
@@ -10,6 +14,7 @@
     <h3 class="brumas-card-name">{{cardName}}</h3>
     <span class="brumas-card-sigil" aria-hidden="true"></span>
     <p class="brumas-card-effect">{{cardEffect}}</p>
+    {{/if}}
     {{#if guaranteedNote}}<p class="brumas-card-note">{{guaranteedNote}}</p>{{/if}}
     {{#if pbNote}}<p class="brumas-card-note">{{pbNote}}</p>{{/if}}
   </article>

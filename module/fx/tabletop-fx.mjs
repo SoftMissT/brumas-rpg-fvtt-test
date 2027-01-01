@@ -203,8 +203,7 @@ export async function promptEarnedCard(actor, talent) {
     const cardTalent = card.talent;
     const cardCfg = config.extraActionCards[card.id];
     const backImg = config.cardBacks?.[cardTalent] ?? config.cardBacks?.combat;
-    const talentLabel = i18n.localize(config.talents[cardTalent].label);
-    const talentIcon = config.icons.talents[cardTalent];
+    const faceImg = config.cardFaces?.[card.id] ?? '';
     // Broadcast embossed card-back surprise ON THE TABLETOP (stage) to all other players and the GM.
     // Never posts the card identity to chat so the GM and other players cannot know which card it is.
     broadcastCardSurprise({
@@ -238,16 +237,8 @@ export async function promptEarnedCard(actor, talent) {
             <img src="${escapeHtml(backImg)}" alt="" class="brumas-embossed-img">
           </div>
           <div class="brumas-earned-face brumas-earned-face--front">
-            <header class="brumas-card-head">
-              <span class="brumas-card-talent">
-                <img class="brumas-card-talent-icon" src="${escapeHtml(talentIcon)}" alt="" width="18" height="18">
-                <span>${escapeHtml(talentLabel)}</span>
-              </span>
-              <span class="brumas-card-kicker">${escapeHtml(i18n.localize('BRUMAS.Cards.card'))}</span>
-            </header>
-            <strong class="brumas-card-name">${escapeHtml(i18n.localize(cardCfg.label))}</strong>
-            <span class="brumas-card-sigil" aria-hidden="true"></span>
-            <p class="brumas-card-effect">${escapeHtml(i18n.localize(cardCfg.effect))}</p>
+            <img class="brumas-earned-face-img" src="${escapeHtml(faceImg)}" alt="${escapeHtml(i18n.localize(cardCfg.label))}">
+            <p class="brumas-sr-only">${escapeHtml(i18n.localize(cardCfg.effect))}</p>
           </div>
         </div>
       </div>

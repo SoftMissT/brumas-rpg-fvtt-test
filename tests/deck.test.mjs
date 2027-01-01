@@ -40,6 +40,7 @@ test('buildTalentDeckCards builds 5 decks of 5 cards each, matching every Talent
         assert.equal(card.drawn, false);
         assert.ok(card.back.img.includes('assets/cards/back-'));
         assert.equal(card.faces.length, 1);
+        assert.equal(card.faces[0].img, BRUMAS.cardFaces[id]);
     }
 });
 

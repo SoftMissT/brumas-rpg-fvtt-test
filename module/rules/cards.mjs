@@ -284,7 +284,7 @@ export function cardAccess({ isGM = false, isOwner = false, hasPlayerOwner = fal
  * through the card back): never the card id, name or effect.
  * @param {string[]} cardIds                     Ids held in hand (`actor.system.cards`).
  * @param {object} options
- * @param {object} options.config                CONFIG.BRUMAS (extraActionCards, talents, icons, cardBacks).
+ * @param {object} options.config                CONFIG.BRUMAS (extraActionCards, talents, icons, cardBacks, cardFaces).
  * @param {boolean} [options.canSeeHand=false]   See `cardAccess`.
  * @param {number|null} [options.freshIndex=null]  Slot that plays the flip-in animation.
  * @returns {{cards: object[], cardSlots: Array<object|null>}}
@@ -309,6 +309,7 @@ export function cardHandView(cardIds, { config, canSeeHand = false, freshIndex =
             id,
             name: entry ? entry.label : id,
             effect: entry ? entry.effect : '',
+            faceImg: config.cardFaces?.[id] ?? '',
         };
     });
     const cardSlots = Array.from(
@@ -323,10 +324,11 @@ export function cardHandView(cardIds, { config, canSeeHand = false, freshIndex =
     };
 }
 /**
- * Read-only rules catalog: the 25 Extra Action Cards grouped by suit (Talent), in catalog order. Only i18n keys and
- * the Talent icon: no hand, deck, count or drawn state. Everyone may read it, the GM included.
- * @param {object} config  CONFIG.BRUMAS (talents, icons, extraActionCards).
- * @returns {Array<{talentKey: string, label: string, icon: string, cards: Array<{name: string, effect: string}>}>}
+ * Read-only rules catalog: the 25 Extra Action Cards grouped by suit (Talent), in catalog order. Only i18n keys,
+ * the Talent icon and the public card face art: no hand, deck, count or drawn state. Everyone may read it, the GM
+ * included.
+ * @param {object} config  CONFIG.BRUMAS (talents, icons, extraActionCards, cardFaces).
+ * @returns {Array<{talentKey: string, label: string, icon: string, cards: Array<{name: string, effect: string, faceImg: string}>}>}
  */
 export function buildCardRulesCatalog(config) {
     return TALENT_KEYS.map((talentKey) => ({
@@ -338,6 +340,7 @@ export function buildCardRulesCatalog(config) {
             .map((card) => ({
                 name: config.extraActionCards[card.id].label,
                 effect: config.extraActionCards[card.id].effect,
+                faceImg: config.cardFaces?.[card.id] ?? '',
             })),
     }));
 }

@@ -1373,6 +1373,28 @@
     border-radius: 7px;
     pointer-events: none;
 }
+.brumas .brumas-card--face .brumas-card-inner {
+    padding: 0.32rem;
+    gap: 0.32rem;
+}
+.brumas .brumas-card-face-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 9px;
+    background: #0b0912;
+}
+.brumas-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
 .brumas .brumas-card-head {
     position: relative;
     z-index: 1;
@@ -2427,6 +2449,15 @@
         #0b0912
     );
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.brumas-card-chat .brumas-card-face-img--chat {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 10px;
+    background: #0b0912;
 }
 .brumas-card-chat .brumas-card-head {
     display: flex;
@@ -4229,11 +4260,16 @@
     transform: rotateY(180deg);
 }
 .brumas-earned-face--front {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.9rem;
-    background: linear-gradient(180deg, rgba(30, 24, 50, 0.96), rgba(14, 11, 24, 0.98));
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: #0b0912;
+}
+.brumas-earned-face-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 .brumas-earned-prompt {
     margin: 0;
@@ -4372,7 +4408,6 @@
         scroll-behavior: auto !important;
     }
 }
-
 
 /* --------------------------------------------------------------------------
    Compact 798x928 Character Sheet Tuning & PC Counter (No Progress Bar)
@@ -4641,7 +4676,9 @@
     border-radius: 50%;
     background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 72%);
     filter: blur(3px);
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+    transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 280ms ease;
 }
 
 .brumas-deck-card {
@@ -4985,8 +5022,7 @@
     z-index: calc(var(--z-index-window) - 1);
     background:
         radial-gradient(90% 70% at 12% 0%, rgba(186, 53, 242, 0.16), transparent 60%),
-        radial-gradient(80% 60% at 92% 100%, rgba(226, 189, 108, 0.12), transparent 60%),
-        #09080f;
+        radial-gradient(80% 60% at 92% 100%, rgba(226, 189, 108, 0.12), transparent 60%), #09080f;
     color: var(--br-text);
     font-family: var(--br-font-ui);
 }
@@ -5332,7 +5368,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.55rem;
 }
-
 
 /* --------------------------------------------------------------------------
    POWER Editorial Dossier Grid (Grimorio J - 9:16 Vertical Cards)
@@ -6322,15 +6357,33 @@
 }
 
 /* Tone per level: green (1) to red (9), the same reading order as the official table. */
-.brumas-diff-row--1 { --diff-tone: hsl(130 60% 45%); }
-.brumas-diff-row--2 { --diff-tone: hsl(114 60% 45%); }
-.brumas-diff-row--3 { --diff-tone: hsl(98 62% 46%); }
-.brumas-diff-row--4 { --diff-tone: hsl(81 70% 48%); }
-.brumas-diff-row--5 { --diff-tone: hsl(65 80% 50%); }
-.brumas-diff-row--6 { --diff-tone: hsl(49 88% 52%); }
-.brumas-diff-row--7 { --diff-tone: hsl(33 88% 52%); }
-.brumas-diff-row--8 { --diff-tone: hsl(16 82% 50%); }
-.brumas-diff-row--9 { --diff-tone: hsl(0 78% 59%); }
+.brumas-diff-row--1 {
+    --diff-tone: hsl(130 60% 45%);
+}
+.brumas-diff-row--2 {
+    --diff-tone: hsl(114 60% 45%);
+}
+.brumas-diff-row--3 {
+    --diff-tone: hsl(98 62% 46%);
+}
+.brumas-diff-row--4 {
+    --diff-tone: hsl(81 70% 48%);
+}
+.brumas-diff-row--5 {
+    --diff-tone: hsl(65 80% 50%);
+}
+.brumas-diff-row--6 {
+    --diff-tone: hsl(49 88% 52%);
+}
+.brumas-diff-row--7 {
+    --diff-tone: hsl(33 88% 52%);
+}
+.brumas-diff-row--8 {
+    --diff-tone: hsl(16 82% 50%);
+}
+.brumas-diff-row--9 {
+    --diff-tone: hsl(0 78% 59%);
+}
 
 /* Scoped under the table so it beats `.brumas-diff-table th` (centred) on specificity. */
 .brumas-diff-table .brumas-diff-rowhead {
@@ -6922,15 +6975,17 @@
     display: grid;
     grid-template-columns: 2.2rem minmax(0, 1fr) auto;
     grid-template-areas:
-        "crest main act"
-        "skills skills skills";
+        'crest main act'
+        'skills skills skills';
     align-items: center;
     column-gap: 0.5rem;
     row-gap: 0.1rem;
     padding: 0.35rem 0.3rem;
     border-bottom: 1px solid var(--br-line);
 }
-.brumas .brumas-character .brumas-talent-crest { grid-area: crest; }
+.brumas .brumas-character .brumas-talent-crest {
+    grid-area: crest;
+}
 .brumas .brumas-character .brumas-talent-main {
     grid-area: main;
     min-width: 0;
@@ -6940,7 +6995,11 @@
     column-gap: 0.6rem;
     row-gap: 0.1rem;
 }
-.brumas .brumas-character .brumas-talent-actions { grid-area: act; display: flex; gap: 0.3rem; }
+.brumas .brumas-character .brumas-talent-actions {
+    grid-area: act;
+    display: flex;
+    gap: 0.3rem;
+}
 .brumas .brumas-character .brumas-talent-title {
     flex: 0 0 auto;
     display: flex;
@@ -6961,7 +7020,9 @@
     align-items: center;
     gap: 0.3rem;
 }
-.brumas .brumas-character .brumas-skills { grid-area: skills; }
+.brumas .brumas-character .brumas-skills {
+    grid-area: skills;
+}
 .brumas .brumas-character .brumas-skills > summary {
     min-height: 1.5rem;
     display: flex;
@@ -7360,6 +7421,22 @@
     gap: 0.45rem;
 }
 
+.brumas-card-rules-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 0.55rem;
+    align-items: start;
+}
+
+.brumas-card-rules-face {
+    display: block;
+    width: 48px;
+    height: auto;
+    border-radius: 5px;
+    background: #0b0912;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
 .brumas-card-rules-name {
     display: block;
     color: var(--br-text);
@@ -7385,6 +7462,16 @@
     background: rgba(12, 10, 18, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.14);
     padding: 2px;
+    object-fit: contain;
+}
+
+.brumas-codex-dice-gif {
+    width: 48px;
+    height: 48px;
+    vertical-align: middle;
+    border-radius: 6px;
+    background: rgba(12, 10, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     object-fit: contain;
 }
 
