@@ -85,7 +85,7 @@ Aperte **`J`** a qualquer momento para abrir o Grimório em tela cheia. Ele fica
 
 | Grupo | Aba | O que faz |
 |---|---|---|
-| Consulta | **Livro de Regras** | Manual oficial em 19 capítulos, com busca sem acento e salto por seção. |
+| Consulta | **Livro de Regras** | Resumos dos 11 tópicos do Portal BrumasRPG, com busca sem acento, salto por seção e links para os capítulos oficiais. |
 | Consulta | **Dificuldade** | Tabela de Dificuldade Atribuída e calculadora (veja abaixo). |
 | Mesa | **Diário** | Diários visíveis ao usuário e anotações do personagem. |
 | Mesa | **Lore** | Entradas de Lore do mundo, feitas com Diários nativos do Foundry. |
@@ -189,7 +189,7 @@ Press **`J`** at any time to open the fullscreen Grimoire. It always sits below 
 
 | Group | Tab | What it does |
 |---|---|---|
-| Reference | **Rulebook** | The official manual in 19 chapters, with accent-insensitive search and section jumps. |
+| Reference | **Rulebook** | Summaries of all 11 BrumasRPG Portal topics, with accent-insensitive search, section jumps, and links to the official chapters. |
 | Reference | **Difficulty** | The Assigned Difficulty table and a calculator (below). |
 | Table | **Journal** | Journals the user can see, plus the character's notes. |
 | Table | **Lore** | World lore entries, built on native Foundry Journal Entries. |
@@ -225,7 +225,7 @@ Zero runtime dependencies. Node 22+ is enough (`@foundryvtt/foundryvtt-cli` is d
 npm test                     # node tools/validate.mjs && node --test tests/*.test.mjs
 npm run validate             # static checks (manifest, templates, 4-language i18n parity)
 npm run catalog              # regenerate module/catalog + packs/_source from docs/SISTEMA
-node tools/build-codex.mjs   # regenerate module/rules/codex-manual.mjs from docs/SISTEMA
+node tools/build-codex.mjs    # regenerate module/rules/codex-manual.mjs from docs/manual
 npm run packs:compile        # compile packs/_source/<pack> into packs/<pack> (LevelDB)
 npm run packs:verify         # verify LevelDB packs match JSON sources
 ```

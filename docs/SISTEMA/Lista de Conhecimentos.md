@@ -2,12 +2,7 @@
 title: Lista de Conhecimentos
 created: 2026-05-06
 updated: 2026-05-07
-status: active
-type: system
-agent: "@CARDINAL"
 tags:
-  - saint-seiya
-  - ultimo-cosmo
   - sistema
   - lista-conhecimentos
 ---

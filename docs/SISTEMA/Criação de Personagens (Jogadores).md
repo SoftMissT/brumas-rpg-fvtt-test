@@ -1,12 +1,7 @@
 ---
 title: "Criação de Personagens (Jogadores)"
 created: 2026-05-07
-status: active
-type: system
-agent: "@CARDINAL"
 tags:
-  - saint-seiya
-  - ultimo-cosmo
   - sistema
   - criacao-de-personagem
 ---

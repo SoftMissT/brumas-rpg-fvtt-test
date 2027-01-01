@@ -318,11 +318,6 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         );
         const selectedChapter = chapters[selectedIndex] ?? chapters[0] ?? null;
         const chapterGroups = groupCodexByPart(chapters, selectedChapter?.id ?? null);
-        const prevChapter = selectedIndex > 0 ? chapters[selectedIndex - 1] : null;
-        const nextChapter =
-            selectedIndex >= 0 && selectedIndex < chapters.length - 1
-                ? chapters[selectedIndex + 1]
-                : null;
         // 2. Diary (world JournalEntries visible to user + character notes)
         const journals = (game.journal?.contents ?? [])
             .filter((entry) =>
@@ -386,15 +381,7 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
                 active: this._dossierFilter === k,
             })),
         ];
-        // 4. Vault compendiums + live unified 25-card shuffled Deck
-        const packs = (game.packs?.contents ?? [])
-            .filter((p) => p.metadata?.packageName === SYSTEM_ID)
-            .map((p) => ({
-                collection: p.collection,
-                label: p.metadata.label,
-                type: p.metadata.type,
-                count: p.index?.size ?? 0,
-            }));
+        // 4. Card rules and live 25-card deck
         // Operator rule: the GM gets no deck status and no pending draws (null / empty), only the rules catalog.
         const deck = isGM ? null : getDeckStatus();
         const pendingDraws = isGM ? [] : (actor?.system?.pendingCardDraws ?? []);
@@ -583,8 +570,6 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
                       }),
                   }
                 : null,
-            prevChapter,
-            nextChapter,
             chaptersCount: chapters.length,
             journals,
             missions,
@@ -604,7 +589,6 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
                 worldResource,
                 worldResourceColorLabel: `BRUMAS.WorldResource.Color.${worldResource.color}`,
             },
-            packs,
             deck,
             canDrawPending,
             pendingCount: pendingDraws.length,

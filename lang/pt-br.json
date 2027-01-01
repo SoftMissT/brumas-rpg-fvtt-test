@@ -749,7 +749,6 @@
       "emptyJournals": "Nenhum diário visível neste mundo.",
       "characterNotes": "Notas do Personagem",
       "emptyNotes": "Nenhuma anotação registrada no personagem ativo.",
-      "compendiums": "Compêndios do Sistema",
       "Tab": {
         "rules": "Livro de Regras",
         "diary": "Diário",
@@ -766,9 +765,8 @@
         "character": "Personagem"
       },
       "sections": "Seções do Capítulo",
+      "officialChapter": "Ler capítulo no Portal BrumasRPG",
       "readTime": "{minutes} min de leitura",
-      "prevChapter": "Capítulo Anterior",
-      "nextChapter": "Próximo Capítulo",
       "searchDossier": "Buscar no Dossiê...",
       "searchLore": "Buscar no Lore...",
       "searchUnavailable": "A busca funciona em Regras, Dossiê e Lore"

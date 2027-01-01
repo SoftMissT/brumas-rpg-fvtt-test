@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
- * Compila todos os 19 manuais oficiais de docs/SISTEMA/*.md em um módulo
- * puro e pesquisável (module/rules/codex-manual.mjs) para a aba Livro de Regras
- * do Grimório em tela cheia (atalho J).
+ * Compila os resumos de docs/manual/*.md para o Livro de Regras do Grimório (J).
+ * Referência: https://brumasrpg.com.br/api/ai-knowledge
  *
  * Uso: node tools/build-codex.mjs
  */
@@ -11,157 +10,90 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SOURCE_DIR = join(ROOT, 'docs', 'SISTEMA');
+const SOURCE_DIR = join(ROOT, 'docs', 'manual');
 const OUT_FILE = join(ROOT, 'module', 'rules', 'codex-manual.mjs');
 
+const OFFICIAL_MANUAL = 'https://brumasrpg.com.br/manual-brumasrpg';
+
 const MANUAL_MANIFEST = [
-    // Parte I: Fundamentos
-    {
-        id: 'what-is-rpg',
-        part: 'Fundamentos',
-        icon: 'fa-compass',
-        title: 'O Que é RPG',
-        file: 'O Que é RPG.md',
-    },
     {
         id: 'what-is-brumas',
-        part: 'Fundamentos',
+        slug: 'o-que-e-brumasrpg',
+        title: 'O que é BrumasRPG',
         icon: 'fa-cloud-moon',
-        title: 'O Que é Brumas RPG',
-        file: 'O que é BrumasRPG.md',
-    },
-    {
-        id: 'rulebook-overview',
         part: 'Fundamentos',
-        icon: 'fa-book-open',
-        title: 'Livro de Regras (Visão Geral)',
-        file: 'Brumas RPG - Livro de Regras.md',
-    },
-    {
-        id: 'world-params',
-        part: 'Fundamentos',
-        icon: 'fa-globe',
-        title: 'Parâmetros do Mundo (NT / NF / NS)',
-        file: 'Parâmetros do Mundo.md',
-    },
-    // Parte II: Mecânicas Centrais
-    {
-        id: 'rolling-dice',
-        part: 'Mecânicas Centrais',
-        icon: 'fa-dice-d20',
-        title: 'Rolando Dados (Sistema d12)',
-        file: 'Rolando Dados.md',
     },
     {
         id: 'conflict',
-        part: 'Mecânicas Centrais',
-        icon: 'fa-swords',
+        slug: 'teste-de-conflito',
         title: 'Teste de Conflito',
-        file: 'Teste de Conflito.md',
+        icon: 'fa-burst',
+        part: 'Mecânicas Centrais',
+    },
+    {
+        id: 'rolling-dice',
+        slug: 'rolando-dados',
+        title: 'Rolando Dados',
+        icon: 'fa-dice-d20',
+        part: 'Mecânicas Centrais',
     },
     {
         id: 'results',
-        part: 'Mecânicas Centrais',
-        icon: 'fa-scale-balanced',
+        slug: 'definindo-o-resultado',
         title: 'Definindo o Resultado',
-        file: 'Definindo o Resultado.md',
+        icon: 'fa-scale-balanced',
+        part: 'Mecânicas Centrais',
     },
     {
         id: 'coins',
-        part: 'Mecânicas Centrais',
-        icon: 'fa-coins',
+        slug: 'moedas-do-destino',
         title: 'Moedas do Destino',
-        file: 'Moedas do Destino.md',
+        icon: 'fa-coins',
+        part: 'Mecânicas Centrais',
     },
     {
         id: 'cards',
-        part: 'Mecânicas Centrais',
+        slug: 'cartas-de-acoes-extras',
+        title: 'Cartas de Ações Extras',
         icon: 'fa-layer-group',
-        title: 'Cartas de Ações Extras (25 Cartas)',
-        file: 'Cartas de Ações Extras.md',
-    },
-    // Parte III: Criação e Progressão
-    {
-        id: 'character-creation-guide',
-        part: 'Criação e Progressão',
-        icon: 'fa-user-plus',
-        title: 'Criação de Personagens',
-        file: 'Criação de Personagens (Jogadores).md',
+        part: 'Mecânicas Centrais',
     },
     {
         id: 'character-creation-full',
-        part: 'Criação e Progressão',
+        slug: 'criando-personagem-jogador',
+        title: 'Criando Personagem Jogador',
         icon: 'fa-id-card',
-        title: 'Criando Personagem de Jogador (Completo)',
-        file: 'Criando Personagem de Jogador.md',
-    },
-    {
-        id: 'trade-class',
         part: 'Criação e Progressão',
-        icon: 'fa-shield-halved',
-        title: 'Ofício, Equipamentos e Poderes',
-        file: 'Ofício ou Classe.md',
-    },
-    {
-        id: 'knowledge',
-        part: 'Criação e Progressão',
-        icon: 'fa-graduation-cap',
-        title: 'Conhecimentos (Níveis 1 a 5)',
-        file: 'Conhecimentos.md',
-    },
-    {
-        id: 'peculiarities',
-        part: 'Criação e Progressão',
-        icon: 'fa-Masks-theater',
-        title: 'Peculiaridades (Vantagens e Desvantagens)',
-        file: 'PECULIARIDADES.md',
     },
     {
         id: 'progression',
-        part: 'Criação e Progressão',
+        slug: 'evolucao-de-personagens-xp',
+        title: 'Evolução de Personagens (XP)',
         icon: 'fa-arrow-up-right-dots',
-        title: 'Evolução de Personagens (XP e Loja)',
-        file: 'Evolução de Personagens (XP).md',
-    },
-    // Parte IV: Catálogos Oficiais
-    {
-        id: 'list-knowledge',
-        part: 'Catálogos Oficiais',
-        icon: 'fa-books',
-        title: 'Lista de Conhecimentos',
-        file: 'Lista de Conhecimentos.md',
+        part: 'Criação e Progressão',
     },
     {
-        id: 'list-advantages',
-        part: 'Catálogos Oficiais',
-        icon: 'fa-sparkles',
-        title: 'Lista de Vantagens',
-        file: 'Lista de Vantagens.md',
+        id: 'equipment',
+        slug: 'itens-poderes-e-equipamentos',
+        title: 'Itens, Poderes e Equipamentos',
+        icon: 'fa-shield-halved',
+        part: 'Recursos e Personagens do Narrador',
     },
     {
-        id: 'list-disadvantages',
-        part: 'Catálogos Oficiais',
-        icon: 'fa-triangle-exclamation',
-        title: 'Lista de Desvantagens',
-        file: 'LISTA DE DESVANTAGEM.md',
+        id: 'npcs',
+        slug: 'criando-npcs',
+        title: 'Criando NPCs',
+        icon: 'fa-users',
+        part: 'Recursos e Personagens do Narrador',
     },
-    // Parte V: Condução de Mesa
     {
-        id: 'narrator',
-        part: 'Condução de Mesa',
-        icon: 'fa-crown',
-        title: 'Guia do Narrador',
-        file: 'Narrador.md',
+        id: 'custom-dice',
+        slug: 'dados-customizados',
+        title: 'Dados Customizados',
+        icon: 'fa-dice',
+        part: 'Recursos e Personagens do Narrador',
     },
 ];
-
-// Normalize FontAwesome free icons so every icon renders reliably in Foundry VTT.
-const SAFE_ICONS = {
-    'fa-swords': 'fa-burst',
-    'fa-Masks-theater': 'fa-masks-theater',
-    'fa-books': 'fa-book-bookmark',
-    'fa-sparkles': 'fa-star',
-};
 
 function escapeHtml(value) {
     return String(value ?? '')
@@ -188,37 +120,6 @@ function stripHeadingNoise(text) {
         .replace(/\u2014/g, '-')
         .replace(/\s+/g, ' ')
         .trim();
-}
-
-function cleanObsidianMarkdown(raw) {
-    let text = String(raw ?? '')
-        .replace(/\r\n/g, '\n')
-        .replace(/\u00A0/g, ' ')
-        .replace(/\u2014/g, '-');
-
-    // Remove YAML frontmatter.
-    text = text.replace(/^---\n[\s\S]*?\n---\n*/m, '');
-
-    // Remove vault-internal sections (Tarefas, Timeline, Estrutura de Arquivos).
-    text = text.replace(
-        /\n##\s+[^\n]*(?:Tarefas|Timeline|Estrutura de Arquivos)[\s\S]*?(?=\n##\s+|$)/gi,
-        ''
-    );
-
-    // Remove Obsidian metadata tables (Criado por / Hub pai / Maturidade).
-    text = text.replace(
-        /\|[^\n]*Campo[^\n]*\|[^\n]*Valor[^\n]*\|\n\|[\s:|-]+\|\n(?:\|[^\n]*\|\n)*/gi,
-        ''
-    );
-
-    // Strip wikilinks [[Target|Alias]] -> Alias, [[Target]] -> Target.
-    text = text.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2');
-    text = text.replace(/\[\[([^\]]+)\]\]/g, '$1');
-
-    // Remove leading H1 title (the chapter header renders it cleanly).
-    text = text.replace(/^\s*#\s+[^\n]+\n+/, '');
-
-    return text.trim();
 }
 
 function renderInline(text) {
@@ -445,14 +346,14 @@ function markdownToCodex(markdown, chapterId) {
 
 function buildAll() {
     const chapters = MANUAL_MANIFEST.map((entry, idx) => {
-        const raw = readFileSync(join(SOURCE_DIR, entry.file), 'utf8');
-        const cleaned = cleanObsidianMarkdown(raw);
-        const parsed = markdownToCodex(cleaned, entry.id);
+        const source = readFileSync(join(SOURCE_DIR, `${entry.slug}.md`), 'utf8');
+        const parsed = markdownToCodex(source.replace(/\r\n/g, '\n'), entry.id);
         return {
             id: entry.id,
             number: String(idx + 1).padStart(2, '0'),
             part: entry.part,
-            icon: SAFE_ICONS[entry.icon] ?? entry.icon,
+            icon: entry.icon,
+            sourceUrl: `${OFFICIAL_MANUAL}#${entry.slug}`,
             title: entry.title,
             kicker: entry.part,
             summary: parsed.summary,
@@ -465,8 +366,8 @@ function buildAll() {
     });
 
     const out = `/**
- * Auto-generated from docs/SISTEMA/*.md by tools/build-codex.mjs.
- * Complete Brumas RPG Rulebook chapters for the fullscreen Grimorio Hub (J).
+ * Auto-generated from docs/manual/*.md by tools/build-codex.mjs.
+ * BrumasRPG rules reference for the fullscreen Grimório Hub (J).
  * Zero Foundry globals: safe to import in Node tests and Foundry runtime.
  */
 export const CODEX_MANUAL_CHAPTERS = Object.freeze(${JSON.stringify(chapters, null, 2)});

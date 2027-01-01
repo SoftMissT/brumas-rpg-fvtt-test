@@ -5199,8 +5199,7 @@
     color: var(--br-text-dim);
 }
 
-.brumas-hub-diary,
-.brumas-hub-vault {
+.brumas-hub-diary {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
@@ -5231,8 +5230,7 @@
     gap: 0.36rem;
 }
 
-.brumas-hub-journal-btn,
-.brumas-hub-pack-card {
+.brumas-hub-journal-btn {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -5246,8 +5244,7 @@
     cursor: pointer;
 }
 
-.brumas-hub-journal-btn:hover,
-.brumas-hub-pack-card:hover {
+.brumas-hub-journal-btn:hover {
     border-color: rgba(226, 189, 108, 0.5);
     color: var(--br-gold-light);
 }
@@ -5316,12 +5313,6 @@
 .brumas-hub-objective--done {
     opacity: 0.72;
     text-decoration: line-through;
-}
-
-.brumas-hub-pack-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-    gap: 0.48rem;
 }
 
 .brumas-hub-deck-actions {
@@ -6135,49 +6126,6 @@
     border-bottom: none;
 }
 
-.brumas-codex-footer {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-    margin-top: 2.2rem;
-    padding-top: 1.35rem;
-    border-top: 1px solid rgba(226, 189, 108, 0.22);
-}
-
-.brumas-codex-pager {
-    display: flex;
-    flex-direction: column;
-    gap: 0.22rem;
-    padding: 0.75rem 0.95rem;
-    border-radius: 12px;
-    border: 1px solid rgba(226, 189, 108, 0.22);
-    background: rgba(20, 16, 34, 0.78);
-    color: #f3ead6;
-    text-align: left;
-    cursor: pointer;
-    transition:
-        border-color 160ms ease,
-        background-color 160ms ease,
-        transform 160ms ease;
-}
-
-.brumas-codex-pager--next {
-    text-align: right;
-    align-items: flex-end;
-}
-
-.brumas-codex-pager:hover {
-    border-color: rgba(226, 189, 108, 0.58);
-    background: rgba(226, 189, 108, 0.12);
-    transform: translateY(-1px);
-}
-
-.brumas-codex-pager strong {
-    font-family: var(--br-font-display);
-    font-size: 0.96rem;
-    color: #f5dd9d;
-}
-
 @media (max-width: 960px) {
     .brumas-hub-rules {
         grid-template-columns: 1fr;
@@ -6216,30 +6164,43 @@
     min-width: 0;
 }
 
-/* Calculator: header on the first row, then level, dice and result side by side when there is room. */
-.brumas-diff-calc {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 0.8rem 1rem;
-    align-items: start;
+.brumas-hub-difficulty .brumas-hub-panel-head {
+    flex-wrap: wrap;
 }
 
-.brumas-diff-calc > .brumas-hub-panel-head {
-    grid-column: 1 / -1;
+.brumas-diff-calc .brumas-hub-panel-head .brumas-btn {
+    min-height: 2.25rem;
+}
+
+.brumas-diff-calculator-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.3rem;
 }
 
 .brumas-diff-fields {
-    display: contents;
+    display: grid;
+    flex: 1.2 1 22rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 0.8rem;
+    min-width: 0;
+}
+
+.brumas-diff-field {
+    min-width: 0;
 }
 
 /* Specific enough to beat the generic `.brumas input` rules (lesson #4), without any override flag. */
 .brumas select.brumas-diff-input,
 .brumas input.brumas-diff-input {
     width: 100%;
+    min-height: 2.75rem;
     padding: 0.45rem 0.6rem;
     border: 1px solid rgba(226, 189, 108, 0.3);
     border-radius: var(--br-radius-sm);
-    background: rgba(10, 9, 18, 0.9);
+    color-scheme: dark;
+    background: #0c0b15;
     color: var(--br-text);
     font-family: var(--br-font-ui);
     font-size: 0.92rem;
@@ -6252,37 +6213,46 @@
 }
 
 .brumas-diff-result {
-    display: grid;
-    gap: 0.35rem;
-    margin-top: 0;
-    padding: 0.8rem 0.9rem;
+    display: flex;
+    flex: 1 1 16rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 1.25rem;
+    min-width: 0;
+    padding: 0.7rem 1rem;
     border: 1px solid rgba(226, 189, 108, 0.28);
+    border-inline-start: 3px solid var(--br-gold);
     border-radius: var(--br-radius-sm);
-    background: rgba(226, 189, 108, 0.06);
+    background: linear-gradient(105deg, #2b2331, #191628);
 }
 
 .brumas-diff-result-main {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.4rem 0.7rem;
+    display: grid;
+    gap: 0.25rem;
+}
+
+.brumas-diff-result-detail {
+    flex: 1 1 8rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .brumas-diff-chance-label {
     font-size: 0.8rem;
+    font-weight: 600;
     color: var(--br-text-dim);
 }
 
 .brumas-diff-percent {
-    font-family: var(--br-font-display);
-    font-size: 2rem;
+    font-family: var(--br-font-ui);
+    font-size: clamp(2rem, 3.8vw, 2.85rem);
     line-height: 1;
     font-variant-numeric: tabular-nums;
     color: var(--br-gold-light);
 }
 
 .brumas-diff-needs {
-    margin: 0;
+    margin: 0.32rem 0 0;
     font-size: 0.86rem;
     color: var(--br-text-dim);
 }
@@ -6296,30 +6266,38 @@
 /* The 13-column table scrolls sideways inside its own box; the hub body never gets a fixed height. */
 .brumas-diff-table-wrap {
     overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-color: var(--br-gold-dim) #100e1b;
     border: 1px solid rgba(226, 189, 108, 0.2);
     border-radius: var(--br-radius-sm);
 }
 
+.brumas-diff-table-wrap:focus-visible {
+    outline: 2px solid var(--br-focus);
+    outline-offset: 2px;
+}
+
 .brumas-diff-table {
     width: 100%;
-    min-width: 58rem;
+    min-width: 52rem;
+    margin: 0;
+    overflow: visible;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
 }
 
 .brumas-diff-caption {
-    caption-side: top;
-    padding: 0.45rem 0.6rem;
-    text-align: left;
-    font-size: 0.74rem;
-    color: var(--br-text-faint);
+    margin: 0 0 0.65rem;
+    font-size: 0.82rem;
+    color: var(--br-text-dim);
 }
 
 .brumas-diff-table th,
 .brumas-diff-table td {
-    padding: 0.42rem 0.36rem;
+    padding: 0.44rem 0.36rem;
     text-align: center;
     border-bottom: 1px solid rgba(226, 189, 108, 0.12);
     border-right: 1px solid rgba(226, 189, 108, 0.08);
@@ -6332,6 +6310,17 @@
     background: #14121f;
 }
 
+.brumas-diff-table .brumas-diff-corner,
+.brumas-diff-table .brumas-diff-rowhead {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    width: clamp(8.5rem, 18vw, 14rem);
+    padding-inline: 0.65rem;
+    text-align: start;
+    box-shadow: 3px 0 6px #09080f55;
+}
+
 /* Tone per level: green (1) to red (9), the same reading order as the official table. */
 .brumas-diff-row--1 { --diff-tone: hsl(130 60% 45%); }
 .brumas-diff-row--2 { --diff-tone: hsl(114 60% 45%); }
@@ -6341,17 +6330,18 @@
 .brumas-diff-row--6 { --diff-tone: hsl(49 88% 52%); }
 .brumas-diff-row--7 { --diff-tone: hsl(33 88% 52%); }
 .brumas-diff-row--8 { --diff-tone: hsl(16 82% 50%); }
-.brumas-diff-row--9 { --diff-tone: hsl(0 78% 50%); }
+.brumas-diff-row--9 { --diff-tone: hsl(0 78% 59%); }
 
 /* Scoped under the table so it beats `.brumas-diff-table th` (centred) on specificity. */
 .brumas-diff-table .brumas-diff-rowhead {
-    min-width: 14rem;
-    text-align: left;
-    background: #100e1b;
+    overflow-wrap: anywhere;
+    background: #161323;
 }
 
-.brumas-diff-row--selected > .brumas-diff-rowhead {
-    background: rgba(226, 189, 108, 0.12);
+.brumas-diff-table .brumas-diff-row--selected > .brumas-diff-rowhead {
+    border-inline-start: 3px solid var(--br-focus);
+    padding-inline-start: calc(0.65rem - 3px);
+    background: #30273a;
 }
 
 .brumas-diff-level-num {
@@ -6359,7 +6349,7 @@
     place-items: center;
     width: 1.5rem;
     height: 1.5rem;
-    margin-right: 0.4rem;
+    margin-inline-end: 0.28rem;
     border-radius: 50%;
     font-weight: 700;
     color: #09080f;
@@ -6367,8 +6357,7 @@
 }
 
 .brumas-diff-level-name {
-    font-family: var(--br-font-display);
-    font-size: 0.95rem;
+    font-weight: 700;
     color: var(--br-gold-light);
 }
 
@@ -6381,13 +6370,13 @@
 }
 
 .brumas-diff-cell {
-    min-width: 3.1rem;
     color: var(--br-text);
-    background: color-mix(in srgb, var(--diff-tone, var(--br-gold)) 14%, transparent);
+    background: color-mix(in srgb, var(--diff-tone, var(--br-gold)) 8%, #141020);
 }
 
 .brumas-diff-cell--empty {
-    background: transparent;
+    color: #a499b5;
+    background: #100e1b;
 }
 
 /* Selected cell: outline, bold and aria-current, so the position is not conveyed by colour alone. */
@@ -6396,7 +6385,7 @@
     color: #fff;
     outline: 2px solid var(--br-focus);
     outline-offset: -2px;
-    background: color-mix(in srgb, var(--diff-tone, var(--br-gold)) 55%, transparent);
+    background: #413249;
 }
 
 /* Editor dialog: the nine rows scroll inside the dialog on short screens. */
@@ -7101,6 +7090,65 @@
     scrollbar-width: thin;
     scrollbar-color: var(--br-gold-dim) transparent;
 }
+
+.brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.brumas-hub-shell--difficulty .brumas-hub-main {
+    min-width: 0;
+    overscroll-behavior: contain;
+}
+
+@media (max-width: 850px) {
+    .brumas-hub-shell--difficulty .brumas-hub-body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-nav {
+        flex-direction: row;
+        gap: 0.35rem;
+        border-right: 0;
+        border-bottom: 1px solid rgba(226, 189, 108, 0.18);
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+    }
+
+    .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-nav-group {
+        display: none;
+    }
+
+    .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-nav-btn {
+        width: auto;
+        min-height: 2.75rem;
+    }
+
+    .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-main {
+        padding: 0.8rem;
+    }
+}
+
+@media (max-width: 580px) {
+    .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-topbar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.65rem;
+        padding: 0.7rem 0.85rem;
+    }
+
+    .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-top-actions {
+        justify-self: start;
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+}
+
+@media (pointer: coarse) {
+    .brumas-diff-calc .brumas-hub-panel-head .brumas-btn {
+        min-height: 2.75rem;
+    }
+}
+
 /* Tab sections without their own frame get the same panel frame as .brumas-hub-panel. */
 .brumas-hub-shell .brumas-hub-lore,
 .brumas-hub-shell .brumas-hub-missions,
@@ -7110,23 +7158,10 @@
     border-radius: 14px;
     background: #141120;
 }
-/* Journal rows and compendium cards: name left, count right, same row rhythm as the nav. */
+/* Journal rows use the same rhythm as the navigation. */
 .brumas-hub-shell .brumas-hub-journal-btn {
     justify-content: flex-start;
     text-align: left;
-}
-.brumas-hub-shell .brumas-hub-pack-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    min-height: 2.25rem;
-    text-align: left;
-}
-.brumas-hub-shell .brumas-hub-pack-name {
-    min-width: 0;
-    text-align: left;
-    overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -7163,14 +7198,12 @@
         transform var(--br-dur-micro) var(--br-ease-out);
 }
 .brumas-hub-obj-toggle,
-.brumas-hub-journal-btn,
-.brumas-hub-pack-card {
+.brumas-hub-journal-btn {
     transition: transform var(--br-dur-micro) var(--br-ease-out);
 }
 .brumas-hub-nav-btn:not(:disabled):hover,
 .brumas-hub-chapter-btn:not(:disabled):hover,
 .brumas-hub-journal-btn:not(:disabled):hover,
-.brumas-hub-pack-card:not(:disabled):hover,
 .brumas .brumas-btn:not(:disabled):hover,
 .brumas .brumas-icon-btn:not(:disabled):hover {
     transform: translateY(-1px);
@@ -7179,9 +7212,7 @@
 .brumas-hub-chapter-btn:not(:disabled):active,
 .brumas-hub-obj-toggle:not(:disabled):active,
 .brumas-hub-journal-btn:not(:disabled):active,
-.brumas-hub-pack-card:not(:disabled):active,
 .brumas-codex-toc-pill:not(:disabled):active,
-.brumas-codex-pager:not(:disabled):active,
 .brumas .brumas-btn:not(:disabled):active,
 .brumas .brumas-icon-btn:not(:disabled):active {
     transform: scale(0.97);
@@ -7191,9 +7222,7 @@
 .brumas-hub-chapter-btn:focus-visible,
 .brumas-hub-obj-toggle:focus-visible,
 .brumas-hub-journal-btn:focus-visible,
-.brumas-hub-pack-card:focus-visible,
 .brumas-codex-toc-pill:focus-visible,
-.brumas-codex-pager:focus-visible,
 .brumas .brumas-btn:focus-visible,
 .brumas .brumas-icon-btn:focus-visible,
 .brumas .brumas-sheet-tab:focus-visible {
@@ -7343,11 +7372,7 @@
     line-height: 1.45;
 }
 
-.brumas-hub-rules-panel {
-    grid-column: 1 / -1;
-}
-
-/* The GM has no deck panel: the compendiums take the full row under the catalog, not half of it. */
-.brumas-hub-rules-panel + .brumas-hub-panel:last-child {
-    grid-column: 1 / -1;
+.brumas-hub-vault {
+    display: grid;
+    gap: 1rem;
 }

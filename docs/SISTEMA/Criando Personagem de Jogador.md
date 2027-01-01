@@ -552,7 +552,7 @@ Um Conhecimento mágico não deve ser escolhido em um mundo onde magia não exis
 
 Um Conhecimento ligado a estruturas sociais complexas pode não fazer sentido em uma sociedade simples, isolada ou tribal.
 
-[[DB:CONHECIMENTOS_LISTA]]
+[Consulte a Lista de Conhecimentos](Lista%20de%20Conhecimentos.md).
 
 ---
 

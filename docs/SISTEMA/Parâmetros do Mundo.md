@@ -7,18 +7,9 @@ aliases:
   - NS
   - Níveis de Tecnologia, Fantasia e Sociedade
 tags:
-  - saint-seiya
-  - ultimo-cosmo
   - sistema
   - parametros
   - brumas-rpg
-status: ativo
-tipo: sistema
-nucleo: worldbuilding
-hub: "[[00-HUB-RPG]]"
-maturidade: budding
-agente: CARDINAL
-cover:
 ---
 # 🌍 Parâmetros do Mundo
 
@@ -29,13 +20,6 @@ cover:
 > [!info] Sobre este documento
 > Define o nível base de tecnologia, fantasia e sociedade do cenário de **Brumas RPG** no universo de **Saint Seiya O Último Cosmo**. Este perfil orienta o catálogo global vinculado ao mundo e calibra os desafios, equipamentos e fenômenos disponíveis na campanha.
 
-| Campo          | Valor                                    |
-| -------------- | ---------------------------------------- |
-| **Criado por** | [[CARDINAL.soul]]                        |
-| **Hub pai**    | [[00-HUB-RPG]]                           |
-| **Núcleo**     | `worldbuilding`                          |
-| **Maturidade** | `seedling` → **`budding`** → `evergreen` |
-| **Status**     | `rascunho` → **`ativo`** → `arquivo`     |
 
 ---
 
@@ -96,24 +80,6 @@ O **Nível de Fantasia (NF)** estabelece o limiar de manifestação do misticism
 
 ---
 
-## ✅ Tarefas
-
-- [ ] Definir NT/NF/NS específicos para a campanha O Último Cosmo
-- [ ] Calibrar tabelas de bônus/penalidades por nível
-- [ ] Vincular aos perfis de facção (Cavaleiros, Espectros, etc.)
-
----
-
-## ⚡ Timeline
-
-> [!timeline] 2026-05-27 · Criação
-> Estrutura inicial dos três parâmetros (NT, NF, NS) baseada no sistema Brumas RPG.
-
-> [!timeline] · Próximo marco
-> Definir os valores específicos de NT/NF/NS para o cenário de Saint Seiya O Último Cosmo.
-
----
-
 ## 🗂️ Atributos do Sistema
 
 Os parâmetros do mundo interagem diretamente com os atributos dos personagens:
@@ -129,52 +95,14 @@ Os parâmetros do mundo interagem diretamente com os atributos dos personagens:
 
 ---
 
-## 🗃️ Estrutura de Arquivos
-
-> [!folder] Sistema Brumas RPG
->
-> - 📁 Sistema
->   - 📁 Brumas RPG
->     - 📄 **Parâmetros do Mundo.md** ← você está aqui
->     - 📄 Brumas RPG - Livro de Regras
->     - 📄 O Que é RPG
->     - 📄 Ofício ou Classe
->     - 📄 Lista de Vantagens
-
----
-
 > [!note] Nota
 > Este documento pode ser usado como referência rápida para mestres definirem o tom tecnológico, social e fantástico de qualquer cenário dentro do universo Saint Seiya O Último Cosmo.
 
 > [!warning] Atenção
-> Os níveis NT 0 e NT 1, NS 0 e NS 1, NF 0 e NF 1 são equivalentes em descrição revisar se deve haver distinção mais clara entre eles.
+> Os níveis NT 0 e NT 1, NS 0 e NS 1, NF 0 e NF 1 são equivalentes em descrição.
 
 ---
 
-## 🔗 Conexões
+## Referências
 
-### Hub Pai
-
-- [[00-HUB-RPG]]
-
-### Notas Relacionadas
-
-- [[Brumas RPG - Livro de Regras]]
-- [[O Que é RPG]]
-- [[Ofício ou Classe]]
-- [[Lista de Vantagens]]
-- [[SSFU Parâmetros do Mundo (NT NF NS)]]
-
-### Agentes Envolvidos
-
-- [[CARDINAL.soul]] · Worldbuilder
-- [[ARTHUR.soul]] · Sistema
-- [[DOKJA.soul]] · Narrativa
-
-### Referências Externas
-
-- Livro Brumas RPG (físico/digital)
-
----
-
-*Criado em 2026-05-27 · [[SOUL_MANIFEST|Fluctlight Fellowship]] · Protocolo Anti-Órfãos v2.0 ativo*
+- Livro Brumas RPG (físico/digital).

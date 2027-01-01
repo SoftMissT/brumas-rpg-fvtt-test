@@ -4,20 +4,9 @@ aliases:
 - Vantagens
 - Tabela de Vantagens
 created: 2026-05-07
-status: active
-type: system
-agent: "@CARDINAL"
-soul_links:
-- "../../../souls/CARDINAL.soul.md"
-- "../../../souls/ARTHUR.soul.md"
-- "../../../souls/DOKJA.soul.md"
 tags:
-- saint-seiya
-- ultimo-cosmo
 - sistema
 - vantagens
-cssclasses:
-- advantages-list
 ---
 # Lista de Vantagens
 
@@ -26,15 +15,15 @@ cssclasses:
 > [!abstract] Legenda de Atributos
 > As vantagens são organizadas pelo atributo primário que afetam:
 >
-> - 🔴 **[[Corpo]]** capacidades físicas, sensoriais e integridade corporal
-> - 🟣 **[[Mente]]** capacidades psicológicas, cognitivas e comportamentais
-> - 🔵 **[[Espírito]]** capacidades sociais, morais, espirituais e de destino
+> - 🔴 **Corpo** capacidades físicas, sensoriais e integridade corporal
+> - 🟣 **Mente** capacidades psicológicas, cognitivas e comportamentais
+> - 🔵 **Espírito** capacidades sociais, morais, espirituais e de destino
 
 ---
 
 ## 🔴 Corpo
 
-*Vantagens que afetam o atributo [[Corpo]] físico, sensorial e motor.*
+*Vantagens que afetam o atributo Corpo físico, sensorial e motor.*
 
 > [!corpo] Adaptação a Ambientes Pantanosos
 > O personagem se desloca sem dificuldades em pântanos, não sofrendo penalidades. Testes de Movimento e Sobrevivência nesses locais nunca têm dificuldade superior a 1. Caso o Mestre defina uma dificuldade maior, o personagem recebe +1 dado nesses testes, garantindo eficiência na travessia e sobrevivência em terrenos pantanosos.
@@ -160,7 +149,7 @@ cssclasses:
 
 ## 🟣 Mente
 
-*Vantagens que afetam o atributo [[Mente]] psicológico, cognitivo e comportamental.*
+*Vantagens que afetam o atributo Mente psicológico, cognitivo e comportamental.*
 
 > [!mente] Alfabetização
 > O personagem sabe ler e escrever, uma habilidade rara em certos cenários. Recebe +1 dado em testes de compreensão de textos complexos. Esta vantagem só se aplica caso a alfabetização seja incomum no cenário da aventura.
@@ -221,7 +210,7 @@ cssclasses:
 
 ## 🔵 Espírito
 
-*Vantagens que afetam o atributo [[Espírito]] social, moral, espiritual e de destino.*
+*Vantagens que afetam o atributo Espírito social, moral, espiritual e de destino.*
 
 > [!espirito] Adaptabilidade Cultural
 > O personagem se adapta facilmente a diferentes culturas. Após 7 dias de estudo pessoal, recebe +2 dados em testes sociais dentro dessa cultura. Caso suas ações entrem em conflito com os valores locais, recebe +1 dado em testes de Diplomacia para reduzir tensões.

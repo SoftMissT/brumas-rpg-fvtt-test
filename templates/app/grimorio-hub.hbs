@@ -1,4 +1,4 @@
-<div class="brumas-hub-shell" role="dialog" aria-label="{{localize 'BRUMAS.Hub.title'}}">
+<div class="brumas-hub-shell{{#if isDifficulty}} brumas-hub-shell--difficulty{{/if}}" role="dialog" aria-label="{{localize 'BRUMAS.Hub.title'}}">
   <header class="brumas-hub-topbar">
     <div class="brumas-hub-brand">
       <i class="fa-solid fa-book-journal-whills" aria-hidden="true"></i>
@@ -8,12 +8,14 @@
       </div>
     </div>
 
+    {{#unless isDifficulty}}
     <div class="brumas-hub-search-wrap">
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
       <input type="search" class="brumas-hub-search" data-hub-search id="brumas-hub-search" name="hubSearch" value="{{query}}"
              placeholder="{{localize searchPlaceholder}}"{{#if searchDisabled}} disabled{{/if}}
              aria-label="{{localize searchPlaceholder}}">
     </div>
+    {{/unless}}
 
     <div class="brumas-hub-top-actions">
       {{#if actor}}
@@ -102,24 +104,13 @@
 
             <div class="brumas-codex-prose">
               {{{selectedChapter.html}}}
+              <p class="brumas-codex-p">
+                <a href="{{selectedChapter.sourceUrl}}" target="_blank" rel="noopener noreferrer">
+                  {{localize "BRUMAS.Hub.officialChapter"}}
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </p>
             </div>
-
-            <footer class="brumas-codex-footer">
-              {{#if prevChapter}}
-              <button type="button" class="brumas-codex-pager brumas-codex-pager--prev" data-action="selectChapter" data-chapter="{{prevChapter.id}}">
-                <span class="brumas-eyebrow">{{localize "BRUMAS.Hub.prevChapter"}}</span>
-                <strong><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{prevChapter.title}}</strong>
-              </button>
-              {{else}}
-              <span></span>
-              {{/if}}
-              {{#if nextChapter}}
-              <button type="button" class="brumas-codex-pager brumas-codex-pager--next" data-action="selectChapter" data-chapter="{{nextChapter.id}}">
-                <span class="brumas-eyebrow">{{localize "BRUMAS.Hub.nextChapter"}}</span>
-                <strong>{{nextChapter.title}} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></strong>
-              </button>
-              {{/if}}
-            </footer>
           </div>
           {{else}}
           <p class="brumas-empty">{{localize "BRUMAS.Hub.noResults"}}</p>
@@ -141,39 +132,42 @@
             </button>
             {{/if}}
           </header>
-          <div class="brumas-diff-fields">
-            <label class="brumas-field brumas-diff-field" for="brumas-diff-level">
-              <span class="brumas-label">{{localize "BRUMAS.Difficulty.levelLabel"}}</span>
-              <select id="brumas-diff-level" class="brumas-diff-input" name="difficulty">
-                {{#each difficulty.levels as |opt|}}
-                <option value="{{opt.value}}"{{#if opt.selected}} selected{{/if}}>{{opt.label}}</option>
-                {{/each}}
-              </select>
-            </label>
-            <label class="brumas-field brumas-diff-field" for="brumas-diff-dice">
-              <span class="brumas-label">{{localize "BRUMAS.Difficulty.diceLabel"}}</span>
-              <input id="brumas-diff-dice" class="brumas-diff-input" name="dice" type="number" inputmode="numeric"
-                     min="1" max="{{difficulty.diceMax}}" step="1" value="{{difficulty.dice}}">
-            </label>
-          </div>
-          <div class="brumas-diff-result" aria-live="polite">
-            <span class="brumas-eyebrow">{{localize "BRUMAS.Difficulty.result"}}</span>
-            <div class="brumas-diff-result-main">
-              <span class="brumas-diff-chance-label">{{localize "BRUMAS.Difficulty.chance"}}</span>
-              <strong class="brumas-diff-percent" data-diff-percent>{{difficulty.odds.percentLabel}}</strong>
-              <span class="brumas-chip brumas-chip--gold" data-diff-band>{{difficulty.odds.bandLabel}}</span>
+          <div class="brumas-diff-calculator-body">
+            <div class="brumas-diff-fields">
+              <label class="brumas-field brumas-diff-field" for="brumas-diff-level">
+                <span class="brumas-label">{{localize "BRUMAS.Difficulty.levelLabel"}}</span>
+                <select id="brumas-diff-level" class="brumas-diff-input" name="difficulty" autocomplete="off">
+                  {{#each difficulty.levels as |opt|}}
+                  <option value="{{opt.value}}"{{#if opt.selected}} selected{{/if}}>{{opt.label}}</option>
+                  {{/each}}
+                </select>
+              </label>
+              <label class="brumas-field brumas-diff-field" for="brumas-diff-dice">
+                <span class="brumas-label">{{localize "BRUMAS.Difficulty.diceLabel"}}</span>
+                <input id="brumas-diff-dice" class="brumas-diff-input" name="dice" type="number" inputmode="numeric"
+                       min="1" max="{{difficulty.diceMax}}" step="1" value="{{difficulty.dice}}" autocomplete="off">
+              </label>
             </div>
-            <p class="brumas-diff-needs" data-diff-needs>{{difficulty.odds.needsLabel}}</p>
+            <div class="brumas-diff-result" role="status" aria-atomic="true">
+              <div class="brumas-diff-result-main">
+                <span class="brumas-diff-chance-label">{{localize "BRUMAS.Difficulty.chance"}}</span>
+                <strong class="brumas-diff-percent" data-diff-percent>{{difficulty.odds.percentLabel}}</strong>
+              </div>
+              <div class="brumas-diff-result-detail">
+                <span class="brumas-chip brumas-chip--gold" data-diff-band>{{difficulty.odds.bandLabel}}</span>
+                <p class="brumas-diff-needs" data-diff-needs>{{difficulty.odds.needsLabel}}</p>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="brumas-hub-panel brumas-diff-table-panel">
           <header class="brumas-hub-panel-head">
-            <h2>{{localize "BRUMAS.Difficulty.title"}}</h2>
+            <h2 id="brumas-diff-table-title">{{localize "BRUMAS.Difficulty.title"}}</h2>
           </header>
-          <div class="brumas-diff-table-wrap">
-            <table class="brumas-diff-table">
-              <caption class="brumas-diff-caption">{{localize "BRUMAS.Difficulty.tableCaption"}}</caption>
+          <p class="brumas-diff-caption" id="brumas-diff-table-caption">{{localize "BRUMAS.Difficulty.tableCaption"}}</p>
+          <div class="brumas-diff-table-wrap" role="region" tabindex="0" aria-labelledby="brumas-diff-table-title">
+            <table class="brumas-diff-table" aria-describedby="brumas-diff-table-caption brumas-diff-table-note">
               <thead>
                 <tr>
                   <th scope="col" class="brumas-diff-corner">{{localize "BRUMAS.Difficulty.levelLabel"}}</th>
@@ -192,14 +186,14 @@
                   </th>
                   {{#each row.cells as |cell|}}
                   <td class="brumas-diff-cell{{#if cell.empty}} brumas-diff-cell--empty{{/if}}{{#if cell.selected}} brumas-diff-cell--selected{{/if}}"
-                      data-diff-cell data-level="{{row.value}}" data-dice="{{cell.dice}}"{{#if cell.selected}} aria-current="true"{{/if}}>{{cell.label}}</td>
+                      data-diff-cell data-level="{{row.value}}" data-dice="{{cell.dice}}"{{#if cell.selected}} aria-current="true"{{/if}}>{{#if cell.empty}}<span aria-hidden="true">—</span>{{else}}{{cell.label}}{{/if}}</td>
                   {{/each}}
                 </tr>
                 {{/each}}
               </tbody>
             </table>
           </div>
-          <p class="brumas-diff-note">{{localize "BRUMAS.Difficulty.note"}}</p>
+          <p class="brumas-diff-note" id="brumas-diff-table-note">{{localize "BRUMAS.Difficulty.note"}}</p>
         </div>
       </section>
       {{/if}}
@@ -619,20 +613,6 @@
           {{/if}}
         </div>
         {{/unless}}
-
-        <div class="brumas-hub-panel">
-          <header class="brumas-hub-panel-head">
-            <h2>{{localize "BRUMAS.Hub.compendiums"}}</h2>
-          </header>
-          <div class="brumas-hub-pack-grid">
-            {{#each packs as |pack|}}
-            <button type="button" class="brumas-hub-pack-card" data-action="openCompendium" data-collection="{{pack.collection}}">
-              <span class="brumas-hub-pack-name">{{pack.label}}</span>
-              <span class="brumas-chip">{{pack.count}}</span>
-            </button>
-            {{/each}}
-          </div>
-        </div>
       </section>
       {{/if}}
     </main>

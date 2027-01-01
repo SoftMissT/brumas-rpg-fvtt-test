@@ -749,7 +749,6 @@
       "emptyJournals": "No journals visible in this world.",
       "characterNotes": "Character Notes",
       "emptyNotes": "No notes recorded on the active character.",
-      "compendiums": "System Compendiums",
       "Tab": {
         "rules": "Rulebook",
         "diary": "Journal",
@@ -766,9 +765,8 @@
         "character": "Character"
       },
       "sections": "Chapter Sections",
+      "officialChapter": "Read this chapter on the BrumasRPG Portal",
       "readTime": "{minutes} min read",
-      "prevChapter": "Previous Chapter",
-      "nextChapter": "Next Chapter",
       "searchDossier": "Search the Dossier...",
       "searchLore": "Search the Lore...",
       "searchUnavailable": "Search works in Rulebook, Dossier and Lore"

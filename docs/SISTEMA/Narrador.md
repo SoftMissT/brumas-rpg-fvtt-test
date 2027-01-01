@@ -1,16 +1,7 @@
 ---
 title: "Narrador"
 created: 2026-05-06
-status: active
-type: system
-agent: "@CARDINAL"
-soul_links:
-  - "../../../souls/CARDINAL.soul.md"
-  - "../../../souls/ARTHUR.soul.md"
-  - "../../../souls/DOKJA.soul.md"
 tags:
-  - saint-seiya
-  - ultimo-cosmo
   - sistema
   - narrador
 ---
@@ -61,33 +52,3 @@ Lia fez na sessão: participou (20) + manteve foco (40) + ajudou alguém (50) + 
 
 * **Seja consistente:** aplique o mesmo *checklist* a todos.
 * **Vincule à ficção:** quando um Talento sobe, peça uma breve justificativa narrativa (treino, experiência marcante, mentor encontrado, etc.).
-
----
-
-# Sistema de Atributos
-
-*(Aguardando o conteúdo para processamento definitivo)*
-
-## 🔴 Corpo
-
-> [!corpo] 
-> **Exemplo Físico** 
-> (NT: X / NF: Y / NS: Z)
-> 
-> *Insira o texto base aqui. O conteúdo receberá correção ortográfica e será formatado mantendo o rigor técnico.*
-
-## 🟣 Mente
-
-> [!mente] 
-> **Exemplo Mental** 
-> (NT: X / NF: Y / NS: Z)
-> 
-> *Insira o texto base aqui. O conteúdo receberá correção ortográfica e será formatado mantendo o rigor técnico.*
-
-## 🩵 Espírito
-
->[!espirito] 
-> **Exemplo Espiritual** 
-> (NT: X / NF: Y / NS: Z)
-> 
-> *Insira o texto base aqui. O conteúdo receberá correção ortográfica e será formatado mantendo o rigor técnico.*

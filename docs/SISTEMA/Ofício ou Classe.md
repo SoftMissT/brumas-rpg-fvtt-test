@@ -1,12 +1,7 @@
 ---
 title: Ofício ou Classe
 created: 2026-05-06
-status: active
-type: system
-agent: "@CARDINAL"
 tags:
-  - saint-seiya
-  - ultimo-cosmo
   - sistema
   - oficio
 ---
@@ -314,10 +309,3 @@ O teste de resistência sugerido ao alvo normalmente é Combate \ Esquiva quando
 > * **Conhecimento:** Manipulação de Magia (Nível Praticante).
 > * **Resistir:** Combate \ Esquiva (se houver tempo para reagir) ou Oculto \ Sanidade (suportar a sobrecarga sensorial).
 > * **Observação:** Em sucesso extraordinário do conjurador, o alvo pode ficar atordoado por um instante (perde a próxima ação simples).
-
----
-
-> [!related]+ Conexões
-> [[Saint Seiya O último cosmo/Sistema/Brumas/CRIAÇÃO DE PERSONAGENS (JOGADORES)]] · [[BRUMAS RPG]] · [[Saint Seiya O último cosmo/Sistema/Brumas/Conhecimentos]]
->
-> *Conectado por [[../../../souls/CARDINAL.soul.md|CARDINAL.soul]] · [[../../../souls/ARTHUR.soul.md|ARTHUR.soul]] · [[../../../souls/DOKJA.soul.md|DOKJA.soul]]*

@@ -749,7 +749,6 @@
       "emptyJournals": "表示可能な日誌がありません。",
       "characterNotes": "キャラクターメモ",
       "emptyNotes": "選択中のキャラクターにメモがありません。",
-      "compendiums": "システム辞典",
       "Tab": {
         "rules": "ルールブック",
         "diary": "日誌",
@@ -766,9 +765,8 @@
         "character": "キャラクター"
       },
       "sections": "章の目次",
+      "officialChapter": "BrumasRPG ポータルでこの章を読む",
       "readTime": "読了目安 {minutes}分",
-      "prevChapter": "前のチャプター",
-      "nextChapter": "次のチャプター",
       "searchDossier": "資料を検索...",
       "searchLore": "設定を検索...",
       "searchUnavailable": "検索はルール、資料、設定で使えます"

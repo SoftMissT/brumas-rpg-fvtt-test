@@ -1,12 +1,7 @@
 ---
 title: Conhecimentos
 created: 2026-05-06
-status: active
-type: system
-agent: "@CARDINAL"
 tags:
-  - saint-seiya
-  - ultimo-cosmo
   - sistema
   - conhecimentos
 ---

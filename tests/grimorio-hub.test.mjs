@@ -1,7 +1,7 @@
 // Fullscreen Grimório Hub (Keybinding J): Rulebook Codex, Missions CRUD/visibility, wiring.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,17 +23,48 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => readFileSync(join(ROOT, file), 'utf8');
 
-test('Codex chapters cover the complete 19-chapter Brumas RPG manual and filter accent-insensitively', () => {
-    assert.equal(CODEX_CHAPTERS.length, 19);
-    assert.equal(filterCodexChapters('').length, 19);
+test('Codex covers the official BrumasRPG Portal topics in order', () => {
+    const officialManual = 'https://brumasrpg.com.br/manual-brumasrpg';
+    assert.deepEqual(CODEX_CHAPTERS.map(({ sourceUrl }) => sourceUrl), [
+        'o-que-e-brumasrpg',
+        'teste-de-conflito',
+        'rolando-dados',
+        'definindo-o-resultado',
+        'moedas-do-destino',
+        'cartas-de-acoes-extras',
+        'criando-personagem-jogador',
+        'evolucao-de-personagens-xp',
+        'itens-poderes-e-equipamentos',
+        'criando-npcs',
+        'dados-customizados',
+    ].map((slug) => `${officialManual}#${slug}`));
+    assert.deepEqual(filterCodexChapters(''), CODEX_CHAPTERS);
     assert.ok(CODEX_CHAPTERS.every((c) => c.html && c.html.length > 100 && c.part && c.number));
+});
+
+test('Codex search ignores accents and excludes internal vault connections', () => {
+    for (const chapter of CODEX_CHAPTERS) {
+        assert.doesNotMatch(chapter.html, /conexões|conectado por|saint seiya|\.soul\b/i, chapter.title);
+    }
+    assert.deepEqual(filterCodexChapters('conectado por'), []);
+    assert.deepEqual(filterCodexChapters('cardinal.soul'), []);
     const coins = filterCodexChapters('moedas');
     assert.ok(coins.some((c) => c.id === 'coins'));
     const cards = filterCodexChapters('acoes extras');
     assert.ok(cards.some((c) => c.id === 'cards'));
     const params = filterCodexChapters('nivel de fantasia');
-    assert.ok(params.some((c) => c.id === 'world-params'));
+    assert.ok(params.some((c) => c.id === 'character-creation-full'));
     assert.equal(filterCodexChapters('zzzz-inexistente').length, 0);
+});
+
+test('manual Markdown sources do not expose editorial vault metadata', () => {
+    for (const directory of ['docs/manual', 'docs/SISTEMA']) {
+        for (const file of readdirSync(join(ROOT, directory))) {
+            if (!file.endsWith('.md')) continue;
+            const markdown = read(`${directory}/${file}`);
+            assert.doesNotMatch(markdown, /^soul_links:|\.soul(?:\.md)?\b|^>\s*\[!related\]|^##.*\bConexões\s*$|Insira o texto base aqui/im, file);
+        }
+    }
 });
 
 test('Missions CRUD and visibility filter hide gmOnly missions from players', () => {

@@ -4,16 +4,9 @@ aliases:
   - Desvantagens
   - Tabela de Desvantagens
 created: 2026-05-06
-status: active
-type: system
-agent: "@CARDINAL"
 tags:
-  - saint-seiya
-  - ultimo-cosmo
   - sistema
   - desvantagens
-cssclasses:
-  - disadvantages-list
 ---
 
 # Lista de Desvantagens
@@ -23,15 +16,15 @@ cssclasses:
 > [!tip] Legenda de Atributos
 > As desvantagens são organizadas pelo atributo primário que afetam:
 >
-> - 🔴 **[[Corpo]]** limitações físicas, sensoriais e corporais
-> - 🟣 **[[Mente]]** limitações psicológicas, cognitivas e comportamentais
-> - 🔵 **[[Espírito]]** limitações sociais, morais, espirituais e de destino
+> - 🔴 **Corpo** limitações físicas, sensoriais e corporais
+> - 🟣 **Mente** limitações psicológicas, cognitivas e comportamentais
+> - 🔵 **Espírito** limitações sociais, morais, espirituais e de destino
 
 ---
 
 ## 🔴 Corpo
 
-*Desvantagens que afetam o atributo [[Corpo]] físico, sensorial e motor.*
+*Desvantagens que afetam o atributo Corpo físico, sensorial e motor.*
 
 > [!muscle] Aparência Desagradável
 > O personagem possui traços físicos extremamente desagradáveis, causando desconforto ou repulsa nos outros. Sempre que fizer um teste social onde sua aparência possa influenciar a reação alheia, a situação exigirá +2 sucessos além do definido pelo Narrador.
@@ -74,7 +67,7 @@ cssclasses:
 > **Custo:** ==35 PP==
 
 > [!muscle] Idade Avançada
-> Essa condição física impõe limitações claras ao corpo, representando os efeitos do envelhecimento. Mecanicamente, reduz em 3 os Pontos de Vida totais e impõe +1 na dificuldade de todos os testes que utilizem o atributo [[Corpo]]. Narrativamente, é ideal para personagens veteranos, anciãos sábios ou sobreviventes de muitas eras, cujas capacidades mentais ou espirituais ainda se destacam, apesar do desgaste físico. Na média humana, essa condição equivale a uma idade de cerca de 65 anos ou mais.
+> Essa condição física impõe limitações claras ao corpo, representando os efeitos do envelhecimento. Mecanicamente, reduz em 3 os Pontos de Vida totais e impõe +1 na dificuldade de todos os testes que utilizem o atributo Corpo. Narrativamente, é ideal para personagens veteranos, anciãos sábios ou sobreviventes de muitas eras, cujas capacidades mentais ou espirituais ainda se destacam, apesar do desgaste físico. Na média humana, essa condição equivale a uma idade de cerca de 65 anos ou mais.
 >
 > **Custo:** ==55 PP==
 
@@ -117,7 +110,7 @@ cssclasses:
 
 ## 🟣 Mente
 
-*Desvantagens que afetam o atributo [[Mente]] psicológico, cognitivo e comportamental.*
+*Desvantagens que afetam o atributo Mente psicológico, cognitivo e comportamental.*
 
 > [!mente] Amnésia Recente
 > O personagem sofre de perda de memória recente e pode esquecer informações essenciais do dia. Se não registrar esses dados em um local de fácil acesso, eles serão perdidos. Sempre que fizer um teste que dependa dessas informações, a situação exigirá +1 sucesso além do definido pelo Narrador. O Narrador controla essa condição, e o jogador pode não ter conhecimento da falha.
@@ -228,7 +221,7 @@ cssclasses:
 
 ## 🔵 Espírito
 
-*Desvantagens que afetam o atributo [[Espírito]] social, moral, espiritual e de destino.*
+*Desvantagens que afetam o atributo Espírito social, moral, espiritual e de destino.*
 
 > [!espirito] Altruísta
 > O personagem é inclinado a se sacrificar por outros, mesmo quando isso o prejudica. Sempre que precisar resistir ao impulso de priorizar o bem-estar alheio, a situação exigirá +1 sucesso além do definido pelo Narrador. Caso falhe, ele deve agir de forma altruísta, mesmo contra seus interesses. Essa característica pode ser resistida com um teste de Oculto (Vontade) Dificuldade 1.

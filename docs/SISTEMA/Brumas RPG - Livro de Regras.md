@@ -8,7 +8,6 @@ tags:
 aliases:
 - Sistema Brumas
 - Regras Brumas RPG
-
 ---
 # BRUMAS RPG
 
@@ -59,7 +58,7 @@ Após a rolagem dos dados, compare os sucessos obtidos com a Dificuldade estabel
 > Acontece quando **todos os dados rolados resultam em 12**. Representa uma execução perfeita. Além do êxito na ação, o personagem obtém benefícios adicionais, como intimidar inimigos ou descobrir segredos ocultos.
 
 > [!info] Direito a Ação Extra
-> O jogador pode sacar uma [[#Cartas de Ações Extras|Carta de Ação Extra]] sempre que obtiver pelo menos **3 sucessos** e atingir **50% ou mais de aproveitamento** na quantidade total de dados rolados. Isso pode ocorrer até mesmo em Sucessos Parciais. O limite máximo é de 3 cartas na mão; para sacar uma nova, deve-se descartar uma anterior.
+> O jogador pode sacar uma [Carta de Ação Extra](#cartas-de-ações-extras) sempre que obtiver pelo menos **3 sucessos** e atingir **50% ou mais de aproveitamento** na quantidade total de dados rolados. Isso pode ocorrer até mesmo em Sucessos Parciais. O limite máximo é de 3 cartas na mão; para sacar uma nova, deve-se descartar uma anterior.
 
 ---
 

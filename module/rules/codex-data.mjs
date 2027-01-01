@@ -1,6 +1,6 @@
 /**
- * Full Brumas RPG Rulebook chapters for the fullscreen Grimorio Hub ("Livro de Regras").
- * Compiled from docs/SISTEMA/*.md via tools/build-codex.mjs.
+ * BrumasRPG rules reference for the fullscreen Grimório Hub ("Livro de Regras").
+ * Compiled from docs/manual/*.md via tools/build-codex.mjs.
  * Zero Foundry globals: importable from both the app and Node unit tests.
  */
 import { CODEX_MANUAL_CHAPTERS } from './codex-manual.mjs';
