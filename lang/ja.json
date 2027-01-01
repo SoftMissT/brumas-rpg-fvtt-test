@@ -610,7 +610,14 @@
       "nf": "NF (幻想水準)",
       "ns": "NS (社会水準)",
       "highFantasy": "ハイファンタジー",
-      "noAttribute": "能力値なし"
+      "noAttribute": "能力値なし",
+      "rank": {
+        "1": "初心者",
+        "2": "実践者",
+        "3": "熟練者",
+        "4": "専門家",
+        "5": "達人"
+      }
     },
     "Drop": {
       "hint": "シートにドロップしてアイテムを追加",
@@ -923,6 +930,36 @@
     },
     "Lockout": {
       "restricted": "追加アクションカードはプレイヤーだけが見られます。"
+    },
+    "Creator": {
+      "title": "キャラクター作成",
+      "progress": "進捗",
+      "step": {
+        "concept": "コンセプト",
+        "attributes": "能力値",
+        "talents": "才能",
+        "knowledge": "知識",
+        "peculiarities": "特徴",
+        "confirm": "確認"
+      },
+      "pickImage": "画像を選択",
+      "openCompendium": "辞典を開く",
+      "namePlaceholder": "キャラクター名",
+      "conceptLabel": "コンセプト説明",
+      "conceptPlaceholder": "キャラクターの背景や目的を入力...",
+      "pointsDistributed": "配分ポイント",
+      "maxPerAttribute": "各能力値最大3",
+      "talentPoints": "才能合計",
+      "talentFree": "自由ポイント",
+      "pcAvailable": "利用可能PC",
+      "knowledgeHint": "レベルごとに1PC（全消費は任意）",
+      "searchPlaceholder": "検索...",
+      "selectedKnowledge": "追加された知識",
+      "noneSelected": "未選択",
+      "ppRule": "補償（欠点） >= コスト（利点）",
+      "back": "戻る",
+      "next": "次へ",
+      "confirm": "確定してシートを開く"
     }
   }
 }

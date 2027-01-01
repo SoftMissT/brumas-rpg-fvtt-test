@@ -610,7 +610,14 @@
       "nf": "FL (Fantasy)",
       "ns": "SL (Society)",
       "highFantasy": "High Fantasy",
-      "noAttribute": "No attribute"
+      "noAttribute": "No attribute",
+      "rank": {
+        "1": "Beginner",
+        "2": "Practitioner",
+        "3": "Experienced",
+        "4": "Specialist",
+        "5": "Master"
+      }
     },
     "Drop": {
       "hint": "Drop the item to add it to the sheet",
@@ -923,6 +930,36 @@
     },
     "Lockout": {
       "restricted": "Extra Action Cards are private to the players."
+    },
+    "Creator": {
+      "title": "Create Character",
+      "progress": "Progress",
+      "step": {
+        "concept": "Concept",
+        "attributes": "Attributes",
+        "talents": "Talents",
+        "knowledge": "Knowledge",
+        "peculiarities": "Peculiarities",
+        "confirm": "Confirm"
+      },
+      "pickImage": "Choose image",
+      "openCompendium": "Open Compendium",
+      "namePlaceholder": "Character name",
+      "conceptLabel": "Concept description",
+      "conceptPlaceholder": "Describe who the character is, background and goal...",
+      "pointsDistributed": "Points to distribute",
+      "maxPerAttribute": "Max 3 per attribute",
+      "talentPoints": "Total Talents",
+      "talentFree": "Free points",
+      "pcAvailable": "Available PC",
+      "knowledgeHint": "1 PC per level (spending all is optional)",
+      "searchPlaceholder": "Search...",
+      "selectedKnowledge": "Added Knowledge",
+      "noneSelected": "None selected.",
+      "ppRule": "Compensation (Disadvantages) >= Cost (Advantages)",
+      "back": "Back",
+      "next": "Next",
+      "confirm": "Confirm and open sheet"
     }
   }
 }

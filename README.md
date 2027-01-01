@@ -238,4 +238,8 @@ npm run packs:verify         # verify LevelDB packs match JSON sources
 
 - **Rules and intellectual property:** **Alex "Cardhial" Devillart**, Portal BrumasRPG (<https://brumasrpg.com.br/>).
 - **Official licensing (Licenciamento Aberto Controlado):** <https://brumasrpg.com.br/licenciamento> (saved in [docs/licenciamento-brumas.md](docs/licenciamento-brumas.md)).
+- **Additional official legal documents (PT-BR / EN):**
+  - [Commercial License Application](docs/legal/BrumasRPG-Licenca-Comercial-PT-BR-EN.md)
+  - [Usage Restrictions](docs/legal/BrumasRPG-Restricoes-de-Uso-PT-BR-EN.md)
+  - [Privacy Policy](docs/legal/BrumasRPG-Privacidade-PT-BR-EN.md)
 - System code, styles, SVG icons, Blender 3D assets and catalog compilation: original work of this repository under [LICENSE](LICENSE).

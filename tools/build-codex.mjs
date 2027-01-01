@@ -124,6 +124,16 @@ function stripHeadingNoise(text) {
 
 function renderInline(text) {
     let out = escapeHtml(text);
+    // Local system icons ![alt](systems/brumas-rpg/...)
+    out = out.replace(
+        /!\[([^\]]*)\]\((systems\/brumas-rpg\/[a-zA-Z0-9_./-]+)\)/g,
+        '<img class="brumas-codex-inline-icon" src="$2" alt="$1" />'
+    );
+    // Color swatch [color:#RRGGBB]
+    out = out.replace(
+        /\[color:(#[0-9a-fA-F]{6})\]/g,
+        '<span class="brumas-codex-swatch" style="--swatch:$1" aria-hidden="true"></span>'
+    );
     // Inline code first
     out = out.replace(/`([^`]+)`/g, '<code class="brumas-codex-code">$1</code>');
     // Obsidian highlight ==text==

@@ -23,3 +23,4 @@ export * from './dossier.mjs';
 export * from './world-resource.mjs';
 export * from './difficulty.mjs';
 export * from './lore.mjs';
+export * from './character-creation.mjs';

@@ -687,3 +687,35 @@ export async function exportBugJournal() {
         silent: false,
     });
 }
+
+/* -------------------------------------------- */
+/*  Macro: open 6-step Character Creator        */
+/* -------------------------------------------- */
+
+/**
+ * Open the 6-step Character Creator modal for an existing or newly created character Actor.
+ * @param {Actor|string|null} [targetActor]
+ */
+export async function createCharacter(targetActor = null) {
+    const characters = Array.from(game.actors ?? []).filter(
+        (actor) => actor?.type === 'character' && actor.isOwner
+    );
+    const controlled = globalThis.canvas?.tokens?.controlled?.[0]?.actor;
+    let actor =
+        (typeof targetActor === 'string'
+            ? characters.find((a) => a.id === targetActor)
+            : targetActor) ??
+        (controlled?.type === 'character' && controlled.isOwner ? controlled : null) ??
+        game.user?.character ??
+        characters[0] ??
+        null;
+    if (!actor && CONFIG.Actor?.documentClass) {
+        actor = await CONFIG.Actor.documentClass.create({
+            name: localize('TYPES.Actor.character'),
+            type: 'character',
+        });
+    }
+    if (!actor) return null;
+    const { openCharacterCreator } = await import('./sheets/character-creator.mjs');
+    return openCharacterCreator(actor);
+}

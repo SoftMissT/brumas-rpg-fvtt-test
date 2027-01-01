@@ -44,6 +44,7 @@ const TEMPLATES = [
     'systems/brumas-rpg/templates/dialog/roll-conflict.hbs',
     'systems/brumas-rpg/templates/dialog/item-detail.hbs',
     'systems/brumas-rpg/templates/dialog/collection-popup.hbs',
+    'systems/brumas-rpg/templates/dialog/character-creator.hbs',
     'systems/brumas-rpg/templates/app/grimorio-hub.hbs',
     'systems/brumas-rpg/templates/shared/card-rules.hbs',
 ];

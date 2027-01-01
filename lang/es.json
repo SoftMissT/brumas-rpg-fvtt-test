@@ -610,7 +610,14 @@
       "nf": "NF (Fantasía)",
       "ns": "NS (Sociedad)",
       "highFantasy": "Alta Fantasía",
-      "noAttribute": "Sin atributo"
+      "noAttribute": "Sin atributo",
+      "rank": {
+        "1": "Principiante",
+        "2": "Practicante",
+        "3": "Experimentado",
+        "4": "Especialista",
+        "5": "Maestro"
+      }
     },
     "Drop": {
       "hint": "Suelta el objeto para añadirlo a la hoja",
@@ -923,6 +930,36 @@
     },
     "Lockout": {
       "restricted": "Las Cartas de Acción Extra son privadas de los jugadores."
+    },
+    "Creator": {
+      "title": "Crear Personaje",
+      "progress": "Progreso",
+      "step": {
+        "concept": "Concepto",
+        "attributes": "Atributos",
+        "talents": "Talentos",
+        "knowledge": "Conocimientos",
+        "peculiarities": "Peculiaridades",
+        "confirm": "Confirmar"
+      },
+      "pickImage": "Elegir imagen",
+      "openCompendium": "Abrir el Compendio",
+      "namePlaceholder": "Nombre del personaje",
+      "conceptLabel": "Descripción del concepto",
+      "conceptPlaceholder": "Describe quién es el personaje, origen y objetivo...",
+      "pointsDistributed": "Puntos para distribuir",
+      "maxPerAttribute": "Máximo 3 por atributo",
+      "talentPoints": "Total de Talentos",
+      "talentFree": "Puntos libres",
+      "pcAvailable": "PC disponibles",
+      "knowledgeHint": "1 PC por nivel (opcional gastar todo)",
+      "searchPlaceholder": "Buscar...",
+      "selectedKnowledge": "Conocimientos añadidos",
+      "noneSelected": "Ninguno seleccionado.",
+      "ppRule": "Compensación (Desventajas) >= Costo (Ventajas)",
+      "back": "Volver",
+      "next": "Siguiente",
+      "confirm": "Confirmar y abrir ficha"
     }
   }
 }

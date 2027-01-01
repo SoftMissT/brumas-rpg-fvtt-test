@@ -1,0 +1,265 @@
+<div class="brumas-creator-shell">
+  <header class="brumas-creator-header">
+    <div class="brumas-creator-progress-row">
+      <span class="brumas-creator-progress-label">{{localize "BRUMAS.Creator.progress"}}: {{progress}}%</span>
+      <div class="brumas-creator-progress-track" aria-hidden="true">
+        <div class="brumas-creator-progress-fill" style="width: {{progress}}%"></div>
+      </div>
+    </div>
+    <nav class="brumas-creator-stepper" aria-label="{{localize 'BRUMAS.Creator.title'}}">
+      {{#each steps as |step|}}
+      <button type="button"
+              class="brumas-creator-step-btn{{#if step.active}} is-active{{/if}}{{#if step.completed}} is-done{{/if}}"
+              data-action="goStep" data-index="{{step.index}}"
+              {{#if step.locked}}disabled{{/if}}>
+        <span class="brumas-creator-step-num">{{step.number}}</span>
+        <span>{{step.label}}</span>
+      </button>
+      {{/each}}
+    </nav>
+  </header>
+
+  <section class="brumas-creator-body">
+    {{#if isConcept}}
+    <div class="brumas-creator-grid-2">
+      <div class="brumas-creator-portrait-box">
+        <img src="{{draft.img}}" alt="{{draft.name}}" class="brumas-creator-portrait" />
+        <div class="brumas-creator-portrait-actions">
+          <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="pickImage">
+            {{localize "BRUMAS.Creator.pickImage"}}
+          </button>
+          <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="setPortraitUrl">
+            {{localize "BRUMAS.Sheet.portraitUrlShort"}}
+          </button>
+        </div>
+        <button type="button" class="brumas-btn brumas-btn--gold brumas-btn--sm" data-action="openCompendium">
+          {{localize "BRUMAS.Creator.openCompendium"}}
+        </button>
+      </div>
+      <div class="brumas-creator-fields">
+        <label class="brumas-field">
+          <span>{{localize "BRUMAS.Field.name"}}</span>
+          <input type="text" name="creatorName" value="{{draft.name}}" placeholder="{{localize 'BRUMAS.Creator.namePlaceholder'}}" />
+        </label>
+        <label class="brumas-field">
+          <span>{{localize "BRUMAS.Creator.conceptLabel"}}</span>
+          <textarea name="creatorConcept" rows="6" placeholder="{{localize 'BRUMAS.Creator.conceptPlaceholder'}}">{{draft.concept}}</textarea>
+        </label>
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if isAttributes}}
+    <div class="brumas-creator-banner">
+      <span>{{localize "BRUMAS.Creator.pointsDistributed"}}: <strong>{{attrSpent}} / {{attrTotal}}</strong></span>
+      <span>{{localize "BRUMAS.Creator.maxPerAttribute"}}</span>
+    </div>
+    <div class="brumas-creator-cards-3">
+      {{#each attributes as |attr|}}
+      <div class="brumas-creator-stat-card">
+        <span class="brumas-creator-stat-abbr">{{attr.abbr}}</span>
+        <span class="brumas-creator-stat-label">{{attr.label}}</span>
+        <div class="brumas-creator-stepper-ctrl">
+          <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="adjustAttribute" data-attribute="{{attr.key}}" data-delta="-1" {{#unless attr.canDecrease}}disabled{{/unless}}>-</button>
+          <strong class="brumas-creator-stat-val">{{attr.value}}</strong>
+          <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="adjustAttribute" data-attribute="{{attr.key}}" data-delta="1" {{#unless attr.canIncrease}}disabled{{/unless}}>+</button>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="brumas-creator-derived">
+      <div><span>{{localize "BRUMAS.Resource.pv.abbr"}}</span><strong>{{derived.pvMax}}</strong></div>
+      <div><span>{{localize "BRUMAS.Resource.pb.abbr"}}</span><strong>{{derived.pbMax}}</strong></div>
+      <div><span>{{localize "BRUMAS.Resource.pc.abbr"}}</span><strong>{{derived.pcBase}}</strong></div>
+    </div>
+    {{/if}}
+
+    {{#if isTalents}}
+    <div class="brumas-creator-banner">
+      <span>{{localize "BRUMAS.Creator.talentPoints"}}: <strong>{{talentTotal}} / {{talentMaxTotal}}</strong></span>
+      <span>{{localize "BRUMAS.Creator.talentFree"}}: <strong>{{talentFreeSpent}} / {{talentFreeTotal}}</strong></span>
+    </div>
+    <div class="brumas-creator-talent-list">
+      {{#each talents as |talent|}}
+      <div class="brumas-creator-talent-row">
+        <img src="{{talent.img}}" alt="{{talent.label}}" class="brumas-creator-talent-icon" />
+        <span class="brumas-creator-talent-name">{{talent.label}}</span>
+        <div class="brumas-creator-pips">
+          {{#each talent.pips as |pip|}}
+          <span class="brumas-creator-pip{{#if pip.filled}} is-filled{{/if}}"></span>
+          {{/each}}
+        </div>
+        <div class="brumas-creator-stepper-ctrl">
+          <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="adjustTalent" data-talent="{{talent.key}}" data-delta="-1" {{#unless talent.canDecrease}}disabled{{/unless}}>-</button>
+          <strong>{{talent.level}}</strong>
+          <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="adjustTalent" data-talent="{{talent.key}}" data-delta="1" {{#unless talent.canIncrease}}disabled{{/unless}}>+</button>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if isKnowledge}}
+    <div class="brumas-creator-banner">
+      <span>{{localize "BRUMAS.Creator.pcAvailable"}}: <strong>{{pcRemaining}} / {{pcBudget}}</strong></span>
+      <span>{{localize "BRUMAS.Creator.knowledgeHint"}}</span>
+    </div>
+    <div class="brumas-creator-split">
+      <div class="brumas-creator-pane">
+        <input type="search" name="knowledgeSearch" value="{{knowledgeQuery}}" placeholder="{{localize 'BRUMAS.Creator.searchPlaceholder'}}" class="brumas-creator-search" />
+        <div class="brumas-creator-library-list">
+          {{#each knowledgeCatalog as |item|}}
+          <div class="brumas-creator-list-row{{#if item.activeDetail}} is-selected{{/if}}">
+            <button type="button" class="brumas-creator-list-pick" data-action="selectKnowledge" data-catalog-index="{{item.catalogIndex}}">
+              <span>{{item.name}}</span>
+              <small>{{item.attributeAbbr}} · NT{{item.nt}}/NF{{item.nf}}/NS{{item.ns}}</small>
+            </button>
+            <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="addKnowledge" data-catalog-index="{{item.catalogIndex}}" {{#unless item.canAdd}}disabled{{/unless}}>+</button>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      <div class="brumas-creator-pane">
+        {{#if knowledgeDetail}}
+        <div class="brumas-creator-detail-box">
+          <h4>{{knowledgeDetail.name}}</h4>
+          <p>{{knowledgeDetail.description}}</p>
+        </div>
+        {{/if}}
+        <h4 class="brumas-creator-subhead">{{localize "BRUMAS.Creator.selectedKnowledge"}}</h4>
+        <div class="brumas-creator-selected-list">
+          {{#each selectedKnowledge as |item|}}
+          <div class="brumas-creator-list-row">
+            <div>
+              <strong>{{item.name}}</strong>
+              <small>{{localize "BRUMAS.Field.level"}} {{item.level}} · {{item.rankLabel}}</small>
+            </div>
+            <div class="brumas-creator-stepper-ctrl">
+              <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="adjustKnowledgeLevel" data-index="{{item.index}}" data-delta="-1" {{#unless item.canDecrease}}disabled{{/unless}}>-</button>
+              <span>{{item.level}}</span>
+              <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="adjustKnowledgeLevel" data-index="{{item.index}}" data-delta="1" {{#unless item.canIncrease}}disabled{{/unless}}>+</button>
+              <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="removeKnowledge" data-index="{{item.index}}">×</button>
+            </div>
+          </div>
+          {{else}}
+          <p class="brumas-empty">{{localize "BRUMAS.Creator.noneSelected"}}</p>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if isPeculiarities}}
+    <div class="brumas-creator-banner">
+      <span>{{localize "BRUMAS.Peculiarity.kind.advantage"}}: <strong>{{advCount}}/{{pecMaxPerKind}} ({{advPp}} PP)</strong></span>
+      <span>{{localize "BRUMAS.Peculiarity.kind.disadvantage"}}: <strong>{{disCount}}/{{pecMaxPerKind}} ({{disPp}} PP)</strong></span>
+      <span class="{{#unless pecCompensated}}is-warn{{/unless}}">{{localize "BRUMAS.Creator.ppRule"}}</span>
+    </div>
+    <div class="brumas-creator-subtabs">
+      <button type="button" class="brumas-btn brumas-btn--sm {{#if isAdvTab}}brumas-btn--gold{{else}}brumas-btn--ghost{{/if}}" data-action="switchPeculiarityTab" data-tab="advantage">
+        {{localize "BRUMAS.Peculiarity.kind.advantage"}}
+      </button>
+      <button type="button" class="brumas-btn brumas-btn--sm {{#unless isAdvTab}}brumas-btn--gold{{else}}brumas-btn--ghost{{/unless}}" data-action="switchPeculiarityTab" data-tab="disadvantage">
+        {{localize "BRUMAS.Peculiarity.kind.disadvantage"}}
+      </button>
+      <span class="brumas-chip">{{peculiarityTotalInTab}}</span>
+    </div>
+    <div class="brumas-creator-split">
+      <div class="brumas-creator-pane">
+        <input type="search" name="peculiaritySearch" value="{{peculiarityQuery}}" placeholder="{{localize 'BRUMAS.Creator.searchPlaceholder'}}" class="brumas-creator-search" />
+        <div class="brumas-creator-library-list">
+          {{#each peculiarityCatalog as |item|}}
+          <div class="brumas-creator-list-row{{#if item.activeDetail}} is-selected{{/if}}">
+            <button type="button" class="brumas-creator-list-pick" data-action="selectPeculiarity" data-item-key="{{item.itemKey}}">
+              <span>{{item.name}}</span>
+              <small>{{item.attributeAbbr}} · {{item.cost}} PP</small>
+            </button>
+            <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--xs" data-action="togglePeculiarity" data-item-key="{{item.itemKey}}" {{#if item.disabled}}disabled{{/if}}>
+              {{#if item.selected}}✓{{else}}+{{/if}}
+            </button>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      <div class="brumas-creator-pane">
+        {{#if peculiarityDetail}}
+        <div class="brumas-creator-detail-box">
+          <h4>{{peculiarityDetail.name}} ({{peculiarityDetail.cost}} PP)</h4>
+          <p>{{peculiarityDetail.description}}</p>
+        </div>
+        {{/if}}
+        <div class="brumas-creator-selected-list">
+          <h4 class="brumas-creator-subhead">{{localize "BRUMAS.Peculiarity.kind.advantage"}} ({{advPp}} PP)</h4>
+          {{#each selectedAdvantages as |item|}}
+          <div class="brumas-creator-list-row"><span>{{item.name}}</span><small>{{item.cost}} PP</small></div>
+          {{else}}
+          <p class="brumas-empty">{{localize "BRUMAS.Creator.noneSelected"}}</p>
+          {{/each}}
+          <h4 class="brumas-creator-subhead">{{localize "BRUMAS.Peculiarity.kind.disadvantage"}} ({{disPp}} PP)</h4>
+          {{#each selectedDisadvantages as |item|}}
+          <div class="brumas-creator-list-row"><span>{{item.name}}</span><small>{{item.cost}} PP</small></div>
+          {{else}}
+          <p class="brumas-empty">{{localize "BRUMAS.Creator.noneSelected"}}</p>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if isConfirm}}
+    <div class="brumas-creator-summary">
+      <div class="brumas-creator-summary-head">
+        <img src="{{draft.img}}" alt="{{draft.name}}" class="brumas-creator-portrait-sm" />
+        <div>
+          <h3>{{draft.name}}</h3>
+          <p>{{draft.concept}}</p>
+        </div>
+      </div>
+      <div class="brumas-creator-summary-grid">
+        <div>
+          <h4>{{localize "BRUMAS.Creator.step.attributes"}}</h4>
+          {{#each attributes as |attr|}}
+          <p>{{attr.abbr}}: <strong>{{attr.value}}</strong></p>
+          {{/each}}
+          <p>PV: <strong>{{derived.pvMax}}</strong> · PB: <strong>{{derived.pbMax}}</strong> · PC: <strong>{{pcRemaining}}</strong></p>
+        </div>
+        <div>
+          <h4>{{localize "BRUMAS.Creator.step.talents"}}</h4>
+          {{#each talents as |talent|}}
+          <p>{{talent.label}}: <strong>{{talent.level}}</strong></p>
+          {{/each}}
+        </div>
+        <div>
+          <h4>{{localize "BRUMAS.Creator.step.knowledge"}}</h4>
+          {{#each selectedKnowledge as |item|}}
+          <p>{{item.name}} (Nv {{item.level}})</p>
+          {{else}}
+          <p>{{localize "BRUMAS.Creator.noneSelected"}}</p>
+          {{/each}}
+        </div>
+        <div>
+          <h4>{{localize "BRUMAS.Creator.step.peculiarities"}}</h4>
+          <p>+{{advPp}} PP / -{{disPp}} PP</p>
+          {{#each selectedAdvantages as |item|}}<p>+ {{item.name}} ({{item.cost}})</p>{{/each}}
+          {{#each selectedDisadvantages as |item|}}<p>- {{item.name}} ({{item.cost}})</p>{{/each}}
+        </div>
+      </div>
+    </div>
+    {{/if}}
+  </section>
+
+  <footer class="brumas-creator-footer">
+    <button type="button" class="brumas-btn brumas-btn--ghost" data-action="prevStep" {{#unless canPrev}}disabled{{/unless}}>
+      {{localize "BRUMAS.Creator.back"}}
+    </button>
+    {{#if isConfirm}}
+    <button type="button" class="brumas-btn brumas-btn--gold" data-action="confirmCreate" {{#unless canConfirm}}disabled{{/unless}}>
+      {{localize "BRUMAS.Creator.confirm"}}
+    </button>
+    {{else}}
+    <button type="button" class="brumas-btn brumas-btn--gold" data-action="nextStep" {{#unless canNext}}disabled{{/unless}}>
+      {{localize "BRUMAS.Creator.next"}}
+    </button>
+    {{/if}}
+  </footer>
+</div>

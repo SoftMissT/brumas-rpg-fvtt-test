@@ -21,6 +21,9 @@ import {
 	promptPortraitUrl
 } from './portrait-url.mjs';
 import {
+	openCharacterCreator
+} from './character-creator.mjs';
+import {
 	getWorldResourceConfig,
 	promptWorldResourceConfig
 } from './world-resource-dialog.mjs';
@@ -110,6 +113,19 @@ export class BrumasActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 			],
 		},
 	};
+	/** @override */
+	render(options = {}, _options = {}) {
+		const opts = typeof options === 'boolean' ? { force: options, ..._options } : options;
+		if (
+			this.document?.type === 'character' &&
+			this.document.system?.created === false &&
+			this.document.isOwner &&
+			!opts?.bypassCreation
+		) {
+			return openCharacterCreator(this.document);
+		}
+		return super.render(options, _options);
+	}
 	/** @override */
 	async _prepareContext(options) {
 		const context = await super._prepareContext(options);

@@ -96,9 +96,10 @@ export class BrumasCharacterData extends foundry.abstract.TypeDataModel {
             xp: integerField(0, {
                 min: 0,
             }),
-            // GM sheet controls: editMode unlocks structural edits; active enables live play.
+            // GM sheet controls: editMode unlocks structural edits; active enables live play; created tracks 6-step wizard.
             editMode: booleanField(false),
             active: booleanField(true),
+            created: booleanField(false),
             // p.15 concept; p.18 trade (Ofício): narrative labels with no mechanics.
             concept: textField(),
             trade: textField(),

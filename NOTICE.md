@@ -8,7 +8,11 @@
 - **Official Portal:** <https://brumasrpg.com.br/>
 - **Official Manual:** <https://brumasrpg.com.br/manual-brumasrpg>
 - **Official Licensing Policy (Licenciamento Aberto Controlado):** <https://brumasrpg.com.br/licenciamento>
-- **Local copy of licensing terms:** [docs/licenciamento-brumas.md](docs/licenciamento-brumas.md)
+- **Local copy of licensing & legal terms:**
+  - [docs/licenciamento-brumas.md](docs/licenciamento-brumas.md)
+  - [docs/legal/BrumasRPG-Licenca-Comercial-PT-BR-EN.md](docs/legal/BrumasRPG-Licenca-Comercial-PT-BR-EN.md)
+  - [docs/legal/BrumasRPG-Restricoes-de-Uso-PT-BR-EN.md](docs/legal/BrumasRPG-Restricoes-de-Uso-PT-BR-EN.md)
+  - [docs/legal/BrumasRPG-Privacidade-PT-BR-EN.md](docs/legal/BrumasRPG-Privacidade-PT-BR-EN.md)
 
 This repository implements an unofficial, strictly non-commercial Foundry VTT system for Brumas RPG. It does not grant any commercial rights over Brumas RPG rules, mechanics, visual identity, or official publications.
 
