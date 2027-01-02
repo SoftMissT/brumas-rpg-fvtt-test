@@ -10,6 +10,9 @@
       "equipment": "装備",
       "power": "能力",
       "talent": "才能"
+    },
+    "JournalEntryPage": {
+      "acervo-narrativo.conteudo": "アーカイブコンテンツ"
     }
   },
   "BRUMAS": {

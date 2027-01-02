@@ -21,11 +21,15 @@ const read = (file) => readFileSync(join(ROOT, file), "utf8");
 
 function sheetActions() {
   const actions = new Map();
-  for (const file of readdirSync(join(ROOT, "module", "sheets"))) {
-    if (!file.endsWith(".mjs")) continue;
-    const source = readFileSync(join(ROOT, "module", "sheets", file), "utf8");
-    for (const match of source.matchAll(/^\s+(\w+):\s+Brumas\w+Sheet\.#on\w+/gm)) {
-      actions.set(match[1], file);
+  const dirs = [join(ROOT, "module", "sheets"), join(ROOT, "scripts", "acervo", "apps")];
+  for (const dir of dirs) {
+    if (!existsSync(dir)) continue;
+    for (const file of readdirSync(dir)) {
+      if (!file.endsWith(".mjs")) continue;
+      const source = readFileSync(join(dir, file), "utf8");
+      for (const match of source.matchAll(/^\s+(\w+):\s+Brumas\w+Sheet\.#on\w+/gm)) {
+        actions.set(match[1], file);
+      }
     }
   }
   return actions;

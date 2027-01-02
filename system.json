@@ -42,7 +42,7 @@
         ]
     },
     "esmodules": ["module/brumas.mjs"],
-    "styles": ["styles/brumas.css", "styles/welcome.css"],
+    "styles": ["styles/brumas.css", "styles/welcome.css", "styles/acervo-narrativo.css"],
     "socket": true,
     "languages": [
         {
@@ -191,6 +191,11 @@
             },
             "power": {
                 "htmlFields": ["description"]
+            }
+        },
+        "JournalEntryPage": {
+            "acervo-narrativo.conteudo": {
+                "htmlFields": ["body", "annotations"]
             }
         }
     },

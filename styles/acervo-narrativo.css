@@ -1,0 +1,6 @@
+/* Acervo Narrativo subsystem stylesheet (P2+) */
+.brumas-acervo-icon-option input:focus-visible + i,
+.brumas-acervo-player input:focus-visible {
+    outline: 2px solid var(--br-gold-light, #f3d999);
+    outline-offset: 2px;
+}

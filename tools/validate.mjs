@@ -148,7 +148,9 @@ for (const file of byExt('.hbs')) {
     for (const match of readFileSync(file, 'utf8').matchAll(new RegExp(KEY_PATTERN, 'g')))
         use(match[0], rel(file));
 }
-const moduleFiles = byExt('.mjs').filter((file) => rel(file).startsWith('module/'));
+const moduleFiles = byExt('.mjs').filter(
+    (file) => rel(file).startsWith('module/') || rel(file).startsWith('scripts/acervo/')
+);
 const literal = new RegExp(`["'\`](${KEY_PATTERN})["'\`]`, 'g');
 for (const file of moduleFiles) {
     for (const match of readFileSync(file, 'utf8').matchAll(literal)) use(match[1], rel(file));

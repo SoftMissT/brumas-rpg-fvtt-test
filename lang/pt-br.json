@@ -10,6 +10,9 @@
       "equipment": "Equipamento",
       "power": "Poder",
       "talent": "Talento"
+    },
+    "JournalEntryPage": {
+      "acervo-narrativo.conteudo": "Conteúdo do Acervo"
     }
   },
   "BRUMAS": {

@@ -220,9 +220,9 @@ test("filterAcervoEntries searches name, system, tags and commands without accen
   assert.equal(filterAcervoEntries(list, "").length, 2);
 });
 
-test("acervo is a standalone ApplicationV2 panel backed by the world setting (no JournalEntryPage)", () => {
+test("acervo prototype panel stays backed by the world setting until PM while P2 subtype is declared", () => {
   const manifest = JSON.parse(read("system.json"));
-  assert.equal(manifest.documentTypes?.JournalEntryPage, undefined);
+  assert.ok(manifest.documentTypes?.JournalEntryPage?.["acervo-narrativo.conteudo"]);
   const entry = read("module/brumas.mjs");
   assert.match(entry, /game\.settings\.register\(SYSTEM_ID, 'acervo',/);
   assert.match(entry, /refreshOpenAcervoPanel\(\)/);
