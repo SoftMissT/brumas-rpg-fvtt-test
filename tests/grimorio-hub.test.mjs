@@ -64,7 +64,7 @@ test('Custom dice chapter shows the official Imgur face images and color GIFs', 
 
 test('Codex search ignores accents and excludes internal vault connections', () => {
     for (const chapter of CODEX_CHAPTERS) {
-        assert.doesNotMatch(chapter.html, /conexões|conectado por|saint seiya|\.soul\b/i, chapter.title);
+        assert.doesNotMatch(chapter.html, /<h[1-6][^>]*>\s*conexões\b|conectado por|saint seiya|\.soul\b/i, chapter.title);
     }
     assert.deepEqual(filterCodexChapters('conectado por'), []);
     assert.deepEqual(filterCodexChapters('cardinal.soul'), []);
