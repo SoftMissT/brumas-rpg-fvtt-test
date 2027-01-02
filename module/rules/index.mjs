@@ -4,6 +4,7 @@
 export * from './result.mjs';
 export * from './coins.mjs';
 export * from './cards.mjs';
+export * from './card-engine.mjs';
 export * from './derived.mjs';
 export * from './pool.mjs';
 export * from './conflict.mjs';

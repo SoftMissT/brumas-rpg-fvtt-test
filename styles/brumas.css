@@ -8884,6 +8884,7 @@
     inset: 0;
     z-index: 10040;
     pointer-events: none;
+    contain: layout style;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -9042,12 +9043,59 @@
     inset: 0;
     z-index: 10035;
     pointer-events: none;
+    contain: layout style;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.9rem;
     transition: opacity 400ms ease-in, transform 400ms ease-in;
+}
+
+.brumas-card-draw-chat {
+    padding: 0.55rem 0.65rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(16, 13, 28, 0.94), rgba(10, 8, 18, 0.96));
+    border: 1px solid rgba(226, 189, 108, 0.35);
+}
+
+.brumas-card-draw-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.brumas-card-draw-thumb {
+    width: 44px;
+    height: 64px;
+    border-radius: 5px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid rgba(226, 189, 108, 0.5);
+}
+
+.brumas-card-draw-title {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--br-gold-light, #f3d999);
+}
+
+.brumas-card-draw-sub {
+    margin: 0.18rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--br-text-dim, #cbc5b8);
+}
+
+.brumas-card-mechanic-notes {
+    margin: 0.55rem 0 0;
+    padding: 0.45rem 0.65rem 0.45rem 1.25rem;
+    border-radius: 6px;
+    background: rgba(12, 10, 22, 0.72);
+    border-left: 2px solid var(--br-gold, #e2bd6c);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--br-text, #f5f2ea);
 }
 
 .brumas-fx-card-draw.brumas-fx-exit {

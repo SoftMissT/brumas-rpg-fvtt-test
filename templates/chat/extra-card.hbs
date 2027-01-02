@@ -17,5 +17,12 @@
     {{/if}}
     {{#if guaranteedNote}}<p class="brumas-card-note">{{guaranteedNote}}</p>{{/if}}
     {{#if pbNote}}<p class="brumas-card-note">{{pbNote}}</p>{{/if}}
+    {{#if mechanicNotes.length}}
+    <ul class="brumas-card-mechanic-notes">
+      {{#each mechanicNotes}}
+      <li>{{this}}</li>
+      {{/each}}
+    </ul>
+    {{/if}}
   </article>
 </div>

@@ -13,6 +13,7 @@ import {
     returnDrawnToDeck,
 } from '../cards/extra-deck.mjs';
 import { getSuitTheme, mountCardCinematicCanvas } from './card-cinematic.mjs';
+import { postCardDrawChatMessage } from '../cards/card-effects.mjs';
 const SOCKET_CHANNEL = 'system.brumas-rpg';
 const OVERLAY_ID = 'brumas-tabletop-fx';
 
@@ -248,6 +249,17 @@ export function registerTabletopFx() {
             const firstActiveGM = game.users?.find((u) => u.isGM && u.active);
             if (firstActiveGM && firstActiveGM.id !== game.user.id) return;
             await returnDrawnToDeck(payload.cardId);
+        } else if (payload.type === 'cardStealCommit' && game.user?.isGM) {
+            const firstActiveGM = game.users?.find((u) => u.isGM && u.active);
+            if (firstActiveGM && firstActiveGM.id !== game.user.id) return;
+            const victim = game.actors?.get(payload.victimActorId);
+            if (victim) {
+                const hand = [...(victim.system?.cards ?? [])];
+                if (Number.isInteger(payload.stolenIndex) && payload.stolenIndex >= 0 && payload.stolenIndex < hand.length) {
+                    hand.splice(payload.stolenIndex, 1);
+                    await victim.update({ 'system.cards': hand });
+                }
+            }
         }
     });
 }
@@ -428,6 +440,8 @@ export async function promptEarnedCard(actor, talent) {
         patch['system.cards'] = nextHand;
         await actor.update(patch);
         if (replacedId) await returnCardToDiscard(replacedId);
+        // Secret-safe public chat notice: announces only the card-back & talent suit.
+        await postCardDrawChatMessage(actor, cardTalent);
         // The card name only ever reaches the owning player's own screen.
         ui.notifications.info(
             isGM

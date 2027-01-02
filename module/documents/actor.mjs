@@ -6,10 +6,13 @@ import { BrumasRoll } from '../rolls/brumas-roll.mjs';
 import { rollBreakdownView } from '../rolls/roll-breakdown.mjs';
 import { broadcastCardPlay, broadcastCardSurprise, broadcastCoinDrop, promptEarnedCard } from '../fx/tabletop-fx.mjs';
 import { requestDrawFromWorldDeck, returnCardToDiscard } from '../cards/extra-deck.mjs';
+import { executeCardMechanic, postCardDrawChatMessage } from '../cards/card-effects.mjs';
 import {
     CARD_HAND_MAX,
     COIN_CAP,
     EXTRA_ACTION_CARDS,
+    consumeArmedDamageBonus,
+    consumeArmedSuccesses,
     TALENT_KEYS,
     TALENT_LEVEL_MAX,
     TALENT_LEVEL_MIN,
@@ -465,6 +468,38 @@ export class BrumasActor extends foundry.documents.Actor {
                 inspiration: this.system.coins.inspiration,
             },
         });
+        // Consume any armed Extra Action Card guaranteed successes matching this roll.
+        const armedBefore = this.getFlag?.('brumas-rpg', 'armedCards') ?? [];
+        const armedCheck = consumeArmedSuccesses(armedBefore, {
+            talent: options.talent,
+            skill: options.skill,
+        });
+        if (armedCheck.bonusSuccesses > 0) {
+            outcome.successes += armedCheck.bonusSuccesses;
+            if (outcome.successes >= outcome.difficulty && (outcome.type === 'failure' || outcome.type === 'partial')) {
+                outcome.type = 'success';
+            } else if (outcome.successes > 0 && outcome.type === 'failure') {
+                outcome.type = 'partial';
+            }
+            await this.setFlag('brumas-rpg', 'armedCards', armedCheck.remaining);
+            const consumedIds = new Set(armedCheck.consumed.map((c) => c.cardId));
+            const fxToDelete = this.effects
+                ?.filter((e) => e.getFlag?.('brumas-rpg', 'armedCard') && consumedIds.has(e.getFlag?.('brumas-rpg', 'cardId')))
+                ?.map((e) => e.id) ?? [];
+            if (fxToDelete.length) await this.deleteEmbeddedDocuments('ActiveEffect', fxToDelete);
+        }
+        // Record failed roll so the `sorte` Extra Action Card can re-roll it.
+        if (outcome.type === 'failure' || outcome.type === 'criticalFailure') {
+            await this.setFlag?.('brumas-rpg', 'lastFailedRoll', {
+                talent: options.talent,
+                skill: options.skill,
+                difficulty: options.difficulty,
+                attribute: options.attribute,
+                knowledgeId: options.knowledgeId ?? null,
+                advantageDice: options.advantageDice ?? 0,
+                narratorDice: options.narratorDice ?? 0,
+            });
+        }
         await this.#applyRollOutcome(outcome, {
             bonusPoints,
             talent: options.talent,
@@ -536,6 +571,17 @@ export class BrumasActor extends foundry.documents.Actor {
                 inspiration: this.system.coins.inspiration,
             },
         });
+        // Consume armed damage bonus (`danoConcentrado`: +1 damage die per success)
+        const armedAtk = this.getFlag?.('brumas-rpg', 'armedCards') ?? [];
+        const dmgCheck = consumeArmedDamageBonus(armedAtk);
+        if (dmgCheck.dicePerSuccess > 0) {
+            await this.setFlag('brumas-rpg', 'armedCards', dmgCheck.remaining);
+            const consumedIds = new Set(dmgCheck.consumed.map((c) => c.cardId));
+            const fxToDelete = this.effects
+                ?.filter((e) => e.getFlag?.('brumas-rpg', 'armedCard') && consumedIds.has(e.getFlag?.('brumas-rpg', 'cardId')))
+                ?.map((e) => e.id) ?? [];
+            if (fxToDelete.length) await this.deleteEmbeddedDocuments('ActiveEffect', fxToDelete);
+        }
         await this.#applyRollOutcome(outcome, {
             bonusPoints,
             talent: item.system.talent,
@@ -543,9 +589,15 @@ export class BrumasActor extends foundry.documents.Actor {
         // Full damage: roll the catalog damage dice when the text has dice notation, else the numeric field.
         let fullBase = item.system.fullDamage;
         let damageRoll = null;
-        const damageFormula = damageFormulaFor(item.system.damageDice, {
+        let damageFormula = damageFormulaFor(item.system.damageDice, {
             cor: this.system.attributes.cor.value,
         });
+        if (damageFormula && dmgCheck.dicePerSuccess > 0 && outcome.successes > 0) {
+            const dieMatch = damageFormula.match(/d(\d+)/i);
+            const dieFaces = dieMatch ? dieMatch[1] : '6';
+            const extraDice = outcome.successes * dmgCheck.dicePerSuccess;
+            damageFormula = `${damageFormula} + ${extraDice}d${dieFaces}`;
+        }
         if (damageFormula) {
             try {
                 damageRoll = new foundry.dice.Roll(damageFormula);
@@ -772,6 +824,7 @@ export class BrumasActor extends foundry.documents.Actor {
             actorName: this.name,
             playLocal: false,
         });
+        await postCardDrawChatMessage(this, card.talent ?? talent);
         return card;
     }
     /**
@@ -810,27 +863,23 @@ export class BrumasActor extends foundry.documents.Actor {
         }
         const card = EXTRA_ACTION_CARDS[cardId];
         const cardConfig = config.extraActionCards[cardId];
+        const cardName = i18n.localize(cardConfig.label);
+        const cardEffect = i18n.localize(cardConfig.effect);
         hand.splice(index, 1);
+
+        const mech = await executeCardMechanic(this, cardId, {
+            cardName,
+            cardEffect,
+            icon: config.icons.talents[card.talent],
+        });
         const updateData = {
+            ...mech.updateData,
             'system.cards': hand,
         };
-        let pbNote = null;
-        if (card.pbRecovery === 1) {
-            const nextPb = Math.min(
-                this.system.resources.pb.max,
-                this.system.resources.pb.value + 1
-            );
-            updateData['system.resources.pb.value'] = nextPb;
-            pbNote = i18n.format('BRUMAS.Cards.pbRecovered', {
-                value: nextPb,
-                max: this.system.resources.pb.max,
-            });
-        } else if (card.pbRecovery === 'all') {
-            updateData['system.resources.pb.value'] = this.system.resources.pb.max;
-            pbNote = i18n.format('BRUMAS.Cards.pbRecovered', {
-                value: this.system.resources.pb.max,
-                max: this.system.resources.pb.max,
-            });
+        if (updateData.__stolenCardId) {
+            if (hand.length < CARD_HAND_MAX) hand.push(updateData.__stolenCardId);
+            delete updateData.__stolenCardId;
+            updateData['system.cards'] = hand;
         }
         await this.update(updateData);
         await returnCardToDiscard(cardId);
@@ -838,32 +887,37 @@ export class BrumasActor extends foundry.documents.Actor {
             talent: card.talent,
             faceImg: config.cardFaces?.[card.id] ?? '',
             backImg: config.cardBacks?.[card.talent] ?? '',
-            cardName: i18n.localize(cardConfig.label),
-            cardEffect: i18n.localize(cardConfig.effect),
+            cardName,
+            cardEffect,
             actorName: this.name,
         });
         const content = await foundry.applications.handlebars.renderTemplate(EXTRA_CARD_TEMPLATE, {
             talentKey: card.talent,
             talentIcon: config.icons.talents[card.talent],
             faceImg: config.cardFaces?.[card.id] ?? '',
-            cardName: i18n.localize(cardConfig.label),
+            cardName,
             talentLabel: i18n.localize(config.talents[card.talent].label),
-            cardEffect: i18n.localize(cardConfig.effect),
-            pbNote,
+            cardEffect,
+            pbNote: null,
             guaranteedNote:
                 card.guaranteedSuccesses > 0
                     ? i18n.format('BRUMAS.Cards.guaranteedNote', {
                           count: card.guaranteedSuccesses,
                       })
                     : null,
+            mechanicNotes: mech.notes,
         });
-        return foundry.documents.ChatMessage.implementation.create({
+        const chatMsg = await foundry.documents.ChatMessage.implementation.create({
             speaker: foundry.documents.ChatMessage.implementation.getSpeaker({
                 actor: this,
             }),
-            flavor: `${i18n.localize('BRUMAS.Cards.title')}: ${i18n.localize(cardConfig.label)}`,
+            flavor: `${i18n.localize('BRUMAS.Cards.title')}: ${cardName}`,
             content,
         });
+        if (mech.rerollPayload) {
+            queueMicrotask(() => this.rollConflict(mech.rerollPayload));
+        }
+        return chatMsg;
     }
     /**
      * Discard an Extra Action Card from hand by index.

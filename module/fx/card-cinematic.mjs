@@ -65,7 +65,8 @@ export function mountCardCinematicCanvas(container, { talent = 'combat', mode = 
     const ctx = canvas.getContext('2d');
     if (!ctx) return () => canvas.remove();
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap DPR at 1.5 so 4K/Retina displays stay inside the 8ms/16ms frame budget.
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const resize = () => {
         canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
         canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
