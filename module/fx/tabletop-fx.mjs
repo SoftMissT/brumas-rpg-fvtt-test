@@ -87,6 +87,14 @@ export function playCardSurpriseFx({ talent = 'combat', actorName = '' } = {}) {
     const talentLabel = config.talents?.[safeTalent]
         ? game.i18n.localize(config.talents[safeTalent].label)
         : safeTalent;
+    try {
+        foundry.audio?.AudioHelper?.play?.(
+            { src: 'systems/brumas-rpg/assets/audio/card-draw.ogg', volume: 0.65, autoplay: true, loop: false },
+            false
+        );
+    } catch {
+        // Ignore browser autoplay restrictions silently.
+    }
     const root = getOverlayRoot();
     const stage = document.createElement('div');
     stage.className = `brumas-fx-card-surprise brumas-fx-card-draw brumas-card-theme--${escapeHtml(safeTalent)}`;
