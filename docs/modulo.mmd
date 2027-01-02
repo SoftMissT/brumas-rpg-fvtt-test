@@ -4,35 +4,43 @@ flowchart TB
   classDef data fill:#12405a,stroke:#4ea3ff,color:#fff
   classDef sec fill:#5a1f2a,stroke:#ff2b4a,color:#fff
 
-  subgraph MOD["Módulo acervo-narrativo"]
-    UI["UI ApplicationV2<br/>Acervo · Editor · Leitor · Fixados"]:::ui
-    SVC["ContentService"]:::core
-    VIS["VisibilityService<br/>ownership + espectador OBS"]:::core
-    STG["StageService<br/>ícone, abrir, fechar, fixar"]:::core
-    REG["Registries<br/>12 modelos · 10 puzzles"]:::core
-    PZ["PuzzleAuthority<br/>só no Narrador ativo"]:::sec
-    CR["Cofre<br/>AES-GCM"]:::sec
-    ADP["SystemAdapter<br/>menu do personagem, cards"]:::core
+  subgraph SYS["Sistema Brumas RPG (brumas-rpg)"]
+    BR["module/brumas.mjs<br/>ponte fina"]:::core
+    HUB["J hub · ficha · cartas<br/>(consumidores Brumas)"]:::ui
+
+    subgraph AC["scripts/acervo/ — isolado (pode virar módulo depois)"]
+      UI["Apps ApplicationV2<br/>Acervo · Editor · Leitor · Fixados"]:::ui
+      SVC["ContentService<br/>corpo/anotações: acesso único (D4b)"]:::core
+      VIS["VisibilityService<br/>ownership + oculto + espectador OBS"]:::core
+      STG["StageService<br/>ícone na cena, abrir, fechar, fixar"]:::core
+      REG["Registries<br/>12 modelos · 10 puzzles"]:::core
+      PZ["PuzzleAuthority<br/>só no Narrador ativo (CONFIG.queries)"]:::sec
+      CR["Cofre AES-GCM<br/>resposta · trecho protegido · saída"]:::sec
+      MIG["Migração (PM)<br/>setting acervo → JournalEntry"]:::core
+      ADP["SystemAdapter<br/>J hub · ficha · cartas"]:::core
+    end
+
+    LEG[("Setting legado acervo<br/>protótipo b73e427, só até PM")]:::data
   end
 
   subgraph FVTT["Foundry core v14"]
     OWN["Ownership"]:::data
     NOTE["Note na Scene"]:::data
-    JE[("JournalEntry + Page<br/>conteúdo, segredos cifrados,<br/>estado dos puzzles")]:::data
-    KEY[("Setting client do GM<br/>chave")]:::sec
+    JE[("JournalEntry + Page<br/>subtype acervo-narrativo.conteudo<br/>corpo, segredos cifrados, estado")]:::data
+    KEY[("Setting client do Narrador<br/>chave (só GM cifra/decifra)")]:::sec
   end
 
-  SYS["Game System<br/>ex.: CSB / Night Assassin's"]:::core
-
+  BR --> UI & SVC & VIS & STG & REG & PZ & CR & MIG
+  HUB --> ADP
   UI --> SVC & VIS & STG & REG
   UI -- "activeGM.query: uuid, puzzle, resposta" --> PZ
   UI -- "salvar puzzle" --> CR
   PZ --> CR
   CR --> KEY
-  CR -- "cifrado" --> JE
-  PZ -- "estado" --> JE
-  SVC --> JE
+  CR -- "cifrado (D4)" --> JE
+  PZ -- "estado (D6)" --> JE
+  SVC -- "corpo/anotações (D4b)" --> JE
   VIS --> OWN --> JE
   STG --> NOTE -.-> JE
-  ADP <--> SYS
-  UI -.-> ADP
+  LEG -.->|"PM migra"| MIG --> JE
+  ADP <--> HUB
