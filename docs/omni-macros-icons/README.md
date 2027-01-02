@@ -17,3 +17,6 @@
 | 13 | Talento Movimento | `talent-movement.svg` | `SKILL` | [OMNI-SYSTEM V2.6.2 - Brumas RPG - Talento Movimento V01.md](OMNI-SYSTEM%20V2.6.2%20-%20Brumas%20RPG%20-%20Talento%20Movimento%20V01.md) |
 | 14 | Talento Social | `talent-social.svg` | `SKILL` | [OMNI-SYSTEM V2.6.2 - Brumas RPG - Talento Social V01.md](OMNI-SYSTEM%20V2.6.2%20-%20Brumas%20RPG%20-%20Talento%20Social%20V01.md) |
 | 15 | Talento Sobrevivência | `talent-survival.svg` | `SKILL` | [OMNI-SYSTEM V2.6.2 - Brumas RPG - Talento Sobrevivencia V01.md](OMNI-SYSTEM%20V2.6.2%20-%20Brumas%20RPG%20-%20Talento%20Sobrevivencia%20V01.md) |
+| 16 | Talento Combate | `talent-combat.svg` | `SKILL` | [OMNI-SYSTEM V2.6.2 - Brumas RPG - Talento Combate V01.md](OMNI-SYSTEM%20V2.6.2%20-%20Brumas%20RPG%20-%20Talento%20Combate%20V01.md) |
+| 17 | Talento Oculto | `talent-occult.svg` | `SKILL` | [OMNI-SYSTEM V2.6.2 - Brumas RPG - Talento Oculto V01.md](OMNI-SYSTEM%20V2.6.2%20-%20Brumas%20RPG%20-%20Talento%20Oculto%20V01.md) |
+| 18 | Ferramenta | `tool.svg` | `ITEM` | [OMNI-SYSTEM V2.6.2 - Brumas RPG - Ferramenta V01.md](OMNI-SYSTEM%20V2.6.2%20-%20Brumas%20RPG%20-%20Ferramenta%20V01.md) |
