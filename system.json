@@ -42,7 +42,7 @@
         ]
     },
     "esmodules": ["module/brumas.mjs"],
-    "styles": ["styles/brumas.css", "styles/welcome.css", "styles/acervo-narrativo.css"],
+    "styles": ["styles/brumas.css", "styles/welcome.css", "styles/acervo-narrativo.css", "styles/portal-brumas.css"],
     "socket": true,
     "languages": [
         {

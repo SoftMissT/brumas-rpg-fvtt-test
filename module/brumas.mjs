@@ -33,6 +33,7 @@ import { installCardLockout } from './fx/card-lockout.mjs';
 import { maybeShowWelcomeSplash } from './fx/welcome-splash.mjs';
 import * as bugs from './fx/bug-monitor.mjs';
 import '../scripts/acervo/main.mjs';
+import '../scripts/portal/main.mjs';
 const TEMPLATES = [
     'systems/brumas-rpg/templates/actor/character-sheet.hbs',
     'systems/brumas-rpg/templates/actor/npc-sheet.hbs',

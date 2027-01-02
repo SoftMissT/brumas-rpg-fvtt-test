@@ -1,0 +1,115 @@
+/* Portal Brumas UI stylesheet (Tempo no Palco, Rolagens Livres, Conflito, XP, Trocas, OBS, Voz) */
+.brumas-portal-clock {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.65rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(18, 14, 30, 0.94), rgba(10, 8, 18, 0.96));
+    border: 1px solid rgba(226, 189, 108, 0.48);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    color: #f5f2ea;
+}
+.brumas-portal-clock--compact {
+    font-size: 0.82rem;
+    padding: 0.2rem 0.5rem;
+}
+.brumas-portal-clock--large {
+    font-size: 1.15rem;
+    padding: 0.45rem 0.9rem;
+}
+.brumas-clock-step {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(226, 189, 108, 0.45);
+    background: rgba(226, 189, 108, 0.14);
+    color: #fde68a;
+    cursor: pointer;
+    font-weight: 700;
+}
+.brumas-clock-readout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    line-height: 1.15;
+}
+.brumas-clock-readout:disabled {
+    cursor: default;
+}
+.brumas-clock-time {
+    font-family: var(--br-font-display, Georgia, serif);
+    font-weight: 700;
+    color: #fde68a;
+}
+.brumas-clock-date {
+    font-size: 0.72em;
+    opacity: 0.82;
+}
+.brumas-free-roll-trigger {
+    width: calc(100% - 12px);
+    margin: 4px 6px;
+    padding: 0.36rem 0.65rem;
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(88, 28, 135, 0.72), rgba(30, 20, 56, 0.92));
+    border: 1px solid rgba(168, 85, 247, 0.55);
+    color: #f5f2ea;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+.brumas-portal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+.brumas-portal-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 0.55rem;
+}
+.brumas-portal-bounds {
+    margin: 0;
+    padding: 0.4rem 0.65rem;
+    border-radius: 6px;
+    background: rgba(16, 13, 28, 0.85);
+    border-left: 2px solid #a855f7;
+    font-size: 0.84rem;
+    color: #e9d5ff;
+}
+.brumas-portal-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+.brumas-portal-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+}
+.brumas-portal-steps span {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.brumas-portal-steps span.is-active {
+    border-color: #a855f7;
+    background: rgba(139, 92, 246, 0.28);
+    color: #fff;
+}
+/* Discord speaking glow on character cards */
+.brumas-voice-speaking {
+    box-shadow:
+        0 0 0 2px #4ade80,
+        0 0 18px rgba(74, 222, 128, 0.65) !important;
+}
