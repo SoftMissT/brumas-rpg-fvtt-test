@@ -8919,12 +8919,14 @@
 .brumas-fx-vfx-plate {
     position: absolute;
     z-index: 1;
-    width: min(640px, 90vmin);
-    height: min(640px, 90vmin);
+    width: min(760px, 95vmin);
+    height: min(760px, 95vmin);
     object-fit: contain;
     mix-blend-mode: screen;
-    opacity: 0.78;
+    opacity: 0.92;
     pointer-events: none;
+    mask-image: radial-gradient(circle at center, #000 46%, transparent 72%);
+    -webkit-mask-image: radial-gradient(circle at center, #000 46%, transparent 72%);
 }
 
 .brumas-fx-vignette {
@@ -8999,13 +9001,32 @@
     position: relative;
     z-index: 4;
     max-width: min(560px, 88vw);
-    padding: 0.75rem 1.4rem;
+    padding: 0.8rem 1.55rem;
     border-radius: 10px;
-    background: linear-gradient(180deg, rgba(16, 13, 28, 0.92), rgba(10, 8, 18, 0.96));
+    background: linear-gradient(180deg, rgba(16, 13, 28, 0.94), rgba(8, 6, 15, 0.97));
     border: 1px solid var(--ygo-core, #e2bd6c);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 24px color-mix(in srgb, var(--ygo-primary, #ba35f2) 45%, transparent);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78), 0 0 28px color-mix(in srgb, var(--ygo-primary, #ba35f2) 45%, transparent);
     text-align: center;
     animation: brumas-ygo-banner 340ms cubic-bezier(0.22, 1, 0.36, 1) 660ms both;
+}
+
+.brumas-fx-banner--play .brumas-fx-kicker {
+    display: block;
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ygo-core, #fde68a);
+    opacity: 0.9;
+}
+
+.brumas-fx-banner--play .brumas-fx-actor {
+    display: block;
+    margin-top: 0.12rem;
+    font-family: var(--br-font-display, Georgia, serif);
+    font-size: 1.32rem;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    text-shadow: 0 0 16px var(--ygo-primary, #ba35f2);
 }
 
 .brumas-fx-effect {
