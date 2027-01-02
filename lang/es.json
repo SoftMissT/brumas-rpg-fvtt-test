@@ -1066,12 +1066,19 @@
       },
       "PuzzleType": {
         "none": "Sin rompecabezas (abierto)",
-        "symbols": "Conectar Símbolos",
-        "terminal": "Terminal Interactivo (Comandos y Contraseña)",
-        "vault": "Bóveda Rotativa (Combinación Parcial)",
-        "cipher": "Disco de Cifrado César",
-        "sequence": "Secuencia Arcana (Memoria / Simon Says)",
-        "lights": "Minijuego: Tablero de Sellos (Lights Out 3×3)"
+        "word": "1. Palabra o código (contraseña, PIN)",
+        "sequence": "2. Secuencia (runas / sellos en orden)",
+        "switches": "3. Interruptores (palancas, velas, relés)",
+        "selection": "4. Selección (ingredientes, evidencias)",
+        "order": "5. Ordenar (cronología, linaje, ritual)",
+        "match": "6. Combinar (pares + pistas falsas)",
+        "rotate": "7. Girar (discos, anillos, bóveda)",
+        "assemble": "8. Armar (imagen rasgada 3×3)",
+        "connect": "9. Conectar (constelación, sospechosos, circuito)",
+        "route": "10. Ruta (laberinto, sendero, pasaje)",
+        "terminal": "Extra: Terminal Interactivo",
+        "cipher": "Extra: Disco de Cifrado César",
+        "lights": "Extra: Tablero de Sellos (Lights Out 3×3)"
       }
     }
   }

@@ -1066,12 +1066,19 @@
       },
       "PuzzleType": {
         "none": "No puzzle (unlocked)",
-        "symbols": "Connect the Symbols",
-        "terminal": "Interactive Terminal (Commands & Password)",
-        "vault": "Rotating Vault (Partial Combination)",
-        "cipher": "Caesar Cipher Wheel",
-        "sequence": "Arcane Sequence (Memory / Simon Says)",
-        "lights": "Minigame: Sigil Board (Lights Out 3×3)"
+        "word": "1. Word or Code (password, PIN)",
+        "sequence": "2. Sequence (runes / seals in order)",
+        "switches": "3. Switches (levers, candles, relays)",
+        "selection": "4. Selection (ingredients, evidence)",
+        "order": "5. Order (chronology, lineage, ritual)",
+        "match": "6. Match (pairs + decoy clues)",
+        "rotate": "7. Rotate (dials, rings, vault lock)",
+        "assemble": "8. Assemble (torn image 3×3 puzzle)",
+        "connect": "9. Connect (constellation, suspects, circuit)",
+        "route": "10. Route (maze, trail, passage)",
+        "terminal": "Bonus: Interactive Terminal (commands & password)",
+        "cipher": "Bonus: Caesar Cipher Wheel",
+        "lights": "Bonus: Sigil Board (Lights Out 3×3)"
       }
     }
   }

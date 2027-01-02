@@ -26,8 +26,16 @@ import {
     parseAcervoPairs,
     upsertAcervoEntry,
 } from '../rules/acervo.mjs';
-import { ACERVO_PUZZLE_TYPE_LABELS } from '../rules/acervo-puzzles.mjs';
-import { mountAcervoPuzzle } from './acervo-puzzle.mjs';
+import {
+    ACERVO_PUZZLE_TYPE_LABELS,
+    parseDeviceControls,
+    parseInlinePuzzles,
+} from '../rules/acervo-puzzles.mjs';
+import {
+    mountAcervoPuzzle,
+    mountDeviceControls,
+    mountInlinePuzzles,
+} from './acervo-puzzle.mjs';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -79,6 +87,7 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         super(options);
         this._entryId = options.entryId ?? null;
         this._edit = Boolean(options.edit) && Boolean(game.user?.isGM);
+        this._previewMode = 'gm'; // 'gm' | 'player' | 'obs'
     }
 
     static DEFAULT_OPTIONS = {
@@ -99,6 +108,11 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             cancelEdit: BrumasAcervoPanelSheet.#onCancelEdit,
             deleteEntry: BrumasAcervoPanelSheet.#onDeleteEntry,
             closePanel: BrumasAcervoPanelSheet.#onClosePanel,
+            openForTable: BrumasAcervoPanelSheet.#onOpenForTable,
+            sendToScene: BrumasAcervoPanelSheet.#onSendToScene,
+            togglePin: BrumasAcervoPanelSheet.#onTogglePin,
+            setPreview: BrumasAcervoPanelSheet.#onSetPreview,
+            releasePuzzle: BrumasAcervoPanelSheet.#onReleasePuzzle,
         },
     };
 
@@ -158,8 +172,24 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         const puzzleType = entry.puzzle.type ?? 'symbols';
         const active = isAcervoPuzzleActive(entry.puzzle);
         const accent = acervoAccentColor(entry.markerColor);
+        const effectiveAsPlayer = !isGM || this._previewMode === 'player' || this._previewMode === 'obs';
+        const obsBlocked = this._previewMode === 'obs' && !entry.obsVisible;
+        const enrichedRaw = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+            entry.content,
+            { secrets: !effectiveAsPlayer }
+        );
+        const inlineParsed = parseInlinePuzzles(enrichedRaw);
+        const deviceHotspots =
+            entry.presentation === 'device' ? parseDeviceControls(entry.deviceControls) : [];
+
         context.name = entry.name;
         context.canEdit = isGM;
+        context.previewMode = isGM ? this._previewMode : 'player';
+        context.isPreviewGM = context.previewMode === 'gm';
+        context.isPreviewPlayer = context.previewMode === 'player';
+        context.isPreviewOBS = context.previewMode === 'obs';
+        context.obsBlocked = obsBlocked;
+        context.pinned = Boolean(entry.pinned);
         context.acervo = {
             presentation: entry.presentation,
             theme: entry.theme,
@@ -173,24 +203,23 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             commands: entry.commands,
             commandsJson: JSON.stringify(entry.commands ?? []),
             puzzleType,
-            isSymbolsPuzzle: puzzleType === 'symbols',
+            isSymbolsPuzzle: puzzleType === 'symbols' || puzzleType === 'connect',
             puzzleAnswer: entry.puzzle.answer ?? '',
+            puzzleHint: entry.puzzle.hint ?? '',
+            puzzleMaxAttempts: entry.puzzle.maxAttempts ?? 0,
+            puzzleHintAfter: entry.puzzle.hintAfter ?? 2,
             prompt: entry.puzzle.prompt,
             pairs: entry.puzzle.pairs,
             accentStyle: accent ? `--brumas-acervo-accent: ${accent};` : '',
             puzzleActive: active,
             nodes:
-                active && puzzleType === 'symbols'
+                active && (puzzleType === 'symbols' || puzzleType === 'connect')
                     ? acervoPuzzleLayout(parseAcervoPairs(entry.puzzle.pairs).nodes)
                     : [],
-            // O Mestre vê o conteúdo sempre; o jogador decifra o puzzle primeiro.
-            contentHidden: active && !isGM,
-            enriched: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-                entry.content,
-                {
-                    secrets: isGM,
-                }
-            ),
+            deviceHotspots,
+            // O Mestre (em modo Narrador) vê o conteúdo sempre; em modo Jogador/OBS precisa resolver antes.
+            contentHidden: active && effectiveAsPlayer,
+            enriched: inlineParsed.html,
         };
         return context;
     }
@@ -200,6 +229,63 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         await super._onRender?.(context, options);
         const puzzle = this.element?.querySelector('[data-acervo-puzzle]');
         if (puzzle) mountAcervoPuzzle(puzzle);
+        mountInlinePuzzles(this.element);
+        mountDeviceControls(this.element);
+    }
+
+    /** @this {BrumasAcervoPanelSheet} */
+    static async #onOpenForTable() {
+        if (!game.user?.isGM || !this._entryId) return;
+        game.socket?.emit('system.brumas-rpg', {
+            type: 'acervoOpen',
+            entryId: this._entryId,
+        });
+        ui.notifications?.info('Conteúdo enviado para abrir na tela dos jogadores com permissão.');
+    }
+
+    /** @this {BrumasAcervoPanelSheet} */
+    static async #onSendToScene() {
+        if (!game.user?.isGM || !this._entryId) return;
+        const entry = visibleEntry(this._entryId);
+        if (!entry) return;
+        const ok = await game.brumas?.acervo?.adapter?.sendEntryToScene?.(entry);
+        if (!ok) {
+            ui.notifications?.warn('Ative uma cena no palco antes de enviar o ícone.');
+            return;
+        }
+        ui.notifications?.info(`"${entry.name}" enviado para a cena ativa.`);
+    }
+
+    /** @this {BrumasAcervoPanelSheet} */
+    static async #onTogglePin() {
+        if (!game.user?.isGM || !this._entryId) return;
+        const entry = visibleEntry(this._entryId);
+        if (!entry) return;
+        await game.settings.set(
+            SYSTEM_ID,
+            ACERVO_SETTING,
+            upsertAcervoEntry(storedEntries(), { id: entry.id, pinned: !entry.pinned })
+        );
+        await this.render({ force: true });
+    }
+
+    /** @this {BrumasAcervoPanelSheet} */
+    static async #onSetPreview(event, target) {
+        if (!game.user?.isGM) return;
+        const mode = target?.dataset?.preview || 'gm';
+        this._previewMode = mode;
+        await this.render({ force: true });
+    }
+
+    /** @this {BrumasAcervoPanelSheet} */
+    static async #onReleasePuzzle() {
+        if (!game.user?.isGM) return;
+        const content = this.element?.querySelector('[data-acervo-content]');
+        if (content) content.removeAttribute('hidden');
+        for (const box of this.element?.querySelectorAll('[data-inline-body]') ?? []) {
+            box.removeAttribute('hidden');
+        }
+        ui.notifications?.info('Trechos protegidos liberados nesta leitura.');
     }
 
     /** @this {BrumasAcervoPanelSheet} */
@@ -271,12 +357,18 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
                 framing: data.framing,
                 imageUrl: data.imageUrl,
                 markerColor: data.markerColor,
+                pinned: Boolean(data.pinned),
+                obsVisible: Boolean(data.obsVisible),
+                deviceControls: data.deviceControls ?? '',
                 content: data.content,
                 puzzle: {
                     type: data.puzzleType ?? 'symbols',
                     prompt: data.prompt,
                     pairs: data.pairs,
                     answer: data.puzzleAnswer ?? '',
+                    hint: data.puzzleHint ?? '',
+                    maxAttempts: Number(data.puzzleMaxAttempts ?? 0) || 0,
+                    hintAfter: Number(data.puzzleHintAfter ?? 2) || 2,
                 },
             })
         );

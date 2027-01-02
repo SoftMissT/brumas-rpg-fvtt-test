@@ -1,5 +1,5 @@
 /**
- * Registry for all 6 Acervo Narrativo interactive puzzles & minigames.
+ * Registry for all 10 official Portal Brumas puzzles (+ bonus terminal, cipher, lights).
  */
 const puzzles = new Map();
 
@@ -20,26 +20,20 @@ export function listPuzzles() {
     }));
 }
 
-// Register the 6 built-in puzzles & minigames out of the box
 const BUILT_INS = [
-    [
-        'symbols',
-        { label: 'BRUMAS.Acervo.PuzzleType.symbols', icon: 'fa-diagram-project', kind: 'puzzle' },
-    ],
-    [
-        'terminal',
-        { label: 'BRUMAS.Acervo.PuzzleType.terminal', icon: 'fa-terminal', kind: 'puzzle' },
-    ],
-    ['vault', { label: 'BRUMAS.Acervo.PuzzleType.vault', icon: 'fa-vault', kind: 'puzzle' }],
+    ['word', { label: 'BRUMAS.Acervo.PuzzleType.word', icon: 'fa-font', kind: 'puzzle' }],
+    ['sequence', { label: 'BRUMAS.Acervo.PuzzleType.sequence', icon: 'fa-list-ol', kind: 'puzzle' }],
+    ['switches', { label: 'BRUMAS.Acervo.PuzzleType.switches', icon: 'fa-toggle-on', kind: 'puzzle' }],
+    ['selection', { label: 'BRUMAS.Acervo.PuzzleType.selection', icon: 'fa-check-double', kind: 'puzzle' }],
+    ['order', { label: 'BRUMAS.Acervo.PuzzleType.order', icon: 'fa-arrow-down-a-z', kind: 'puzzle' }],
+    ['match', { label: 'BRUMAS.Acervo.PuzzleType.match', icon: 'fa-link', kind: 'puzzle' }],
+    ['rotate', { label: 'BRUMAS.Acervo.PuzzleType.rotate', icon: 'fa-vault', kind: 'puzzle' }],
+    ['assemble', { label: 'BRUMAS.Acervo.PuzzleType.assemble', icon: 'fa-puzzle-piece', kind: 'minigame' }],
+    ['connect', { label: 'BRUMAS.Acervo.PuzzleType.connect', icon: 'fa-diagram-project', kind: 'puzzle' }],
+    ['route', { label: 'BRUMAS.Acervo.PuzzleType.route', icon: 'fa-route', kind: 'minigame' }],
+    ['terminal', { label: 'BRUMAS.Acervo.PuzzleType.terminal', icon: 'fa-terminal', kind: 'puzzle' }],
     ['cipher', { label: 'BRUMAS.Acervo.PuzzleType.cipher', icon: 'fa-key', kind: 'puzzle' }],
-    [
-        'sequence',
-        { label: 'BRUMAS.Acervo.PuzzleType.sequence', icon: 'fa-music', kind: 'minigame' },
-    ],
-    [
-        'lights',
-        { label: 'BRUMAS.Acervo.PuzzleType.lights', icon: 'fa-border-all', kind: 'minigame' },
-    ],
+    ['lights', { label: 'BRUMAS.Acervo.PuzzleType.lights', icon: 'fa-border-all', kind: 'minigame' }],
 ];
 for (const [key, def] of BUILT_INS) {
     registerPuzzle(key, def);

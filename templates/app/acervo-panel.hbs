@@ -121,6 +121,20 @@
         <label for="brumas-acervo-marker">{{localize "BRUMAS.Acervo.Field.markerColor"}}</label>
         <input type="text" id="brumas-acervo-marker" name="markerColor" value="{{entry.markerColor}}" placeholder="#d9b25f" maxlength="7">
       </div>
+      <div class="brumas-acervo-edit-row">
+        <label class="brumas-acervo-player">
+          <input type="checkbox" name="pinned"{{#if entry.pinned}} checked{{/if}}>
+          <span>Fixar para consulta no menu</span>
+        </label>
+        <label class="brumas-acervo-player">
+          <input type="checkbox" name="obsVisible"{{#if entry.obsVisible}} checked{{/if}}>
+          <span>Mostrar no OBS e para Espectadores</span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label for="brumas-acervo-device-controls">Controles do Dispositivo (x, y | Rótulo | idDoPuzzle | ícone)</label>
+        <textarea id="brumas-acervo-device-controls" name="deviceControls" rows="2" placeholder="30, 50 | Selo Solar | lacre | fa-sun&#10;70, 50 | Selo Lunar | lua | fa-moon">{{entry.deviceControls}}</textarea>
+      </div>
     </fieldset>
 
     <fieldset class="brumas-acervo-edit-group">
@@ -139,8 +153,18 @@
       </div>
       <div class="form-group">
         <label for="brumas-acervo-puzzle-answer">{{localize "BRUMAS.Acervo.Field.puzzleAnswer"}}</label>
-        <input type="text" id="brumas-acervo-puzzle-answer" name="puzzleAnswer" value="{{entry.puzzle.answer}}" placeholder="Ex: brumas | 4729 | 7 | SEGREDO | Lua, Sol, Corvo">
+        <input type="text" id="brumas-acervo-puzzle-answer" name="puzzleAnswer" value="{{entry.puzzle.answer}}" placeholder="Ex: maré | 4729 | *Sal, Cinza | Vela 1:1, Vela 2:0">
         <p class="brumas-acervo-hint">{{localize "BRUMAS.Acervo.Field.puzzleAnswerHint"}}</p>
+      </div>
+      <div class="brumas-acervo-edit-row">
+        <div class="form-group">
+          <label for="brumas-acervo-puzzle-hint">Dica progressiva (opcional)</label>
+          <input type="text" id="brumas-acervo-puzzle-hint" name="puzzleHint" value="{{entry.puzzle.hint}}" placeholder="Aparece após erros">
+        </div>
+        <div class="form-group">
+          <label for="brumas-acervo-puzzle-attempts">Limite de tentativas (0 = ilimitado)</label>
+          <input type="number" id="brumas-acervo-puzzle-attempts" name="puzzleMaxAttempts" value="{{entry.puzzle.maxAttempts}}" min="0" max="20">
+        </div>
       </div>
       <div class="form-group">
         <label for="brumas-acervo-pairs">{{localize "BRUMAS.Acervo.Field.pairs"}}</label>
@@ -183,6 +207,27 @@
   </div>
   {{else}}
   <div class="brumas-acervo-panel-view">
+  {{#if canEdit}}
+  <div class="brumas-acervo-gm-bar">
+    <div class="brumas-acervo-preview-tabs" role="group" aria-label="Modo de Prévia">
+      <button type="button" class="brumas-btn brumas-btn--xs{{#if isPreviewGM}} brumas-btn--primary{{/if}}" data-action="setPreview" data-preview="gm">Prévia Narrador</button>
+      <button type="button" class="brumas-btn brumas-btn--xs{{#if isPreviewPlayer}} brumas-btn--primary{{/if}}" data-action="setPreview" data-preview="player">Prévia Jogador</button>
+      <button type="button" class="brumas-btn brumas-btn--xs{{#if isPreviewOBS}} brumas-btn--primary{{/if}}" data-action="setPreview" data-preview="obs">Prévia OBS</button>
+    </div>
+    <div class="brumas-acervo-stage-actions">
+      <button type="button" class="brumas-btn brumas-btn--xs" data-action="sendToScene" title="Enviar para cena"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Cena</button>
+      <button type="button" class="brumas-btn brumas-btn--xs" data-action="openForTable" title="Abrir agora para a mesa"><i class="fa-solid fa-display" aria-hidden="true"></i> Abrir</button>
+      <button type="button" class="brumas-btn brumas-btn--xs{{#if pinned}} brumas-btn--primary{{/if}}" data-action="togglePin" title="Fixar para consulta"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i></button>
+      <button type="button" class="brumas-btn brumas-btn--xs" data-action="releasePuzzle" title="Liberar trechos protegidos"><i class="fa-solid fa-lock-open" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  {{/if}}
+  {{#if obsBlocked}}
+  <div class="brumas-acervo-obs-hidden">
+    <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+    <p>Oculto no OBS / Espectadores (ligue "Mostrar no OBS e para Espectadores" para exibir na transmissão).</p>
+  </div>
+  {{else}}
   <div class="brumas-acervo brumas-acervo--{{acervo.presentation}} brumas-acervo-theme--{{acervo.theme}} brumas-acervo-anim--{{acervo.animation}}"{{#if acervo.accentStyle}} style="{{acervo.accentStyle}}"{{/if}}>
     <header class="brumas-acervo-head">
       <span class="brumas-acervo-head-icon" aria-hidden="true"><i class="fa-solid {{acervo.icon}}"></i></span>
@@ -204,6 +249,16 @@
     {{#if acervo.imageUrl}}
     <figure class="brumas-acervo-figure brumas-acervo-figure--{{acervo.framing}}">
       <img class="brumas-acervo-image" src="{{acervo.imageUrl}}" alt="{{name}}" loading="lazy" referrerpolicy="no-referrer">
+      {{#if acervo.deviceHotspots.length}}
+      <div class="brumas-device-hotspots">
+        {{#each acervo.deviceHotspots as |spot|}}
+        <button type="button" class="brumas-device-spot" data-device-target="{{spot.targetPuzzleId}}" style="left:{{spot.x}}%;top:{{spot.y}}%;" title="{{spot.label}}">
+          <i class="fa-solid {{spot.icon}}" aria-hidden="true"></i>
+          <span>{{spot.label}}</span>
+        </button>
+        {{/each}}
+      </div>
+      {{/if}}
     </figure>
     {{/if}}
     {{#if acervo.commands.length}}
@@ -219,6 +274,10 @@
              data-acervo-puzzle-type="{{acervo.puzzleType}}"
              data-acervo-pairs="{{acervo.pairs}}"
              data-acervo-answer="{{acervo.puzzleAnswer}}"
+             data-acervo-hint="{{acervo.puzzleHint}}"
+             data-acervo-max-attempts="{{acervo.puzzleMaxAttempts}}"
+             data-acervo-hint-after="{{acervo.puzzleHintAfter}}"
+             data-acervo-image="{{acervo.imageUrl}}"
              data-acervo-commands="{{acervo.commandsJson}}"
              data-acervo-solved-label="{{localize 'BRUMAS.Acervo.Puzzle.solved'}}"
              aria-label="{{localize 'BRUMAS.Acervo.Puzzle.title'}}">
@@ -253,6 +312,7 @@
       {{{acervo.enriched}}}
     </section>
   </div>
+  {{/if}}
   <div class="brumas-acervo-panel-foot">
     {{#if canEdit}}
     <button type="button" class="brumas-btn brumas-btn--ghost brumas-btn--sm" data-action="editEntry">

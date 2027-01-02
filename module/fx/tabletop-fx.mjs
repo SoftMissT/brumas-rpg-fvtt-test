@@ -89,7 +89,12 @@ export function playCardSurpriseFx({ talent = 'combat', actorName = '' } = {}) {
         : safeTalent;
     try {
         foundry.audio?.AudioHelper?.play?.(
-            { src: 'systems/brumas-rpg/assets/audio/card-draw.ogg', volume: 0.65, autoplay: true, loop: false },
+            {
+                src: 'systems/brumas-rpg/assets/audio/card-draw.ogg',
+                volume: 0.65,
+                autoplay: true,
+                loop: false,
+            },
             false
         );
     } catch {
@@ -133,7 +138,10 @@ export function playCardSurpriseFx({ talent = 'combat', actorName = '' } = {}) {
  */
 export function broadcastCardSurprise({ talent, actorName = '', playLocal = true } = {}) {
     if (playLocal) {
-        playCardSurpriseFx({ talent, actorName });
+        playCardSurpriseFx({
+            talent,
+            actorName,
+        });
     }
     game.socket?.emit(SOCKET_CHANNEL, {
         type: 'cardSurprise',
@@ -159,19 +167,23 @@ export function playCardPlayFx({
     const safeTalent = isTalentKey(talent) ? talent : 'combat';
     const config = CONFIG.BRUMAS;
     const theme = getSuitTheme(safeTalent);
-    const resolvedBack = backImg || config?.cardBacks?.[safeTalent] || config?.cardBacks?.combat || '';
+    const resolvedBack =
+        backImg || config?.cardBacks?.[safeTalent] || config?.cardBacks?.combat || '';
     const vfxSrc = `systems/brumas-rpg/assets/fx/card-invoke-${safeTalent}.webm`;
     const audioSrc = `systems/brumas-rpg/assets/audio/card-play-${safeTalent}.ogg`;
-
     try {
         foundry.audio?.AudioHelper?.play?.(
-            { src: audioSrc, volume: 0.75, autoplay: true, loop: false },
+            {
+                src: audioSrc,
+                volume: 0.75,
+                autoplay: true,
+                loop: false,
+            },
             false
         );
     } catch {
         // Ignore browser autoplay restrictions silently.
     }
-
     const root = getOverlayRoot();
     const stage = document.createElement('div');
     stage.className = `brumas-fx-card-play brumas-card-theme--${escapeHtml(safeTalent)}`;
@@ -239,6 +251,14 @@ export function registerTabletopFx() {
         } else if (payload.type === 'cardPlay') {
             if (payload.senderId && payload.senderId === game.user?.id) return;
             playCardPlayFx(payload);
+        } else if (payload.type === 'acervoOpen') {
+            if (payload.entryId) {
+                import('../sheets/acervo-panel.mjs').then(({ openAcervoPanel }) => {
+                    openAcervoPanel(payload.entryId, {
+                        edit: false,
+                    });
+                });
+            }
         } else if (payload.type === 'deckDrawRequest' && game.user?.isGM) {
             const firstActiveGM = game.users?.find((u) => u.isGM && u.active);
             if (firstActiveGM && firstActiveGM.id !== game.user.id) return;
@@ -263,9 +283,15 @@ export function registerTabletopFx() {
             const victim = game.actors?.get(payload.victimActorId);
             if (victim) {
                 const hand = [...(victim.system?.cards ?? [])];
-                if (Number.isInteger(payload.stolenIndex) && payload.stolenIndex >= 0 && payload.stolenIndex < hand.length) {
+                if (
+                    Number.isInteger(payload.stolenIndex) &&
+                    payload.stolenIndex >= 0 &&
+                    payload.stolenIndex < hand.length
+                ) {
                     hand.splice(payload.stolenIndex, 1);
-                    await victim.update({ 'system.cards': hand });
+                    await victim.update({
+                        'system.cards': hand,
+                    });
                 }
             }
         }
@@ -287,7 +313,6 @@ async function giveBackDrawnCard(drawn) {
         cardId: drawn.cardId,
     });
 }
-
 /**
  * Show the embossed card-back surprise to the table, while giving the owner a Pop-up to reveal and decide
  * whether to keep/replace/discard (max 3).

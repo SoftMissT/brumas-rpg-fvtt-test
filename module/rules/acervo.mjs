@@ -196,12 +196,19 @@ export function normalizeAcervoEntry(raw = {}) {
         framing: ACERVO_FRAMINGS.includes(raw.framing) ? raw.framing : 'cover',
         imageUrl: String(raw.imageUrl ?? '').trim(),
         markerColor: acervoAccentColor(raw.markerColor),
+        pinned: Boolean(raw.pinned),
+        obsVisible: Boolean(raw.obsVisible),
+        deviceControls: String(raw.deviceControls ?? '').trim(),
         content: String(raw.content ?? ''),
         puzzle: {
             type: ACERVO_PUZZLE_TYPES.includes(puzzle.type) ? puzzle.type : 'symbols',
             prompt: String(puzzle.prompt ?? '').trim(),
             pairs: String(puzzle.pairs ?? '').trim(),
             answer: String(puzzle.answer ?? '').trim(),
+            hint: String(puzzle.hint ?? '').trim(),
+            maxAttempts: Math.max(0, Number(puzzle.maxAttempts ?? 0) || 0),
+            hintAfter: Math.max(0, Number(puzzle.hintAfter ?? 2) || 0),
+            scope: puzzle.scope === 'table' ? 'table' : 'player',
         },
         updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : Date.now(),
     };
@@ -351,12 +358,12 @@ export function isAcervoPuzzleSolved(state, solutionEdges = []) {
     return have.every((edge) => want.has(edgeKey(edge.a, edge.b)));
 }
 
-/** Active puzzle: supports legacy `pairsText` string OR full `puzzle` object across all 6 types. */
+/** Active puzzle: supports legacy `pairsText` string OR full `puzzle` object across all official types. */
 export function isAcervoPuzzleActive(puzzleOrPairs = '') {
     if (puzzleOrPairs && typeof puzzleOrPairs === 'object') {
         const type = puzzleOrPairs.type ?? 'symbols';
         if (type === 'none') return false;
-        if (type === 'symbols') return isAcervoPuzzleActive(puzzleOrPairs.pairs ?? '');
+        if (type === 'symbols' || type === 'connect') return isAcervoPuzzleActive(puzzleOrPairs.pairs ?? '');
         return ACERVO_PUZZLE_TYPES.includes(type);
     }
     const puzzle = parseAcervoPairs(puzzleOrPairs);
