@@ -90,7 +90,6 @@ Hooks.once('init', () => {
         makeDefault: true,
         label: 'BRUMAS.Sheet.item',
     });
-
     // World settings (campaign mission board & dossier for the fullscreen Grimório Hub).
     // onChange refreshes an open hub on every client, so a mission or dossier edit shows up without reopening it.
     game.settings.register(SYSTEM_ID, 'missions', {
@@ -126,7 +125,9 @@ Hooks.once('init', () => {
         scope: 'world',
         config: false,
         type: Object,
-        default: { ...rules.DEFAULT_WORLD_RESOURCE },
+        default: {
+            ...rules.DEFAULT_WORLD_RESOURCE,
+        },
     });
     // Difficulty tab: GM-written texts per level ({ [level]: { name, description } }); empty = built-in defaults.
     game.settings.register(SYSTEM_ID, 'difficultyLevels', {
@@ -155,7 +156,11 @@ Hooks.once('init', () => {
     game.keybindings.register(SYSTEM_ID, 'openGrimorioHub', {
         name: 'BRUMAS.Keybinding.openGrimorioHub',
         hint: 'BRUMAS.Keybinding.openGrimorioHubHint',
-        editable: [{ key: 'KeyJ' }],
+        editable: [
+            {
+                key: 'KeyJ',
+            },
+        ],
         onDown: () => {
             // Typing a J in any text field (the hub search included) must not toggle the hub.
             const focused = document.activeElement;
@@ -177,17 +182,78 @@ Hooks.once('init', () => {
         fx,
         deck,
         bugs,
-        hub: { Sheet: BrumasGrimorioHubSheet, toggle: toggleGrimorioHub },
+        hub: {
+            Sheet: BrumasGrimorioHubSheet,
+            toggle: toggleGrimorioHub,
+        },
     };
     // Preload templates (fire and forget: hooks do not await returned promises).
     foundry.applications.handlebars.loadTemplates(TEMPLATES);
 });
+async function migrateLegacySvgIcons() {
+    if (!game.user?.isGM) return;
+    const base = 'systems/brumas-rpg/assets/icons/';
+    const svgMap = {
+        'knowledge.svg': `${base}icon_macro_knowledge.webp`,
+        'equipment.svg': `${base}icon_macro_equipment.webp`,
+        'peculiarity.svg': `${base}icon_macro_peculiarity.webp`,
+        'power.svg': `${base}icon_macro_power.webp`,
+        'talent-combat.svg': `${base}icon_talent_combat.webp`,
+        'talent-movement.svg': `${base}icon_talent_movement.webp`,
+        'talent-survival.svg': `${base}icon_talent_survival.webp`,
+        'talent-social.svg': `${base}icon_talent_social.webp`,
+        'talent-occult.svg': `${base}icon_talent_occult.webp`,
+        'weapon.svg': `${base}icon_weapon.webp`,
+        'armor.svg': `${base}icon_armor.webp`,
+        'shield.svg': `${base}icon_shield.webp`,
+        'tool.svg': `${base}icon_tool.webp`,
+        'consumable.svg': `${base}icon_consumable.webp`,
+        'gm-panel.svg': `${base}icon_macro_gm_panel.webp`,
+        'bugs.svg': `${base}icon_macro_bugs.webp`,
+    };
+    const macroNameMap = [
+        [/conhecimento/i, `${base}icon_macro_knowledge.webp`],
+        [/equipamento|item/i, `${base}icon_macro_equipment.webp`],
+        [/peculiaridade/i, `${base}icon_macro_peculiarity.webp`],
+        [/poder/i, `${base}icon_macro_power.webp`],
+        [/talento/i, `${base}icon_macro_talent.webp`],
+        [/painel do mestre/i, `${base}icon_macro_gm_panel.webp`],
+        [/bug/i, `${base}icon_macro_bugs.webp`],
+    ];
+    const resolveImg = (img, name = '', isMacro = false) => {
+        if (!img || !img.startsWith(base) || !img.endsWith('.svg')) return null;
+        if (isMacro) {
+            for (const [re, target] of macroNameMap) {
+                if (re.test(name)) return target;
+            }
+        }
+        const file = img.slice(base.length);
+        return svgMap[file] ?? `${base}icon_item.webp`;
+    };
+    for (const m of game.macros ?? []) {
+        const next = resolveImg(m.img, m.name, true);
+        if (next) await m.update({ img: next });
+    }
+    for (const it of game.items ?? []) {
+        const next = resolveImg(it.img, it.name, false);
+        if (next) await it.update({ img: next });
+    }
+    for (const actor of game.actors ?? []) {
+        const updates = [];
+        for (const it of actor.items ?? []) {
+            const next = resolveImg(it.img, it.name, false);
+            if (next) updates.push({ _id: it.id, img: next });
+        }
+        if (updates.length) await actor.updateEmbeddedDocuments('Item', updates);
+    }
+}
 Hooks.once('ready', async () => {
     console.log('Brumas RPG | ready');
     fx.registerTabletopFx();
     await deck.ensureExtraActionDecks();
     // Earlier versions left the decks readable by players (OBSERVER). Idempotent: a no-op once fixed.
     await deck.migrateExtraDeckOwnership();
+    await migrateLegacySvgIcons();
     mountTabletopDeck();
     bugs.flushPendingBugsOnReady();
     // Welcome splash: once per user per world, after the canvas and sidebars have settled.

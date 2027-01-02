@@ -4408,98 +4408,79 @@
         scroll-behavior: auto !important;
     }
 }
-
 /* --------------------------------------------------------------------------
    Compact 798x928 Character Sheet Tuning & PC Counter (No Progress Bar)
    -------------------------------------------------------------------------- */
-
 .brumas .brumas-sheet--horizontal {
     gap: 0.52rem;
     padding: 0.58rem 0.68rem 0.78rem;
 }
-
 .brumas .brumas-sheet--horizontal .brumas-spread {
     grid-template-columns: 11.2rem minmax(0, 1fr);
     gap: 0.68rem;
 }
-
 .brumas .brumas-sheet--horizontal .brumas-identity {
     gap: 0.36rem;
     padding-right: 0;
 }
-
 .brumas .brumas-portrait-shell {
     padding: 4px;
     border-radius: 15px;
     gap: 0.28rem;
 }
-
 .brumas .brumas-portrait-frame--tall {
     width: 100%;
     max-width: 10.2rem;
     margin-inline: auto;
     border-radius: 12px;
 }
-
 .brumas .brumas-name--display {
     font-size: 1.48rem;
     line-height: 1.05;
 }
-
 .brumas .brumas-identity-readout {
     gap: 0.2rem;
     padding: 0.36rem 0.48rem;
     border-radius: 10px;
 }
-
 .brumas .brumas-identity-readout dd {
     font-size: 0.82rem;
 }
-
 .brumas .brumas-identity-meta {
     gap: 0.28rem;
 }
-
 .brumas .brumas-vault-dock {
     padding-top: 0.36rem;
 }
-
 .brumas .brumas-vault-dock-list {
     gap: 0.22rem;
 }
-
 .brumas .brumas-vault-pill {
     padding: 0.24rem 0.26rem 0.24rem 0.52rem;
     font-size: 0.72rem;
 }
-
 .brumas .brumas-bezel-shell {
     padding: 3px;
     border-radius: 14px;
 }
-
 .brumas .brumas-bezel-core {
     padding: 0.52rem 0.62rem;
     border-radius: 11px;
 }
-
 .brumas .brumas-sheet--horizontal .brumas-hud-band {
     grid-template-columns: 1fr;
     gap: 0.42rem;
 }
-
 /* D&D-inspired sculpted Attribute crests under the character portrait */
 .brumas .brumas-vitals--spine {
     padding: 0;
     margin: 0;
 }
-
 .brumas .brumas-sheet--horizontal .brumas-attrs--spine {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.3rem;
 }
-
 .brumas .brumas-sheet--horizontal .brumas-attr--crest {
     display: flex;
     flex-direction: column;
@@ -4516,36 +4497,30 @@
         inset 0 1px 0 rgba(255, 240, 198, 0.14),
         0 4px 12px rgba(0, 0, 0, 0.42);
 }
-
 .brumas .brumas-sheet--horizontal .brumas-attr--crest + .brumas-attr--crest {
     border-left: 1px solid rgba(226, 189, 108, 0.34);
 }
-
 .brumas .brumas-attr--crest .brumas-attr-abbr {
     font-size: 0.68rem;
     letter-spacing: 0.12em;
     color: var(--br-gold);
 }
-
 .brumas .brumas-attr--crest .brumas-attr-value {
     font-size: 1.5rem;
     min-width: 0;
     line-height: 1.05;
 }
-
 .brumas .brumas-attr--crest input.brumas-attr-input {
     width: 2.3rem;
     font-size: 1.32rem;
     text-align: center;
 }
-
 .brumas .brumas-attr--crest .brumas-attr-label {
     font-size: 0.56rem;
     line-height: 1.1;
     text-align: center;
     color: var(--br-text-faint);
 }
-
 .brumas .brumas-sheet--horizontal .brumas-panel--coins {
     grid-column: 1 / -1;
     padding-top: 0.42rem;
@@ -4553,22 +4528,18 @@
     border-top: 1px solid rgba(226, 189, 108, 0.16);
     border-left: none;
 }
-
 .brumas .brumas-sheet--horizontal .brumas-panel--coins .brumas-coins {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.48rem;
 }
-
 .brumas .brumas-attr-value {
     font-size: 1.8rem;
     min-width: 2rem;
 }
-
 .brumas .brumas-resources.brumas-hud {
     gap: 0.36rem;
 }
-
 /* PC sleek single-line inline strip (no progress bar, no bulky sub-box) */
 .brumas .brumas-res--counter {
     display: flex;
@@ -4580,7 +4551,6 @@
     border-radius: 0;
     background: transparent;
 }
-
 .brumas .brumas-res--counter .brumas-res-foot {
     font-size: 0.66rem;
     font-weight: 400;
@@ -4588,14 +4558,12 @@
     letter-spacing: 0;
     color: var(--br-text-faint);
 }
-
 .brumas .brumas-sheet-tabs {
     display: flex;
     flex-wrap: nowrap;
     gap: 0.12rem;
     padding: 0.18rem;
 }
-
 .brumas .brumas-sheet-tab {
     flex: 1 1 auto;
     justify-content: center;
@@ -4606,39 +4574,31 @@
     letter-spacing: 0;
     white-space: nowrap;
 }
-
 .brumas .brumas-sheet-tab i {
     font-size: 0.62rem;
 }
-
 .brumas .brumas-sheet-tab-badge {
     padding: 0.02rem 0.24rem;
     font-size: 0.58rem;
 }
-
 .brumas .brumas-talents--spacious {
     gap: 0.4rem;
 }
-
 .brumas .brumas-talent {
     padding: 0.44rem 0.56rem;
     gap: 0.48rem;
 }
-
 .brumas .brumas-tab-split {
     grid-template-columns: 1fr;
     gap: 0.52rem;
 }
-
 .brumas .brumas-tab-scroll {
     max-height: 22rem;
 }
-
 /* --------------------------------------------------------------------------
    Physical Left-Side Animated Extra Action Card Deck (#brumas-canvas-deck)
    Diegetic 3D tarot stack - zero boxy panel, hover fan-out, riffle & draw FX
    -------------------------------------------------------------------------- */
-
 .brumas-canvas-deck {
     position: fixed;
     left: 1.15rem;
@@ -4647,14 +4607,12 @@
     pointer-events: auto;
     font-family: var(--br-font-ui);
 }
-
 .brumas-deck-stage {
     position: relative;
     display: flex;
     align-items: flex-end;
     gap: 0.65rem;
 }
-
 .brumas-deck-pile {
     position: relative;
     width: 78px;
@@ -4666,7 +4624,6 @@
     perspective: 720px;
     transform-style: preserve-3d;
 }
-
 .brumas-deck-shadow {
     position: absolute;
     left: 6px;
@@ -4680,7 +4637,6 @@
         transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
         opacity 280ms ease;
 }
-
 .brumas-deck-card {
     position: absolute;
     inset: 0;
@@ -4699,38 +4655,32 @@
         box-shadow 260ms ease,
         border-color 260ms ease;
 }
-
 .brumas-deck-card--5 {
     background-image: url('../assets/cards/back-occult.jpg');
     transform: translate3d(-5px, 6px, 0) rotate(-6deg);
     filter: brightness(0.62);
 }
-
 .brumas-deck-card--4 {
     background-image: url('../assets/cards/back-social.jpg');
     transform: translate3d(4px, 4px, 0) rotate(4.5deg);
     filter: brightness(0.72);
 }
-
 .brumas-deck-card--3 {
     background-image: url('../assets/cards/back-survival.jpg');
     transform: translate3d(-3px, 2px, 0) rotate(-3deg);
     filter: brightness(0.82);
 }
-
 .brumas-deck-card--2 {
     background-image: url('../assets/cards/back-movement.jpg');
     transform: translate3d(2px, 1px, 0) rotate(2deg);
     filter: brightness(0.9);
 }
-
 .brumas-deck-card--1 {
     background-image: url('../assets/cards/back-combat.jpg');
     transform: translate3d(0, 0, 0) rotate(-1deg);
     overflow: hidden;
     animation: brumas-deck-idle 4.2s ease-in-out infinite;
 }
-
 .brumas-deck-sheen {
     position: absolute;
     inset: -40% -70%;
@@ -4744,28 +4694,23 @@
     animation: brumas-deck-sheen 5.5s ease-in-out infinite;
     pointer-events: none;
 }
-
 /* Fan-out physical lift on hover or focus */
 .brumas-deck-pile:hover .brumas-deck-card--5,
 .brumas-deck-pile:focus-visible .brumas-deck-card--5 {
     transform: translate3d(-12px, 5px, 0) rotate(-14deg);
 }
-
 .brumas-deck-pile:hover .brumas-deck-card--4,
 .brumas-deck-pile:focus-visible .brumas-deck-card--4 {
     transform: translate3d(11px, 3px, 0) rotate(11deg);
 }
-
 .brumas-deck-pile:hover .brumas-deck-card--3,
 .brumas-deck-pile:focus-visible .brumas-deck-card--3 {
     transform: translate3d(-7px, -1px, 0) rotate(-7deg);
 }
-
 .brumas-deck-pile:hover .brumas-deck-card--2,
 .brumas-deck-pile:focus-visible .brumas-deck-card--2 {
     transform: translate3d(6px, -3px, 0) rotate(5deg);
 }
-
 .brumas-deck-pile:hover .brumas-deck-card--1,
 .brumas-deck-pile:focus-visible .brumas-deck-card--1 {
     border-color: rgba(255, 214, 112, 0.95);
@@ -4775,35 +4720,29 @@
         0 0 18px rgba(226, 189, 108, 0.35),
         inset 0 1px 0 rgba(255, 245, 214, 0.55);
 }
-
 .brumas-deck-pile:hover .brumas-deck-shadow {
     transform: scale(1.16);
     opacity: 0.7;
 }
-
 /* Pending draw: eager molten gold aura */
 .brumas-canvas-deck--pending .brumas-deck-card--1 {
     border-color: #ffcc3a;
     animation: brumas-deck-pending-pulse 1.8s ease-in-out infinite;
 }
-
 /* Riffle-shuffle animation on GM Shuffle / Recall */
 .brumas-deck-shuffling .brumas-deck-card--5,
 .brumas-deck-shuffling .brumas-deck-card--3 {
     animation: brumas-deck-riffle-left 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 .brumas-deck-shuffling .brumas-deck-card--4,
 .brumas-deck-shuffling .brumas-deck-card--2,
 .brumas-deck-shuffling .brumas-deck-card--1 {
     animation: brumas-deck-riffle-right 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 /* Card flight animation on Draw */
 .brumas-deck-drawing .brumas-deck-card--1 {
     animation: brumas-deck-draw-fly 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 /* Compact numeric counter tucked at base of stack */
 .brumas-deck-counter {
     position: absolute;
@@ -4825,13 +4764,11 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
     pointer-events: none;
 }
-
 .brumas-deck-count-sep,
 .brumas-deck-count-total {
     font-size: 0.62rem;
     color: var(--br-text-dim);
 }
-
 .brumas-deck-pending-pill {
     position: absolute;
     top: -9px;
@@ -4846,7 +4783,6 @@
     background: #cfa24a;
     box-shadow: 0 4px 14px rgba(255, 204, 58, 0.55);
 }
-
 /* Sleek vertical floating micro-rail beside the deck (reveals smoothly on hover/open) */
 .brumas-deck-rail {
     display: flex;
@@ -4860,7 +4796,6 @@
         opacity 220ms ease,
         transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 .brumas-canvas-deck:hover .brumas-deck-rail,
 .brumas-canvas-deck:focus-within .brumas-deck-rail,
 .brumas-canvas-deck--open .brumas-deck-rail,
@@ -4868,7 +4803,6 @@
     opacity: 1;
     transform: translateX(0);
 }
-
 .brumas-deck-discard-chip {
     display: inline-flex;
     align-items: center;
@@ -4881,7 +4815,6 @@
     font-variant-numeric: tabular-nums;
     color: var(--br-text-dim);
 }
-
 .brumas-deck-fab {
     display: grid;
     place-items: center;
@@ -4900,24 +4833,20 @@
         border-color 180ms ease,
         background-color 180ms ease;
 }
-
 .brumas-deck-fab:hover {
     transform: scale(1.12);
     border-color: var(--br-gold-light);
     background: rgba(42, 28, 66, 0.96);
 }
-
 .brumas-deck-fab--gold {
     color: #1c1305;
     border-color: #ffe299;
     background: #cfa24a;
 }
-
 .brumas-deck-fab--accent {
     border-color: rgba(186, 53, 242, 0.58);
     color: #e2c8ff;
 }
-
 @keyframes brumas-deck-idle {
     0%,
     100% {
@@ -4927,7 +4856,6 @@
         transform: translate3d(0, -3px, 0) rotate(-0.3deg);
     }
 }
-
 @keyframes brumas-deck-sheen {
     0%,
     72% {
@@ -4937,7 +4865,6 @@
         transform: translateX(135%);
     }
 }
-
 @keyframes brumas-deck-pending-pulse {
     0%,
     100% {
@@ -4953,7 +4880,6 @@
             0 0 24px rgba(255, 204, 58, 0.75);
     }
 }
-
 @keyframes brumas-deck-riffle-left {
     0%,
     100% {
@@ -4966,7 +4892,6 @@
         transform: translate3d(-8px, -10px, 0) rotate(-4deg);
     }
 }
-
 @keyframes brumas-deck-riffle-right {
     0%,
     100% {
@@ -4979,7 +4904,6 @@
         transform: translate3d(8px, -12px, 0) rotate(3deg);
     }
 }
-
 @keyframes brumas-deck-draw-fly {
     0% {
         transform: translate3d(0, 0, 0) scale(1);
@@ -4994,11 +4918,9 @@
         opacity: 0;
     }
 }
-
 /* --------------------------------------------------------------------------
    Fullscreen Grimório Hub (Keybinding `J`) - 100vw x 100vh
    -------------------------------------------------------------------------- */
-
 /* Fullscreen Grimório: covers the canvas, sidebar and #ui panels (their z-index is at most --z-index-ui = 60).
  * Foundry ApplicationV2 windows and dialogs start at --z-index-window (100) and only go up, so the hub sits one
  * step below them: every window, dialog and notification opens above the hub. Explicit 100% size (no 100vw,
@@ -5026,14 +4948,12 @@
     color: var(--br-text);
     font-family: var(--br-font-ui);
 }
-
 .brumas-grimorio-fullscreen .window-content {
     height: 100%;
     padding: 0;
     overflow: hidden;
     background: transparent;
 }
-
 .brumas-hub-shell {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
@@ -5042,7 +4962,6 @@
     min-height: 0;
     overflow: hidden;
 }
-
 .brumas-hub-topbar {
     display: flex;
     align-items: center;
@@ -5052,18 +4971,15 @@
     border-bottom: 1px solid rgba(226, 189, 108, 0.24);
     background: #0e0c18;
 }
-
 .brumas-hub-brand {
     display: flex;
     align-items: center;
     gap: 0.65rem;
 }
-
 .brumas-hub-brand > i {
     font-size: 1.5rem;
     color: var(--br-gold);
 }
-
 .brumas-hub-title {
     margin: 0;
     border: none;
@@ -5073,13 +4989,11 @@
     color: var(--br-gold-light);
     line-height: 1;
 }
-
 .brumas-hub-subtitle {
     margin: 0.12rem 0 0;
     font-size: 0.76rem;
     color: var(--br-text-dim);
 }
-
 .brumas-hub-search-wrap {
     display: flex;
     align-items: center;
@@ -5091,7 +5005,6 @@
     border-radius: 999px;
     background: rgba(10, 9, 18, 0.85);
 }
-
 .brumas-hub-search {
     width: 100%;
     border: none;
@@ -5099,20 +5012,17 @@
     color: var(--br-text);
     font-size: 0.84rem;
 }
-
 .brumas-hub-top-actions {
     display: flex;
     align-items: center;
     gap: 0.48rem;
 }
-
 .brumas-hub-body {
     display: grid;
     grid-template-columns: 15.5rem minmax(0, 1fr);
     min-height: 0;
     overflow: hidden;
 }
-
 .brumas-hub-nav {
     display: flex;
     flex-direction: column;
@@ -5123,7 +5033,6 @@
     background: #0d0b16;
     overflow-y: auto;
 }
-
 .brumas-hub-nav-btn {
     display: flex;
     align-items: center;
@@ -5138,14 +5047,12 @@
     text-align: left;
     cursor: pointer;
 }
-
 .brumas-hub-nav-btn--active,
 .brumas-hub-nav-btn:hover {
     color: var(--br-gold-light);
     border-color: rgba(226, 189, 108, 0.36);
     background: rgba(226, 189, 108, 0.1);
 }
-
 .brumas-hub-nav-badge {
     margin-left: auto;
     padding: 0.08rem 0.42rem;
@@ -5155,20 +5062,17 @@
     color: var(--br-gold-light);
     background: rgba(226, 189, 108, 0.16);
 }
-
 .brumas-hub-main {
     min-height: 0;
     overflow-y: auto;
     padding: 1.1rem 1.4rem 1.6rem;
 }
-
 .brumas-hub-rules {
     display: grid;
     grid-template-columns: 18rem minmax(0, 1fr);
     gap: 1.1rem;
     align-items: stretch;
 }
-
 .brumas-hub-chapters,
 .brumas-hub-reader,
 .brumas-hub-panel,
@@ -5178,7 +5082,6 @@
     border-radius: 14px;
     background: #141120;
 }
-
 .brumas-hub-chapter-list {
     list-style: none;
     margin: 0.5rem 0 0;
@@ -5187,7 +5090,6 @@
     flex-direction: column;
     gap: 0.28rem;
 }
-
 .brumas-hub-chapter-btn {
     display: flex;
     align-items: center;
@@ -5202,14 +5104,12 @@
     text-align: left;
     cursor: pointer;
 }
-
 .brumas-hub-chapter-btn--active,
 .brumas-hub-chapter-btn:hover {
     border-color: rgba(226, 189, 108, 0.4);
     background: rgba(186, 53, 242, 0.14);
     color: var(--br-gold-light);
 }
-
 .brumas-hub-reader-title {
     margin: 0.2rem 0 0.55rem;
     border: none;
@@ -5217,14 +5117,12 @@
     font-size: 1.7rem;
     color: var(--br-gold-light);
 }
-
 .brumas-hub-reader-summary {
     margin: 0 0 0.8rem;
     font-size: 0.94rem;
     line-height: 1.5;
     color: var(--br-text);
 }
-
 .brumas-hub-reader-bullets {
     margin: 0;
     padding-left: 1.2rem;
@@ -5234,13 +5132,11 @@
     line-height: 1.5;
     color: var(--br-text-dim);
 }
-
 .brumas-hub-diary {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
 }
-
 .brumas-hub-panel-head {
     display: flex;
     align-items: center;
@@ -5248,7 +5144,6 @@
     gap: 0.6rem;
     margin-bottom: 0.7rem;
 }
-
 .brumas-hub-panel-head h2 {
     margin: 0;
     border: none;
@@ -5256,7 +5151,6 @@
     font-size: 1.2rem;
     color: var(--br-gold-light);
 }
-
 .brumas-hub-journal-list {
     list-style: none;
     margin: 0;
@@ -5265,7 +5159,6 @@
     flex-direction: column;
     gap: 0.36rem;
 }
-
 .brumas-hub-journal-btn {
     display: flex;
     align-items: center;
@@ -5279,31 +5172,26 @@
     color: var(--br-text);
     cursor: pointer;
 }
-
 .brumas-hub-journal-btn:hover {
     border-color: rgba(226, 189, 108, 0.5);
     color: var(--br-gold-light);
 }
-
 .brumas-hub-filters {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
 }
-
 .brumas-hub-mission-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
     gap: 0.85rem;
 }
-
 .brumas-hub-mission-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.5rem;
 }
-
 .brumas-hub-mission-head h3 {
     margin: 0 0 0.3rem;
     border: none;
@@ -5311,19 +5199,16 @@
     font-size: 1.15rem;
     color: var(--br-gold-light);
 }
-
 .brumas-hub-mission-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.3rem;
 }
-
 .brumas-hub-mission-summary {
     margin: 0.55rem 0;
     font-size: 0.86rem;
     color: var(--br-text-dim);
 }
-
 .brumas-hub-objectives {
     list-style: none;
     margin: 0.5rem 0 0;
@@ -5332,7 +5217,6 @@
     flex-direction: column;
     gap: 0.3rem;
 }
-
 .brumas-hub-obj-toggle {
     display: inline-flex;
     align-items: center;
@@ -5345,40 +5229,33 @@
     text-align: left;
     cursor: pointer;
 }
-
 .brumas-hub-objective--done {
     opacity: 0.72;
     text-decoration: line-through;
 }
-
 .brumas-hub-deck-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
 }
-
 .brumas-mission-form {
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
 }
-
 .brumas-mission-form-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.55rem;
 }
-
 /* --------------------------------------------------------------------------
    POWER Editorial Dossier Grid (Grimorio J - 9:16 Vertical Cards)
    -------------------------------------------------------------------------- */
-
 .brumas-hub-dossier-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
     gap: 0.95rem;
 }
-
 .brumas-dossier-card {
     display: flex;
     flex-direction: column;
@@ -5392,24 +5269,20 @@
         border-color 220ms ease,
         box-shadow 220ms ease;
 }
-
 .brumas-dossier-card:hover {
     transform: translateY(-4px);
     border-color: rgba(255, 204, 58, 0.65);
     box-shadow: 0 18px 34px rgba(0, 0, 0, 0.68);
 }
-
 .brumas-dossier-card--secret {
     border-color: rgba(255, 107, 125, 0.45);
 }
-
 .brumas-dossier-media {
     position: relative;
     aspect-ratio: 3 / 4;
     overflow: hidden;
     background: #0c0a14;
 }
-
 .brumas-dossier-portrait {
     display: block;
     width: 100%;
@@ -5417,7 +5290,6 @@
     object-fit: cover;
     object-position: top center;
 }
-
 .brumas-dossier-scrim {
     position: absolute;
     inset: 0;
@@ -5429,7 +5301,6 @@
     );
     pointer-events: none;
 }
-
 .brumas-dossier-badges {
     position: absolute;
     top: 0.5rem;
@@ -5439,14 +5310,12 @@
     flex-wrap: wrap;
     gap: 0.28rem;
 }
-
 .brumas-dossier-caption {
     position: absolute;
     left: 0.68rem;
     right: 0.68rem;
     bottom: 0.55rem;
 }
-
 .brumas-dossier-caption h3 {
     margin: 0;
     border: none;
@@ -5456,13 +5325,11 @@
     color: var(--br-gold-light);
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
-
 .brumas-dossier-sub {
     margin: 0.14rem 0 0;
     font-size: 0.74rem;
     color: var(--br-text);
 }
-
 .brumas-dossier-faction {
     display: inline-block;
     margin-top: 0.16rem;
@@ -5471,7 +5338,6 @@
     text-transform: uppercase;
     color: var(--br-gold);
 }
-
 .brumas-dossier-body {
     display: flex;
     flex-direction: column;
@@ -5479,14 +5345,12 @@
     padding: 0.62rem 0.72rem 0.72rem;
     flex: 1 1 auto;
 }
-
 .brumas-dossier-summary {
     margin: 0;
     font-size: 0.78rem;
     line-height: 1.42;
     color: var(--br-text-dim);
 }
-
 .brumas-dossier-actions {
     display: flex;
     align-items: center;
@@ -5495,7 +5359,6 @@
     padding-top: 0.35rem;
     border-top: 1px solid rgba(226, 189, 108, 0.14);
 }
-
 /* --------------------------------------------------------------------------
    GM-Configurable World Custom Resource Bar & Compact PC Pill
    -------------------------------------------------------------------------- */
@@ -5504,12 +5367,10 @@
     height: 22px;
     font-size: 0.68rem;
 }
-
 .brumas .brumas-res-slash {
     color: var(--br-text-dim);
     font-size: 0.78rem;
 }
-
 .brumas .brumas-res-max-input {
     width: 3rem;
     padding: 0.12rem 0.28rem;
@@ -5522,52 +5383,41 @@
     text-align: center;
     font-variant-numeric: tabular-nums;
 }
-
 .brumas .brumas-bar-theme--violet {
     --br-bar-start: #7c3aed;
     --br-bar-end: #c084fc;
 }
-
 .brumas .brumas-bar-theme--cyan {
     --br-bar-start: #0891b2;
     --br-bar-end: #67e8f9;
 }
-
 .brumas .brumas-bar-theme--amber {
     --br-bar-start: #d97706;
     --br-bar-end: #fbbf24;
 }
-
 .brumas .brumas-bar-theme--rose {
     --br-bar-start: #be123c;
     --br-bar-end: #fb7185;
 }
-
 .brumas .brumas-bar-theme--emerald {
     --br-bar-start: #059669;
     --br-bar-end: #34d399;
 }
-
 .brumas .brumas-res-theme--violet .brumas-res-icon {
     color: #c084fc;
 }
-
 .brumas .brumas-res-theme--cyan .brumas-res-icon {
     color: #67e8f9;
 }
-
 .brumas .brumas-res-theme--amber .brumas-res-icon {
     color: #fbbf24;
 }
-
 .brumas .brumas-res-theme--rose .brumas-res-icon {
     color: #fb7185;
 }
-
 .brumas .brumas-res-theme--emerald .brumas-res-icon {
     color: #34d399;
 }
-
 .brumas .brumas-pc-pill {
     display: inline-flex;
     align-items: center;
@@ -5577,20 +5427,17 @@
     border: 1px solid rgba(192, 132, 252, 0.32);
     background: rgba(24, 18, 42, 0.82);
 }
-
 .brumas .brumas-pc-pill .brumas-label {
     font-size: 0.66rem;
     letter-spacing: 0.08em;
     color: var(--br-text-dim);
 }
-
 .brumas .brumas-pc-value {
     font-family: var(--br-font-display);
     font-size: 0.92rem;
     font-variant-numeric: tabular-nums;
     color: #e9d5ff;
 }
-
 /* --------------------------------------------------------------------------
    Grimorio Hub (J): XP & PC Evolution Shop
    -------------------------------------------------------------------------- */
@@ -5599,7 +5446,6 @@
     flex-direction: column;
     gap: 1rem;
 }
-
 .brumas-hub-shop-wallet {
     display: flex;
     flex-wrap: wrap;
@@ -5612,20 +5458,17 @@
     background: linear-gradient(135deg, rgba(26, 20, 44, 0.94), rgba(14, 12, 26, 0.96));
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
 }
-
 .brumas-shop-wallet-stats {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
     align-items: baseline;
 }
-
 .brumas-shop-stat {
     display: flex;
     flex-direction: column;
     gap: 0.14rem;
 }
-
 .brumas-shop-stat strong {
     font-family: var(--br-font-display);
     font-size: 1.48rem;
@@ -5633,16 +5476,13 @@
     font-variant-numeric: tabular-nums;
     color: var(--br-gold-light);
 }
-
 .brumas-shop-stat--pc strong {
     color: #e9d5ff;
 }
-
 .brumas-shop-stat-sub {
     font-size: 0.72rem;
     color: var(--br-text-dim);
 }
-
 .brumas-shop-world-bar {
     display: flex;
     align-items: center;
@@ -5652,37 +5492,31 @@
     border: 1px solid rgba(192, 132, 252, 0.28);
     background: rgba(16, 13, 30, 0.85);
 }
-
 .brumas-shop-world-bar-info {
     display: flex;
     flex-direction: column;
     gap: 0.12rem;
 }
-
 .brumas-shop-world-bar-info strong {
     font-size: 0.86rem;
     color: var(--br-text);
 }
-
 .brumas-hub-shop-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     align-items: start;
 }
-
 .brumas-shop-card {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
 }
-
 .brumas-shop-pc-action {
     display: flex;
     justify-content: flex-start;
     padding-top: 0.25rem;
 }
-
 .brumas-shop-list {
     list-style: none;
     margin: 0;
@@ -5691,7 +5525,6 @@
     flex-direction: column;
     gap: 0.45rem;
 }
-
 .brumas-shop-row {
     display: flex;
     align-items: center;
@@ -5702,20 +5535,17 @@
     border: 1px solid rgba(255, 255, 255, 0.07);
     background: rgba(12, 10, 22, 0.68);
 }
-
 .brumas-shop-row-info {
     display: flex;
     align-items: center;
     gap: 0.6rem;
     min-width: 0;
 }
-
 .brumas-shop-row-info > div {
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
-
 .brumas-shop-row-icon {
     width: 28px;
     height: 28px;
@@ -5724,24 +5554,20 @@
     border: 1px solid rgba(226, 189, 108, 0.3);
     flex-shrink: 0;
 }
-
 .brumas-shop-row-meta {
     font-size: 0.72rem;
     color: var(--br-text-dim);
 }
-
 .brumas-shop-row-text {
     font-size: 0.8rem;
     color: var(--br-text);
     line-height: 1.3;
 }
-
 @media (max-width: 900px) {
     .brumas-hub-shop-grid {
         grid-template-columns: 1fr;
     }
 }
-
 /* --------------------------------------------------------------------------
    Editorial Rulebook Reader (Grimorio J - Full Manual)
    -------------------------------------------------------------------------- */
@@ -5755,7 +5581,6 @@
     height: 100%;
     min-height: 0;
 }
-
 .brumas-hub-chapters {
     position: relative;
     height: 100%;
@@ -5770,7 +5595,6 @@
     scrollbar-width: thin;
     scrollbar-color: rgba(226, 189, 108, 0.3) transparent;
 }
-
 .brumas-hub-chapters-head {
     display: flex;
     align-items: center;
@@ -5780,18 +5604,15 @@
     margin-bottom: 0.65rem;
     border-bottom: 1px solid rgba(226, 189, 108, 0.16);
 }
-
 .brumas-hub-chapter-groups {
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
 }
-
 .brumas-hub-chapter-groups > *,
 .brumas-hub-chapter-list > li {
     flex-shrink: 0;
 }
-
 .brumas-hub-part-title {
     margin: 0 0 0.32rem;
     padding: 0 0.42rem;
@@ -5803,7 +5624,6 @@
     text-transform: uppercase;
     color: var(--br-gold);
 }
-
 .brumas-hub-chapter-list {
     list-style: none;
     margin: 0;
@@ -5812,7 +5632,6 @@
     flex-direction: column;
     gap: 0.18rem;
 }
-
 .brumas-hub-chapter-btn {
     width: 100%;
     height: auto;
@@ -5836,19 +5655,16 @@
         color 160ms ease,
         border-color 160ms ease;
 }
-
 .brumas-hub-chapter-btn:hover {
     color: #f4efe6;
     background: rgba(255, 255, 255, 0.05);
 }
-
 .brumas-hub-chapter-btn--active {
     color: #fce9b8;
     border-color: rgba(226, 189, 108, 0.28);
     border-left-color: #e6c36e;
     background: linear-gradient(90deg, rgba(226, 189, 108, 0.16), rgba(226, 189, 108, 0.03));
 }
-
 .brumas-hub-chapter-num {
     font-family: var(--br-font-ui);
     font-size: 0.68rem;
@@ -5857,11 +5673,9 @@
     color: rgba(226, 189, 108, 0.62);
     min-width: 1.2rem;
 }
-
 .brumas-hub-chapter-btn--active .brumas-hub-chapter-num {
     color: #f3d27d;
 }
-
 .brumas-hub-chapter-btn i {
     width: 0.95rem;
     text-align: center;
@@ -5869,14 +5683,12 @@
     opacity: 0.82;
     flex-shrink: 0;
 }
-
 /* Titles wrap to two or more lines instead of being cut with an ellipsis. */
 .brumas-hub-chapter-label {
     min-width: 0;
     overflow-wrap: anywhere;
     white-space: normal;
 }
-
 .brumas-hub-reader {
     height: 100%;
     min-height: 0;
@@ -5895,18 +5707,15 @@
     scrollbar-width: thin;
     scrollbar-color: rgba(226, 189, 108, 0.34) transparent;
 }
-
 .brumas-codex-page {
     max-width: 74ch;
     margin: 0 auto;
 }
-
 .brumas-codex-header {
     padding-bottom: 1.25rem;
     margin-bottom: 1.5rem;
     border-bottom: 1px solid rgba(226, 189, 108, 0.24);
 }
-
 .brumas-codex-meta {
     display: flex;
     flex-wrap: wrap;
@@ -5918,15 +5727,12 @@
     text-transform: uppercase;
     color: var(--br-gold);
 }
-
 .brumas-codex-sep {
     opacity: 0.45;
 }
-
 .brumas-codex-readtime {
     color: #a9a2b8;
 }
-
 .brumas-codex-header .brumas-hub-reader-title {
     margin: 0;
     border: none;
@@ -5936,14 +5742,12 @@
     letter-spacing: 0.01em;
     color: #f6ead0;
 }
-
 .brumas-codex-toc {
     display: flex;
     flex-wrap: wrap;
     gap: 0.36rem;
     margin-top: 0.95rem;
 }
-
 .brumas-codex-toc-pill {
     padding: 0.24rem 0.62rem;
     border-radius: 999px;
@@ -5959,20 +5763,17 @@
         color 150ms ease,
         transform var(--br-dur-micro) var(--br-ease-out);
 }
-
 .brumas-codex-toc-pill:hover {
     border-color: rgba(226, 189, 108, 0.6);
     background: rgba(226, 189, 108, 0.18);
     color: #fff4d6;
 }
-
 .brumas-codex-prose {
     color: #e6e0d4;
     font-family: var(--br-font-ui);
     font-size: 0.95rem;
     line-height: 1.72;
 }
-
 .brumas-codex-h2 {
     margin: 2rem 0 0.75rem;
     padding-bottom: 0.38rem;
@@ -5984,7 +5785,6 @@
     color: #f1d798;
     scroll-margin-top: 1.2rem;
 }
-
 .brumas-codex-h3 {
     margin: 1.45rem 0 0.5rem;
     border: none;
@@ -5993,7 +5793,6 @@
     line-height: 1.3;
     color: #f4ead6;
 }
-
 .brumas-codex-h4 {
     margin: 1.1rem 0 0.38rem;
     border: none;
@@ -6004,23 +5803,19 @@
     text-transform: uppercase;
     color: #d6c59e;
 }
-
 .brumas-codex-p {
     margin: 0 0 0.92rem;
 }
-
 .brumas-codex-prose strong {
     color: #faf3e4;
     font-weight: 650;
 }
-
 .brumas-codex-mark {
     padding: 0.04rem 0.28rem;
     border-radius: 4px;
     background: rgba(226, 189, 108, 0.22);
     color: #fff3d1;
 }
-
 .brumas-codex-code {
     padding: 0.08rem 0.34rem;
     border-radius: 5px;
@@ -6029,7 +5824,6 @@
     font-size: 0.85em;
     color: #f3d27d;
 }
-
 .brumas-codex-quote {
     margin: 1.15rem 0 1.35rem;
     padding: 0.8rem 1.1rem;
@@ -6039,7 +5833,6 @@
     font-style: italic;
     color: #eee4d0;
 }
-
 .brumas-codex-callout {
     margin: 1.15rem 0 1.35rem;
     padding: 0.85rem 1.05rem;
@@ -6048,19 +5841,16 @@
     border-left: 3px solid #818cf8;
     background: rgba(30, 32, 62, 0.45);
 }
-
 .brumas-codex-callout--warn {
     border-color: rgba(245, 158, 11, 0.32);
     border-left-color: #f59e0b;
     background: rgba(58, 36, 14, 0.36);
 }
-
 .brumas-codex-callout--tip {
     border-color: rgba(52, 211, 153, 0.3);
     border-left-color: #34d399;
     background: rgba(14, 48, 38, 0.36);
 }
-
 .brumas-codex-callout-title {
     margin-bottom: 0.38rem;
     font-size: 0.78rem;
@@ -6069,18 +5859,15 @@
     text-transform: uppercase;
     color: #f3d27d;
 }
-
 .brumas-codex-callout p {
     margin: 0.32rem 0 0;
     font-size: 0.88rem;
     line-height: 1.58;
 }
-
 .brumas-codex-callout-item {
     padding-left: 0.7rem;
     position: relative;
 }
-
 .brumas-codex-callout-item::before {
     content: '·';
     position: absolute;
@@ -6088,7 +5875,6 @@
     color: var(--br-gold);
     font-weight: 700;
 }
-
 .brumas-codex-list {
     margin: 0 0 1.05rem;
     padding-left: 1.35rem;
@@ -6096,15 +5882,12 @@
     flex-direction: column;
     gap: 0.38rem;
 }
-
 .brumas-codex-list li {
     padding-left: 0.15rem;
 }
-
 .brumas-codex-list li::marker {
     color: #d9b25f;
 }
-
 .brumas-codex-example {
     margin: 1.05rem 0 1.25rem;
     padding: 0.9rem 1.05rem;
@@ -6117,7 +5900,6 @@
     white-space: pre-wrap;
     overflow-x: auto;
 }
-
 .brumas-codex-table-wrap {
     margin: 1.15rem 0 1.45rem;
     border-radius: 10px;
@@ -6125,7 +5907,6 @@
     overflow-x: auto;
     background: rgba(10, 9, 18, 0.72);
 }
-
 .brumas-codex-table {
     width: 100%;
     border-collapse: collapse;
@@ -6133,7 +5914,6 @@
     line-height: 1.5;
     font-variant-numeric: tabular-nums;
 }
-
 .brumas-codex-table th {
     padding: 0.62rem 0.78rem;
     text-align: left;
@@ -6145,22 +5925,18 @@
     background: rgba(226, 189, 108, 0.12);
     border-bottom: 1px solid rgba(226, 189, 108, 0.26);
 }
-
 .brumas-codex-table td {
     padding: 0.56rem 0.78rem;
     color: #e6e0d4;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     vertical-align: top;
 }
-
 .brumas-codex-table tbody tr:nth-child(even) {
     background: rgba(255, 255, 255, 0.024);
 }
-
 .brumas-codex-table tbody tr:last-child td {
     border-bottom: none;
 }
-
 @media (max-width: 960px) {
     .brumas-hub-rules {
         grid-template-columns: 1fr;
@@ -6175,45 +5951,36 @@
         padding: 1.2rem 1.15rem 2rem;
     }
 }
-
 /* -------------------------------------------------------------------------
    Grimório: Dificuldade Atribuída, Lore do Mundo e nav com oito abas
    ------------------------------------------------------------------------- */
-
 /* Eight tabs in a scrollable flex column: a tab must keep its height instead of squeezing (lesson #3). */
 .brumas-hub-nav > .brumas-hub-nav-btn {
     flex-shrink: 0;
 }
-
 /* ---- Dificuldade Atribuída ---- */
-
 /* One column: the calculator on top, then the table (it scrolls sideways in its own box). */
 .brumas-hub-difficulty {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
 }
-
 .brumas-diff-calc,
 .brumas-diff-table-panel {
     min-width: 0;
 }
-
 .brumas-hub-difficulty .brumas-hub-panel-head {
     flex-wrap: wrap;
 }
-
 .brumas-diff-calc .brumas-hub-panel-head .brumas-btn {
     min-height: 2.25rem;
 }
-
 .brumas-diff-calculator-body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.9rem 1.3rem;
 }
-
 .brumas-diff-fields {
     display: grid;
     flex: 1.2 1 22rem;
@@ -6221,11 +5988,9 @@
     gap: 0.8rem;
     min-width: 0;
 }
-
 .brumas-diff-field {
     min-width: 0;
 }
-
 /* Specific enough to beat the generic `.brumas input` rules (lesson #4), without any override flag. */
 .brumas select.brumas-diff-input,
 .brumas input.brumas-diff-input {
@@ -6240,13 +6005,11 @@
     font-family: var(--br-font-ui);
     font-size: 0.92rem;
 }
-
 .brumas input.brumas-diff-input:focus-visible,
 .brumas select.brumas-diff-input:focus-visible {
     outline: 2px solid var(--br-focus);
     outline-offset: 1px;
 }
-
 .brumas-diff-result {
     display: flex;
     flex: 1 1 16rem;
@@ -6260,24 +6023,20 @@
     border-radius: var(--br-radius-sm);
     background: linear-gradient(105deg, #2b2331, #191628);
 }
-
 .brumas-diff-result-main {
     display: grid;
     gap: 0.25rem;
 }
-
 .brumas-diff-result-detail {
     flex: 1 1 8rem;
     min-width: 0;
     overflow-wrap: anywhere;
 }
-
 .brumas-diff-chance-label {
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--br-text-dim);
 }
-
 .brumas-diff-percent {
     font-family: var(--br-font-ui);
     font-size: clamp(2rem, 3.8vw, 2.85rem);
@@ -6285,19 +6044,16 @@
     font-variant-numeric: tabular-nums;
     color: var(--br-gold-light);
 }
-
 .brumas-diff-needs {
     margin: 0.32rem 0 0;
     font-size: 0.86rem;
     color: var(--br-text-dim);
 }
-
 .brumas-diff-note {
     margin: 0.7rem 0 0;
     font-size: 0.8rem;
     color: var(--br-text-dim);
 }
-
 /* The 13-column table scrolls sideways inside its own box; the hub body never gets a fixed height. */
 .brumas-diff-table-wrap {
     overflow-x: auto;
@@ -6306,12 +6062,10 @@
     border: 1px solid rgba(226, 189, 108, 0.2);
     border-radius: var(--br-radius-sm);
 }
-
 .brumas-diff-table-wrap:focus-visible {
     outline: 2px solid var(--br-focus);
     outline-offset: 2px;
 }
-
 .brumas-diff-table {
     width: 100%;
     min-width: 52rem;
@@ -6323,13 +6077,11 @@
     font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
 }
-
 .brumas-diff-caption {
     margin: 0 0 0.65rem;
     font-size: 0.82rem;
     color: var(--br-text-dim);
 }
-
 .brumas-diff-table th,
 .brumas-diff-table td {
     padding: 0.44rem 0.36rem;
@@ -6337,14 +6089,12 @@
     border-bottom: 1px solid rgba(226, 189, 108, 0.12);
     border-right: 1px solid rgba(226, 189, 108, 0.08);
 }
-
 .brumas-diff-corner,
 .brumas-diff-dice-head {
     color: var(--br-gold-light);
     font-weight: 700;
     background: #14121f;
 }
-
 .brumas-diff-table .brumas-diff-corner,
 .brumas-diff-table .brumas-diff-rowhead {
     position: sticky;
@@ -6355,7 +6105,6 @@
     text-align: start;
     box-shadow: 3px 0 6px #09080f55;
 }
-
 /* Tone per level: green (1) to red (9), the same reading order as the official table. */
 .brumas-diff-row--1 {
     --diff-tone: hsl(130 60% 45%);
@@ -6384,19 +6133,16 @@
 .brumas-diff-row--9 {
     --diff-tone: hsl(0 78% 59%);
 }
-
 /* Scoped under the table so it beats `.brumas-diff-table th` (centred) on specificity. */
 .brumas-diff-table .brumas-diff-rowhead {
     overflow-wrap: anywhere;
     background: #161323;
 }
-
 .brumas-diff-table .brumas-diff-row--selected > .brumas-diff-rowhead {
     border-inline-start: 3px solid var(--br-focus);
     padding-inline-start: calc(0.65rem - 3px);
     background: #30273a;
 }
-
 .brumas-diff-level-num {
     display: inline-grid;
     place-items: center;
@@ -6408,12 +6154,10 @@
     color: #09080f;
     background: var(--diff-tone, var(--br-gold));
 }
-
 .brumas-diff-level-name {
     font-weight: 700;
     color: var(--br-gold-light);
 }
-
 .brumas-diff-level-desc {
     display: block;
     margin-top: 0.12rem;
@@ -6421,17 +6165,14 @@
     font-weight: 400;
     color: var(--br-text-dim);
 }
-
 .brumas-diff-cell {
     color: var(--br-text);
     background: color-mix(in srgb, var(--diff-tone, var(--br-gold)) 8%, #141020);
 }
-
 .brumas-diff-cell--empty {
     color: #a499b5;
     background: #100e1b;
 }
-
 /* Selected cell: outline, bold and aria-current, so the position is not conveyed by colour alone. */
 .brumas-diff-cell--selected {
     font-weight: 700;
@@ -6440,14 +6181,12 @@
     outline-offset: -2px;
     background: #413249;
 }
-
 /* Editor dialog: the nine rows scroll inside the dialog on short screens. */
 .brumas-diff-edit-hint {
     margin: 0 0 0.6rem;
     font-size: 0.8rem;
     color: var(--br-text-dim);
 }
-
 .brumas-diff-edit-list {
     display: grid;
     gap: 0.6rem;
@@ -6455,7 +6194,6 @@
     overflow-y: auto;
     padding-right: 0.3rem;
 }
-
 .brumas-diff-edit-row {
     display: grid;
     gap: 0.35rem;
@@ -6464,7 +6202,6 @@
     border-radius: var(--br-radius-sm);
     background: rgba(10, 9, 18, 0.5);
 }
-
 .brumas-diff-edit-title {
     margin: 0;
     padding: 0;
@@ -6473,9 +6210,7 @@
     font-size: 0.95rem;
     color: var(--br-gold-light);
 }
-
 /* ---- Lore do Mundo ---- */
-
 .brumas-lore-list {
     display: grid;
     gap: 0.5rem;
@@ -6483,7 +6218,6 @@
     padding: 0;
     list-style: none;
 }
-
 .brumas-lore-row {
     display: flex;
     align-items: center;
@@ -6493,16 +6227,13 @@
     border-radius: var(--br-radius-sm);
     background: rgba(20, 18, 31, 0.7);
 }
-
 .brumas-lore-row--secret {
     border-style: dashed;
     border-color: rgba(255, 107, 125, 0.35);
 }
-
 .brumas-lore-row > * {
     flex-shrink: 0;
 }
-
 .brumas-lore-thumb {
     display: grid;
     place-items: center;
@@ -6513,20 +6244,17 @@
     color: var(--br-gold);
     background: rgba(10, 9, 18, 0.85);
 }
-
 .brumas-lore-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-
 .brumas-lore-info {
     display: grid;
     flex: 1 1 auto;
     min-width: 0;
     gap: 0.15rem;
 }
-
 .brumas-lore-name {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -6535,18 +6263,15 @@
     font-size: 1rem;
     color: var(--br-gold-light);
 }
-
 .brumas-lore-meta {
     font-size: 0.74rem;
     color: var(--br-text-faint);
 }
-
 .brumas-lore-actions {
     display: flex;
     align-items: center;
     gap: 0.35rem;
 }
-
 /* ==========================================================================
    Phase 5 - Ficha de personagem em 798x928 (estrutura de ficha D&D 5e).
    Cabecalho compacto em duas linhas, rail de atributos empilhados (o retrato
@@ -6564,7 +6289,6 @@
     font-size: 0.8rem;
     border-radius: 6px;
 }
-
 /* Header: row 1 = name | stats | tools; row 2 = concept/trade | condition and mode chips. */
 .brumas .brumas-character .brumas-sheet-head {
     display: grid;
@@ -6687,7 +6411,6 @@
     background: var(--br-panel-2);
     color: var(--br-gold-light);
 }
-
 /* Body: rail (176px) and board. Both fill the remaining height; only the tab panes scroll. */
 .brumas .brumas-character > .brumas-spread {
     flex: 1 1 0;
@@ -6794,7 +6517,6 @@
     min-height: 1.6rem;
     padding: 0.15rem 0.45rem;
 }
-
 /* Main column: resources strip, coins row, tab bar, tab stage. */
 .brumas .brumas-character .brumas-board {
     min-width: 0;
@@ -6868,7 +6590,6 @@
     width: 3.4rem;
     min-height: 1.6rem;
 }
-
 .brumas .brumas-character .brumas-sheet-tabs {
     display: flex;
     gap: 0.25rem;
@@ -6887,7 +6608,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
-
 .brumas .brumas-character .brumas-tab-stage {
     flex: 1 1 0;
     min-height: 0;
@@ -6961,7 +6681,6 @@
     min-height: 0;
     resize: none;
 }
-
 /* Talents: tight rows (crest | name, dice, level and pips | roll), pericias disclosure below. */
 .brumas .brumas-character .brumas-talents {
     margin: 0;
@@ -7036,7 +6755,6 @@
     min-width: 1.5rem;
     min-height: 1.5rem;
 }
-
 /* ==========================================================================
    Phase 5 - Grimório (hub): topbar em grid (busca centralizada), nav com
    colunas fixas (icone | rotulo | badge), cabecalhos de grupo, capitulos em
@@ -7065,7 +6783,6 @@
     white-space: nowrap;
     min-width: 0;
 }
-
 .brumas-hub-shell .brumas-hub-nav {
     gap: 0.15rem;
     padding: 0.7rem 0.6rem;
@@ -7113,7 +6830,6 @@
 .brumas-hub-shell .brumas-hub-nav-btn--active {
     box-shadow: inset 3px 0 0 var(--br-gold);
 }
-
 .brumas-hub-shell .brumas-hub-chapter-btn {
     display: grid;
     grid-template-columns: 1.9rem 1.1rem minmax(0, 1fr);
@@ -7135,7 +6851,6 @@
 .brumas-hub-shell .brumas-hub-chapter-label {
     align-self: center;
 }
-
 .brumas-hub-shell .brumas-codex-prose {
     max-width: 68ch;
 }
@@ -7146,27 +6861,22 @@
 .brumas-hub-shell .brumas-codex-meta .brumas-codex-sep {
     display: none;
 }
-
 .brumas-hub-shell .brumas-hub-main {
     scrollbar-width: thin;
     scrollbar-color: var(--br-gold-dim) transparent;
 }
-
 .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-topbar {
     grid-template-columns: minmax(0, 1fr) auto;
 }
-
 .brumas-hub-shell--difficulty .brumas-hub-main {
     min-width: 0;
     overscroll-behavior: contain;
 }
-
 @media (max-width: 850px) {
     .brumas-hub-shell--difficulty .brumas-hub-body {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto minmax(0, 1fr);
     }
-
     .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-nav {
         flex-direction: row;
         gap: 0.35rem;
@@ -7175,41 +6885,34 @@
         overflow-x: auto;
         overscroll-behavior-inline: contain;
     }
-
     .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-nav-group {
         display: none;
     }
-
     .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-nav-btn {
         width: auto;
         min-height: 2.75rem;
     }
-
     .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-main {
         padding: 0.8rem;
     }
 }
-
 @media (max-width: 580px) {
     .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-topbar {
         grid-template-columns: minmax(0, 1fr);
         gap: 0.65rem;
         padding: 0.7rem 0.85rem;
     }
-
     .brumas-hub-shell.brumas-hub-shell--difficulty .brumas-hub-top-actions {
         justify-self: start;
         flex-wrap: wrap;
         max-width: 100%;
     }
 }
-
 @media (pointer: coarse) {
     .brumas-diff-calc .brumas-hub-panel-head .brumas-btn {
         min-height: 2.75rem;
     }
 }
-
 /* Tab sections without their own frame get the same panel frame as .brumas-hub-panel. */
 .brumas-hub-shell .brumas-hub-lore,
 .brumas-hub-shell .brumas-hub-missions,
@@ -7224,7 +6927,6 @@
     justify-content: flex-start;
     text-align: left;
 }
-
 /* ==========================================================================
    Phase 6: motion. Transform and opacity carry the motion. The only other
    animated property is text-decoration-color, on a single completion span.
@@ -7233,7 +6935,6 @@
    toggle, calculator change, newly filled coin pip), so re-renders of the
    same state do not replay them. Reduced motion: see the block near the top.
    ========================================================================== */
-
 /* Hub: the active tab panel enters once, when the tab really changed. */
 @keyframes brumas-hub-panel-enter {
     from {
@@ -7248,7 +6949,6 @@
 .brumas-hub-main > .brumas-hub-panel--enter {
     animation: brumas-hub-panel-enter var(--br-dur-state) var(--br-ease-out) backwards;
 }
-
 /* Hub buttons, tabs and icon controls: transitions for the press and lift only (layout is never touched). */
 .brumas-hub-nav-btn,
 .brumas-hub-chapter-btn {
@@ -7290,7 +6990,6 @@
     outline: 2px solid var(--br-focus);
     outline-offset: 2px;
 }
-
 /* Calculator: the newly selected cell gets one ring pulse, and the percent fades in when it changes.
    The ring sits inside the cell and only animates opacity and scale, so no edge is pushed out. */
 .brumas-diff-cell--pulse {
@@ -7331,7 +7030,6 @@
         opacity: 1;
     }
 }
-
 /* Objectives: the strike is drawn on the text span (the GM text sits in an inline-flex button, which does not
    inherit the row's decoration). The check pops on every toggle; the strike fades in only on completion. */
 .brumas-hub-objective--done {
@@ -7367,7 +7065,6 @@
         text-decoration-color: currentColor;
     }
 }
-
 /* Coin pips: a pip that just became filled pops once. JS adds the class only to those pips. */
 .brumas .brumas-coin-pip--pop {
     animation: brumas-coin-pip-pop var(--br-dur-state) var(--br-ease-out) backwards;
@@ -7380,14 +7077,12 @@
         transform: scale(1);
     }
 }
-
 /* ---- Regras das Cartas (catálogo somente leitura: hub Acervo e Cartas da ficha/popup) ---- */
 .brumas-card-rules {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     gap: 0.8rem;
 }
-
 .brumas-card-rules-suit {
     display: flex;
     flex-direction: column;
@@ -7397,13 +7092,11 @@
     border-radius: 10px;
     background: rgba(14, 12, 24, 0.82);
 }
-
 .brumas-card-rules-suit-head {
     display: flex;
     align-items: center;
     gap: 0.45rem;
 }
-
 .brumas-card-rules-suit-head h3 {
     margin: 0;
     border: none;
@@ -7411,7 +7104,6 @@
     font-size: 1rem;
     color: var(--br-gold-light);
 }
-
 .brumas-card-rules-list {
     list-style: none;
     margin: 0;
@@ -7420,14 +7112,12 @@
     flex-direction: column;
     gap: 0.45rem;
 }
-
 .brumas-card-rules-item {
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr);
     gap: 0.55rem;
     align-items: start;
 }
-
 .brumas-card-rules-face {
     display: block;
     width: 48px;
@@ -7436,30 +7126,25 @@
     background: #0b0912;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
-
 .brumas-card-rules-name {
     display: block;
     color: var(--br-text);
 }
-
 .brumas-card-rules-effect {
     margin: 0.12rem 0 0;
     color: var(--br-text-dim);
     font-size: 0.9rem;
     line-height: 1.45;
 }
-
 /* Regras das Cartas no J: cada naipe é um baralho que passa as cartas com transição 3D. */
 .brumas-card-rules--deck {
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 0.9rem;
     align-items: start;
 }
-
 .brumas-card-deck-suit {
     gap: 0.55rem;
 }
-
 .brumas-card-deck-viewport {
     position: relative;
     width: 100%;
@@ -7469,7 +7154,6 @@
     perspective: 900px;
     cursor: pointer;
 }
-
 .brumas-card-deck-card {
     position: absolute;
     inset: 0;
@@ -7484,42 +7168,36 @@
         filter 320ms ease;
     will-change: transform, opacity;
 }
-
 .brumas-card-deck-card[data-card-deck-offset='0'] {
     z-index: 5;
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
     filter: brightness(1);
 }
-
 .brumas-card-deck-card[data-card-deck-offset='1'] {
     z-index: 4;
     opacity: 0.78;
     transform: translate3d(0.55rem, -0.35rem, 0) rotate(2.2deg) scale(0.965);
     filter: brightness(0.86);
 }
-
 .brumas-card-deck-card[data-card-deck-offset='2'] {
     z-index: 3;
     opacity: 0.55;
     transform: translate3d(1rem, -0.62rem, 0) rotate(4.4deg) scale(0.93);
     filter: brightness(0.74);
 }
-
 .brumas-card-deck-card[data-card-deck-offset='3'] {
     z-index: 2;
     opacity: 0.3;
     transform: translate3d(0.8rem, -0.85rem, 0) rotate(-3deg) scale(0.9);
     filter: brightness(0.64);
 }
-
 .brumas-card-deck-card[data-card-deck-offset='4'] {
     z-index: 1;
     opacity: 0;
     transform: translate3d(0.2rem, -1rem, 0) rotate(-8deg) scale(0.86);
     filter: brightness(0.55);
 }
-
 .brumas-card-deck-face {
     display: block;
     width: 100%;
@@ -7530,14 +7208,12 @@
     background: #0b0912;
     box-sizing: border-box;
 }
-
 .brumas-card-deck-controls {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
 }
-
 .brumas-card-deck-btn {
     display: grid;
     place-items: center;
@@ -7554,18 +7230,15 @@
         border-color 160ms ease,
         transform 160ms ease;
 }
-
 .brumas-card-deck-btn:hover {
     background: rgba(226, 189, 108, 0.18);
     border-color: var(--br-gold);
     transform: translateY(-1px);
 }
-
 .brumas-card-deck-btn:focus-visible {
     outline: 2px solid var(--br-focus);
     outline-offset: 2px;
 }
-
 .brumas-card-deck-pos {
     min-width: 3.2rem;
     text-align: center;
@@ -7575,12 +7248,10 @@
     color: var(--br-gold-light);
     font-variant-numeric: tabular-nums;
 }
-
 .brumas-hub-vault {
     display: grid;
     gap: 1rem;
 }
-
 .brumas-codex-inline-icon {
     width: 64px;
     height: 64px;
@@ -7591,7 +7262,6 @@
     padding: 3px;
     object-fit: contain;
 }
-
 .brumas-codex-dice-gif {
     width: 96px;
     height: 96px;
@@ -7601,7 +7271,6 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     object-fit: contain;
 }
-
 .brumas-codex-swatch {
     display: inline-block;
     width: 14px;
@@ -7612,7 +7281,6 @@
     vertical-align: -2px;
     margin-right: 0.35rem;
 }
-
 /* 6-step Character Creator Modal */
 .brumas-creator-shell {
     display: flex;
@@ -7621,25 +7289,21 @@
     height: 100%;
     padding: 0.25rem;
 }
-
 .brumas-creator-header {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
 }
-
 .brumas-creator-progress-row {
     display: flex;
     align-items: center;
     gap: 0.75rem;
 }
-
 .brumas-creator-progress-label {
     font-size: 0.82rem;
     color: var(--br-gold-light);
     white-space: nowrap;
 }
-
 .brumas-creator-progress-track {
     flex: 1;
     height: 6px;
@@ -7647,19 +7311,16 @@
     background: rgba(255, 255, 255, 0.1);
     overflow: hidden;
 }
-
 .brumas-creator-progress-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--br-gold), var(--br-gold-light));
     transition: width 160ms ease;
 }
-
 .brumas-creator-stepper {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: 0.4rem;
 }
-
 .brumas-creator-step-btn {
     display: flex;
     align-items: center;
@@ -7673,23 +7334,19 @@
     font-size: 0.78rem;
     cursor: pointer;
 }
-
 .brumas-creator-step-btn.is-active {
     border-color: var(--br-gold);
     color: var(--br-gold-light);
     background: rgba(226, 189, 108, 0.12);
 }
-
 .brumas-creator-step-btn.is-done {
     color: var(--br-text);
     border-color: rgba(34, 197, 94, 0.45);
 }
-
 .brumas-creator-step-btn:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
-
 .brumas-creator-step-num {
     display: inline-flex;
     align-items: center;
@@ -7701,7 +7358,6 @@
     font-weight: 700;
     font-size: 0.72rem;
 }
-
 .brumas-creator-body {
     flex: 1;
     min-height: 0;
@@ -7709,20 +7365,17 @@
     flex-direction: column;
     gap: 0.75rem;
 }
-
 .brumas-creator-grid-2 {
     display: grid;
     grid-template-columns: 220px 1fr;
     gap: 1rem;
 }
-
 .brumas-creator-portrait-box {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
 }
-
 .brumas-creator-portrait {
     width: 180px;
     height: 180px;
@@ -7731,7 +7384,6 @@
     border: 1px solid var(--br-gold);
     background: rgba(0, 0, 0, 0.35);
 }
-
 .brumas-creator-portrait-sm {
     width: 64px;
     height: 64px;
@@ -7739,20 +7391,17 @@
     border-radius: 6px;
     border: 1px solid var(--br-gold);
 }
-
 .brumas-creator-portrait-actions {
     display: flex;
     gap: 0.4rem;
     flex-wrap: wrap;
     justify-content: center;
 }
-
 .brumas-creator-fields {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
 }
-
 .brumas-creator-banner {
     display: flex;
     justify-content: space-between;
@@ -7765,18 +7414,15 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 0.85rem;
 }
-
 .brumas-creator-banner .is-warn {
     color: #f87171;
     font-weight: 600;
 }
-
 .brumas-creator-cards-3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.75rem;
 }
-
 .brumas-creator-stat-card {
     display: flex;
     flex-direction: column;
@@ -7787,30 +7433,25 @@
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(255, 255, 255, 0.03);
 }
-
 .brumas-creator-stat-abbr {
     font-family: var(--br-font-display);
     font-size: 1.25rem;
     color: var(--br-gold-light);
 }
-
 .brumas-creator-stat-label {
     font-size: 0.8rem;
     color: var(--br-text-dim);
 }
-
 .brumas-creator-stepper-ctrl {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
 }
-
 .brumas-creator-stat-val {
     min-width: 1.4rem;
     text-align: center;
     font-size: 1.2rem;
 }
-
 .brumas-creator-derived {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -7821,24 +7462,20 @@
     border: 1px solid rgba(226, 189, 108, 0.25);
     text-align: center;
 }
-
 .brumas-creator-derived span {
     display: block;
     font-size: 0.75rem;
     color: var(--br-text-dim);
 }
-
 .brumas-creator-derived strong {
     font-size: 1.15rem;
     color: var(--br-gold-light);
 }
-
 .brumas-creator-talent-list {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
-
 .brumas-creator-talent-row {
     display: grid;
     grid-template-columns: 28px 1fr auto auto;
@@ -7849,18 +7486,15 @@
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
-
 .brumas-creator-talent-icon {
     width: 24px;
     height: 24px;
     object-fit: contain;
 }
-
 .brumas-creator-pips {
     display: inline-flex;
     gap: 0.3rem;
 }
-
 .brumas-creator-pip {
     width: 12px;
     height: 12px;
@@ -7868,17 +7502,14 @@
     border: 1px solid var(--br-gold);
     background: transparent;
 }
-
 .brumas-creator-pip.is-filled {
     background: var(--br-gold);
 }
-
 .brumas-creator-subtabs {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
-
 .brumas-creator-split {
     flex: 1;
     min-height: 0;
@@ -7886,14 +7517,12 @@
     grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
 }
-
 .brumas-creator-pane {
     min-height: 0;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
-
 .brumas-creator-library-list,
 .brumas-creator-selected-list,
 .brumas-creator-summary {
@@ -7905,7 +7534,6 @@
     gap: 0.35rem;
     padding-right: 0.25rem;
 }
-
 .brumas-creator-list-row {
     display: flex;
     align-items: center;
@@ -7916,11 +7544,9 @@
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
-
 .brumas-creator-list-row.is-selected {
     border-color: var(--br-gold);
 }
-
 .brumas-creator-list-pick {
     flex: 1;
     text-align: left;
@@ -7932,12 +7558,10 @@
     display: flex;
     flex-direction: column;
 }
-
 .brumas-creator-list-pick small {
     color: var(--br-text-dim);
     font-size: 0.75rem;
 }
-
 .brumas-creator-detail-box {
     padding: 0.6rem 0.75rem;
     border-radius: 6px;
@@ -7946,56 +7570,46 @@
     max-height: 150px;
     overflow-y: auto;
 }
-
 .brumas-creator-detail-box h4,
 .brumas-creator-subhead {
     margin: 0 0 0.25rem;
     color: var(--br-gold-light);
     font-size: 0.88rem;
 }
-
 .brumas-creator-detail-box p {
     margin: 0;
     font-size: 0.82rem;
     color: var(--br-text-dim);
 }
-
 .brumas-creator-summary-head {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 0.5rem;
 }
-
 .brumas-creator-summary-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 0.75rem;
 }
-
 .brumas-creator-summary-grid h4 {
     margin: 0 0 0.35rem;
     color: var(--br-gold-light);
 }
-
 .brumas-creator-summary-grid p {
     margin: 0.15rem 0;
     font-size: 0.84rem;
 }
-
 .brumas-creator-footer {
     display: flex;
     justify-content: space-between;
     padding-top: 0.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
-
-
 /* ==========================================================================
    Acervo Narrativo (páginas de Diário do subtipo \cervo\): leitor com
    modelos de apresentação, tema, imagem e puzzle de ligar símbolos.
    ========================================================================== */
-
 .brumas-acervo {
     --brumas-acervo-accent: #d9b25f;
     position: relative;
@@ -8009,7 +7623,6 @@
     color: var(--br-text);
     overflow: hidden;
 }
-
 .brumas-acervo-figure {
     margin: 0;
     border-radius: 8px;
@@ -8017,30 +7630,24 @@
     border: 1px solid rgba(226, 189, 108, 0.22);
     background: #0b0912;
 }
-
 .brumas-acervo-image {
     display: block;
     width: 100%;
     max-height: 22rem;
     object-fit: cover;
 }
-
 .brumas-acervo-figure--contain .brumas-acervo-image {
     object-fit: contain;
 }
-
 .brumas-acervo-content[hidden] {
     display: none;
 }
-
 .brumas-acervo-content.is-revealed {
     animation: brumas-acervo-reveal 320ms ease both;
 }
-
 .brumas-acervo-anim--typewriter .brumas-acervo-content {
     animation: brumas-acervo-type 900ms steps(24, end) both;
 }
-
 .brumas-acervo--terminal {
     border-color: var(--brumas-acervo-accent);
     background:
@@ -8050,11 +7657,9 @@
     font-family: 'Consolas', 'Courier New', monospace;
     text-shadow: 0 0 8px rgba(80, 255, 170, 0.18);
 }
-
 .brumas-acervo--terminal .brumas-acervo-content a {
     color: var(--br-gold-light);
 }
-
 .brumas-acervo-puzzle {
     display: flex;
     flex-direction: column;
@@ -8064,26 +7669,22 @@
     border: 1px solid rgba(226, 189, 108, 0.28);
     background: rgba(5, 8, 10, 0.55);
 }
-
 .brumas-acervo-prompt {
     margin: 0;
     color: var(--br-gold-light);
     font-weight: 600;
 }
-
 .brumas-acervo-hint {
     margin: 0;
     color: var(--br-text-dim);
     font-size: 0.8rem;
 }
-
 .brumas-acervo-board {
     position: relative;
     width: min(17rem, 100%);
     aspect-ratio: 1;
     margin: 0.25rem auto 0;
 }
-
 .brumas-acervo-lines {
     position: absolute;
     inset: 0;
@@ -8092,7 +7693,6 @@
     overflow: visible;
     pointer-events: none;
 }
-
 .brumas-acervo-line {
     stroke: var(--brumas-acervo-accent);
     stroke-width: 2.5;
@@ -8100,7 +7700,6 @@
     vector-effect: non-scaling-stroke;
     opacity: 0.9;
 }
-
 .brumas-acervo-node {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -8124,38 +7723,31 @@
         transform 160ms ease,
         box-shadow 160ms ease;
 }
-
 .brumas-acervo-node:hover {
     border-color: var(--brumas-acervo-accent);
     transform: translate(-50%, -50%) scale(1.05);
 }
-
 .brumas-acervo-node:focus-visible {
     outline: 2px solid var(--br-focus);
     outline-offset: 2px;
 }
-
 .brumas-acervo-node.is-selected {
     background: var(--brumas-acervo-accent);
     border-color: var(--brumas-acervo-accent);
     color: #1c1305;
     box-shadow: 0 0 0 3px rgba(226, 189, 108, 0.3);
 }
-
 .brumas-acervo-node.is-linked {
     border-color: var(--brumas-acervo-accent);
 }
-
 .brumas-acervo-puzzle.is-solved .brumas-acervo-node.is-linked {
     border-color: #7fd9a6;
 }
-
 .brumas-acervo-puzzle-foot {
     display: flex;
     justify-content: center;
     margin-top: 0.15rem;
 }
-
 .brumas-acervo-reset {
     display: inline-flex;
     align-items: center;
@@ -8168,16 +7760,13 @@
     font-size: 0.76rem;
     cursor: pointer;
 }
-
 .brumas-acervo-reset:hover {
     border-color: var(--br-gold);
 }
-
 .brumas-acervo-reset:focus-visible {
     outline: 2px solid var(--br-focus);
     outline-offset: 2px;
 }
-
 .brumas-acervo-status {
     margin: 0;
     min-height: 1.1em;
@@ -8185,11 +7774,9 @@
     color: #9be7bf;
     font-size: 0.8rem;
 }
-
 .brumas-acervo-puzzle.is-solved .brumas-acervo-status {
     font-weight: 600;
 }
-
 @keyframes brumas-acervo-reveal {
     from {
         opacity: 0;
@@ -8200,7 +7787,6 @@
         transform: none;
     }
 }
-
 @keyframes brumas-acervo-type {
     from {
         clip-path: inset(0 100% 0 0);
@@ -8209,7 +7795,6 @@
         clip-path: inset(0 0 0 0);
     }
 }
-
 /* Editor (janela de edição da página, GM) */
 .brumas-acervo-edit {
     display: flex;
@@ -8217,26 +7802,22 @@
     gap: 0.7rem;
     padding: 0.5rem 0.75rem 0.25rem;
 }
-
 .brumas-acervo-edit .form-group {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
 }
-
 .brumas-acervo-edit label,
 .brumas-acervo-edit legend {
     color: var(--br-gold-light);
     font-size: 0.82rem;
     font-weight: 600;
 }
-
 .brumas-acervo-edit input[type='text'],
 .brumas-acervo-edit select,
 .brumas-acervo-edit textarea {
     width: 100%;
 }
-
 .brumas-acervo-edit-puzzle {
     display: flex;
     flex-direction: column;
@@ -8246,11 +7827,9 @@
     border: 1px solid rgba(226, 189, 108, 0.24);
     border-radius: 8px;
 }
-
 .brumas-acervo-edit-content prose-mirror {
     min-height: 12rem;
 }
-
 /* Acervo Narrativo: painel próprio (ApplicationV2) aberto pelo J */
 .brumas-acervo-panel .window-content {
     display: flex;
@@ -8258,7 +7837,6 @@
     gap: 0.4rem;
     min-height: 0;
 }
-
 /* O .window-content do ApplicationV2 v14 tem overflow hidden: a part e o formulário rolam dentro da janela. */
 .brumas-acervo-panel .window-content > [data-application-part] {
     flex: 1 1 auto;
@@ -8266,14 +7844,12 @@
     overflow-y: auto;
     overflow-x: hidden;
 }
-
 .brumas-acervo-panel-foot {
     display: flex;
     justify-content: flex-end;
     gap: 0.45rem;
     padding-top: 0.5rem;
 }
-
 .brumas-acervo-edit-actions {
     display: flex;
     align-items: center;
@@ -8285,34 +7861,27 @@
     z-index: 2;
     background: linear-gradient(180deg, rgba(20, 18, 31, 0), var(--br-panel) 30%);
 }
-
 .brumas-acervo-spacer {
     flex: 1 1 auto;
 }
-
 .brumas-acervo-panel-view {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
-
 /* Acervo Narrativo: cabeçalho do leitor, tags, comandos e temas */
 .brumas-acervo-theme--ember {
     --brumas-acervo-accent: #e0673b;
 }
-
 .brumas-acervo-theme--gold {
     --brumas-acervo-accent: #d9b25f;
 }
-
 .brumas-acervo-theme--ice {
     --brumas-acervo-accent: #7fd9e6;
 }
-
 .brumas-acervo-theme--violet {
     --brumas-acervo-accent: #b48cff;
 }
-
 .brumas-acervo-head {
     display: flex;
     align-items: center;
@@ -8320,7 +7889,6 @@
     padding-bottom: 0.55rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
-
 .brumas-acervo-head-icon {
     display: grid;
     place-items: center;
@@ -8333,14 +7901,12 @@
     color: var(--brumas-acervo-accent);
     font-size: 1.05rem;
 }
-
 .brumas-acervo-head-text {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
     min-width: 0;
 }
-
 .brumas-acervo-title {
     margin: 0;
     border: none;
@@ -8349,14 +7915,12 @@
     font-size: 1.15rem;
     letter-spacing: 0.03em;
 }
-
 .brumas-acervo-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem;
 }
-
 .brumas-acervo-chip {
     display: inline-block;
     padding: 0.1rem 0.45rem;
@@ -8368,14 +7932,12 @@
     line-height: 1.35;
     text-transform: uppercase;
 }
-
 .brumas-acervo-system {
     font-family: 'Consolas', 'Courier New', monospace;
     font-size: 0.76rem;
     letter-spacing: 0.04em;
     opacity: 0.85;
 }
-
 .brumas-acervo-tags {
     display: flex;
     flex-wrap: wrap;
@@ -8384,7 +7946,6 @@
     padding: 0;
     list-style: none;
 }
-
 .brumas-acervo-tag {
     padding: 0.08rem 0.45rem;
     border-radius: 4px;
@@ -8393,18 +7954,15 @@
     font-size: 0.72rem;
     opacity: 0.9;
 }
-
 .brumas-acervo-tag::before {
     content: '#';
     opacity: 0.6;
 }
-
 .brumas-acervo-commands {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
 }
-
 .brumas-acervo-command {
     padding: 0.14rem 0.5rem;
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -8415,16 +7973,13 @@
     font-size: 0.74rem;
     white-space: pre;
 }
-
 .brumas-acervo-anim--fade .brumas-acervo-content {
     animation: brumas-acervo-reveal 520ms ease both;
 }
-
 /* Modelos de apresentação (12) */
 .brumas-acervo--standard {
     border-left: 3px solid var(--brumas-acervo-accent);
 }
-
 .brumas-acervo--book {
     border: 1px solid #6b4a2b;
     border-left: 7px solid #6b4a2b;
@@ -8434,26 +7989,24 @@
     color: #f1e3c8;
     font-family: Georgia, 'Times New Roman', serif;
 }
-
 .brumas-acervo--card {
     max-width: 30rem;
     margin: 0 auto;
     border: 2px solid var(--brumas-acervo-accent);
     border-radius: 16px;
     background: radial-gradient(circle at 50% 0%, #2a2640 0%, #0d0b16 70%);
-    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.45);
+    box-shadow:
+        0 0 0 4px rgba(0, 0, 0, 0.35),
+        0 12px 30px rgba(0, 0, 0, 0.45);
 }
-
 .brumas-acervo--card .brumas-acervo-head {
     flex-direction: column;
     border-bottom-style: dashed;
     text-align: center;
 }
-
 .brumas-acervo--card .brumas-acervo-meta {
     justify-content: center;
 }
-
 .brumas-acervo--parchment {
     border: 1px solid #b08a4a;
     border-radius: 4px;
@@ -8462,20 +8015,16 @@
         linear-gradient(180deg, #ecd9b0, #dcc596);
     color: #3b2a17;
 }
-
 .brumas-acervo--parchment .brumas-acervo-head {
     border-bottom-color: rgba(90, 62, 26, 0.28);
 }
-
 .brumas-acervo--parchment .brumas-acervo-chip {
     border-color: #8a6524;
     color: #6b4a12;
 }
-
 .brumas-acervo--parchment .brumas-acervo-tag {
     background: rgba(90, 62, 26, 0.12);
 }
-
 .brumas-acervo--letter {
     border: 1px solid #cfc6b3;
     border-left: 4px solid #b9433e;
@@ -8484,20 +8033,16 @@
     color: #2d2a26;
     font-family: Georgia, 'Times New Roman', serif;
 }
-
 .brumas-acervo--letter .brumas-acervo-head {
     border-bottom-color: rgba(45, 42, 38, 0.2);
 }
-
 .brumas-acervo--letter .brumas-acervo-chip {
     border-color: #b9433e;
     color: #8a2f2b;
 }
-
 .brumas-acervo--letter .brumas-acervo-content {
     font-style: italic;
 }
-
 .brumas-acervo--dossier {
     border: 1px solid #4d4634;
     border-top: 6px solid var(--brumas-acervo-accent);
@@ -8505,21 +8050,17 @@
     background: linear-gradient(180deg, #1c1913, #0f0d0a);
     color: #e6dcc4;
 }
-
 .brumas-acervo--dossier .brumas-acervo-head {
     border-bottom: 1px dashed rgba(226, 189, 108, 0.28);
 }
-
 .brumas-acervo--dossier .brumas-acervo-title {
     font-size: 0.98rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
-
 .brumas-acervo--dossier .brumas-acervo-meta {
     font-family: 'Consolas', 'Courier New', monospace;
 }
-
 .brumas-acervo--newspaper {
     border: 1px solid #b5ad9b;
     border-top: 3px double #1c1a16;
@@ -8528,29 +8069,24 @@
     color: #1c1a16;
     font-family: Georgia, 'Times New Roman', serif;
 }
-
 .brumas-acervo--newspaper .brumas-acervo-head {
     justify-content: center;
     border-bottom: 2px solid #1c1a16;
     text-align: center;
 }
-
 .brumas-acervo--newspaper .brumas-acervo-title {
     font-family: 'Times New Roman', Georgia, serif;
     font-size: 1.25rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
-
 .brumas-acervo--newspaper .brumas-acervo-chip {
     border-color: #1c1a16;
     color: #1c1a16;
 }
-
 .brumas-acervo--newspaper .brumas-acervo-tag {
     background: rgba(28, 26, 22, 0.12);
 }
-
 .brumas-acervo--gallery {
     padding: 1.2rem;
     border: 1px solid #3b3b42;
@@ -8558,25 +8094,21 @@
     background: #0b0b0d;
     color: #e4e2dc;
 }
-
 .brumas-acervo--gallery .brumas-acervo-figure {
     padding: 0.5rem;
     border-color: #55555e;
     background: #151518;
 }
-
 .brumas-acervo--gallery .brumas-acervo-title {
     font-size: 0.95rem;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
-
 .brumas-acervo--gallery .brumas-acervo-chip {
     border-color: #6b6b74;
     color: #c8c6c0;
 }
-
 .brumas-acervo--timeline {
     padding-left: 1.5rem;
     border: none;
@@ -8584,21 +8116,17 @@
     border-radius: 0;
     background: linear-gradient(90deg, rgba(226, 189, 108, 0.1), transparent 45%);
 }
-
 .brumas-acervo--timeline .brumas-acervo-head {
     padding-bottom: 0;
     border-bottom: none;
 }
-
 .brumas-acervo--timeline .brumas-acervo-head-icon {
     border-radius: 3px;
 }
-
 .brumas-acervo--timeline .brumas-acervo-content {
     padding-left: 0.8rem;
     border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
-
 .brumas-acervo--panel {
     border: 1px solid #2b6f8f;
     border-radius: 6px;
@@ -8609,73 +8137,62 @@
     box-shadow: inset 0 0 34px rgba(43, 111, 143, 0.22);
     color: #cfe9f5;
 }
-
 .brumas-acervo--panel .brumas-acervo-head {
     border-bottom-color: rgba(127, 217, 230, 0.28);
 }
-
 .brumas-acervo--panel .brumas-acervo-head-icon {
     border-radius: 6px;
 }
-
 .brumas-acervo--panel .brumas-acervo-hint {
     color: #8fb8c9;
 }
-
 .brumas-acervo--device {
     padding: 1.1rem 1.2rem;
     border: 2px solid #3a3f47;
     border-radius: 14px;
     background: linear-gradient(180deg, #1b1e22, #0b0c0f);
-    box-shadow: inset 0 0 0 4px #101216, 0 8px 22px rgba(0, 0, 0, 0.5);
+    box-shadow:
+        inset 0 0 0 4px #101216,
+        0 8px 22px rgba(0, 0, 0, 0.5);
     color: #dfe6ea;
     font-family: 'Consolas', 'Courier New', monospace;
 }
-
 .brumas-acervo--device .brumas-acervo-head {
     border-bottom: 1px solid #2a2f36;
 }
-
 .brumas-acervo--device .brumas-acervo-head-icon {
     border-radius: 40%;
     box-shadow: 0 0 10px var(--brumas-acervo-accent);
 }
-
 .brumas-acervo--device .brumas-acervo-title {
     font-family: 'Consolas', 'Courier New', monospace;
     font-size: 1rem;
 }
-
 .brumas-acervo--device .brumas-acervo-chip {
     font-family: inherit;
 }
-
 /* Modelos claros: puzzle e dicas com contraste próprio */
 .brumas-acervo--parchment .brumas-acervo-prompt,
 .brumas-acervo--letter .brumas-acervo-prompt,
 .brumas-acervo--newspaper .brumas-acervo-prompt {
     color: inherit;
 }
-
 .brumas-acervo--parchment .brumas-acervo-hint,
 .brumas-acervo--letter .brumas-acervo-hint,
 .brumas-acervo--newspaper .brumas-acervo-hint {
     color: #5c5245;
 }
-
 .brumas-acervo--parchment .brumas-acervo-status,
 .brumas-acervo--letter .brumas-acervo-status,
 .brumas-acervo--newspaper .brumas-acervo-status {
     color: #1f5c3f;
 }
-
 .brumas-acervo--parchment .brumas-acervo-puzzle,
 .brumas-acervo--letter .brumas-acervo-puzzle,
 .brumas-acervo--newspaper .brumas-acervo-puzzle {
     border-color: rgba(90, 62, 26, 0.3);
     background: rgba(90, 62, 26, 0.08);
 }
-
 /* Editor: fieldsets, linhas, grade de ícones e jogadores */
 .brumas-acervo-edit-group {
     display: flex;
@@ -8687,29 +8204,24 @@
     border: 1px solid rgba(226, 189, 108, 0.24);
     border-radius: 8px;
 }
-
 .brumas-acervo-edit-group > legend {
     padding: 0 0.35rem;
 }
-
 .brumas-acervo-edit-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.55rem;
 }
-
 .brumas-acervo-label {
     color: var(--br-gold-light);
     font-size: 0.82rem;
     font-weight: 600;
 }
-
 .brumas-acervo-icon-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(2rem, 1fr));
     gap: 0.3rem;
 }
-
 .brumas-acervo-edit .brumas-acervo-icon-option {
     position: relative;
     display: grid;
@@ -8721,30 +8233,25 @@
     color: var(--br-text-dim);
     cursor: pointer;
 }
-
 .brumas-acervo-edit .brumas-acervo-icon-option input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
-
 .brumas-acervo-edit .brumas-acervo-icon-option:has(input:checked) {
     border-color: var(--br-gold);
     background: rgba(226, 189, 108, 0.2);
     color: var(--br-gold-light);
 }
-
 .brumas-acervo-edit .brumas-acervo-icon-option:has(input:focus-visible) {
     outline: 2px solid var(--br-focus);
     outline-offset: 1px;
 }
-
 .brumas-acervo-players {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
 }
-
 .brumas-acervo-edit .brumas-acervo-player {
     display: inline-flex;
     align-items: center;
@@ -8757,22 +8264,18 @@
     font-weight: 400;
     cursor: pointer;
 }
-
 .brumas-acervo-edit .brumas-acervo-player input {
     margin: 0;
 }
-
 @media (max-width: 560px) {
     .brumas-acervo-edit-row {
         grid-template-columns: 1fr;
     }
 }
-
 /* Card Rules Zoom Overlay (Grimório J) */
 [data-card-expand] {
     cursor: zoom-in;
 }
-
 .brumas-card-zoom-overlay {
     position: fixed;
     inset: 0;
@@ -8784,11 +8287,9 @@
     background: rgba(8, 7, 13, 0.84);
     backdrop-filter: blur(6px);
 }
-
 .brumas-card-zoom-overlay[hidden] {
     display: none;
 }
-
 .brumas-card-zoom-dialog {
     position: relative;
     display: grid;
@@ -8803,7 +8304,6 @@
     border: 1px solid var(--br-gold, #e2bd6c);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
 }
-
 .brumas-card-zoom-face {
     width: 100%;
     height: auto;
@@ -8812,34 +8312,29 @@
     border-radius: 10px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
 }
-
 .brumas-card-zoom-meta {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
 }
-
 .brumas-card-zoom-suit {
     font-size: 0.78rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--br-gold-light, #f3d999);
 }
-
 .brumas-card-zoom-name {
     margin: 0;
     font-family: var(--br-font-display);
     font-size: 1.35rem;
     color: var(--br-text, #f5f2ea);
 }
-
 .brumas-card-zoom-effect {
     margin: 0;
     font-size: 0.96rem;
     line-height: 1.55;
     color: var(--br-text-dim, #cbc5b8);
 }
-
 .brumas-card-zoom-close {
     position: absolute;
     top: 0.7rem;
@@ -8855,20 +8350,17 @@
     align-items: center;
     justify-content: center;
 }
-
 .brumas-card-zoom-close:focus-visible,
 [data-card-expand]:focus-visible {
     outline: 2px solid var(--br-gold-light, #f3d999);
     outline-offset: 2px;
 }
-
 @media (max-width: 640px) {
     .brumas-card-zoom-dialog {
         grid-template-columns: 1fr;
         text-align: center;
     }
 }
-
 /* Yu-Gi-Oh! Master Duel Card Activation & Draw Cinematics */
 .brumas-ygo-canvas {
     position: fixed;
@@ -8878,7 +8370,6 @@
     z-index: 1;
     pointer-events: none;
 }
-
 .brumas-fx-card-play {
     position: fixed;
     inset: 0;
@@ -8892,14 +8383,14 @@
     gap: 1.15rem;
     padding: 1.5rem;
     animation: brumas-ygo-shake 240ms ease-out 450ms;
-    transition: opacity 420ms ease-in, transform 420ms ease-in;
+    transition:
+        opacity 420ms ease-in,
+        transform 420ms ease-in;
 }
-
 .brumas-fx-card-play.brumas-fx-exit {
     opacity: 0;
     transform: translateY(-28px) scale(0.96);
 }
-
 .brumas-fx-cutin-slash {
     position: fixed;
     left: -15vw;
@@ -8908,7 +8399,14 @@
     height: 190px;
     z-index: 1;
     transform: translateY(-50%) rotate(-9deg) scaleX(0);
-    background: linear-gradient(90deg, transparent 0%, var(--ygo-secondary, #581c87) 18%, var(--ygo-primary, #ba35f2) 50%, var(--ygo-secondary, #581c87) 82%, transparent 100%);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--ygo-secondary, #581c87) 18%,
+        var(--ygo-primary, #ba35f2) 50%,
+        var(--ygo-secondary, #581c87) 82%,
+        transparent 100%
+    );
     border-top: 2px solid var(--ygo-core, #fde047);
     border-bottom: 2px solid var(--ygo-core, #fde047);
     box-shadow: 0 0 44px var(--ygo-primary, #ba35f2);
@@ -8916,7 +8414,6 @@
     pointer-events: none;
     animation: brumas-ygo-cutin 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-
 .brumas-fx-vfx-plate {
     position: absolute;
     z-index: 1;
@@ -8929,36 +8426,41 @@
     mask-image: radial-gradient(circle at center, #000 46%, transparent 72%);
     -webkit-mask-image: radial-gradient(circle at center, #000 46%, transparent 72%);
 }
-
 .brumas-fx-vignette {
     position: fixed;
     inset: 0;
     z-index: 0;
-    background: radial-gradient(circle at center, rgba(10, 8, 18, 0.2) 0%, rgba(4, 3, 10, 0.86) 72%);
+    background: radial-gradient(
+        circle at center,
+        rgba(10, 8, 18, 0.2) 0%,
+        rgba(4, 3, 10, 0.86) 72%
+    );
     animation: brumas-ygo-vignette 280ms ease-out forwards;
     pointer-events: none;
 }
-
 .brumas-fx-impact-flash {
     position: fixed;
     inset: 0;
     z-index: 5;
-    background: radial-gradient(circle at center, var(--ygo-core, rgba(255, 250, 230, 0.85)) 0%, transparent 62%);
+    background: radial-gradient(
+        circle at center,
+        var(--ygo-core, rgba(255, 250, 230, 0.85)) 0%,
+        transparent 62%
+    );
     opacity: 0;
     pointer-events: none;
     animation: brumas-ygo-flash 260ms ease-out 440ms forwards;
 }
-
 .brumas-fx-ygo-stage {
     position: relative;
     z-index: 3;
     width: 268px;
     height: 390px;
     perspective: 1200px;
-    animation: brumas-ygo-slam 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
-               brumas-ygo-float 2.2s ease-in-out 960ms infinite;
+    animation:
+        brumas-ygo-slam 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+        brumas-ygo-float 2.2s ease-in-out 960ms infinite;
 }
-
 .brumas-fx-ygo-card {
     position: relative;
     width: 100%;
@@ -8967,37 +8469,39 @@
     transform: rotateY(-180deg);
     animation: brumas-ygo-flip 500ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
 }
-
 .brumas-fx-ygo-face {
     position: absolute;
     inset: 0;
     border-radius: 14px;
     overflow: hidden;
     backface-visibility: hidden;
-    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85), 0 0 38px var(--ygo-primary, rgba(226, 189, 108, 0.55));
+    box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.85),
+        0 0 38px var(--ygo-primary, rgba(226, 189, 108, 0.55));
     border: 2px solid var(--ygo-core, #e2bd6c);
 }
-
 .brumas-fx-ygo-face--back {
     transform: rotateY(180deg);
 }
-
 .brumas-fx-ygo-face img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
-
 .brumas-fx-foil-sweep {
     position: absolute;
     inset: -35%;
-    background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.72) 50%, transparent 66%);
+    background: linear-gradient(
+        115deg,
+        transparent 34%,
+        rgba(255, 255, 255, 0.72) 50%,
+        transparent 66%
+    );
     transform: translateX(-140%);
     animation: brumas-ygo-foil 650ms cubic-bezier(0.22, 1, 0.36, 1) 820ms forwards;
     pointer-events: none;
 }
-
 .brumas-fx-banner--play {
     position: relative;
     z-index: 4;
@@ -9006,11 +8510,12 @@
     border-radius: 10px;
     background: linear-gradient(180deg, rgba(16, 13, 28, 0.94), rgba(8, 6, 15, 0.97));
     border: 1px solid var(--ygo-core, #e2bd6c);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78), 0 0 28px color-mix(in srgb, var(--ygo-primary, #ba35f2) 45%, transparent);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.78),
+        0 0 28px color-mix(in srgb, var(--ygo-primary, #ba35f2) 45%, transparent);
     text-align: center;
     animation: brumas-ygo-banner 340ms cubic-bezier(0.22, 1, 0.36, 1) 660ms both;
 }
-
 .brumas-fx-banner--play .brumas-fx-kicker {
     display: block;
     font-size: 0.76rem;
@@ -9019,7 +8524,6 @@
     color: var(--ygo-core, #fde68a);
     opacity: 0.9;
 }
-
 .brumas-fx-banner--play .brumas-fx-actor {
     display: block;
     margin-top: 0.12rem;
@@ -9029,14 +8533,12 @@
     color: #ffffff;
     text-shadow: 0 0 16px var(--ygo-primary, #ba35f2);
 }
-
 .brumas-fx-effect {
     margin: 0.3rem 0 0;
     font-size: 0.92rem;
     line-height: 1.45;
     color: var(--br-text, #f5f2ea);
 }
-
 /* Master Duel Draw Phase (card-back arc from left deck to center, face stays private) */
 .brumas-fx-card-draw {
     position: fixed;
@@ -9049,22 +8551,21 @@
     align-items: center;
     justify-content: center;
     gap: 0.9rem;
-    transition: opacity 400ms ease-in, transform 400ms ease-in;
+    transition:
+        opacity 400ms ease-in,
+        transform 400ms ease-in;
 }
-
 .brumas-card-draw-chat {
     padding: 0.55rem 0.65rem;
     border-radius: 8px;
     background: linear-gradient(135deg, rgba(16, 13, 28, 0.94), rgba(10, 8, 18, 0.96));
     border: 1px solid rgba(226, 189, 108, 0.35);
 }
-
 .brumas-card-draw-row {
     display: flex;
     align-items: center;
     gap: 0.7rem;
 }
-
 .brumas-card-draw-thumb {
     width: 44px;
     height: 64px;
@@ -9073,20 +8574,17 @@
     flex-shrink: 0;
     border: 1px solid rgba(226, 189, 108, 0.5);
 }
-
 .brumas-card-draw-title {
     display: block;
     font-size: 0.86rem;
     color: var(--br-gold-light, #f3d999);
 }
-
 .brumas-card-draw-sub {
     margin: 0.18rem 0 0;
     font-size: 0.78rem;
     line-height: 1.35;
     color: var(--br-text-dim, #cbc5b8);
 }
-
 .brumas-card-mechanic-notes {
     margin: 0.55rem 0 0;
     padding: 0.45rem 0.65rem 0.45rem 1.25rem;
@@ -9097,12 +8595,10 @@
     line-height: 1.4;
     color: var(--br-text, #f5f2ea);
 }
-
 .brumas-fx-card-draw.brumas-fx-exit {
     opacity: 0;
     transform: translate(120px, 90px) scale(0.72);
 }
-
 .brumas-fx-draw-arc {
     position: relative;
     z-index: 3;
@@ -9111,7 +8607,6 @@
     perspective: 1000px;
     animation: brumas-ygo-draw-arc 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-
 .brumas-fx-draw-card {
     position: relative;
     width: 100%;
@@ -9119,16 +8614,16 @@
     border-radius: 12px;
     overflow: hidden;
     border: 2px solid var(--ygo-core, #e2bd6c);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.8), 0 0 32px var(--ygo-primary, #ba35f2);
+    box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.8),
+        0 0 32px var(--ygo-primary, #ba35f2);
 }
-
 .brumas-fx-draw-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
-
 .brumas-fx-banner--draw {
     position: relative;
     z-index: 4;
@@ -9138,22 +8633,42 @@
     border: 1px solid var(--ygo-primary, #e2bd6c);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
 }
-
 @keyframes brumas-ygo-cutin {
-    0% { opacity: 0; transform: translateY(-50%) rotate(-9deg) scaleX(0); }
-    28% { opacity: 0.9; transform: translateY(-50%) rotate(-9deg) scaleX(1); }
-    72% { opacity: 0.7; transform: translateY(-50%) rotate(-9deg) scaleX(1); }
-    100% { opacity: 0; transform: translateY(-50%) rotate(-9deg) scaleX(1.1); }
+    0% {
+        opacity: 0;
+        transform: translateY(-50%) rotate(-9deg) scaleX(0);
+    }
+    28% {
+        opacity: 0.9;
+        transform: translateY(-50%) rotate(-9deg) scaleX(1);
+    }
+    72% {
+        opacity: 0.7;
+        transform: translateY(-50%) rotate(-9deg) scaleX(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50%) rotate(-9deg) scaleX(1.1);
+    }
 }
-
 @keyframes brumas-ygo-shake {
-    0%, 100% { transform: translate(0, 0); }
-    20% { transform: translate(-7px, 5px); }
-    40% { transform: translate(7px, -5px); }
-    60% { transform: translate(-5px, -3px); }
-    80% { transform: translate(4px, 3px); }
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+    20% {
+        transform: translate(-7px, 5px);
+    }
+    40% {
+        transform: translate(7px, -5px);
+    }
+    60% {
+        transform: translate(-5px, -3px);
+    }
+    80% {
+        transform: translate(4px, 3px);
+    }
 }
-
 @keyframes brumas-ygo-draw-arc {
     0% {
         opacity: 0;
@@ -9168,23 +8683,33 @@
         transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg) scale(1);
     }
 }
-
 @keyframes brumas-ygo-vignette {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
 }
-
 @keyframes brumas-ygo-flash {
-    0% { opacity: 0; }
-    25% { opacity: 0.95; }
-    100% { opacity: 0; }
+    0% {
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.95;
+    }
+    100% {
+        opacity: 0;
+    }
 }
-
 @keyframes brumas-ygo-foil {
-    0% { transform: translateX(-140%); }
-    100% { transform: translateX(140%); }
+    0% {
+        transform: translateX(-140%);
+    }
+    100% {
+        transform: translateX(140%);
+    }
 }
-
 @keyframes brumas-ygo-slam {
     0% {
         opacity: 0;
@@ -9195,7 +8720,6 @@
         transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg) scale(1);
     }
 }
-
 @keyframes brumas-ygo-flip {
     0% {
         transform: rotateY(-180deg) scale(1);
@@ -9207,16 +8731,15 @@
         transform: rotateY(0deg) scale(1);
     }
 }
-
 @keyframes brumas-ygo-float {
-    0%, 100% {
+    0%,
+    100% {
         transform: translateY(0);
     }
     50% {
         transform: translateY(-6px);
     }
 }
-
 @keyframes brumas-ygo-banner {
     0% {
         opacity: 0;
@@ -9227,7 +8750,6 @@
         transform: translateY(0);
     }
 }
-
 @media (prefers-reduced-motion: reduce) {
     .brumas-fx-card-play,
     .brumas-fx-ygo-stage,
@@ -9244,4 +8766,35 @@
     .brumas-ygo-canvas {
         display: none;
     }
+}
+
+/* Editorial Book Sub-TOC inside Left Chapter Sidebar (Shaka + Power) */
+.brumas-hub-subtoc {
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+    margin: 0.3rem 0 0.55rem 1.05rem;
+    padding-left: 0.7rem;
+    border-left: 1px solid rgba(226, 189, 108, 0.28);
+}
+
+.brumas-hub-subtoc-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.24rem 0.45rem;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--br-text-dim, #b9b2a4);
+    font-size: 0.77rem;
+    line-height: 1.32;
+    cursor: pointer;
+    transition: color 140ms ease-out, background 140ms ease-out;
+}
+
+.brumas-hub-subtoc-link:hover,
+.brumas-hub-subtoc-link:focus-visible {
+    color: var(--br-gold-light, #f3d999);
+    background: rgba(226, 189, 108, 0.1);
 }

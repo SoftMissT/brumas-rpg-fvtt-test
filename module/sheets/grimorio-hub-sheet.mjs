@@ -59,6 +59,7 @@ import {
     ACERVO_PRESENTATION_LABELS,
     ACERVO_SETTING,
     ACERVO_VISIBILITY_LABELS,
+    deleteAcervoEntry,
     filterAcervoEntries,
     filterAcervoForUser,
     upsertAcervoEntry,
@@ -289,6 +290,7 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             toggleLoreVisibility: BrumasGrimorioHubSheet.#onToggleLoreVisibility,
             deleteLoreEntry: BrumasGrimorioHubSheet.#onDeleteLoreEntry,
             createAcervoEntry: BrumasGrimorioHubSheet.#onCreateAcervoEntry,
+            deleteAcervoEntry: BrumasGrimorioHubSheet.#onDeleteAcervoEntry,
             editDifficultyLevels: BrumasGrimorioHubSheet.#onEditDifficultyLevels,
             showWelcome: BrumasGrimorioHubSheet.#onShowWelcome,
             openActorSheet: BrumasGrimorioHubSheet.#onOpenActorSheet,
@@ -1409,6 +1411,27 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         await game.settings.set(SYSTEM_ID, ACERVO_SETTING, next);
         // O onChange do setting atualiza o hub; o painel abre já em edição para o Mestre preencher o conteúdo.
         openAcervoPanel(next[0].id, { edit: true });
+    }
+    /** @this {BrumasGrimorioHubSheet} */
+    static async #onDeleteAcervoEntry(event, target) {
+        if (!game.user?.isGM) return;
+        const entryId = target.dataset.entryId;
+        if (!entryId) return;
+        const raw = game.settings.get(SYSTEM_ID, ACERVO_SETTING);
+        const list = Array.isArray(raw) ? raw : [];
+        const entry = list.find((item) => item?.id === entryId);
+        if (!entry) return;
+        const i18n = game.i18n;
+        const confirmed = await foundry.applications.api.DialogV2.confirm({
+            classes: ['brumas', 'brumas-dialog'],
+            window: { title: i18n.localize('BRUMAS.Acervo.deleteTitle') },
+            content: `<p>${escapeHtml(i18n.format('BRUMAS.Acervo.deleteConfirm', { name: entry.name }))}</p>`,
+            yes: { label: i18n.localize('BRUMAS.Acervo.delete'), icon: 'fa-solid fa-trash' },
+            no: { label: i18n.localize('BRUMAS.Acervo.cancel'), icon: 'fa-solid fa-xmark' },
+            rejectClose: false,
+        });
+        if (!confirmed) return;
+        await game.settings.set(SYSTEM_ID, ACERVO_SETTING, deleteAcervoEntry(list, entryId));
     }
     /** @this {BrumasGrimorioHubSheet} */
     static async #onEditDifficultyLevels() {

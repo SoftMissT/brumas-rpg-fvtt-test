@@ -517,3 +517,82 @@
     color: var(--br-gold-light, #f3d999);
     font-variant-numeric: tabular-nums;
 }
+
+/* Power Design: Visual Model Cards & Visibility Pills in Acervo Creation Form */
+.brumas-acervo-vis-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.brumas-acervo-vis-pill {
+    position: relative;
+    cursor: pointer;
+}
+
+.brumas-acervo-vis-pill input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.brumas-acervo-vis-pill span {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    background: rgba(16, 13, 28, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--br-text-dim, #cbc5b8);
+    transition: border-color 140ms ease-out, background 140ms ease-out, color 140ms ease-out;
+}
+
+.brumas-acervo-vis-pill input:checked + span {
+    background: rgba(139, 92, 246, 0.32);
+    border-color: #a855f7;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.brumas-acervo-model-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+
+.brumas-acervo-model-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: 0.55rem 0.68rem;
+    border-radius: 8px;
+    background: rgba(15, 12, 26, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--br-text-dim, #cbc5b8);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, background 140ms ease-out, transform 140ms ease-out;
+}
+
+.brumas-acervo-model-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.brumas-acervo-model-card i {
+    color: var(--br-gold, #e2bd6c);
+    font-size: 0.95rem;
+}
+
+.brumas-acervo-model-card:has(input:checked) {
+    background: rgba(139, 92, 246, 0.24);
+    border-color: #a855f7;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.28);
+}
+
+.brumas-acervo-model-card:hover {
+    border-color: rgba(226, 189, 108, 0.45);
+}

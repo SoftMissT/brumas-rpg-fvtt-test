@@ -21,12 +21,15 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="brumas-acervo-visibility">{{localize "BRUMAS.Acervo.Field.visibility"}}</label>
-          <select id="brumas-acervo-visibility" name="visibility">
+          <span class="brumas-acervo-label">{{localize "BRUMAS.Acervo.Field.visibility"}}</span>
+          <div class="brumas-acervo-vis-pills" role="radiogroup">
             {{#each visibilityOptions as |option|}}
-            <option value="{{option.key}}"{{#if option.selected}} selected{{/if}}>{{localize option.label}}</option>
+            <label class="brumas-acervo-vis-pill">
+              <input type="radio" name="visibility" value="{{option.key}}"{{#if option.selected}} checked{{/if}}>
+              <span>{{localize option.label}}</span>
+            </label>
             {{/each}}
-          </select>
+          </div>
         </div>
       </div>
 
@@ -77,15 +80,19 @@
 
     <fieldset class="brumas-acervo-edit-group">
       <legend>{{localize "BRUMAS.Acervo.Section.appearance"}}</legend>
-      <div class="brumas-acervo-edit-row">
-        <div class="form-group">
-          <label for="brumas-acervo-presentation">{{localize "BRUMAS.Acervo.Field.presentation"}}</label>
-          <select id="brumas-acervo-presentation" name="presentation">
-            {{#each presentationOptions as |option|}}
-            <option value="{{option.key}}"{{#if option.selected}} selected{{/if}}>{{localize option.label}}</option>
-            {{/each}}
-          </select>
+      <div class="form-group">
+        <span class="brumas-acervo-label">{{localize "BRUMAS.Acervo.Field.presentation"}}</span>
+        <div class="brumas-acervo-model-cards" role="radiogroup">
+          {{#each presentationOptions as |option|}}
+          <label class="brumas-acervo-model-card">
+            <input type="radio" name="presentation" value="{{option.key}}"{{#if option.selected}} checked{{/if}}>
+            <i class="fa-solid {{option.icon}}" aria-hidden="true"></i>
+            <span>{{localize option.label}}</span>
+          </label>
+          {{/each}}
         </div>
+      </div>
+      <div class="brumas-acervo-edit-row">
         <div class="form-group">
           <label for="brumas-acervo-theme">{{localize "BRUMAS.Acervo.Field.theme"}}</label>
           <select id="brumas-acervo-theme" name="theme">
@@ -141,22 +148,22 @@
       <legend>{{localize "BRUMAS.Acervo.Puzzle.title"}}</legend>
       <div class="form-group">
         <label for="brumas-acervo-puzzle-type">{{localize "BRUMAS.Acervo.Field.puzzleType"}}</label>
-        <select id="brumas-acervo-puzzle-type" name="puzzleType">
+        <select id="brumas-acervo-puzzle-type" name="puzzleType" data-puzzle-type-select>
           {{#each puzzleTypeOptions as |option|}}
           <option value="{{option.key}}"{{#if option.selected}} selected{{/if}}>{{localize option.label}}</option>
           {{/each}}
         </select>
       </div>
-      <div class="form-group">
+      <div class="form-group" data-pz-prompt-wrap>
         <label for="brumas-acervo-prompt">{{localize "BRUMAS.Acervo.Field.prompt"}}</label>
         <input type="text" id="brumas-acervo-prompt" name="prompt" value="{{entry.puzzle.prompt}}">
       </div>
-      <div class="form-group">
+      <div class="form-group" data-pz-answer-wrap>
         <label for="brumas-acervo-puzzle-answer">{{localize "BRUMAS.Acervo.Field.puzzleAnswer"}}</label>
         <input type="text" id="brumas-acervo-puzzle-answer" name="puzzleAnswer" value="{{entry.puzzle.answer}}" placeholder="Ex: maré | 4729 | *Sal, Cinza | Vela 1:1, Vela 2:0">
         <p class="brumas-acervo-hint">{{localize "BRUMAS.Acervo.Field.puzzleAnswerHint"}}</p>
       </div>
-      <div class="brumas-acervo-edit-row">
+      <div class="brumas-acervo-edit-row" data-pz-extras-wrap>
         <div class="form-group">
           <label for="brumas-acervo-puzzle-hint">Dica progressiva (opcional)</label>
           <input type="text" id="brumas-acervo-puzzle-hint" name="puzzleHint" value="{{entry.puzzle.hint}}" placeholder="Aparece após erros">
@@ -166,7 +173,7 @@
           <input type="number" id="brumas-acervo-puzzle-attempts" name="puzzleMaxAttempts" value="{{entry.puzzle.maxAttempts}}" min="0" max="20">
         </div>
       </div>
-      <div class="form-group">
+      <div class="form-group" data-pz-pairs-wrap>
         <label for="brumas-acervo-pairs">{{localize "BRUMAS.Acervo.Field.pairs"}}</label>
         <textarea id="brumas-acervo-pairs" name="pairs" rows="4" placeholder="Lua | Sol&#10;Mar | Onda">{{entry.puzzle.pairs}}</textarea>
         <p class="brumas-acervo-hint">{{localize "BRUMAS.Acervo.Field.pairsHint"}}</p>
@@ -219,6 +226,7 @@
       <button type="button" class="brumas-btn brumas-btn--xs" data-action="openForTable" title="Abrir agora para a mesa"><i class="fa-solid fa-display" aria-hidden="true"></i> Abrir</button>
       <button type="button" class="brumas-btn brumas-btn--xs{{#if pinned}} brumas-btn--primary{{/if}}" data-action="togglePin" title="Fixar para consulta"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i></button>
       <button type="button" class="brumas-btn brumas-btn--xs" data-action="releasePuzzle" title="Liberar trechos protegidos"><i class="fa-solid fa-lock-open" aria-hidden="true"></i></button>
+      <button type="button" class="brumas-btn brumas-btn--danger brumas-btn--xs" data-action="deleteEntry" title="{{localize 'BRUMAS.Acervo.delete'}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
     </div>
   </div>
   {{/if}}

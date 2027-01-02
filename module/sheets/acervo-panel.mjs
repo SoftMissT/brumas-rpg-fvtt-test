@@ -150,7 +150,10 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             context.presentationOptions = optionsFor(
                 ACERVO_PRESENTATION_LABELS,
                 entry.presentation
-            );
+            ).map((opt) => ({
+                ...opt,
+                icon: ACERVO_PRESENTATION_ICONS[opt.key] || 'fa-file-lines',
+            }));
             context.themeOptions = optionsFor(ACERVO_THEME_LABELS, entry.theme);
             context.animationOptions = optionsFor(ACERVO_ANIMATION_LABELS, entry.animation);
             context.framingOptions = optionsFor(ACERVO_FRAMING_LABELS, entry.framing);
@@ -251,6 +254,24 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             pager.querySelector('[data-acervo-page-next]')?.addEventListener('click', () => show(cur + 1));
             tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
             show(0);
+        }
+        // Contextual puzzle field visibility in GM edit form
+        const pzSelect = this.element?.querySelector('[data-puzzle-type-select]');
+        if (pzSelect && !pzSelect.dataset.bound) {
+            pzSelect.dataset.bound = 'true';
+            const syncPuzzleFields = () => {
+                const v = pzSelect.value;
+                const isNone = v === 'none';
+                const isPairs = v === 'symbols' || v === 'connect' || v === 'match';
+                const showPrompt = !isNone;
+                const showAnswer = !isNone && !isPairs && v !== 'assemble';
+                this.element.querySelector('[data-pz-prompt-wrap]')?.toggleAttribute('hidden', !showPrompt);
+                this.element.querySelector('[data-pz-answer-wrap]')?.toggleAttribute('hidden', !showAnswer);
+                this.element.querySelector('[data-pz-pairs-wrap]')?.toggleAttribute('hidden', !isPairs);
+                this.element.querySelector('[data-pz-extras-wrap]')?.toggleAttribute('hidden', isNone);
+            };
+            pzSelect.addEventListener('change', syncPuzzleFields);
+            syncPuzzleFields();
         }
     }
     /** @this {BrumasAcervoPanelSheet} */
@@ -353,7 +374,7 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             },
             rejectClose: false,
         });
-        if (confirmed !== true) return;
+        if (!confirmed) return;
         await game.settings.set(
             SYSTEM_ID,
             ACERVO_SETTING,
