@@ -8869,7 +8869,16 @@
     }
 }
 
-/* Yu-Gi-Oh Card Play Invocation Overlay (tabletop broadcast on playExtraCard only) */
+/* Yu-Gi-Oh! Master Duel Card Activation & Draw Cinematics */
+.brumas-ygo-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
 .brumas-fx-card-play {
     position: fixed;
     inset: 0;
@@ -8879,8 +8888,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    gap: 1.15rem;
     padding: 1.5rem;
+    animation: brumas-ygo-shake 240ms ease-out 450ms;
     transition: opacity 420ms ease-in, transform 420ms ease-in;
 }
 
@@ -8889,14 +8899,31 @@
     transform: translateY(-28px) scale(0.96);
 }
 
+.brumas-fx-cutin-slash {
+    position: fixed;
+    left: -15vw;
+    right: -15vw;
+    top: 50%;
+    height: 190px;
+    z-index: 1;
+    transform: translateY(-50%) rotate(-9deg) scaleX(0);
+    background: linear-gradient(90deg, transparent 0%, var(--ygo-secondary, #581c87) 18%, var(--ygo-primary, #ba35f2) 50%, var(--ygo-secondary, #581c87) 82%, transparent 100%);
+    border-top: 2px solid var(--ygo-core, #fde047);
+    border-bottom: 2px solid var(--ygo-core, #fde047);
+    box-shadow: 0 0 44px var(--ygo-primary, #ba35f2);
+    opacity: 0;
+    pointer-events: none;
+    animation: brumas-ygo-cutin 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .brumas-fx-vfx-plate {
     position: absolute;
     z-index: 1;
-    width: min(560px, 84vmin);
-    height: min(560px, 84vmin);
+    width: min(640px, 90vmin);
+    height: min(640px, 90vmin);
     object-fit: contain;
     mix-blend-mode: screen;
-    opacity: 0.92;
+    opacity: 0.78;
     pointer-events: none;
 }
 
@@ -8904,54 +8931,29 @@
     position: fixed;
     inset: 0;
     z-index: 0;
-    background: radial-gradient(circle at center, rgba(10, 8, 18, 0.25) 0%, rgba(6, 5, 12, 0.82) 75%);
-    animation: brumas-ygo-vignette 320ms ease-out forwards;
+    background: radial-gradient(circle at center, rgba(10, 8, 18, 0.2) 0%, rgba(4, 3, 10, 0.86) 72%);
+    animation: brumas-ygo-vignette 280ms ease-out forwards;
     pointer-events: none;
 }
 
 .brumas-fx-impact-flash {
     position: fixed;
     inset: 0;
-    z-index: 4;
-    background: radial-gradient(circle at center, rgba(255, 250, 230, 0.65) 0%, transparent 62%);
+    z-index: 5;
+    background: radial-gradient(circle at center, var(--ygo-core, rgba(255, 250, 230, 0.85)) 0%, transparent 62%);
     opacity: 0;
     pointer-events: none;
-    animation: brumas-ygo-flash 260ms ease-out 560ms forwards;
-}
-
-.brumas-fx-foil-sweep {
-    position: absolute;
-    inset: -30%;
-    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
-    transform: translateX(-140%);
-    animation: brumas-ygo-foil 650ms cubic-bezier(0.22, 1, 0.36, 1) 820ms forwards;
-    pointer-events: none;
-}
-
-@keyframes brumas-ygo-vignette {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
-}
-
-@keyframes brumas-ygo-flash {
-    0% { opacity: 0; }
-    25% { opacity: 0.9; }
-    100% { opacity: 0; }
-}
-
-@keyframes brumas-ygo-foil {
-    0% { transform: translateX(-140%); }
-    100% { transform: translateX(140%); }
+    animation: brumas-ygo-flash 260ms ease-out 440ms forwards;
 }
 
 .brumas-fx-ygo-stage {
     position: relative;
-    z-index: 2;
-    width: 240px;
-    height: 350px;
-    perspective: 1100px;
-    animation: brumas-ygo-slam 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
-               brumas-ygo-float 2.2s ease-in-out 950ms infinite;
+    z-index: 3;
+    width: 268px;
+    height: 390px;
+    perspective: 1200px;
+    animation: brumas-ygo-slam 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+               brumas-ygo-float 2.2s ease-in-out 960ms infinite;
 }
 
 .brumas-fx-ygo-card {
@@ -8960,17 +8962,17 @@
     height: 100%;
     transform-style: preserve-3d;
     transform: rotateY(-180deg);
-    animation: brumas-ygo-flip 520ms cubic-bezier(0.22, 1, 0.36, 1) 430ms forwards;
+    animation: brumas-ygo-flip 500ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
 }
 
 .brumas-fx-ygo-face {
     position: absolute;
     inset: 0;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     backface-visibility: hidden;
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78), 0 0 26px rgba(226, 189, 108, 0.42);
-    border: 1px solid rgba(226, 189, 108, 0.65);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85), 0 0 38px var(--ygo-primary, rgba(226, 189, 108, 0.55));
+    border: 2px solid var(--ygo-core, #e2bd6c);
 }
 
 .brumas-fx-ygo-face--back {
@@ -8984,29 +8986,144 @@
     display: block;
 }
 
+.brumas-fx-foil-sweep {
+    position: absolute;
+    inset: -35%;
+    background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.72) 50%, transparent 66%);
+    transform: translateX(-140%);
+    animation: brumas-ygo-foil 650ms cubic-bezier(0.22, 1, 0.36, 1) 820ms forwards;
+    pointer-events: none;
+}
+
 .brumas-fx-banner--play {
     position: relative;
-    z-index: 3;
-    max-width: min(520px, 88vw);
+    z-index: 4;
+    max-width: min(560px, 88vw);
+    padding: 0.75rem 1.4rem;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(16, 13, 28, 0.92), rgba(10, 8, 18, 0.96));
+    border: 1px solid var(--ygo-core, #e2bd6c);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 24px color-mix(in srgb, var(--ygo-primary, #ba35f2) 45%, transparent);
     text-align: center;
-    animation: brumas-ygo-banner 340ms cubic-bezier(0.22, 1, 0.36, 1) 680ms both;
+    animation: brumas-ygo-banner 340ms cubic-bezier(0.22, 1, 0.36, 1) 660ms both;
 }
 
 .brumas-fx-effect {
     margin: 0.3rem 0 0;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     line-height: 1.45;
     color: var(--br-text, #f5f2ea);
+}
+
+/* Master Duel Draw Phase (card-back arc from left deck to center, face stays private) */
+.brumas-fx-card-draw {
+    position: fixed;
+    inset: 0;
+    z-index: 10035;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    transition: opacity 400ms ease-in, transform 400ms ease-in;
+}
+
+.brumas-fx-card-draw.brumas-fx-exit {
+    opacity: 0;
+    transform: translate(120px, 90px) scale(0.72);
+}
+
+.brumas-fx-draw-arc {
+    position: relative;
+    z-index: 3;
+    width: 196px;
+    height: 286px;
+    perspective: 1000px;
+    animation: brumas-ygo-draw-arc 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.brumas-fx-draw-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--ygo-core, #e2bd6c);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.8), 0 0 32px var(--ygo-primary, #ba35f2);
+}
+
+.brumas-fx-draw-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.brumas-fx-banner--draw {
+    position: relative;
+    z-index: 4;
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    background: rgba(14, 11, 24, 0.92);
+    border: 1px solid var(--ygo-primary, #e2bd6c);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes brumas-ygo-cutin {
+    0% { opacity: 0; transform: translateY(-50%) rotate(-9deg) scaleX(0); }
+    28% { opacity: 0.9; transform: translateY(-50%) rotate(-9deg) scaleX(1); }
+    72% { opacity: 0.7; transform: translateY(-50%) rotate(-9deg) scaleX(1); }
+    100% { opacity: 0; transform: translateY(-50%) rotate(-9deg) scaleX(1.1); }
+}
+
+@keyframes brumas-ygo-shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-7px, 5px); }
+    40% { transform: translate(7px, -5px); }
+    60% { transform: translate(-5px, -3px); }
+    80% { transform: translate(4px, 3px); }
+}
+
+@keyframes brumas-ygo-draw-arc {
+    0% {
+        opacity: 0;
+        transform: translate3d(-42vw, 14vh, 0) rotateZ(-26deg) rotateY(-42deg) scale(0.55);
+    }
+    70% {
+        opacity: 1;
+        transform: translate3d(8px, -10px, 0) rotateZ(4deg) rotateY(8deg) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg) scale(1);
+    }
+}
+
+@keyframes brumas-ygo-vignette {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes brumas-ygo-flash {
+    0% { opacity: 0; }
+    25% { opacity: 0.95; }
+    100% { opacity: 0; }
+}
+
+@keyframes brumas-ygo-foil {
+    0% { transform: translateX(-140%); }
+    100% { transform: translateX(140%); }
 }
 
 @keyframes brumas-ygo-slam {
     0% {
         opacity: 0;
-        transform: translateY(140px) scale(0.86) rotateX(26deg);
+        transform: translate3d(-160px, 210px, 0) rotateZ(-16deg) rotateX(34deg) scale(1.28);
     }
     100% {
         opacity: 1;
-        transform: translateY(0) scale(1) rotateX(0deg);
+        transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg) scale(1);
     }
 }
 
@@ -9015,7 +9132,7 @@
         transform: rotateY(-180deg) scale(1);
     }
     65% {
-        transform: rotateY(-12deg) scale(1.07);
+        transform: rotateY(-10deg) scale(1.09);
     }
     100% {
         transform: rotateY(0deg) scale(1);
@@ -9027,14 +9144,14 @@
         transform: translateY(0);
     }
     50% {
-        transform: translateY(-5px);
+        transform: translateY(-6px);
     }
 }
 
 @keyframes brumas-ygo-banner {
     0% {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(18px);
     }
     100% {
         opacity: 1;
@@ -9043,13 +9160,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .brumas-fx-card-play,
     .brumas-fx-ygo-stage,
     .brumas-fx-ygo-card,
-    .brumas-fx-banner--play {
+    .brumas-fx-banner--play,
+    .brumas-fx-draw-arc,
+    .brumas-fx-cutin-slash,
+    .brumas-fx-impact-flash,
+    .brumas-fx-foil-sweep {
         animation: none;
         transform: none;
     }
-    .brumas-fx-vfx-plate {
+    .brumas-fx-vfx-plate,
+    .brumas-ygo-canvas {
         display: none;
     }
 }

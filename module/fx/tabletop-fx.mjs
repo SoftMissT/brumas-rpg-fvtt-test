@@ -12,6 +12,7 @@ import {
     returnCardToDiscard,
     returnDrawnToDeck,
 } from '../cards/extra-deck.mjs';
+import { getSuitTheme, mountCardCinematicCanvas } from './card-cinematic.mjs';
 const SOCKET_CHANNEL = 'system.brumas-rpg';
 const OVERLAY_ID = 'brumas-tabletop-fx';
 
@@ -78,28 +79,44 @@ export function broadcastCoinDrop(payload) {
  */
 export function playCardSurpriseFx({ talent = 'combat', actorName = '' } = {}) {
     if (typeof document === 'undefined') return;
+    const safeTalent = isTalentKey(talent) ? talent : 'combat';
     const config = CONFIG.BRUMAS;
-    const backImg = config.cardBacks?.[talent] ?? config.cardBacks?.combat;
-    const talentLabel = config.talents?.[talent]
-        ? game.i18n.localize(config.talents[talent].label)
-        : talent;
+    const theme = getSuitTheme(safeTalent);
+    const backImg = config.cardBacks?.[safeTalent] ?? config.cardBacks?.combat ?? '';
+    const talentLabel = config.talents?.[safeTalent]
+        ? game.i18n.localize(config.talents[safeTalent].label)
+        : safeTalent;
     const root = getOverlayRoot();
     const stage = document.createElement('div');
-    stage.className = `brumas-fx-card-surprise brumas-card-theme--${escapeHtml(talent)}`;
+    stage.className = `brumas-fx-card-surprise brumas-fx-card-draw brumas-card-theme--${escapeHtml(safeTalent)}`;
+    stage.style.setProperty('--ygo-primary', theme.primary);
+    stage.style.setProperty('--ygo-secondary', theme.secondary);
+    stage.style.setProperty('--ygo-core', theme.core);
     stage.innerHTML = `
-    <div class="brumas-fx-card-3d-wrap" aria-hidden="true">
-      <span class="brumas-card-3d brumas-card-3d--${escapeHtml(talent)}"></span>
+    <div class="brumas-fx-draw-arc" aria-hidden="true">
+      <div class="brumas-fx-draw-card">
+        ${backImg ? `<img src="${escapeHtml(backImg)}" alt="">` : `<span class="brumas-card-3d brumas-card-3d--${escapeHtml(safeTalent)}"></span>`}
+        <span class="brumas-fx-foil-sweep" aria-hidden="true"></span>
+      </div>
     </div>
-    <div class="brumas-fx-banner">
+    <div class="brumas-fx-banner brumas-fx-banner--draw">
       <span class="brumas-fx-kicker">${escapeHtml(game.i18n.format('BRUMAS.Cards.surpriseTitle', { talent: talentLabel }))}</span>
       ${actorName ? `<strong class="brumas-fx-actor">${escapeHtml(actorName)}</strong>` : ''}
     </div>
   `;
     root.appendChild(stage);
+    const stopCanvas = mountCardCinematicCanvas(stage, {
+        talent: safeTalent,
+        mode: 'draw',
+        durationMs: 2800,
+    });
     window.setTimeout(() => {
         stage.classList.add('brumas-fx-exit');
-        window.setTimeout(() => stage.remove(), 480);
-    }, 3400);
+        window.setTimeout(() => {
+            stopCanvas();
+            stage.remove();
+        }, 420);
+    }, 2600);
 }
 /**
  * Broadcast the embossed Card-Back surprise to OTHER connected players on the table.
@@ -132,6 +149,7 @@ export function playCardPlayFx({
     if (typeof document === 'undefined') return;
     const safeTalent = isTalentKey(talent) ? talent : 'combat';
     const config = CONFIG.BRUMAS;
+    const theme = getSuitTheme(safeTalent);
     const resolvedBack = backImg || config?.cardBacks?.[safeTalent] || config?.cardBacks?.combat || '';
     const vfxSrc = `systems/brumas-rpg/assets/fx/card-invoke-${safeTalent}.webm`;
     const audioSrc = `systems/brumas-rpg/assets/audio/card-play-${safeTalent}.ogg`;
@@ -148,8 +166,12 @@ export function playCardPlayFx({
     const root = getOverlayRoot();
     const stage = document.createElement('div');
     stage.className = `brumas-fx-card-play brumas-card-theme--${escapeHtml(safeTalent)}`;
+    stage.style.setProperty('--ygo-primary', theme.primary);
+    stage.style.setProperty('--ygo-secondary', theme.secondary);
+    stage.style.setProperty('--ygo-core', theme.core);
     stage.innerHTML = `
     <div class="brumas-fx-vignette" aria-hidden="true"></div>
+    <div class="brumas-fx-cutin-slash" aria-hidden="true"></div>
     <div class="brumas-fx-impact-flash" aria-hidden="true"></div>
     <video class="brumas-fx-vfx-plate" src="${escapeHtml(vfxSrc)}" autoplay muted playsinline aria-hidden="true"></video>
     <div class="brumas-fx-ygo-stage" aria-hidden="true">
@@ -170,10 +192,18 @@ export function playCardPlayFx({
     </div>
   `;
     root.appendChild(stage);
+    const stopCanvas = mountCardCinematicCanvas(stage, {
+        talent: safeTalent,
+        mode: 'play',
+        durationMs: 3600,
+    });
     window.setTimeout(() => {
         stage.classList.add('brumas-fx-exit');
-        window.setTimeout(() => stage.remove(), 450);
-    }, 3300);
+        window.setTimeout(() => {
+            stopCanvas();
+            stage.remove();
+        }, 450);
+    }, 3400);
 }
 /**
  * Broadcast the Yu-Gi-Oh card play invocation to ALL connected players and the GM + play locally.
