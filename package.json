@@ -1,6 +1,6 @@
 {
     "name": "brumas-rpg",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "private": true,
     "description": "Foundry VTT system for BrumasRPG (development tooling only; no dependencies).",
     "type": "module",

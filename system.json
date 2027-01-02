@@ -2,12 +2,12 @@
     "id": "brumas-rpg",
     "title": "Brumas RPG",
     "description": "Sistema não oficial para Foundry VTT do Brumas RPG. Este material utiliza as regras e o sistema Brumas RPG, criado por Alex 'Cardhial' Devillart. Este é um material não oficial e não licenciado comercialmente.",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "license": "LICENSE",
     "readme": "README.md",
     "url": "https://github.com/SoftMissT/brumas-rpg-fvtt-test",
     "manifest": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/latest/download/system.json",
-    "download": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/download/v0.0.8/brumas-rpg.zip",
+    "download": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/releases/download/v0.0.9/brumas-rpg.zip",
     "bugs": "https://github.com/SoftMissT/brumas-rpg-fvtt-test/issues",
     "media": [
         {
@@ -42,7 +42,12 @@
         ]
     },
     "esmodules": ["module/brumas.mjs"],
-    "styles": ["styles/brumas.css", "styles/welcome.css", "styles/acervo-narrativo.css", "styles/portal-brumas.css"],
+    "styles": [
+        "styles/brumas.css",
+        "styles/welcome.css",
+        "styles/acervo-narrativo.css",
+        "styles/portal-brumas.css"
+    ],
     "socket": true,
     "languages": [
         {
