@@ -1,0 +1,16 @@
+{
+  "name": "brumas-discord-voice-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Node.js Discord voice bridge (with DAVE support) for Brumas RPG Foundry VTT — keeps the bot token off the browser.",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@discordjs/voice": "^0.18.0",
+    "@snazzah/davey": "^0.1.8",
+    "discord.js": "^14.18.0",
+    "ws": "^8.18.0"
+  }
+}

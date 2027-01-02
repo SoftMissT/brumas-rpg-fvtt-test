@@ -14,6 +14,8 @@ import {
     startXpVoteSession,
 } from './xp.mjs';
 import { initItens, openItemDeliveryDialog, openTradeDialog } from './itens.mjs';
+import { initTransmissao, isCurrentUserStream, openStreamConfigDialog } from './transmissao.mjs';
+import { connectVoiceBridge, initVoz, openDiscordVoiceDialog } from './voz.mjs';
 
 Hooks.once('init', () => {
     initGmAuthority();
@@ -21,6 +23,8 @@ Hooks.once('init', () => {
     initRolagens();
     initXp();
     initItens();
+    initTransmissao();
+    initVoz();
 });
 
 Hooks.once('setup', () => {
@@ -38,5 +42,9 @@ Hooks.once('setup', () => {
         finalizeXpVote: finalizeXpVoteSession,
         openItemDelivery: openItemDeliveryDialog,
         openTrade: openTradeDialog,
+        isCurrentUserStream,
+        openStreamConfig: openStreamConfigDialog,
+        openDiscordVoice: openDiscordVoiceDialog,
+        connectVoiceBridge,
     };
 });
