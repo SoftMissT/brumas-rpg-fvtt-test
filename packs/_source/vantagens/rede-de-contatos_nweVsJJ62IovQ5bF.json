@@ -1,31 +1,31 @@
 {
-    "name": "Rede de Contatos",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "esp",
-        "cost": 45,
-        "description": "<p>O personagem possui conexões em diversas regiões. Realiza um teste de Social (Diplomacia) para determinar o nível de ajuda e os riscos envolvidos ao solicitar favores.</p>"
-    },
-    "effects": [],
-    "folder": "7wRQLX8tKpc2vWOT",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "nweVsJJ62IovQ5bF",
-    "_key": "!items!nweVsJJ62IovQ5bF"
+  "name": "Rede de Contatos",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "esp",
+    "cost": 45,
+    "description": "<p>O personagem possui conexões em diversas regiões. Realiza um teste de Social (Diplomacia) para determinar o nível de ajuda e os riscos envolvidos ao solicitar favores.</p>"
+  },
+  "effects": [],
+  "folder": "7wRQLX8tKpc2vWOT",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "nweVsJJ62IovQ5bF",
+  "_key": "!items!nweVsJJ62IovQ5bF"
 }

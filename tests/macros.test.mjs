@@ -49,7 +49,7 @@ test("catalog builders produce the same Item shapes used by the compendiums (val
   const talent = buildTalentItem(TALENT_CATALOG[0], { level: 3 });
   assert.deepEqual(
     { type: talent.type, name: talent.name, img: talent.img, key: talent.system.key, level: talent.system.level },
-    { type: "talent", name: TALENT_CATALOG[0].name, img: `${ICON_ROOT}talent-${TALENT_CATALOG[0].key}.svg`, key: TALENT_CATALOG[0].key, level: 3 }
+    { type: "talent", name: TALENT_CATALOG[0].name, img: `${ICON_ROOT}icon_talent_${TALENT_CATALOG[0].key}.webp`, key: TALENT_CATALOG[0].key, level: 3 }
   );
   assert.ok(talent.system.description.startsWith("<p>"));
 

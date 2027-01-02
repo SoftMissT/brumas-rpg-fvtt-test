@@ -4,7 +4,7 @@
   "name": "Relatório de Bugs (Exportar para Jornal)",
   "type": "script",
   "scope": "global",
-  "img": "systems/brumas-rpg/assets/icons/tool.svg",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_bugs.webp",
   "command": "game.brumas.macros.exportBugJournal();",
   "folder": null,
   "sort": 600000,

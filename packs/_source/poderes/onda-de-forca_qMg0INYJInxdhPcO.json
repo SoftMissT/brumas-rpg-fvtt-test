@@ -1,38 +1,38 @@
 {
-    "name": "Onda de Força",
-    "type": "power",
-    "img": "systems/brumas-rpg/assets/icons/power.svg",
-    "system": {
-        "kind": "magic",
-        "talent": "occult",
-        "skill": "Conjuração",
-        "knowledgeRequired": "Manipulação de Magia",
-        "knowledgeLevel": 1,
-        "damageDice": "1d6",
-        "fullDamage": 0,
-        "partialDamage": 0,
-        "resist": "Oculto \\ Vontade (manter-se firme) ou Movimento \\ Salto/Acrobacia (amortecer queda/empurrão)",
-        "effect": "Pode empurrar de 1 a 2 passos para trás em sucesso pleno do conjurador",
-        "description": "<p>Impacto invisível que empurra o alvo e desestabiliza formações.</p>"
-    },
-    "effects": [],
-    "folder": null,
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "qMg0INYJInxdhPcO",
-    "_key": "!items!qMg0INYJInxdhPcO"
+  "name": "Onda de Força",
+  "type": "power",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_power.webp",
+  "system": {
+    "kind": "magic",
+    "talent": "occult",
+    "skill": "Conjuração",
+    "knowledgeRequired": "Manipulação de Magia",
+    "knowledgeLevel": 1,
+    "damageDice": "1d6",
+    "fullDamage": 0,
+    "partialDamage": 0,
+    "resist": "Oculto \\ Vontade (manter-se firme) ou Movimento \\ Salto/Acrobacia (amortecer queda/empurrão)",
+    "effect": "Pode empurrar de 1 a 2 passos para trás em sucesso pleno do conjurador",
+    "description": "<p>Impacto invisível que empurra o alvo e desestabiliza formações.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "qMg0INYJInxdhPcO",
+  "_key": "!items!qMg0INYJInxdhPcO"
 }

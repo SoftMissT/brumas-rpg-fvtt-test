@@ -1,31 +1,31 @@
 {
-    "name": "Dependência Tecnológica",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "disadvantage",
-        "attribute": "md",
-        "cost": 25,
-        "description": "<p>O personagem depende excessivamente de tecnologia para tarefas básicas. Sempre que estiver em um ambiente sem acesso a dispositivos tecnológicos, os testes de Sobrevivência e Movimento exigirão +1 sucesso além do definido pelo Narrador.</p>"
-    },
-    "effects": [],
-    "folder": "yXg9V7NzUOzmoRLt",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "z2GgDvT3T9nDUn2H",
-    "_key": "!items!z2GgDvT3T9nDUn2H"
+  "name": "Dependência Tecnológica",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "md",
+    "cost": 25,
+    "description": "<p>O personagem depende excessivamente de tecnologia para tarefas básicas. Sempre que estiver em um ambiente sem acesso a dispositivos tecnológicos, os testes de Sobrevivência e Movimento exigirão +1 sucesso além do definido pelo Narrador.</p>"
+  },
+  "effects": [],
+  "folder": "yXg9V7NzUOzmoRLt",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "z2GgDvT3T9nDUn2H",
+  "_key": "!items!z2GgDvT3T9nDUn2H"
 }

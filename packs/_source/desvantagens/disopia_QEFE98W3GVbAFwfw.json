@@ -1,31 +1,31 @@
 {
-    "name": "Disopia",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "disadvantage",
-        "attribute": "cor",
-        "cost": 20,
-        "description": "<p>O personagem possui visão deficiente, sendo míope ou hipermetrope. Se míope, sofre +1 sucesso em testes com armas de mão e mira com projéteis. Se hipermetrope, leva três vezes mais tempo para ler textos extensos. Sempre que realizar um teste onde a visão clara seja essencial, a situação exigirá +1 sucesso além do definido pelo Narrador.</p>"
-    },
-    "effects": [],
-    "folder": "oIiQWS2PfstMxWLS",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "QEFE98W3GVbAFwfw",
-    "_key": "!items!QEFE98W3GVbAFwfw"
+  "name": "Disopia",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "cor",
+    "cost": 20,
+    "description": "<p>O personagem possui visão deficiente, sendo míope ou hipermetrope. Se míope, sofre +1 sucesso em testes com armas de mão e mira com projéteis. Se hipermetrope, leva três vezes mais tempo para ler textos extensos. Sempre que realizar um teste onde a visão clara seja essencial, a situação exigirá +1 sucesso além do definido pelo Narrador.</p>"
+  },
+  "effects": [],
+  "folder": "oIiQWS2PfstMxWLS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "QEFE98W3GVbAFwfw",
+  "_key": "!items!QEFE98W3GVbAFwfw"
 }

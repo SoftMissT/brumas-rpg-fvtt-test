@@ -1,31 +1,31 @@
 {
-    "name": "Honestidade",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "disadvantage",
-        "attribute": "esp",
-        "cost": 35,
-        "description": "<p>O personagem segue rigidamente as leis e espera o mesmo dos outros. Sempre que precisar agir contra a lei ou tolerar infrações, a situação exigirá +2 sucessos além do definido pelo Narrador.</p>"
-    },
-    "effects": [],
-    "folder": "686CVwnC8gv00G40",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "gPzBZNXkV2E7irC6",
-    "_key": "!items!gPzBZNXkV2E7irC6"
+  "name": "Honestidade",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "esp",
+    "cost": 35,
+    "description": "<p>O personagem segue rigidamente as leis e espera o mesmo dos outros. Sempre que precisar agir contra a lei ou tolerar infrações, a situação exigirá +2 sucessos além do definido pelo Narrador.</p>"
+  },
+  "effects": [],
+  "folder": "686CVwnC8gv00G40",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "gPzBZNXkV2E7irC6",
+  "_key": "!items!gPzBZNXkV2E7irC6"
 }

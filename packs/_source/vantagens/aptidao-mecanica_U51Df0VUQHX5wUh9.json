@@ -1,31 +1,31 @@
 {
-    "name": "Aptidão Mecânica",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "md",
-        "cost": 20,
-        "description": "<p>O personagem possui uma habilidade inata para compreender e consertar mecanismos de todos os tipos. Recebe +2 dados em testes de Sobrevivência (Engenhosidade) para avaliar ou reparar máquinas.</p>"
-    },
-    "effects": [],
-    "folder": "BcI6AGseRBTdB7k6",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "U51Df0VUQHX5wUh9",
-    "_key": "!items!U51Df0VUQHX5wUh9"
+  "name": "Aptidão Mecânica",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "md",
+    "cost": 20,
+    "description": "<p>O personagem possui uma habilidade inata para compreender e consertar mecanismos de todos os tipos. Recebe +2 dados em testes de Sobrevivência (Engenhosidade) para avaliar ou reparar máquinas.</p>"
+  },
+  "effects": [],
+  "folder": "BcI6AGseRBTdB7k6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "U51Df0VUQHX5wUh9",
+  "_key": "!items!U51Df0VUQHX5wUh9"
 }

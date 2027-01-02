@@ -1,34 +1,34 @@
 {
-    "name": "Biotecnologia Computacional",
-    "type": "knowledge",
-    "img": "systems/brumas-rpg/assets/icons/knowledge.svg",
-    "system": {
-        "level": 1,
-        "attribute": "md",
-        "nt": 6,
-        "nf": 0,
-        "ns": 5,
-        "highFantasy": false,
-        "description": "<p>Integração de biologia e tecnologia da informação para modelar e simular sistemas biológicos com alto grau de precisão.</p>"
-    },
-    "effects": [],
-    "folder": "C3pzUTCvkE0UeAR5",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "ZodMwFTNKsGicUmh",
-    "_key": "!items!ZodMwFTNKsGicUmh"
+  "name": "Biotecnologia Computacional",
+  "type": "knowledge",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_knowledge.webp",
+  "system": {
+    "level": 1,
+    "attribute": "md",
+    "nt": 6,
+    "nf": 0,
+    "ns": 5,
+    "highFantasy": false,
+    "description": "<p>Integração de biologia e tecnologia da informação para modelar e simular sistemas biológicos com alto grau de precisão.</p>"
+  },
+  "effects": [],
+  "folder": "C3pzUTCvkE0UeAR5",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "ZodMwFTNKsGicUmh",
+  "_key": "!items!ZodMwFTNKsGicUmh"
 }

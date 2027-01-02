@@ -1,31 +1,31 @@
 {
-    "name": "Adaptação ao Terreno Neve",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "cor",
-        "cost": 20,
-        "description": "<p>O personagem se adapta bem a ambientes com neve e gelo, não sofrendo penalidades. Recebe +1 dado em testes de Movimento e Sobrevivência nesses terrenos, garantindo eficiência na locomoção e sobrevivência em regiões geladas.</p>"
-    },
-    "effects": [],
-    "folder": "NVpoRmJQGxXuiA22",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "fTpHsChGEqN6auvp",
-    "_key": "!items!fTpHsChGEqN6auvp"
+  "name": "Adaptação ao Terreno Neve",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 20,
+    "description": "<p>O personagem se adapta bem a ambientes com neve e gelo, não sofrendo penalidades. Recebe +1 dado em testes de Movimento e Sobrevivência nesses terrenos, garantindo eficiência na locomoção e sobrevivência em regiões geladas.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "fTpHsChGEqN6auvp",
+  "_key": "!items!fTpHsChGEqN6auvp"
 }

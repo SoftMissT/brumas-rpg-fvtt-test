@@ -1,34 +1,34 @@
 {
-    "name": "Cartógrafo",
-    "type": "knowledge",
-    "img": "systems/brumas-rpg/assets/icons/knowledge.svg",
-    "system": {
-        "level": 1,
-        "attribute": "md",
-        "nt": 1,
-        "nf": 0,
-        "ns": 2,
-        "highFantasy": false,
-        "description": "<p>A cartografia envolve a criação, leitura e interpretação de mapas, auxiliando na exploração e navegação. Um cartógrafo habilidoso pode reduzir o risco de se perder, encontrar rotas seguras e identificar pontos estratégicos. Seus conhecimentos são valiosos para aventureiros, exploradores e estrategistas.</p>"
-    },
-    "effects": [],
-    "folder": "C3pzUTCvkE0UeAR5",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "Pu7QbPiPl9DYOv0P",
-    "_key": "!items!Pu7QbPiPl9DYOv0P"
+  "name": "Cartógrafo",
+  "type": "knowledge",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_knowledge.webp",
+  "system": {
+    "level": 1,
+    "attribute": "md",
+    "nt": 1,
+    "nf": 0,
+    "ns": 2,
+    "highFantasy": false,
+    "description": "<p>A cartografia envolve a criação, leitura e interpretação de mapas, auxiliando na exploração e navegação. Um cartógrafo habilidoso pode reduzir o risco de se perder, encontrar rotas seguras e identificar pontos estratégicos. Seus conhecimentos são valiosos para aventureiros, exploradores e estrategistas.</p>"
+  },
+  "effects": [],
+  "folder": "C3pzUTCvkE0UeAR5",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "Pu7QbPiPl9DYOv0P",
+  "_key": "!items!Pu7QbPiPl9DYOv0P"
 }

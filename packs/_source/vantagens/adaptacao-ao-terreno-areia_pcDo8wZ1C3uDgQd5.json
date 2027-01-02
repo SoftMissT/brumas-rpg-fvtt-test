@@ -1,31 +1,31 @@
 {
-    "name": "Adaptação ao Terreno Areia",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "esp",
-        "cost": 50,
-        "description": "<p>O personagem mantém suas emoções sob controle, tornando-se resistente a persuasão, manipulação e intimidação. Recebe +2 dados em testes de Oculto (Vontade) para resistir a influências emocionais ou sociais, garantindo maior resiliência em situações de pressão. (Nota de sistema: os efeitos desta vantagem se enquadram em capacidades de Espírito e Vontade).</p>"
-    },
-    "effects": [],
-    "folder": "7wRQLX8tKpc2vWOT",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "pcDo8wZ1C3uDgQd5",
-    "_key": "!items!pcDo8wZ1C3uDgQd5"
+  "name": "Adaptação ao Terreno Areia",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "esp",
+    "cost": 50,
+    "description": "<p>O personagem mantém suas emoções sob controle, tornando-se resistente a persuasão, manipulação e intimidação. Recebe +2 dados em testes de Oculto (Vontade) para resistir a influências emocionais ou sociais, garantindo maior resiliência em situações de pressão. (Nota de sistema: os efeitos desta vantagem se enquadram em capacidades de Espírito e Vontade).</p>"
+  },
+  "effects": [],
+  "folder": "7wRQLX8tKpc2vWOT",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "pcDo8wZ1C3uDgQd5",
+  "_key": "!items!pcDo8wZ1C3uDgQd5"
 }

@@ -1,31 +1,31 @@
 {
-    "name": "Gula",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "disadvantage",
-        "attribute": "md",
-        "cost": 20,
-        "description": "<p>O personagem tem um desejo incontrolável por um tipo específico de alimento. Sempre que precisar resistir ao impulso de consumi-lo em situações inadequadas, a situação exigirá +2 sucessos além do definido pelo Narrador. Pode tentar se controlar com um teste de Oculto (Vontade) Dificuldade 2.</p>"
-    },
-    "effects": [],
-    "folder": "yXg9V7NzUOzmoRLt",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "YPRyRhZDSKZfGjmr",
-    "_key": "!items!YPRyRhZDSKZfGjmr"
+  "name": "Gula",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "md",
+    "cost": 20,
+    "description": "<p>O personagem tem um desejo incontrolável por um tipo específico de alimento. Sempre que precisar resistir ao impulso de consumi-lo em situações inadequadas, a situação exigirá +2 sucessos além do definido pelo Narrador. Pode tentar se controlar com um teste de Oculto (Vontade) Dificuldade 2.</p>"
+  },
+  "effects": [],
+  "folder": "yXg9V7NzUOzmoRLt",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "YPRyRhZDSKZfGjmr",
+  "_key": "!items!YPRyRhZDSKZfGjmr"
 }

@@ -1,31 +1,31 @@
 {
-    "name": "Duro de Matar",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "cor",
-        "cost": 40,
-        "description": "<p>O personagem possui uma resistência excepcional à morte. Uma vez por dia, ao atingir 0 ou menos Pontos de Vida, ele recupera automaticamente 1d4 PV, evitando a morte imediata, desde que não tenha chegado a -10 PV. Caso caia em coma ao atingir pontos de vida negativos, após 12 horas, seu corpo pode se recuperar sozinho, permitindo rolar 1d4 PV até que seus pontos de vida fiquem positivos e ele recobre a consciência.</p>"
-    },
-    "effects": [],
-    "folder": "NVpoRmJQGxXuiA22",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "3K94h6z3tX54XbLH",
-    "_key": "!items!3K94h6z3tX54XbLH"
+  "name": "Duro de Matar",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 40,
+    "description": "<p>O personagem possui uma resistência excepcional à morte. Uma vez por dia, ao atingir 0 ou menos Pontos de Vida, ele recupera automaticamente 1d4 PV, evitando a morte imediata, desde que não tenha chegado a -10 PV. Caso caia em coma ao atingir pontos de vida negativos, após 12 horas, seu corpo pode se recuperar sozinho, permitindo rolar 1d4 PV até que seus pontos de vida fiquem positivos e ele recobre a consciência.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "3K94h6z3tX54XbLH",
+  "_key": "!items!3K94h6z3tX54XbLH"
 }

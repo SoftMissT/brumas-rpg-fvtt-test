@@ -1,31 +1,31 @@
 {
-    "name": "Adaptação a Ambientes Pantanosos",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "cor",
-        "cost": 25,
-        "description": "<p>O personagem se desloca sem dificuldades em pântanos, não sofrendo penalidades. Testes de Movimento e Sobrevivência nesses locais nunca têm dificuldade superior a 1. Caso o Mestre defina uma dificuldade maior, o personagem recebe +1 dado nesses testes, garantindo eficiência na travessia e sobrevivência em terrenos pantanosos.</p>"
-    },
-    "effects": [],
-    "folder": "NVpoRmJQGxXuiA22",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "nqxHuYrpHleCiWqR",
-    "_key": "!items!nqxHuYrpHleCiWqR"
+  "name": "Adaptação a Ambientes Pantanosos",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 25,
+    "description": "<p>O personagem se desloca sem dificuldades em pântanos, não sofrendo penalidades. Testes de Movimento e Sobrevivência nesses locais nunca têm dificuldade superior a 1. Caso o Mestre defina uma dificuldade maior, o personagem recebe +1 dado nesses testes, garantindo eficiência na travessia e sobrevivência em terrenos pantanosos.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "nqxHuYrpHleCiWqR",
+  "_key": "!items!nqxHuYrpHleCiWqR"
 }

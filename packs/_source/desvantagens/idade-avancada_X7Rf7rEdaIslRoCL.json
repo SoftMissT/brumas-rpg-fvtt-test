@@ -1,31 +1,31 @@
 {
-    "name": "Idade Avançada",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "disadvantage",
-        "attribute": "cor",
-        "cost": 55,
-        "description": "<p>Essa condição física impõe limitações claras ao corpo, representando os efeitos do envelhecimento. Mecanicamente, reduz em 3 os Pontos de Vida totais e impõe +1 na dificuldade de todos os testes que utilizem o atributo Corpo. Narrativamente, é ideal para personagens veteranos, anciãos sábios ou sobreviventes de muitas eras, cujas capacidades mentais ou espirituais ainda se destacam, apesar do desgaste físico. Na média humana, essa condição equivale a uma idade de cerca de 65 anos ou mais.</p>"
-    },
-    "effects": [],
-    "folder": "oIiQWS2PfstMxWLS",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "X7Rf7rEdaIslRoCL",
-    "_key": "!items!X7Rf7rEdaIslRoCL"
+  "name": "Idade Avançada",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "cor",
+    "cost": 55,
+    "description": "<p>Essa condição física impõe limitações claras ao corpo, representando os efeitos do envelhecimento. Mecanicamente, reduz em 3 os Pontos de Vida totais e impõe +1 na dificuldade de todos os testes que utilizem o atributo Corpo. Narrativamente, é ideal para personagens veteranos, anciãos sábios ou sobreviventes de muitas eras, cujas capacidades mentais ou espirituais ainda se destacam, apesar do desgaste físico. Na média humana, essa condição equivale a uma idade de cerca de 65 anos ou mais.</p>"
+  },
+  "effects": [],
+  "folder": "oIiQWS2PfstMxWLS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "X7Rf7rEdaIslRoCL",
+  "_key": "!items!X7Rf7rEdaIslRoCL"
 }

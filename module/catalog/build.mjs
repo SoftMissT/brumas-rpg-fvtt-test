@@ -38,7 +38,7 @@ export function buildTalentItem(talent, { level = 1 } = {}) {
     return {
         type: 'talent',
         name: talent.name,
-        img: `${ICON_ROOT}/talent-${talent.key}.svg`,
+        img: `${ICON_ROOT}/icon_talent_${talent.key}.webp`,
         system: {
             key: talent.key,
             level,
@@ -51,7 +51,7 @@ export function buildKnowledgeItem(entry, { level = 1 } = {}) {
     return {
         type: 'knowledge',
         name: entry.name,
-        img: `${ICON_ROOT}/knowledge.svg`,
+        img: `${ICON_ROOT}/icon_macro_knowledge.webp`,
         system: {
             level,
             attribute: entry.attribute,
@@ -68,7 +68,7 @@ export function buildPeculiarityItem(entry) {
     return {
         type: 'peculiarity',
         name: entry.name,
-        img: `${ICON_ROOT}/peculiarity.svg`,
+        img: `${ICON_ROOT}/icon_macro_peculiarity.webp`,
         system: {
             kind: entry.kind,
             attribute: entry.attribute,
@@ -82,7 +82,7 @@ export function buildWeaponItem(weapon) {
     return {
         type: 'equipment',
         name: weapon.name,
-        img: `${ICON_ROOT}/weapon.svg`,
+        img: `${ICON_ROOT}/icon_weapon.webp`,
         system: {
             category: 'weapon',
             talent: weapon.talent,
@@ -111,7 +111,7 @@ export function buildArmorItem(armor) {
     return {
         type: 'equipment',
         name: armor.name,
-        img: `${ICON_ROOT}/armor.svg`,
+        img: `${ICON_ROOT}/icon_armor.webp`,
         system: {
             category: 'armor',
             talent: '',
@@ -140,7 +140,7 @@ export function buildShieldItem(shield) {
     return {
         type: 'equipment',
         name: shield.name,
-        img: `${ICON_ROOT}/shield.svg`,
+        img: `${ICON_ROOT}/icon_shield.webp`,
         system: {
             category: 'shield',
             talent: '',
@@ -169,7 +169,7 @@ export function buildPowerItem(power) {
     return {
         type: 'power',
         name: power.name,
-        img: `${ICON_ROOT}/power.svg`,
+        img: `${ICON_ROOT}/icon_macro_power.webp`,
         system: {
             kind: 'magic',
             talent: power.talent,

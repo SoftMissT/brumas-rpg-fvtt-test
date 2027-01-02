@@ -1,31 +1,31 @@
 {
-    "name": "Aptidão para Línguas",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "md",
-        "cost": 25,
-        "description": "<p>O personagem aprende novos idiomas com facilidade, mesmo enquanto realiza outras atividades. Recebe +2 dados em testes de Sobrevivência (Engenhosidade) para aprender uma nova língua. Se combinado com Memória Eidética, pode dominar múltiplos idiomas rapidamente.</p>"
-    },
-    "effects": [],
-    "folder": "BcI6AGseRBTdB7k6",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "pn0v5I2bBY3nrZgs",
-    "_key": "!items!pn0v5I2bBY3nrZgs"
+  "name": "Aptidão para Línguas",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "md",
+    "cost": 25,
+    "description": "<p>O personagem aprende novos idiomas com facilidade, mesmo enquanto realiza outras atividades. Recebe +2 dados em testes de Sobrevivência (Engenhosidade) para aprender uma nova língua. Se combinado com Memória Eidética, pode dominar múltiplos idiomas rapidamente.</p>"
+  },
+  "effects": [],
+  "folder": "BcI6AGseRBTdB7k6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "pn0v5I2bBY3nrZgs",
+  "_key": "!items!pn0v5I2bBY3nrZgs"
 }

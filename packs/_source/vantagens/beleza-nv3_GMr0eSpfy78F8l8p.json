@@ -1,31 +1,31 @@
 {
-    "name": "Beleza Nv3",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "cor",
-        "cost": 60,
-        "description": "<p>O personagem possui uma beleza excepcional, que impressiona a todos ao seu redor. Recebe +3 dados em testes de Social (Carisma) para influenciar ou encantar outras pessoas. Além disso, inimigos podem hesitar em atacá-lo caso não o vejam como uma ameaça imediata.</p>"
-    },
-    "effects": [],
-    "folder": "NVpoRmJQGxXuiA22",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "GMr0eSpfy78F8l8p",
-    "_key": "!items!GMr0eSpfy78F8l8p"
+  "name": "Beleza Nv3",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 60,
+    "description": "<p>O personagem possui uma beleza excepcional, que impressiona a todos ao seu redor. Recebe +3 dados em testes de Social (Carisma) para influenciar ou encantar outras pessoas. Além disso, inimigos podem hesitar em atacá-lo caso não o vejam como uma ameaça imediata.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "GMr0eSpfy78F8l8p",
+  "_key": "!items!GMr0eSpfy78F8l8p"
 }

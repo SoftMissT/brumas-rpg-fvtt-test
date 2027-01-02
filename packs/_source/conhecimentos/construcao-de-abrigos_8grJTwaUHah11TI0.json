@@ -1,34 +1,34 @@
 {
-    "name": "Construção de Abrigos",
-    "type": "knowledge",
-    "img": "systems/brumas-rpg/assets/icons/knowledge.svg",
-    "system": {
-        "level": 1,
-        "attribute": "cor",
-        "nt": 0,
-        "nf": 0,
-        "ns": 0,
-        "highFantasy": false,
-        "description": "<p>Habilidade de criar estruturas seguras e funcionais para proteção contra condições climáticas adversas.</p>"
-    },
-    "effects": [],
-    "folder": "CF37ddsJaNBE89TS",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "8grJTwaUHah11TI0",
-    "_key": "!items!8grJTwaUHah11TI0"
+  "name": "Construção de Abrigos",
+  "type": "knowledge",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_knowledge.webp",
+  "system": {
+    "level": 1,
+    "attribute": "cor",
+    "nt": 0,
+    "nf": 0,
+    "ns": 0,
+    "highFantasy": false,
+    "description": "<p>Habilidade de criar estruturas seguras e funcionais para proteção contra condições climáticas adversas.</p>"
+  },
+  "effects": [],
+  "folder": "CF37ddsJaNBE89TS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "8grJTwaUHah11TI0",
+  "_key": "!items!8grJTwaUHah11TI0"
 }

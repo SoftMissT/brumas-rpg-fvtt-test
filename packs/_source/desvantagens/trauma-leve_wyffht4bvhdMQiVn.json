@@ -1,31 +1,31 @@
 {
-    "name": "Trauma Leve",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "disadvantage",
-        "attribute": "md",
-        "cost": 25,
-        "description": "<p>O personagem possui um trauma ativado por um gatilho específico, causando efeitos menores como distração ou tremores. Sempre que exposto ao gatilho, a situação exigirá +1 sucesso além do definido pelo Narrador em testes sociais e de percepção.</p>"
-    },
-    "effects": [],
-    "folder": "yXg9V7NzUOzmoRLt",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "wyffht4bvhdMQiVn",
-    "_key": "!items!wyffht4bvhdMQiVn"
+  "name": "Trauma Leve",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "md",
+    "cost": 25,
+    "description": "<p>O personagem possui um trauma ativado por um gatilho específico, causando efeitos menores como distração ou tremores. Sempre que exposto ao gatilho, a situação exigirá +1 sucesso além do definido pelo Narrador em testes sociais e de percepção.</p>"
+  },
+  "effects": [],
+  "folder": "yXg9V7NzUOzmoRLt",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "wyffht4bvhdMQiVn",
+  "_key": "!items!wyffht4bvhdMQiVn"
 }

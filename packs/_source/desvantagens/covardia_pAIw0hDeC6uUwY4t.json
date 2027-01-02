@@ -1,31 +1,31 @@
 {
-    "name": "Covardia",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "disadvantage",
-        "attribute": "md",
-        "cost": 35,
-        "description": "<p>O personagem evita qualquer risco físico e só age sob ameaça maior. Sempre que precisar se expor ao perigo, a situação exigirá +2 sucessos além do definido pelo Narrador. Se houver risco de vida, pode tentar resistir com um teste de Oculto (Vontade) Dificuldade 3. Sua reputação sofre, limitando testes de reação de autoridades à Dificuldade 2.</p>"
-    },
-    "effects": [],
-    "folder": "yXg9V7NzUOzmoRLt",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "pAIw0hDeC6uUwY4t",
-    "_key": "!items!pAIw0hDeC6uUwY4t"
+  "name": "Covardia",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "md",
+    "cost": 35,
+    "description": "<p>O personagem evita qualquer risco físico e só age sob ameaça maior. Sempre que precisar se expor ao perigo, a situação exigirá +2 sucessos além do definido pelo Narrador. Se houver risco de vida, pode tentar resistir com um teste de Oculto (Vontade) Dificuldade 3. Sua reputação sofre, limitando testes de reação de autoridades à Dificuldade 2.</p>"
+  },
+  "effects": [],
+  "folder": "yXg9V7NzUOzmoRLt",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "pAIw0hDeC6uUwY4t",
+  "_key": "!items!pAIw0hDeC6uUwY4t"
 }

@@ -1,31 +1,31 @@
 {
-    "name": "Beleza Nv1",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "cor",
-        "cost": 35,
-        "description": "<p>O personagem possui uma aparência acima da média, facilitando interações sociais. Recebe +1 dado em testes de Social (Carisma) para conquistar a aceitação da maioria das pessoas.</p>"
-    },
-    "effects": [],
-    "folder": "NVpoRmJQGxXuiA22",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "dyQCMRb5CCccKv9g",
-    "_key": "!items!dyQCMRb5CCccKv9g"
+  "name": "Beleza Nv1",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 35,
+    "description": "<p>O personagem possui uma aparência acima da média, facilitando interações sociais. Recebe +1 dado em testes de Social (Carisma) para conquistar a aceitação da maioria das pessoas.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "dyQCMRb5CCccKv9g",
+  "_key": "!items!dyQCMRb5CCccKv9g"
 }

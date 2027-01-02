@@ -1,31 +1,31 @@
 {
-    "name": "Olfato Aguçado",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "cor",
-        "cost": 20,
-        "description": "<p>O personagem possui um senso de olfato extremamente apurado, capaz de distinguir odores sutis e rastrear alvos pelo cheiro. Recebe +1 dado em testes de Sobrevivência (Sentidos Aguçados) para detectar ou identificar cheiros específicos. No entanto, ambientes com odores fortes podem ser desconfortáveis para ele.</p>"
-    },
-    "effects": [],
-    "folder": "NVpoRmJQGxXuiA22",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "AwE2UkXEhaOoUDSZ",
-    "_key": "!items!AwE2UkXEhaOoUDSZ"
+  "name": "Olfato Aguçado",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 20,
+    "description": "<p>O personagem possui um senso de olfato extremamente apurado, capaz de distinguir odores sutis e rastrear alvos pelo cheiro. Recebe +1 dado em testes de Sobrevivência (Sentidos Aguçados) para detectar ou identificar cheiros específicos. No entanto, ambientes com odores fortes podem ser desconfortáveis para ele.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "AwE2UkXEhaOoUDSZ",
+  "_key": "!items!AwE2UkXEhaOoUDSZ"
 }

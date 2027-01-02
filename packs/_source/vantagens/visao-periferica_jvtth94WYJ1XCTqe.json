@@ -1,31 +1,31 @@
 {
-    "name": "Visão Periférica",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "advantage",
-        "attribute": "cor",
-        "cost": 35,
-        "description": "<p>O personagem possui um campo de visão ampliado, permitindo notar eventos fora de seu foco principal. Recebe +2 dados em testes de Sobrevivência (Sentidos Aguçados) para perceber movimentações ao seu redor, detectar ameaças próximas e reagir a perigos fora de sua linha direta de visão.</p>"
-    },
-    "effects": [],
-    "folder": "NVpoRmJQGxXuiA22",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "jvtth94WYJ1XCTqe",
-    "_key": "!items!jvtth94WYJ1XCTqe"
+  "name": "Visão Periférica",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "advantage",
+    "attribute": "cor",
+    "cost": 35,
+    "description": "<p>O personagem possui um campo de visão ampliado, permitindo notar eventos fora de seu foco principal. Recebe +2 dados em testes de Sobrevivência (Sentidos Aguçados) para perceber movimentações ao seu redor, detectar ameaças próximas e reagir a perigos fora de sua linha direta de visão.</p>"
+  },
+  "effects": [],
+  "folder": "NVpoRmJQGxXuiA22",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "jvtth94WYJ1XCTqe",
+  "_key": "!items!jvtth94WYJ1XCTqe"
 }

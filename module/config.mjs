@@ -16,25 +16,34 @@ export const SYSTEM_ID = 'brumas-rpg';
 const ATTRIBUTE_KEYS = ['cor', 'md', 'esp'];
 /** Talent keys (p.4, p.16). */
 const TALENTS = TALENT_KEYS;
-/** Icon paths shipped with the system (SVG, original artwork). */
+/** Icon paths shipped with the system (WebP, OMNI-SYSTEM artwork). */
 const ICONS = Object.freeze({
     talents: Object.fromEntries(
-        TALENTS.map((key) => [key, `systems/${SYSTEM_ID}/assets/icons/talent-${key}.svg`])
+        TALENTS.map((key) => [key, `systems/${SYSTEM_ID}/assets/icons/icon_talent_${key}.webp`])
     ),
     items: Object.freeze({
-        knowledge: `systems/${SYSTEM_ID}/assets/icons/knowledge.svg`,
-        peculiarity: `systems/${SYSTEM_ID}/assets/icons/peculiarity.svg`,
-        equipment: `systems/${SYSTEM_ID}/assets/icons/equipment.svg`,
-        power: `systems/${SYSTEM_ID}/assets/icons/power.svg`,
-        talent: `systems/${SYSTEM_ID}/assets/icons/talent-combat.svg`,
+        knowledge: `systems/${SYSTEM_ID}/assets/icons/icon_macro_knowledge.webp`,
+        peculiarity: `systems/${SYSTEM_ID}/assets/icons/icon_macro_peculiarity.webp`,
+        equipment: `systems/${SYSTEM_ID}/assets/icons/icon_macro_equipment.webp`,
+        power: `systems/${SYSTEM_ID}/assets/icons/icon_macro_power.webp`,
+        talent: `systems/${SYSTEM_ID}/assets/icons/icon_macro_talent.webp`,
         equipmentCategories: Object.freeze({
-            item: `systems/${SYSTEM_ID}/assets/icons/item.svg`,
-            consumable: `systems/${SYSTEM_ID}/assets/icons/consumable.svg`,
-            weapon: `systems/${SYSTEM_ID}/assets/icons/weapon.svg`,
-            armor: `systems/${SYSTEM_ID}/assets/icons/armor.svg`,
-            shield: `systems/${SYSTEM_ID}/assets/icons/shield.svg`,
-            tool: `systems/${SYSTEM_ID}/assets/icons/tool.svg`,
+            item: `systems/${SYSTEM_ID}/assets/icons/icon_item.webp`,
+            consumable: `systems/${SYSTEM_ID}/assets/icons/icon_consumable.webp`,
+            weapon: `systems/${SYSTEM_ID}/assets/icons/icon_weapon.webp`,
+            armor: `systems/${SYSTEM_ID}/assets/icons/icon_armor.webp`,
+            shield: `systems/${SYSTEM_ID}/assets/icons/icon_shield.webp`,
+            tool: `systems/${SYSTEM_ID}/assets/icons/icon_tool.webp`,
         }),
+    }),
+    macros: Object.freeze({
+        knowledge: `systems/${SYSTEM_ID}/assets/icons/icon_macro_knowledge.webp`,
+        equipment: `systems/${SYSTEM_ID}/assets/icons/icon_macro_equipment.webp`,
+        peculiarity: `systems/${SYSTEM_ID}/assets/icons/icon_macro_peculiarity.webp`,
+        power: `systems/${SYSTEM_ID}/assets/icons/icon_macro_power.webp`,
+        talent: `systems/${SYSTEM_ID}/assets/icons/icon_macro_talent.webp`,
+        gmPanel: `systems/${SYSTEM_ID}/assets/icons/icon_macro_gm_panel.webp`,
+        bugs: `systems/${SYSTEM_ID}/assets/icons/icon_macro_bugs.webp`,
     }),
 });
 export { TALENT_KEYS };

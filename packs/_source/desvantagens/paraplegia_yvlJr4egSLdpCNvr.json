@@ -1,31 +1,31 @@
 {
-    "name": "Paraplegia",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "disadvantage",
-        "attribute": "cor",
-        "cost": 45,
-        "description": "<p>O personagem não possui controle dos membros inferiores, necessitando de assistência ou adaptações para se locomover. Sempre que realizar um teste de Movimento que dependa das pernas, a situação exigirá +3 sucessos além do definido pelo Narrador, ou pode ser impossível, dependendo do contexto.</p>"
-    },
-    "effects": [],
-    "folder": "oIiQWS2PfstMxWLS",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "yvlJr4egSLdpCNvr",
-    "_key": "!items!yvlJr4egSLdpCNvr"
+  "name": "Paraplegia",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "cor",
+    "cost": 45,
+    "description": "<p>O personagem não possui controle dos membros inferiores, necessitando de assistência ou adaptações para se locomover. Sempre que realizar um teste de Movimento que dependa das pernas, a situação exigirá +3 sucessos além do definido pelo Narrador, ou pode ser impossível, dependendo do contexto.</p>"
+  },
+  "effects": [],
+  "folder": "oIiQWS2PfstMxWLS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "yvlJr4egSLdpCNvr",
+  "_key": "!items!yvlJr4egSLdpCNvr"
 }

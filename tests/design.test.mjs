@@ -94,24 +94,26 @@ test("stylesheet hygiene: focus-visible, reduced motion, dark native selects, no
   }
 });
 
-test("config icons: every shipped SVG path in CONFIG.BRUMAS.icons exists on disk", () => {
+test("config icons: every shipped WebP path in CONFIG.BRUMAS.icons exists on disk", () => {
   const paths = [];
   const walk = (node) => {
     if (typeof node === "string") paths.push(node);
     else if (node && typeof node === "object") Object.values(node).forEach(walk);
   };
   walk(BRUMAS.icons);
-  assert.ok(paths.length >= 12);
+  assert.ok(paths.length >= 18);
   for (const relPath of paths) {
-    assert.match(relPath, /^systems\/brumas-rpg\/assets\/icons\/.+\.svg$/);
+    assert.match(relPath, /^systems\/brumas-rpg\/assets\/icons\/icon_.+\.webp$/);
     assert.ok(existsSync(join(ROOT, relPath.replace(/^systems\/brumas-rpg\//, ""))), `missing icon ${relPath}`);
   }
   const icons = readdirSync(join(ROOT, "assets", "icons"));
   for (const required of [
-    "talent-combat.svg", "talent-movement.svg", "talent-survival.svg", "talent-social.svg", "talent-occult.svg",
-    "knowledge.svg", "peculiarity.svg", "power.svg", "weapon.svg", "armor.svg", "shield.svg"
+    "icon_talent_combat.webp", "icon_talent_movement.webp", "icon_talent_survival.webp", "icon_talent_social.webp", "icon_talent_occult.webp",
+    "icon_macro_knowledge.webp", "icon_macro_peculiarity.webp", "icon_macro_power.webp", "icon_macro_equipment.webp", "icon_macro_talent.webp",
+    "icon_macro_gm_panel.webp", "icon_macro_bugs.webp",
+    "icon_weapon.webp", "icon_armor.webp", "icon_shield.webp", "icon_item.webp", "icon_consumable.webp", "icon_tool.webp"
   ]) {
-    assert.ok(icons.includes(required), `missing asset asset/icons/${required}`);
+    assert.ok(icons.includes(required), `missing asset assets/icons/${required}`);
   }
 });
 

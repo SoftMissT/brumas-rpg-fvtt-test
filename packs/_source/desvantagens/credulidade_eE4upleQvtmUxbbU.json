@@ -1,31 +1,31 @@
 {
-    "name": "Credulidade",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "disadvantage",
-        "attribute": "md",
-        "cost": 40,
-        "description": "<p>O personagem acredita facilmente em qualquer história convincente. Sempre que precisar questionar uma informação duvidosa, a situação exigirá +2 sucessos além do definido pelo Narrador. Pode tentar resistir com um teste de Sobrevivência (Engenhosidade) Dificuldade 2. Sofre +2 sucessos em testes de negociação onde sua credulidade possa ser explorada e nunca pode aprender Detecção de Mentiras.</p>"
-    },
-    "effects": [],
-    "folder": "yXg9V7NzUOzmoRLt",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "eE4upleQvtmUxbbU",
-    "_key": "!items!eE4upleQvtmUxbbU"
+  "name": "Credulidade",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "md",
+    "cost": 40,
+    "description": "<p>O personagem acredita facilmente em qualquer história convincente. Sempre que precisar questionar uma informação duvidosa, a situação exigirá +2 sucessos além do definido pelo Narrador. Pode tentar resistir com um teste de Sobrevivência (Engenhosidade) Dificuldade 2. Sofre +2 sucessos em testes de negociação onde sua credulidade possa ser explorada e nunca pode aprender Detecção de Mentiras.</p>"
+  },
+  "effects": [],
+  "folder": "yXg9V7NzUOzmoRLt",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "eE4upleQvtmUxbbU",
+  "_key": "!items!eE4upleQvtmUxbbU"
 }

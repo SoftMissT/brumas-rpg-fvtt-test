@@ -1,31 +1,31 @@
 {
-    "name": "Vício Ilegal",
-    "type": "peculiarity",
-    "img": "systems/brumas-rpg/assets/icons/peculiarity.svg",
-    "system": {
-        "kind": "disadvantage",
-        "attribute": "cor",
-        "cost": 30,
-        "description": "<p>O personagem é dependente de uma substância ilegal, precisando consumi-la diariamente ou sofrerá penalidades na regeneração de Pontos de Vida e Bônus. Sempre que tentar resistir ao vício, a situação exigirá +2 sucessos além do definido pelo Narrador. NPCs e personagens não usuários tendem a reagir negativamente, aumentando a dificuldade em testes de Social (Carisma, Liderança e Motivação).</p>"
-    },
-    "effects": [],
-    "folder": "oIiQWS2PfstMxWLS",
-    "sort": 0,
-    "ownership": {
-        "default": 0
-    },
-    "flags": {},
-    "_stats": {
-        "compendiumSource": null,
-        "coreVersion": "14.367",
-        "createdTime": 1797724800000,
-        "duplicateSource": null,
-        "exportSource": null,
-        "lastModifiedBy": null,
-        "modifiedTime": 1797724800000,
-        "systemId": "brumas-rpg",
-        "systemVersion": "0.0.1"
-    },
-    "_id": "k8qd0rBjhQ2JMV22",
-    "_key": "!items!k8qd0rBjhQ2JMV22"
+  "name": "Vício Ilegal",
+  "type": "peculiarity",
+  "img": "systems/brumas-rpg/assets/icons/icon_macro_peculiarity.webp",
+  "system": {
+    "kind": "disadvantage",
+    "attribute": "cor",
+    "cost": 30,
+    "description": "<p>O personagem é dependente de uma substância ilegal, precisando consumi-la diariamente ou sofrerá penalidades na regeneração de Pontos de Vida e Bônus. Sempre que tentar resistir ao vício, a situação exigirá +2 sucessos além do definido pelo Narrador. NPCs e personagens não usuários tendem a reagir negativamente, aumentando a dificuldade em testes de Social (Carisma, Liderança e Motivação).</p>"
+  },
+  "effects": [],
+  "folder": "oIiQWS2PfstMxWLS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "coreVersion": "14.367",
+    "createdTime": 1797724800000,
+    "duplicateSource": null,
+    "exportSource": null,
+    "lastModifiedBy": null,
+    "modifiedTime": 1797724800000,
+    "systemId": "brumas-rpg",
+    "systemVersion": "0.0.1"
+  },
+  "_id": "k8qd0rBjhQ2JMV22",
+  "_key": "!items!k8qd0rBjhQ2JMV22"
 }
