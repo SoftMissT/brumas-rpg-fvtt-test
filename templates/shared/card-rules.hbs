@@ -10,7 +10,15 @@
     </header>
     <div class="brumas-card-deck-viewport" role="group" aria-label="{{localize group.label}}">
       {{#each group.cards as |card|}}
-      <article class="brumas-card-deck-card" data-card-deck-card data-card-deck-offset="{{@index}}"{{#unless @first}} aria-hidden="true"{{/unless}}>
+      <article class="brumas-card-deck-card" data-card-deck-card data-card-deck-offset="{{@index}}"
+               data-card-expand role="button" tabindex="0"
+               data-card-name="{{localize card.name}}"
+               data-card-effect="{{localize card.effect}}"
+               data-card-face="{{card.faceImg}}"
+               data-card-suit="{{localize group.label}}"
+               data-card-talent="{{group.talentKey}}"
+               aria-label="{{localize card.name}}"
+               {{#unless @first}} aria-hidden="true"{{/unless}}>
         {{#if card.faceImg}}
         <img class="brumas-card-deck-face" src="{{card.faceImg}}" alt="{{localize card.name}}" loading="lazy">
         {{/if}}
@@ -41,7 +49,13 @@
     </header>
     <ul class="brumas-card-rules-list">
       {{#each group.cards as |card|}}
-      <li class="brumas-card-rules-item">
+      <li class="brumas-card-rules-item" data-card-expand role="button" tabindex="0"
+          data-card-name="{{localize card.name}}"
+          data-card-effect="{{localize card.effect}}"
+          data-card-face="{{card.faceImg}}"
+          data-card-suit="{{localize group.label}}"
+          data-card-talent="{{group.talentKey}}"
+          aria-label="{{localize card.name}}">
         {{#if card.faceImg}}
         <img class="brumas-card-rules-face" src="{{card.faceImg}}" alt="{{localize card.name}}" loading="lazy">
         {{/if}}
@@ -56,3 +70,16 @@
   {{/each}}
 </div>
 {{/if}}
+<div class="brumas-card-zoom-overlay" data-card-zoom hidden role="dialog" aria-modal="true" aria-label="{{localize 'BRUMAS.Deck.rulesTitle'}}">
+  <div class="brumas-card-zoom-dialog">
+    <button type="button" class="brumas-card-zoom-close" data-card-zoom-close aria-label="{{localize 'BRUMAS.Hub.close'}}">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <img class="brumas-card-zoom-face" data-card-zoom-face src="" alt="" hidden>
+    <div class="brumas-card-zoom-meta">
+      <span class="brumas-card-zoom-suit" data-card-zoom-suit></span>
+      <h3 class="brumas-card-zoom-name" data-card-zoom-name></h3>
+      <p class="brumas-card-zoom-effect" data-card-zoom-effect></p>
+    </div>
+  </div>
+</div>

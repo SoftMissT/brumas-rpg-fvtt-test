@@ -664,7 +664,8 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
      * behind the stack as the next card comes forward.
      */
     #bindCardDecks() {
-        const decks = this.element?.querySelectorAll('[data-card-deck]') ?? [];
+        const root = this.element;
+        const decks = root?.querySelectorAll('[data-card-deck]') ?? [];
         for (const deck of decks) {
             const cards = [...deck.querySelectorAll('[data-card-deck-card]')];
             if (!cards.length) continue;
@@ -676,6 +677,7 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
                     const offset = (cardIndex - index + cards.length) % cards.length;
                     card.dataset.cardDeckOffset = String(offset);
                     card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
+                    card.tabIndex = offset === 0 ? 0 : -1;
                 });
                 if (pos) pos.textContent = `${index + 1} / ${cards.length}`;
             };
@@ -687,11 +689,73 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
                 event.stopPropagation();
                 paint(index + 1);
             });
-            deck.querySelector('.brumas-card-deck-viewport')?.addEventListener('click', () => {
-                paint(index + 1);
-            });
             paint(0);
         }
+
+        const zoomOverlay = root?.querySelector('[data-card-zoom]');
+        if (!zoomOverlay) return;
+        const zoomFace = zoomOverlay.querySelector('[data-card-zoom-face]');
+        const zoomSuit = zoomOverlay.querySelector('[data-card-zoom-suit]');
+        const zoomName = zoomOverlay.querySelector('[data-card-zoom-name]');
+        const zoomEffect = zoomOverlay.querySelector('[data-card-zoom-effect]');
+        const closeBtn = zoomOverlay.querySelector('[data-card-zoom-close]');
+
+        const closeZoom = () => {
+            zoomOverlay.hidden = true;
+            zoomOverlay.classList.remove(
+                'brumas-card-theme--combat',
+                'brumas-card-theme--movement',
+                'brumas-card-theme--survival',
+                'brumas-card-theme--social',
+                'brumas-card-theme--occult'
+            );
+        };
+
+        const openZoom = (cardEl) => {
+            const { cardName, cardEffect, cardFace, cardSuit, cardTalent } = cardEl.dataset;
+            if (zoomSuit) zoomSuit.textContent = cardSuit ?? '';
+            if (zoomName) zoomName.textContent = cardName ?? '';
+            if (zoomEffect) zoomEffect.textContent = cardEffect ?? '';
+            if (zoomFace) {
+                if (cardFace) {
+                    zoomFace.src = cardFace;
+                    zoomFace.alt = cardName ?? '';
+                    zoomFace.hidden = false;
+                } else {
+                    zoomFace.hidden = true;
+                }
+            }
+            if (cardTalent) zoomOverlay.classList.add(`brumas-card-theme--${cardTalent}`);
+            zoomOverlay.hidden = false;
+            closeBtn?.focus({ preventScroll: true });
+        };
+
+        for (const el of root.querySelectorAll('[data-card-expand]')) {
+            el.addEventListener('click', (event) => {
+                event.stopPropagation();
+                if (el.hasAttribute('data-card-deck-card') && el.dataset.cardDeckOffset !== '0') return;
+                openZoom(el);
+            });
+            el.addEventListener('keydown', (event) => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                event.stopPropagation();
+                if (el.hasAttribute('data-card-deck-card') && el.dataset.cardDeckOffset !== '0') return;
+                openZoom(el);
+            });
+        }
+
+        closeBtn?.addEventListener('click', closeZoom);
+        zoomOverlay.addEventListener('click', (event) => {
+            if (event.target === zoomOverlay) closeZoom();
+        });
+        root.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !zoomOverlay.hidden) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                closeZoom();
+            }
+        });
     }
     /**
      * Search input: `_query` follows every keystroke, but the re-render waits until typing pauses (200 ms), so the

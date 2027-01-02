@@ -8767,3 +8767,104 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Card Rules Zoom Overlay (Grimório J) */
+[data-card-expand] {
+    cursor: zoom-in;
+}
+
+.brumas-card-zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(8, 7, 13, 0.84);
+    backdrop-filter: blur(6px);
+}
+
+.brumas-card-zoom-overlay[hidden] {
+    display: none;
+}
+
+.brumas-card-zoom-dialog {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(200px, 280px) minmax(240px, 340px);
+    gap: 1.25rem;
+    align-items: center;
+    max-width: 92vw;
+    max-height: 88vh;
+    padding: 1.4rem;
+    border-radius: 14px;
+    background: var(--br-surface-raised, #1b1826);
+    border: 1px solid var(--br-gold, #e2bd6c);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+.brumas-card-zoom-face {
+    width: 100%;
+    height: auto;
+    max-height: 68vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+.brumas-card-zoom-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.brumas-card-zoom-suit {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--br-gold-light, #f3d999);
+}
+
+.brumas-card-zoom-name {
+    margin: 0;
+    font-family: var(--br-font-display);
+    font-size: 1.35rem;
+    color: var(--br-text, #f5f2ea);
+}
+
+.brumas-card-zoom-effect {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--br-text-dim, #cbc5b8);
+}
+
+.brumas-card-zoom-close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(14, 12, 20, 0.78);
+    color: var(--br-text, #f5f2ea);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brumas-card-zoom-close:focus-visible,
+[data-card-expand]:focus-visible {
+    outline: 2px solid var(--br-gold-light, #f3d999);
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    .brumas-card-zoom-dialog {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
