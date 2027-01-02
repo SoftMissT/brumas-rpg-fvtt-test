@@ -993,7 +993,10 @@
         "tags": "Etiquetas",
         "icon": "Icono",
         "commands": "Comandos personalizados",
-        "commandsHint": "Un comando por línea (ej.: scan, unlock). Aparecen en el lector."
+        "commandsHint": "Un comando por línea (ej.: scan, unlock). Aparecen en el lector.",
+        "puzzleType": "Tipo de Rompecabezas / Minijuego",
+        "puzzleAnswer": "Clave / Contraseña / Secuencia",
+        "puzzleAnswerHint": "Terminal: contraseña · Bóveda: código 3-6 dígitos (ej: 4729) · Cifrado: 7 | FRASE · Secuencia: Luna, Sol, Cuervo · Lights Out: casillas (ej: 0, 4, 8)."
       },
       "Presentation": {
         "standard": "Estándar",
@@ -1060,6 +1063,15 @@
       },
       "Icon": {
         "auto": "Automático (icono del modelo)"
+      },
+      "PuzzleType": {
+        "none": "Sin rompecabezas (abierto)",
+        "symbols": "Conectar Símbolos",
+        "terminal": "Terminal Interactivo (Comandos y Contraseña)",
+        "vault": "Bóveda Rotativa (Combinación Parcial)",
+        "cipher": "Disco de Cifrado César",
+        "sequence": "Secuencia Arcana (Memoria / Simon Says)",
+        "lights": "Minijuego: Tablero de Sellos (Lights Out 3×3)"
       }
     }
   }

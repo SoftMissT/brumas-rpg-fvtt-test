@@ -3,9 +3,17 @@
  * (mesmo padrão de Missões/Dossiê) + lógica pura do puzzle de ligar símbolos para decifrar o conteúdo.
  * Zero globais do Foundry: o painel e o hub só passam e recebem dados simples.
  */
+import { ACERVO_PUZZLE_TYPES } from './acervo-puzzles.mjs';
+
 export const ACERVO_SETTING = 'acervo';
 export const ACERVO_VISIBILITIES = Object.freeze(['hidden', 'gmOnly', 'public', 'selected']);
-export const ACERVO_CONTENT_TYPES = Object.freeze(['document', 'clue', 'log', 'transmission', 'map']);
+export const ACERVO_CONTENT_TYPES = Object.freeze([
+    'document',
+    'clue',
+    'log',
+    'transmission',
+    'map',
+]);
 export const ACERVO_PRESENTATIONS = Object.freeze([
     'standard',
     'book',
@@ -180,7 +188,9 @@ export function normalizeAcervoEntry(raw = {}) {
         systemName: String(raw.systemName ?? '').trim(),
         tags: normalizeTags(raw.tags),
         commands: normalizeCommands(raw.commands),
-        presentation: ACERVO_PRESENTATIONS.includes(raw.presentation) ? raw.presentation : 'standard',
+        presentation: ACERVO_PRESENTATIONS.includes(raw.presentation)
+            ? raw.presentation
+            : 'standard',
         theme: ACERVO_THEMES.includes(raw.theme) ? raw.theme : 'default',
         animation: ACERVO_ANIMATIONS.includes(raw.animation) ? raw.animation : 'none',
         framing: ACERVO_FRAMINGS.includes(raw.framing) ? raw.framing : 'cover',
@@ -188,8 +198,10 @@ export function normalizeAcervoEntry(raw = {}) {
         markerColor: acervoAccentColor(raw.markerColor),
         content: String(raw.content ?? ''),
         puzzle: {
+            type: ACERVO_PUZZLE_TYPES.includes(puzzle.type) ? puzzle.type : 'symbols',
             prompt: String(puzzle.prompt ?? '').trim(),
             pairs: String(puzzle.pairs ?? '').trim(),
+            answer: String(puzzle.answer ?? '').trim(),
         },
         updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : Date.now(),
     };
@@ -207,19 +219,28 @@ export function filterAcervoForUser(entries = [], { isGM = false, userId = '' } 
         .filter((entry) => {
             if (isGM) return true;
             if (entry.visibility === 'public') return true;
-            if (entry.visibility === 'selected') return Boolean(viewer) && entry.playerIds.includes(viewer);
+            if (entry.visibility === 'selected')
+                return Boolean(viewer) && entry.playerIds.includes(viewer);
             return false;
         });
 }
 
 /** Free-text filter (name, system name, content type, tags, commands) — accent and case insensitive. */
 export function filterAcervoEntries(entries = [], query = '') {
-    const list = (Array.isArray(entries) ? entries : []).map((entry) => normalizeAcervoEntry(entry));
+    const list = (Array.isArray(entries) ? entries : []).map((entry) =>
+        normalizeAcervoEntry(entry)
+    );
     const needle = normalizeText(query);
     if (!needle) return list;
     return list.filter((entry) =>
         normalizeText(
-            [entry.name, entry.systemName, entry.contentType, ...entry.tags, ...entry.commands].join(' ')
+            [
+                entry.name,
+                entry.systemName,
+                entry.contentType,
+                ...entry.tags,
+                ...entry.commands,
+            ].join(' ')
         ).includes(needle)
     );
 }
@@ -234,7 +255,9 @@ function normalizeText(value) {
 
 /** Insert or replace an entry by id, returning a new array (new entries go first). */
 export function upsertAcervoEntry(entries = [], draft = {}) {
-    const list = (Array.isArray(entries) ? entries : []).map((entry) => normalizeAcervoEntry(entry));
+    const list = (Array.isArray(entries) ? entries : []).map((entry) =>
+        normalizeAcervoEntry(entry)
+    );
     const existing = list.find((entry) => entry.id === draft.id);
     const entry = normalizeAcervoEntry({ ...(existing ?? {}), ...draft, updatedAt: Date.now() });
     const idx = list.findIndex((item) => item.id === entry.id);
@@ -328,8 +351,14 @@ export function isAcervoPuzzleSolved(state, solutionEdges = []) {
     return have.every((edge) => want.has(edgeKey(edge.a, edge.b)));
 }
 
-/** Active puzzle: at least two symbols and one pair to connect. */
-export function isAcervoPuzzleActive(pairsText = '') {
-    const puzzle = parseAcervoPairs(pairsText);
+/** Active puzzle: supports legacy `pairsText` string OR full `puzzle` object across all 6 types. */
+export function isAcervoPuzzleActive(puzzleOrPairs = '') {
+    if (puzzleOrPairs && typeof puzzleOrPairs === 'object') {
+        const type = puzzleOrPairs.type ?? 'symbols';
+        if (type === 'none') return false;
+        if (type === 'symbols') return isAcervoPuzzleActive(puzzleOrPairs.pairs ?? '');
+        return ACERVO_PUZZLE_TYPES.includes(type);
+    }
+    const puzzle = parseAcervoPairs(puzzleOrPairs);
     return puzzle.nodes.length >= 2 && puzzle.edges.length > 0;
 }

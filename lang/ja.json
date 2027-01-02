@@ -974,26 +974,29 @@
       "empty": "表示できるアーカイブページはまだありません。",
       "nameRequired": "アーカイブの名前を入力してください。",
       "Field": {
-        "presentation": "表示モデル",
-        "theme": "テーマ",
-        "animation": "アニメーション",
-        "framing": "フレーミング",
-        "image": "画像（パスまたはURL、任意）",
-        "markerColor": "マーカー色（#RRGGBB）",
-        "content": "内容",
-        "prompt": "謎解きの指示",
-        "pairs": "つなぐペア（1行に1つ: A | B）",
-        "pairsHint": "各行が2つの記号をつなぎます。正しいペアをすべてつなぐと内容が表示されます。",
-        "visibility": "公開範囲",
-        "contentType": "コンテンツの種類",
-        "players": "選択したプレイヤー",
-        "playersHint": "公開範囲が「選択したプレイヤー」のときに使います。",
-        "noPlayers": "このワールドにプレイヤーはいません。",
-        "systemName": "システム名",
-        "tags": "タグ",
-        "icon": "アイコン",
-        "commands": "カスタムコマンド",
-        "commandsHint": "1行に1つ（例: scan、unlock）。リーダーに表示されます。"
+        "presentation": "Presentation model",
+        "theme": "Visual theme",
+        "animation": "Animation",
+        "framing": "Framing",
+        "image": "Image (path or URL, optional)",
+        "markerColor": "Marker color (#RRGGBB)",
+        "content": "Content",
+        "prompt": "Puzzle prompt or instruction",
+        "pairs": "Pairs to connect (one per line: A | B)",
+        "pairsHint": "Each line links two symbols. The content only appears after the player connects every correct pair.",
+        "visibility": "Visibility",
+        "contentType": "Content type",
+        "players": "Selected players",
+        "playersHint": "Used when visibility is \"Selected players\".",
+        "noPlayers": "No players in this world.",
+        "systemName": "System name",
+        "tags": "Tags",
+        "icon": "Icon",
+        "commands": "Custom commands",
+        "commandsHint": "One command per line (e.g. scan, unlock). They appear in the reader.",
+        "puzzleType": "Puzzle / Minigame Type",
+        "puzzleAnswer": "Key / Password / Sequence",
+        "puzzleAnswerHint": "Terminal: password (e.g. beacon) · Vault: 3-6 digit code (e.g. 4729) · Cipher: 7 | PHRASE · Sequence: Moon, Sun, Raven · Lights Out: seed tiles (e.g. 0, 4, 8)."
       },
       "Presentation": {
         "standard": "標準",
@@ -1060,6 +1063,15 @@
       },
       "Icon": {
         "auto": "自動（表示モデルのアイコン）"
+      },
+      "PuzzleType": {
+        "none": "No puzzle (unlocked)",
+        "symbols": "Connect the Symbols",
+        "terminal": "Interactive Terminal (Commands & Password)",
+        "vault": "Rotating Vault (Partial Combination)",
+        "cipher": "Caesar Cipher Wheel",
+        "sequence": "Arcane Sequence (Memory / Simon Says)",
+        "lights": "Minigame: Sigil Board (Lights Out 3×3)"
       }
     }
   }

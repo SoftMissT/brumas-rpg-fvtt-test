@@ -26,13 +26,18 @@ import {
     parseAcervoPairs,
     upsertAcervoEntry,
 } from '../rules/acervo.mjs';
+import { ACERVO_PUZZLE_TYPE_LABELS } from '../rules/acervo-puzzles.mjs';
 import { mountAcervoPuzzle } from './acervo-puzzle.mjs';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /** Select options for the edit form. */
 function optionsFor(labels, current) {
-    return Object.entries(labels).map(([key, label]) => ({ key, label, selected: key === current }));
+    return Object.entries(labels).map(([key, label]) => ({
+        key,
+        label,
+        selected: key === current,
+    }));
 }
 
 function storedEntries() {
@@ -125,18 +130,33 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             context.visibilityOptions = optionsFor(ACERVO_VISIBILITY_LABELS, entry.visibility);
             context.playerOptions = (game.users?.contents ?? [])
                 .filter((user) => !user.isGM)
-                .map((user) => ({ id: user.id, name: user.name, selected: entry.playerIds.includes(user.id) }));
-            context.presentationOptions = optionsFor(ACERVO_PRESENTATION_LABELS, entry.presentation);
+                .map((user) => ({
+                    id: user.id,
+                    name: user.name,
+                    selected: entry.playerIds.includes(user.id),
+                }));
+            context.presentationOptions = optionsFor(
+                ACERVO_PRESENTATION_LABELS,
+                entry.presentation
+            );
             context.themeOptions = optionsFor(ACERVO_THEME_LABELS, entry.theme);
             context.animationOptions = optionsFor(ACERVO_ANIMATION_LABELS, entry.animation);
             context.framingOptions = optionsFor(ACERVO_FRAMING_LABELS, entry.framing);
-            context.iconChoices = ACERVO_ICONS.map((icon) => ({ icon, selected: entry.icon === icon }));
+            context.puzzleTypeOptions = optionsFor(
+                ACERVO_PUZZLE_TYPE_LABELS,
+                entry.puzzle.type ?? 'symbols'
+            );
+            context.iconChoices = ACERVO_ICONS.map((icon) => ({
+                icon,
+                selected: entry.icon === icon,
+            }));
             context.tagsText = entry.tags.join(', ');
             context.commandsText = entry.commands.join('\n');
             return context;
         }
 
-        const active = isAcervoPuzzleActive(entry.puzzle.pairs);
+        const puzzleType = entry.puzzle.type ?? 'symbols';
+        const active = isAcervoPuzzleActive(entry.puzzle);
         const accent = acervoAccentColor(entry.markerColor);
         context.name = entry.name;
         context.canEdit = isGM;
@@ -151,16 +171,26 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             systemName: entry.systemName,
             tags: entry.tags,
             commands: entry.commands,
+            commandsJson: JSON.stringify(entry.commands ?? []),
+            puzzleType,
+            isSymbolsPuzzle: puzzleType === 'symbols',
+            puzzleAnswer: entry.puzzle.answer ?? '',
             prompt: entry.puzzle.prompt,
             pairs: entry.puzzle.pairs,
             accentStyle: accent ? `--brumas-acervo-accent: ${accent};` : '',
             puzzleActive: active,
-            nodes: active ? acervoPuzzleLayout(parseAcervoPairs(entry.puzzle.pairs).nodes) : [],
+            nodes:
+                active && puzzleType === 'symbols'
+                    ? acervoPuzzleLayout(parseAcervoPairs(entry.puzzle.pairs).nodes)
+                    : [],
             // O Mestre vê o conteúdo sempre; o jogador decifra o puzzle primeiro.
             contentHidden: active && !isGM,
-            enriched: await foundry.applications.ux.TextEditor.implementation.enrichHTML(entry.content, {
-                secrets: isGM,
-            }),
+            enriched: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                entry.content,
+                {
+                    secrets: isGM,
+                }
+            ),
         };
         return context;
     }
@@ -207,7 +237,11 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             rejectClose: false,
         });
         if (confirmed !== true) return;
-        await game.settings.set(SYSTEM_ID, ACERVO_SETTING, deleteAcervoEntry(storedEntries(), entry.id));
+        await game.settings.set(
+            SYSTEM_ID,
+            ACERVO_SETTING,
+            deleteAcervoEntry(storedEntries(), entry.id)
+        );
         await this.close();
     }
 
@@ -238,7 +272,12 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
                 imageUrl: data.imageUrl,
                 markerColor: data.markerColor,
                 content: data.content,
-                puzzle: { prompt: data.prompt, pairs: data.pairs },
+                puzzle: {
+                    type: data.puzzleType ?? 'symbols',
+                    prompt: data.prompt,
+                    pairs: data.pairs,
+                    answer: data.puzzleAnswer ?? '',
+                },
             })
         );
         this._edit = false;

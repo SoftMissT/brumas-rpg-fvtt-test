@@ -126,8 +126,21 @@
     <fieldset class="brumas-acervo-edit-group">
       <legend>{{localize "BRUMAS.Acervo.Puzzle.title"}}</legend>
       <div class="form-group">
+        <label for="brumas-acervo-puzzle-type">{{localize "BRUMAS.Acervo.Field.puzzleType"}}</label>
+        <select id="brumas-acervo-puzzle-type" name="puzzleType">
+          {{#each puzzleTypeOptions as |option|}}
+          <option value="{{option.key}}"{{#if option.selected}} selected{{/if}}>{{localize option.label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group">
         <label for="brumas-acervo-prompt">{{localize "BRUMAS.Acervo.Field.prompt"}}</label>
         <input type="text" id="brumas-acervo-prompt" name="prompt" value="{{entry.puzzle.prompt}}">
+      </div>
+      <div class="form-group">
+        <label for="brumas-acervo-puzzle-answer">{{localize "BRUMAS.Acervo.Field.puzzleAnswer"}}</label>
+        <input type="text" id="brumas-acervo-puzzle-answer" name="puzzleAnswer" value="{{entry.puzzle.answer}}" placeholder="Ex: brumas | 4729 | 7 | SEGREDO | Lua, Sol, Corvo">
+        <p class="brumas-acervo-hint">{{localize "BRUMAS.Acervo.Field.puzzleAnswerHint"}}</p>
       </div>
       <div class="form-group">
         <label for="brumas-acervo-pairs">{{localize "BRUMAS.Acervo.Field.pairs"}}</label>
@@ -201,12 +214,18 @@
     </div>
     {{/if}}
     {{#if acervo.puzzleActive}}
-    <section class="brumas-acervo-puzzle" data-acervo-puzzle data-acervo-pairs="{{acervo.pairs}}"
+    <section class="brumas-acervo-puzzle brumas-acervo-puzzle--{{acervo.puzzleType}}"
+             data-acervo-puzzle
+             data-acervo-puzzle-type="{{acervo.puzzleType}}"
+             data-acervo-pairs="{{acervo.pairs}}"
+             data-acervo-answer="{{acervo.puzzleAnswer}}"
+             data-acervo-commands="{{acervo.commandsJson}}"
              data-acervo-solved-label="{{localize 'BRUMAS.Acervo.Puzzle.solved'}}"
              aria-label="{{localize 'BRUMAS.Acervo.Puzzle.title'}}">
       {{#if acervo.prompt}}
       <p class="brumas-acervo-prompt">{{acervo.prompt}}</p>
       {{/if}}
+      {{#if acervo.isSymbolsPuzzle}}
       <p class="brumas-acervo-hint">{{localize "BRUMAS.Acervo.Puzzle.hint"}}</p>
       <div class="brumas-acervo-board">
         <svg class="brumas-acervo-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -224,6 +243,9 @@
           <span>{{localize "BRUMAS.Acervo.Puzzle.reset"}}</span>
         </button>
       </div>
+      {{else}}
+      <div class="brumas-acervo-stage" data-acervo-stage></div>
+      {{/if}}
       <p class="brumas-acervo-status" data-acervo-status aria-live="polite"></p>
     </section>
     {{/if}}

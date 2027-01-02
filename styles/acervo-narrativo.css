@@ -1,6 +1,261 @@
-/* Acervo Narrativo subsystem stylesheet (P2+) */
+/* Acervo Narrativo subsystem stylesheet (P2+ interactive puzzles & minigames) */
 .brumas-acervo-icon-option input:focus-visible + i,
 .brumas-acervo-player input:focus-visible {
     outline: 2px solid var(--br-gold-light, #f3d999);
     outline-offset: 2px;
+}
+
+.brumas-acervo-stage {
+    margin-top: 0.65rem;
+}
+
+/* 2. CRT Terminal Puzzle */
+.brumas-pz-terminal {
+    background: #070d0a;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    box-shadow: inset 0 0 28px rgba(16, 185, 129, 0.14);
+}
+
+.brumas-pz-term-log {
+    max-height: 185px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.82rem;
+    color: #a7f3d0;
+}
+
+.brumas-pz-term-line {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.brumas-pz-term-line--sys {
+    color: #34d399;
+    font-weight: 700;
+}
+
+.brumas-pz-term-line--cmd {
+    color: #fde68a;
+}
+
+.brumas-pz-term-line--ok {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+.brumas-pz-term-line--err {
+    color: #fb7185;
+}
+
+.brumas-pz-term-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.brumas-pz-term-prompt {
+    color: #34d399;
+    font-weight: 700;
+}
+
+.brumas-pz-term-input {
+    flex: 1;
+    background: rgba(6, 20, 14, 0.9);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 5px;
+    color: #ecfdf5;
+    padding: 0.35rem 0.55rem;
+    font-family: inherit;
+    font-size: 0.84rem;
+}
+
+/* 3. Rotating Vault Combination */
+.brumas-pz-vault {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brumas-pz-dials {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.brumas-pz-dial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 54px;
+    background: linear-gradient(180deg, #1b172a, #0e0b18);
+    border: 1px solid rgba(226, 189, 108, 0.45);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.brumas-pz-dial-btn {
+    width: 100%;
+    padding: 0.22rem 0;
+    background: rgba(226, 189, 108, 0.12);
+    border: 0;
+    color: var(--br-gold-light, #f3d999);
+    cursor: pointer;
+    font-size: 0.72rem;
+}
+
+.brumas-pz-dial-btn:hover {
+    background: rgba(226, 189, 108, 0.26);
+}
+
+.brumas-pz-dial-val {
+    padding: 0.45rem 0;
+    font-family: var(--br-font-display, Georgia, serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* 4. Live Caesar Cipher */
+.brumas-pz-cipher {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.brumas-pz-cipher-box {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    background: rgba(12, 10, 22, 0.85);
+    border: 1px solid rgba(226, 189, 108, 0.35);
+    font-family: 'Cascadia Code', Consolas, monospace;
+    font-size: 0.96rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    color: #fde68a;
+}
+
+.brumas-pz-cipher-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.brumas-pz-cipher-controls input[type='range'] {
+    flex: 1;
+}
+
+.brumas-pz-cipher-shift {
+    min-width: 72px;
+    text-align: right;
+    font-size: 0.82rem;
+    color: var(--br-gold-light, #f3d999);
+}
+
+/* 5. Arcane Sequence (Simon Says) */
+.brumas-pz-sequence {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    align-items: center;
+}
+
+.brumas-pz-seq-pads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    justify-content: center;
+}
+
+.brumas-pz-seq-pad {
+    min-width: 96px;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid rgba(186, 53, 242, 0.48);
+    background: rgba(24, 16, 44, 0.85);
+    color: #f5f2ea;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 140ms ease-out, background 140ms ease-out, box-shadow 140ms ease-out;
+}
+
+.brumas-pz-seq-pad.is-lit,
+.brumas-pz-seq-pad:active {
+    transform: scale(1.06);
+    background: rgba(186, 53, 242, 0.75);
+    box-shadow: 0 0 22px rgba(253, 224, 71, 0.75);
+    border-color: #fde047;
+    color: #ffffff;
+}
+
+.brumas-pz-seq-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.brumas-pz-seq-progress {
+    font-size: 0.84rem;
+    color: var(--br-gold-light, #f3d999);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 6. Lights Out 3x3 Sigil Board */
+.brumas-pz-lights {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.brumas-pz-lights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 62px);
+    gap: 0.45rem;
+}
+
+.brumas-pz-light-cell {
+    width: 62px;
+    height: 62px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(15, 13, 26, 0.88);
+    color: rgba(255, 255, 255, 0.22);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: transform 140ms ease-out, background 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.brumas-pz-light-cell.is-lit {
+    background: radial-gradient(circle, #fde047 0%, #d97706 75%);
+    border-color: #fef08a;
+    color: #1c1205;
+    box-shadow: 0 0 18px rgba(253, 224, 71, 0.65);
+}
+
+.brumas-pz-light-cell:active {
+    transform: scale(0.94);
+}
+
+.brumas-pz-feedback {
+    margin: 0;
+    font-size: 0.82rem;
+    text-align: center;
+    color: var(--br-text-dim, #cbc5b8);
+}
+
+.brumas-pz-feedback.is-ok {
+    color: #4ade80;
+    font-weight: 600;
 }

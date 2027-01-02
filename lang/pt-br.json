@@ -993,7 +993,10 @@
         "tags": "Tags",
         "icon": "Ícone",
         "commands": "Comandos personalizados",
-        "commandsHint": "Um comando por linha (ex.: scan, unlock). Aparecem no leitor."
+        "commandsHint": "Um comando por linha (ex.: scan, unlock). Aparecem no leitor.",
+        "puzzleType": "Tipo de Puzzle / Minigame",
+        "puzzleAnswer": "Chave / Senha / Sequência",
+        "puzzleAnswerHint": "Terminal: senha (ex: farol) · Cofre: código 3-6 dígitos (ex: 4729) · Cifra: 7 | FRASE · Sequência: Lua, Sol, Corvo · Lights Out: casas iniciais (ex: 0, 4, 8)."
       },
       "Presentation": {
         "standard": "Padrão",
@@ -1060,6 +1063,15 @@
       },
       "Icon": {
         "auto": "Automático (ícone do modelo)"
+      },
+      "PuzzleType": {
+        "none": "Sem puzzle (aberto)",
+        "symbols": "Ligar os Símbolos",
+        "terminal": "Terminal Interativo (Comandos & Senha)",
+        "vault": "Cofre Rotativo (Combinação Parcial)",
+        "cipher": "Disco de Cifra de César",
+        "sequence": "Sequência Arcana (Memória / Simon Says)",
+        "lights": "Minigame: Tabuleiro de Selos (Lights Out 3×3)"
       }
     }
   }
