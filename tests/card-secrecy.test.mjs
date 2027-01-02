@@ -97,15 +97,16 @@ test("earned-card pop-up: gated for the GM in the rolls, the chat claim and the 
   assert.doesNotMatch(fx, /return \{ kept: (true|false), card \}/);
 });
 
-test("card tabletop broadcast fires ONLY on playExtraCard (never on draw) and ships all 5 VFX plates + 5 audio stingers", () => {
+test("draw broadcasts card-back ONLY (never face/id) while play broadcasts Master Duel invocation with 5 VFX plates + 5 stingers", () => {
   const actor = read("module/documents/actor.mjs");
-  assert.doesNotMatch(actor, /broadcastCardSurprise/, "drawing a card must not broadcast to other players or GM");
-  assert.match(actor, /broadcastCardPlay\(/, "playing a card must trigger Yu-Gi-Oh tabletop broadcast");
+  assert.match(actor, /broadcastCardSurprise\(\{[\s\S]*?playLocal:\s*false/, "draw must show card-back only to other players and GM");
+  assert.match(actor, /broadcastCardPlay\(/, "playing a card must trigger Master Duel tabletop invocation");
 
   const fx = read("module/fx/tabletop-fx.mjs");
   assert.match(fx, /export function playCardPlayFx\(/);
   assert.match(fx, /export function broadcastCardPlay\(/);
-  assert.doesNotMatch(fx, /payload\.type === 'cardSurprise'/, "socket listener must not display card draws to other players");
+  assert.match(fx, /payload\.type === 'cardSurprise'/);
+  assert.match(fx, /payload\.type === 'cardPlay'/);
 
   for (const talent of ["combat", "movement", "survival", "social", "occult"]) {
     assert.ok(existsSync(join(ROOT, "assets", "fx", `card-invoke-${talent}.webm`)), `missing VFX plate for ${talent}`);

@@ -149,6 +149,8 @@ export function playCardPlayFx({
     const stage = document.createElement('div');
     stage.className = `brumas-fx-card-play brumas-card-theme--${escapeHtml(safeTalent)}`;
     stage.innerHTML = `
+    <div class="brumas-fx-vignette" aria-hidden="true"></div>
+    <div class="brumas-fx-impact-flash" aria-hidden="true"></div>
     <video class="brumas-fx-vfx-plate" src="${escapeHtml(vfxSrc)}" autoplay muted playsinline aria-hidden="true"></video>
     <div class="brumas-fx-ygo-stage" aria-hidden="true">
       <div class="brumas-fx-ygo-card">
@@ -157,6 +159,7 @@ export function playCardPlayFx({
         </div>
         <div class="brumas-fx-ygo-face brumas-fx-ygo-face--front">
           ${faceImg ? `<img src="${escapeHtml(faceImg)}" alt="${escapeHtml(cardName)}">` : ''}
+          <span class="brumas-fx-foil-sweep" aria-hidden="true"></span>
         </div>
       </div>
     </div>
@@ -191,6 +194,9 @@ export function registerTabletopFx() {
         if (!payload || typeof payload !== 'object') return;
         if (payload.type === 'coinDrop') {
             playCoinDropFx(payload);
+        } else if (payload.type === 'cardSurprise') {
+            if (payload.senderId && payload.senderId === game.user?.id) return;
+            playCardSurpriseFx(payload);
         } else if (payload.type === 'cardPlay') {
             if (payload.senderId && payload.senderId === game.user?.id) return;
             playCardPlayFx(payload);
@@ -271,7 +277,12 @@ export async function promptEarnedCard(actor, talent) {
     const cardCfg = config.extraActionCards[card.id];
     const backImg = config.cardBacks?.[cardTalent] ?? config.cardBacks?.combat;
     const faceImg = config.cardFaces?.[card.id] ?? '';
-    // Operator rule: drawing a card is 100% private to the owning player (no broadcast to others or GM).
+    // Master Duel style draw: show OTHER players and the GM that a card was drawn (card-back + suit ONLY, never face/id).
+    broadcastCardSurprise({
+        talent: cardTalent,
+        actorName: actor.name,
+        playLocal: false,
+    });
     // Build Pop-up for the rolling player: reveal the card + Keep / Replace (if 3/3) / Discard.
     const hand = [...(actor.system.cards ?? [])];
     const isFull = hand.length >= CARD_HAND_MAX;

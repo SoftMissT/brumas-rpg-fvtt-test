@@ -8891,12 +8891,57 @@
 
 .brumas-fx-vfx-plate {
     position: absolute;
+    z-index: 1;
     width: min(560px, 84vmin);
     height: min(560px, 84vmin);
     object-fit: contain;
     mix-blend-mode: screen;
     opacity: 0.92;
     pointer-events: none;
+}
+
+.brumas-fx-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(circle at center, rgba(10, 8, 18, 0.25) 0%, rgba(6, 5, 12, 0.82) 75%);
+    animation: brumas-ygo-vignette 320ms ease-out forwards;
+    pointer-events: none;
+}
+
+.brumas-fx-impact-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    background: radial-gradient(circle at center, rgba(255, 250, 230, 0.65) 0%, transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+    animation: brumas-ygo-flash 260ms ease-out 560ms forwards;
+}
+
+.brumas-fx-foil-sweep {
+    position: absolute;
+    inset: -30%;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+    transform: translateX(-140%);
+    animation: brumas-ygo-foil 650ms cubic-bezier(0.22, 1, 0.36, 1) 820ms forwards;
+    pointer-events: none;
+}
+
+@keyframes brumas-ygo-vignette {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes brumas-ygo-flash {
+    0% { opacity: 0; }
+    25% { opacity: 0.9; }
+    100% { opacity: 0; }
+}
+
+@keyframes brumas-ygo-foil {
+    0% { transform: translateX(-140%); }
+    100% { transform: translateX(140%); }
 }
 
 .brumas-fx-ygo-stage {

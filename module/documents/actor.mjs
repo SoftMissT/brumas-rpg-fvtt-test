@@ -4,7 +4,7 @@
  */
 import { BrumasRoll } from '../rolls/brumas-roll.mjs';
 import { rollBreakdownView } from '../rolls/roll-breakdown.mjs';
-import { broadcastCardPlay, broadcastCoinDrop, promptEarnedCard } from '../fx/tabletop-fx.mjs';
+import { broadcastCardPlay, broadcastCardSurprise, broadcastCoinDrop, promptEarnedCard } from '../fx/tabletop-fx.mjs';
 import { requestDrawFromWorldDeck, returnCardToDiscard } from '../cards/extra-deck.mjs';
 import {
     CARD_HAND_MAX,
@@ -766,6 +766,12 @@ export class BrumasActor extends foundry.documents.Actor {
             patch['system.pendingCardDraws'] = pending;
         }
         await this.update(patch);
+        // Show other players and the GM that a card of this suit was drawn (card-back ONLY, face stays private).
+        broadcastCardSurprise({
+            talent: card.talent ?? talent,
+            actorName: this.name,
+            playLocal: false,
+        });
         return card;
     }
     /**
