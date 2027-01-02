@@ -182,23 +182,25 @@ export function mountCardCinematicCanvas(container, { talent = 'combat', mode = 
         ctx.arc(0, 0, portalRadius * 1.25, 0, Math.PI * 2);
         ctx.fill();
 
-        // Rotating double rings + polygon sigil
-        ctx.globalAlpha = 0.85 * fadeOut;
-        ctx.strokeStyle = theme.primary;
-        ctx.lineWidth = 3 * dpr;
-        ctx.beginPath();
-        ctx.arc(0, 0, portalRadius, 0, Math.PI * 2);
-        ctx.stroke();
+        // Rotating double rings + polygon sigil (draw mode only; play mode uses the Magic1+Logo.obj WebM circle)
+        if (mode === 'draw') {
+            ctx.globalAlpha = 0.85 * fadeOut;
+            ctx.strokeStyle = theme.primary;
+            ctx.lineWidth = 3 * dpr;
+            ctx.beginPath();
+            ctx.arc(0, 0, portalRadius, 0, Math.PI * 2);
+            ctx.stroke();
 
-        ctx.strokeStyle = theme.core;
-        ctx.lineWidth = 2 * dpr;
-        drawPolygon(0, 0, portalRadius * 0.84, theme.ringSides, elapsed * 0.0014);
-        ctx.stroke();
+            ctx.strokeStyle = theme.core;
+            ctx.lineWidth = 2 * dpr;
+            drawPolygon(0, 0, portalRadius * 0.84, theme.ringSides, elapsed * 0.0014);
+            ctx.stroke();
 
-        ctx.strokeStyle = theme.secondary;
-        ctx.lineWidth = 2 * dpr;
-        drawPolygon(0, 0, portalRadius * 0.62, theme.ringSides, -elapsed * 0.0021);
-        ctx.stroke();
+            ctx.strokeStyle = theme.secondary;
+            ctx.lineWidth = 2 * dpr;
+            drawPolygon(0, 0, portalRadius * 0.62, theme.ringSides, -elapsed * 0.0021);
+            ctx.stroke();
+        }
         ctx.restore();
 
         // 3. Double Impact Shockwave at t = 440ms (play) / 200ms (draw)
