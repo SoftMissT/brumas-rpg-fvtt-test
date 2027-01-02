@@ -2,7 +2,7 @@
 // Interface seal: view models, templates and the claim/pop-up gates. No Foundry stub: rules are pure.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -95,4 +95,20 @@ test("earned-card pop-up: gated for the GM in the rolls, the chat claim and the 
   assert.match(fx, /isGM\s*\?\s*i18n\.localize\(["']BRUMAS\.Cards\.keptNoticeGeneric["']\)/);
   // The pop-up result does not hand the drawn card back to callers (macros/console).
   assert.doesNotMatch(fx, /return \{ kept: (true|false), card \}/);
+});
+
+test("card tabletop broadcast fires ONLY on playExtraCard (never on draw) and ships all 5 VFX plates + 5 audio stingers", () => {
+  const actor = read("module/documents/actor.mjs");
+  assert.doesNotMatch(actor, /broadcastCardSurprise/, "drawing a card must not broadcast to other players or GM");
+  assert.match(actor, /broadcastCardPlay\(/, "playing a card must trigger Yu-Gi-Oh tabletop broadcast");
+
+  const fx = read("module/fx/tabletop-fx.mjs");
+  assert.match(fx, /export function playCardPlayFx\(/);
+  assert.match(fx, /export function broadcastCardPlay\(/);
+  assert.doesNotMatch(fx, /payload\.type === 'cardSurprise'/, "socket listener must not display card draws to other players");
+
+  for (const talent of ["combat", "movement", "survival", "social", "occult"]) {
+    assert.ok(existsSync(join(ROOT, "assets", "fx", `card-invoke-${talent}.webm`)), `missing VFX plate for ${talent}`);
+    assert.ok(existsSync(join(ROOT, "assets", "audio", `card-play-${talent}.ogg`)), `missing audio stinger for ${talent}`);
+  }
 });

@@ -117,6 +117,73 @@ export function broadcastCardSurprise({ talent, actorName = '', playLocal = true
     });
 }
 /**
+ * Play the Yu-Gi-Oh style Extra Action Card invocation on the local tabletop (ONLY when a player PLAYS a card).
+ * Combines the suit's Blender VFX plate (screen-blended), 3D Slam + 180° Flip revealing the real card face,
+ * readable effect banner, and the suit's dedicated musical stinger.
+ */
+export function playCardPlayFx({
+    talent = 'combat',
+    faceImg = '',
+    backImg = '',
+    cardName = '',
+    cardEffect = '',
+    actorName = '',
+} = {}) {
+    if (typeof document === 'undefined') return;
+    const safeTalent = isTalentKey(talent) ? talent : 'combat';
+    const config = CONFIG.BRUMAS;
+    const resolvedBack = backImg || config?.cardBacks?.[safeTalent] || config?.cardBacks?.combat || '';
+    const vfxSrc = `systems/brumas-rpg/assets/fx/card-invoke-${safeTalent}.webm`;
+    const audioSrc = `systems/brumas-rpg/assets/audio/card-play-${safeTalent}.ogg`;
+
+    try {
+        foundry.audio?.AudioHelper?.play?.(
+            { src: audioSrc, volume: 0.75, autoplay: true, loop: false },
+            false
+        );
+    } catch {
+        // Ignore browser autoplay restrictions silently.
+    }
+
+    const root = getOverlayRoot();
+    const stage = document.createElement('div');
+    stage.className = `brumas-fx-card-play brumas-card-theme--${escapeHtml(safeTalent)}`;
+    stage.innerHTML = `
+    <video class="brumas-fx-vfx-plate" src="${escapeHtml(vfxSrc)}" autoplay muted playsinline aria-hidden="true"></video>
+    <div class="brumas-fx-ygo-stage" aria-hidden="true">
+      <div class="brumas-fx-ygo-card">
+        <div class="brumas-fx-ygo-face brumas-fx-ygo-face--back">
+          ${resolvedBack ? `<img src="${escapeHtml(resolvedBack)}" alt="">` : ''}
+        </div>
+        <div class="brumas-fx-ygo-face brumas-fx-ygo-face--front">
+          ${faceImg ? `<img src="${escapeHtml(faceImg)}" alt="${escapeHtml(cardName)}">` : ''}
+        </div>
+      </div>
+    </div>
+    <div class="brumas-fx-banner brumas-fx-banner--play">
+      ${actorName ? `<span class="brumas-fx-kicker">${escapeHtml(actorName)}</span>` : ''}
+      ${cardName ? `<strong class="brumas-fx-actor">${escapeHtml(cardName)}</strong>` : ''}
+      ${cardEffect ? `<p class="brumas-fx-effect">${escapeHtml(cardEffect)}</p>` : ''}
+    </div>
+  `;
+    root.appendChild(stage);
+    window.setTimeout(() => {
+        stage.classList.add('brumas-fx-exit');
+        window.setTimeout(() => stage.remove(), 450);
+    }, 3300);
+}
+/**
+ * Broadcast the Yu-Gi-Oh card play invocation to ALL connected players and the GM + play locally.
+ */
+export function broadcastCardPlay(payload = {}) {
+    playCardPlayFx(payload);
+    game.socket?.emit(SOCKET_CHANNEL, {
+        type: 'cardPlay',
+        ...payload,
+        senderId: game.user?.id ?? null,
+    });
+}
+/**
  * Register the system socket listener on `ready`.
  */
 export function registerTabletopFx() {
@@ -124,9 +191,9 @@ export function registerTabletopFx() {
         if (!payload || typeof payload !== 'object') return;
         if (payload.type === 'coinDrop') {
             playCoinDropFx(payload);
-        } else if (payload.type === 'cardSurprise') {
+        } else if (payload.type === 'cardPlay') {
             if (payload.senderId && payload.senderId === game.user?.id) return;
-            playCardSurpriseFx(payload);
+            playCardPlayFx(payload);
         } else if (payload.type === 'deckDrawRequest' && game.user?.isGM) {
             const firstActiveGM = game.users?.find((u) => u.isGM && u.active);
             if (firstActiveGM && firstActiveGM.id !== game.user.id) return;
@@ -204,12 +271,7 @@ export async function promptEarnedCard(actor, talent) {
     const cardCfg = config.extraActionCards[card.id];
     const backImg = config.cardBacks?.[cardTalent] ?? config.cardBacks?.combat;
     const faceImg = config.cardFaces?.[card.id] ?? '';
-    // Broadcast embossed card-back surprise ON THE TABLETOP (stage) to all other players and the GM.
-    // Never posts the card identity to chat so the GM and other players cannot know which card it is.
-    broadcastCardSurprise({
-        talent: cardTalent,
-        actorName: actor.name,
-    });
+    // Operator rule: drawing a card is 100% private to the owning player (no broadcast to others or GM).
     // Build Pop-up for the rolling player: reveal the card + Keep / Replace (if 3/3) / Discard.
     const hand = [...(actor.system.cards ?? [])];
     const isFull = hand.length >= CARD_HAND_MAX;

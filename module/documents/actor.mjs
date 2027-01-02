@@ -4,7 +4,7 @@
  */
 import { BrumasRoll } from '../rolls/brumas-roll.mjs';
 import { rollBreakdownView } from '../rolls/roll-breakdown.mjs';
-import { broadcastCardSurprise, broadcastCoinDrop, promptEarnedCard } from '../fx/tabletop-fx.mjs';
+import { broadcastCardPlay, broadcastCoinDrop, promptEarnedCard } from '../fx/tabletop-fx.mjs';
 import { requestDrawFromWorldDeck, returnCardToDiscard } from '../cards/extra-deck.mjs';
 import {
     CARD_HAND_MAX,
@@ -766,10 +766,6 @@ export class BrumasActor extends foundry.documents.Actor {
             patch['system.pendingCardDraws'] = pending;
         }
         await this.update(patch);
-        broadcastCardSurprise({
-            talent: card.talent ?? talent,
-            actorName: this.name,
-        });
         return card;
     }
     /**
@@ -832,6 +828,14 @@ export class BrumasActor extends foundry.documents.Actor {
         }
         await this.update(updateData);
         await returnCardToDiscard(cardId);
+        broadcastCardPlay({
+            talent: card.talent,
+            faceImg: config.cardFaces?.[card.id] ?? '',
+            backImg: config.cardBacks?.[card.talent] ?? '',
+            cardName: i18n.localize(cardConfig.label),
+            cardEffect: i18n.localize(cardConfig.effect),
+            actorName: this.name,
+        });
         const content = await foundry.applications.handlebars.renderTemplate(EXTRA_CARD_TEMPLATE, {
             talentKey: card.talent,
             talentIcon: config.icons.talents[card.talent],
