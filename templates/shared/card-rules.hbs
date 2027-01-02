@@ -1,5 +1,37 @@
 {{!-- Read-only rules catalog of the 25 Extra Action Cards, by suit. Everyone may read it (the GM included).
-     Only names and rule text: no hand, deck, count or drawn state. Context: groups (see buildCardRulesCatalog). --}}
+     Only names, rule text and public face art: no hand, deck, count or drawn state. Context: groups (see buildCardRulesCatalog). --}}
+{{#if deck}}
+<div class="brumas-card-rules brumas-card-rules--deck">
+  {{#each groups as |group|}}
+  <section class="brumas-card-rules-suit brumas-card-deck-suit brumas-card-theme--{{group.talentKey}}" data-card-deck>
+    <header class="brumas-card-rules-suit-head">
+      <img class="brumas-card-talent-icon" src="{{group.icon}}" alt="" width="18" height="18">
+      <h3>{{localize group.label}}</h3>
+    </header>
+    <div class="brumas-card-deck-viewport" role="group" aria-label="{{localize group.label}}">
+      {{#each group.cards as |card|}}
+      <article class="brumas-card-deck-card" data-card-deck-card data-card-deck-offset="{{@index}}"{{#unless @first}} aria-hidden="true"{{/unless}}>
+        {{#if card.faceImg}}
+        <img class="brumas-card-deck-face" src="{{card.faceImg}}" alt="{{localize card.name}}" loading="lazy">
+        {{/if}}
+        <strong class="brumas-card-rules-name brumas-sr-only">{{localize card.name}}</strong>
+        <p class="brumas-card-rules-effect brumas-sr-only">{{localize card.effect}}</p>
+      </article>
+      {{/each}}
+    </div>
+    <div class="brumas-card-deck-controls">
+      <button type="button" class="brumas-card-deck-btn" data-card-deck-prev aria-label="{{localize "BRUMAS.Cards.previousCard"}}" title="{{localize "BRUMAS.Cards.previousCard"}}">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <span class="brumas-card-deck-pos" data-card-deck-pos>1 / {{group.cards.length}}</span>
+      <button type="button" class="brumas-card-deck-btn" data-card-deck-next aria-label="{{localize "BRUMAS.Cards.nextCard"}}" title="{{localize "BRUMAS.Cards.nextCard"}}">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </section>
+  {{/each}}
+</div>
+{{else}}
 <div class="brumas-card-rules">
   {{#each groups as |group|}}
   <section class="brumas-card-rules-suit brumas-card-theme--{{group.talentKey}}">
@@ -23,3 +55,4 @@
   </section>
   {{/each}}
 </div>
+{{/if}}

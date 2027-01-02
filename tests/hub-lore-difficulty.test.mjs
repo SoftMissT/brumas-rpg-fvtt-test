@@ -48,7 +48,7 @@ test('hub tab keys come from one constant and the old hard-coded lists are gone'
     const keys = declaredTabKeys(sheet);
     assert.deepEqual(
         [...keys].sort(),
-        ['diary', 'difficulty', 'dossier', 'lore', 'missions', 'rules', 'shop', 'vault']
+        ['acervo', 'diary', 'difficulty', 'dossier', 'lore', 'missions', 'rules', 'shop', 'vault']
     );
     assert.doesNotMatch(sheet, /\['rules', 'diary', 'missions'/);
     assert.match(sheet, /HUB_TAB_KEYS\.includes\(this\._activeTab\)/);

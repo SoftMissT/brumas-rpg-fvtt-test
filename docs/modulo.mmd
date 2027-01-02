@@ -1,0 +1,38 @@
+flowchart TB
+  classDef ui fill:#3b2760,stroke:#a174e0,color:#fff
+  classDef core fill:#1f2233,stroke:#7c809b,color:#fff
+  classDef data fill:#12405a,stroke:#4ea3ff,color:#fff
+  classDef sec fill:#5a1f2a,stroke:#ff2b4a,color:#fff
+
+  subgraph MOD["Módulo acervo-narrativo"]
+    UI["UI ApplicationV2<br/>Acervo · Editor · Leitor · Fixados"]:::ui
+    SVC["ContentService"]:::core
+    VIS["VisibilityService<br/>ownership + espectador OBS"]:::core
+    STG["StageService<br/>ícone, abrir, fechar, fixar"]:::core
+    REG["Registries<br/>12 modelos · 10 puzzles"]:::core
+    PZ["PuzzleAuthority<br/>só no Narrador ativo"]:::sec
+    CR["Cofre<br/>AES-GCM"]:::sec
+    ADP["SystemAdapter<br/>menu do personagem, cards"]:::core
+  end
+
+  subgraph FVTT["Foundry core v14"]
+    OWN["Ownership"]:::data
+    NOTE["Note na Scene"]:::data
+    JE[("JournalEntry + Page<br/>conteúdo, segredos cifrados,<br/>estado dos puzzles")]:::data
+    KEY[("Setting client do GM<br/>chave")]:::sec
+  end
+
+  SYS["Game System<br/>ex.: CSB / Night Assassin's"]:::core
+
+  UI --> SVC & VIS & STG & REG
+  UI -- "activeGM.query: uuid, puzzle, resposta" --> PZ
+  UI -- "salvar puzzle" --> CR
+  PZ --> CR
+  CR --> KEY
+  CR -- "cifrado" --> JE
+  PZ -- "estado" --> JE
+  SVC --> JE
+  VIS --> OWN --> JE
+  STG --> NOTE -.-> JE
+  ADP <--> SYS
+  UI -.-> ADP

@@ -459,6 +459,8 @@
       "talent": "Talent",
       "play": "Play",
       "discard": "Discard",
+      "previousCard": "Previous card",
+      "nextCard": "Next card",
       "pbRecovered": "Bonus Points updated: {value}/{max}.",
       "List": {
         "desestabilizar": {
@@ -764,7 +766,8 @@
         "shop": "Shop",
         "vault": "Vault & Deck",
         "lore": "Lore",
-        "difficulty": "Difficulty"
+        "difficulty": "Difficulty",
+        "acervo": "Archive"
       },
       "Group": {
         "consult": "Reference",
@@ -776,7 +779,8 @@
       "readTime": "{minutes} min read",
       "searchDossier": "Search the Dossier...",
       "searchLore": "Search the Lore...",
-      "searchUnavailable": "Search works in Rulebook, Dossier and Lore"
+      "searchUnavailable": "Search works in Rulebook, Dossier and Lore",
+      "searchAcervo": "Search the Archive..."
     },
     "Missions": {
       "settingName": "Brumas RPG Mission Board",
@@ -960,6 +964,100 @@
       "back": "Back",
       "next": "Next",
       "confirm": "Confirm and open sheet"
+    },
+    "Acervo": {
+      "title": "Narrative Archive",
+      "create": "New archive entry",
+      "empty": "No Narrative Archive page visible yet.",
+      "nameRequired": "Enter a name for the archive entry.",
+      "Field": {
+        "presentation": "Presentation model",
+        "theme": "Visual theme",
+        "animation": "Animation",
+        "framing": "Framing",
+        "image": "Image (path or URL, optional)",
+        "markerColor": "Marker color (#RRGGBB)",
+        "content": "Content",
+        "prompt": "Puzzle prompt or instruction",
+        "pairs": "Pairs to connect (one per line: A | B)",
+        "pairsHint": "Each line links two symbols. The content only appears after the player connects every correct pair.",
+        "visibility": "Visibility",
+        "contentType": "Content type",
+        "players": "Selected players",
+        "playersHint": "Used when visibility is \"Selected players\".",
+        "noPlayers": "No players in this world.",
+        "systemName": "System name",
+        "tags": "Tags",
+        "icon": "Icon",
+        "commands": "Custom commands",
+        "commandsHint": "One command per line (e.g. scan, unlock). They appear in the reader."
+      },
+      "Presentation": {
+        "standard": "Standard",
+        "book": "Book",
+        "card": "Card",
+        "parchment": "Parchment",
+        "letter": "Correspondence",
+        "terminal": "Terminal",
+        "dossier": "Dossier",
+        "newspaper": "Newspaper",
+        "gallery": "Gallery",
+        "timeline": "Timeline",
+        "panel": "Spatial panel",
+        "device": "Device"
+      },
+      "Theme": {
+        "default": "Default",
+        "ember": "Ember",
+        "gold": "Gold",
+        "ice": "Ice",
+        "violet": "Violet"
+      },
+      "Animation": {
+        "none": "None",
+        "fade": "Fade in",
+        "typewriter": "Typewriter"
+      },
+      "Framing": {
+        "cover": "Cover",
+        "contain": "Contain"
+      },
+      "Puzzle": {
+        "title": "Decipher puzzle",
+        "reset": "Clear",
+        "solved": "Deciphered. The content has been revealed.",
+        "hint": "Click two symbols to link them. Click the pair again to undo."
+      },
+      "settingName": "Brumas RPG Narrative Archive",
+      "edit": "Edit",
+      "close": "Close",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleteTitle": "Delete archive entry",
+      "deleteConfirm": "\"{name}\" will be deleted and cannot be recovered.",
+      "missing": "This archive entry no longer exists.",
+      "Section": {
+        "identity": "Identity",
+        "appearance": "Appearance",
+        "commands": "Custom commands"
+      },
+      "ContentType": {
+        "document": "Document",
+        "clue": "Clue",
+        "log": "Log",
+        "transmission": "Transmission",
+        "map": "Map"
+      },
+      "Visibility": {
+        "hidden": "Hidden",
+        "gmOnly": "GM only",
+        "public": "Visible to players",
+        "selected": "Selected players"
+      },
+      "Icon": {
+        "auto": "Automatic (presentation icon)"
+      }
     }
   }
 }

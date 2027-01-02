@@ -18,6 +18,7 @@ import { BrumasRoll } from './rolls/brumas-roll.mjs';
 import { BrumasActorSheet } from './sheets/actor-sheet.mjs';
 import { BrumasNpcSheet } from './sheets/npc-sheet.mjs';
 import { BrumasItemSheet } from './sheets/item-sheet.mjs';
+import { refreshOpenAcervoPanel } from './sheets/acervo-panel.mjs';
 import {
     BrumasGrimorioHubSheet,
     refreshOpenGrimorioHub,
@@ -47,6 +48,7 @@ const TEMPLATES = [
     'systems/brumas-rpg/templates/dialog/character-creator.hbs',
     'systems/brumas-rpg/templates/app/grimorio-hub.hbs',
     'systems/brumas-rpg/templates/shared/card-rules.hbs',
+    'systems/brumas-rpg/templates/app/acervo-panel.hbs',
 ];
 Hooks.once('init', () => {
     bugs.installBugMonitor();
@@ -86,6 +88,7 @@ Hooks.once('init', () => {
         makeDefault: true,
         label: 'BRUMAS.Sheet.item',
     });
+
     // World settings (campaign mission board & dossier for the fullscreen Grimório Hub).
     // onChange refreshes an open hub on every client, so a mission or dossier edit shows up without reopening it.
     game.settings.register(SYSTEM_ID, 'missions', {
@@ -103,6 +106,18 @@ Hooks.once('init', () => {
         type: Array,
         default: [],
         onChange: refreshOpenGrimorioHub,
+    });
+    // Acervo Narrativo: painel próprio do J (entradas no setting, como Missões/Dossiê).
+    game.settings.register(SYSTEM_ID, 'acervo', {
+        name: 'BRUMAS.Acervo.settingName',
+        scope: 'world',
+        config: false,
+        type: Array,
+        default: [],
+        onChange: () => {
+            refreshOpenGrimorioHub();
+            refreshOpenAcervoPanel();
+        },
     });
     game.settings.register(SYSTEM_ID, 'worldResource', {
         name: 'BRUMAS.WorldResource.settingName',

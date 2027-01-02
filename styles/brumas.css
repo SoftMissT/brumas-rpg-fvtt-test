@@ -7449,27 +7449,154 @@
     line-height: 1.45;
 }
 
+/* Regras das Cartas no J: cada naipe é um baralho que passa as cartas com transição 3D. */
+.brumas-card-rules--deck {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.9rem;
+    align-items: start;
+}
+
+.brumas-card-deck-suit {
+    gap: 0.55rem;
+}
+
+.brumas-card-deck-viewport {
+    position: relative;
+    width: 100%;
+    max-width: 14.5rem;
+    aspect-ratio: 434 / 634;
+    margin: 0 auto;
+    perspective: 900px;
+    cursor: pointer;
+}
+
+.brumas-card-deck-card {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border-radius: 10px;
+    background: #0b0912;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    transform-origin: 50% 92%;
+    transition:
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 320ms ease,
+        filter 320ms ease;
+    will-change: transform, opacity;
+}
+
+.brumas-card-deck-card[data-card-deck-offset='0'] {
+    z-index: 5;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    filter: brightness(1);
+}
+
+.brumas-card-deck-card[data-card-deck-offset='1'] {
+    z-index: 4;
+    opacity: 0.78;
+    transform: translate3d(0.55rem, -0.35rem, 0) rotate(2.2deg) scale(0.965);
+    filter: brightness(0.86);
+}
+
+.brumas-card-deck-card[data-card-deck-offset='2'] {
+    z-index: 3;
+    opacity: 0.55;
+    transform: translate3d(1rem, -0.62rem, 0) rotate(4.4deg) scale(0.93);
+    filter: brightness(0.74);
+}
+
+.brumas-card-deck-card[data-card-deck-offset='3'] {
+    z-index: 2;
+    opacity: 0.3;
+    transform: translate3d(0.8rem, -0.85rem, 0) rotate(-3deg) scale(0.9);
+    filter: brightness(0.64);
+}
+
+.brumas-card-deck-card[data-card-deck-offset='4'] {
+    z-index: 1;
+    opacity: 0;
+    transform: translate3d(0.2rem, -1rem, 0) rotate(-8deg) scale(0.86);
+    filter: brightness(0.55);
+}
+
+.brumas-card-deck-face {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid rgba(226, 189, 108, 0.28);
+    border-radius: 10px;
+    background: #0b0912;
+    box-sizing: border-box;
+}
+
+.brumas-card-deck-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+.brumas-card-deck-btn {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid rgba(226, 189, 108, 0.38);
+    border-radius: 50%;
+    background: rgba(12, 10, 22, 0.78);
+    color: var(--br-gold-light);
+    cursor: pointer;
+    transition:
+        background 160ms ease,
+        border-color 160ms ease,
+        transform 160ms ease;
+}
+
+.brumas-card-deck-btn:hover {
+    background: rgba(226, 189, 108, 0.18);
+    border-color: var(--br-gold);
+    transform: translateY(-1px);
+}
+
+.brumas-card-deck-btn:focus-visible {
+    outline: 2px solid var(--br-focus);
+    outline-offset: 2px;
+}
+
+.brumas-card-deck-pos {
+    min-width: 3.2rem;
+    text-align: center;
+    font-family: var(--br-font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--br-gold-light);
+    font-variant-numeric: tabular-nums;
+}
+
 .brumas-hub-vault {
     display: grid;
     gap: 1rem;
 }
 
 .brumas-codex-inline-icon {
-    width: 28px;
-    height: 28px;
+    width: 64px;
+    height: 64px;
     vertical-align: middle;
-    border-radius: 4px;
+    border-radius: 8px;
     background: rgba(12, 10, 18, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 2px;
+    padding: 3px;
     object-fit: contain;
 }
 
 .brumas-codex-dice-gif {
-    width: 48px;
-    height: 48px;
+    width: 96px;
+    height: 96px;
     vertical-align: middle;
-    border-radius: 6px;
+    border-radius: 10px;
     background: rgba(12, 10, 18, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.14);
     object-fit: contain;
@@ -7861,4 +7988,782 @@
     justify-content: space-between;
     padding-top: 0.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* ==========================================================================
+   Acervo Narrativo (páginas de Diário do subtipo \cervo\): leitor com
+   modelos de apresentação, tema, imagem e puzzle de ligar símbolos.
+   ========================================================================== */
+
+.brumas-acervo {
+    --brumas-acervo-accent: #d9b25f;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(226, 189, 108, 0.28);
+    background: linear-gradient(180deg, rgba(12, 10, 22, 0.92), rgba(8, 7, 15, 0.96));
+    color: var(--br-text);
+    overflow: hidden;
+}
+
+.brumas-acervo-figure {
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(226, 189, 108, 0.22);
+    background: #0b0912;
+}
+
+.brumas-acervo-image {
+    display: block;
+    width: 100%;
+    max-height: 22rem;
+    object-fit: cover;
+}
+
+.brumas-acervo-figure--contain .brumas-acervo-image {
+    object-fit: contain;
+}
+
+.brumas-acervo-content[hidden] {
+    display: none;
+}
+
+.brumas-acervo-content.is-revealed {
+    animation: brumas-acervo-reveal 320ms ease both;
+}
+
+.brumas-acervo-anim--typewriter .brumas-acervo-content {
+    animation: brumas-acervo-type 900ms steps(24, end) both;
+}
+
+.brumas-acervo--terminal {
+    border-color: var(--brumas-acervo-accent);
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, #060a0b, #030607);
+    color: #c8efd8;
+    font-family: 'Consolas', 'Courier New', monospace;
+    text-shadow: 0 0 8px rgba(80, 255, 170, 0.18);
+}
+
+.brumas-acervo--terminal .brumas-acervo-content a {
+    color: var(--br-gold-light);
+}
+
+.brumas-acervo-puzzle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.75rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid rgba(226, 189, 108, 0.28);
+    background: rgba(5, 8, 10, 0.55);
+}
+
+.brumas-acervo-prompt {
+    margin: 0;
+    color: var(--br-gold-light);
+    font-weight: 600;
+}
+
+.brumas-acervo-hint {
+    margin: 0;
+    color: var(--br-text-dim);
+    font-size: 0.8rem;
+}
+
+.brumas-acervo-board {
+    position: relative;
+    width: min(17rem, 100%);
+    aspect-ratio: 1;
+    margin: 0.25rem auto 0;
+}
+
+.brumas-acervo-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.brumas-acervo-line {
+    stroke: var(--brumas-acervo-accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.9;
+}
+
+.brumas-acervo-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 8rem;
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(226, 189, 108, 0.45);
+    background: rgba(12, 10, 22, 0.95);
+    color: var(--br-text);
+    font-family: var(--br-font-display), serif;
+    font-size: 0.74rem;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition:
+        background 160ms ease,
+        border-color 160ms ease,
+        transform 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.brumas-acervo-node:hover {
+    border-color: var(--brumas-acervo-accent);
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.brumas-acervo-node:focus-visible {
+    outline: 2px solid var(--br-focus);
+    outline-offset: 2px;
+}
+
+.brumas-acervo-node.is-selected {
+    background: var(--brumas-acervo-accent);
+    border-color: var(--brumas-acervo-accent);
+    color: #1c1305;
+    box-shadow: 0 0 0 3px rgba(226, 189, 108, 0.3);
+}
+
+.brumas-acervo-node.is-linked {
+    border-color: var(--brumas-acervo-accent);
+}
+
+.brumas-acervo-puzzle.is-solved .brumas-acervo-node.is-linked {
+    border-color: #7fd9a6;
+}
+
+.brumas-acervo-puzzle-foot {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.15rem;
+}
+
+.brumas-acervo-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(226, 189, 108, 0.34);
+    background: rgba(12, 10, 22, 0.72);
+    color: var(--br-gold-light);
+    font-size: 0.76rem;
+    cursor: pointer;
+}
+
+.brumas-acervo-reset:hover {
+    border-color: var(--br-gold);
+}
+
+.brumas-acervo-reset:focus-visible {
+    outline: 2px solid var(--br-focus);
+    outline-offset: 2px;
+}
+
+.brumas-acervo-status {
+    margin: 0;
+    min-height: 1.1em;
+    text-align: center;
+    color: #9be7bf;
+    font-size: 0.8rem;
+}
+
+.brumas-acervo-puzzle.is-solved .brumas-acervo-status {
+    font-weight: 600;
+}
+
+@keyframes brumas-acervo-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes brumas-acervo-type {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Editor (janela de edição da página, GM) */
+.brumas-acervo-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.5rem 0.75rem 0.25rem;
+}
+
+.brumas-acervo-edit .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.brumas-acervo-edit label,
+.brumas-acervo-edit legend {
+    color: var(--br-gold-light);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.brumas-acervo-edit input[type='text'],
+.brumas-acervo-edit select,
+.brumas-acervo-edit textarea {
+    width: 100%;
+}
+
+.brumas-acervo-edit-puzzle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 8px;
+}
+
+.brumas-acervo-edit-content prose-mirror {
+    min-height: 12rem;
+}
+
+/* Acervo Narrativo: painel próprio (ApplicationV2) aberto pelo J */
+.brumas-acervo-panel .window-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-height: 0;
+}
+
+/* O .window-content do ApplicationV2 v14 tem overflow hidden: a part e o formulário rolam dentro da janela. */
+.brumas-acervo-panel .window-content > [data-application-part] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.brumas-acervo-panel-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    padding-top: 0.5rem;
+}
+
+.brumas-acervo-edit-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.25rem;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background: linear-gradient(180deg, rgba(20, 18, 31, 0), var(--br-panel) 30%);
+}
+
+.brumas-acervo-spacer {
+    flex: 1 1 auto;
+}
+
+.brumas-acervo-panel-view {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Acervo Narrativo: cabeçalho do leitor, tags, comandos e temas */
+.brumas-acervo-theme--ember {
+    --brumas-acervo-accent: #e0673b;
+}
+
+.brumas-acervo-theme--gold {
+    --brumas-acervo-accent: #d9b25f;
+}
+
+.brumas-acervo-theme--ice {
+    --brumas-acervo-accent: #7fd9e6;
+}
+
+.brumas-acervo-theme--violet {
+    --brumas-acervo-accent: #b48cff;
+}
+
+.brumas-acervo-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brumas-acervo-head-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: 1px solid var(--brumas-acervo-accent);
+    background: rgba(0, 0, 0, 0.28);
+    color: var(--brumas-acervo-accent);
+    font-size: 1.05rem;
+}
+
+.brumas-acervo-head-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.brumas-acervo-title {
+    margin: 0;
+    border: none;
+    color: inherit;
+    font-family: var(--br-font-display), Georgia, serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+}
+
+.brumas-acervo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.brumas-acervo-chip {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--brumas-acervo-accent);
+    border-radius: 999px;
+    color: var(--brumas-acervo-accent);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.brumas-acervo-system {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+}
+
+.brumas-acervo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.brumas-acervo-tag {
+    padding: 0.08rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+    font-size: 0.72rem;
+    opacity: 0.9;
+}
+
+.brumas-acervo-tag::before {
+    content: '#';
+    opacity: 0.6;
+}
+
+.brumas-acervo-commands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.brumas-acervo-command {
+    padding: 0.14rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--brumas-acervo-accent);
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.74rem;
+    white-space: pre;
+}
+
+.brumas-acervo-anim--fade .brumas-acervo-content {
+    animation: brumas-acervo-reveal 520ms ease both;
+}
+
+/* Modelos de apresentação (12) */
+.brumas-acervo--standard {
+    border-left: 3px solid var(--brumas-acervo-accent);
+}
+
+.brumas-acervo--book {
+    border: 1px solid #6b4a2b;
+    border-left: 7px solid #6b4a2b;
+    border-radius: 3px 10px 10px 3px;
+    background: linear-gradient(180deg, #2c1e13, #1a120b);
+    box-shadow: inset 18px 0 30px -20px rgba(0, 0, 0, 0.85);
+    color: #f1e3c8;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.brumas-acervo--card {
+    max-width: 30rem;
+    margin: 0 auto;
+    border: 2px solid var(--brumas-acervo-accent);
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 0%, #2a2640 0%, #0d0b16 70%);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.brumas-acervo--card .brumas-acervo-head {
+    flex-direction: column;
+    border-bottom-style: dashed;
+    text-align: center;
+}
+
+.brumas-acervo--card .brumas-acervo-meta {
+    justify-content: center;
+}
+
+.brumas-acervo--parchment {
+    border: 1px solid #b08a4a;
+    border-radius: 4px;
+    background:
+        radial-gradient(ellipse at 20% 10%, rgba(255, 250, 230, 0.55), transparent 55%),
+        linear-gradient(180deg, #ecd9b0, #dcc596);
+    color: #3b2a17;
+}
+
+.brumas-acervo--parchment .brumas-acervo-head {
+    border-bottom-color: rgba(90, 62, 26, 0.28);
+}
+
+.brumas-acervo--parchment .brumas-acervo-chip {
+    border-color: #8a6524;
+    color: #6b4a12;
+}
+
+.brumas-acervo--parchment .brumas-acervo-tag {
+    background: rgba(90, 62, 26, 0.12);
+}
+
+.brumas-acervo--letter {
+    border: 1px solid #cfc6b3;
+    border-left: 4px solid #b9433e;
+    border-radius: 2px;
+    background: #f4efe2;
+    color: #2d2a26;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.brumas-acervo--letter .brumas-acervo-head {
+    border-bottom-color: rgba(45, 42, 38, 0.2);
+}
+
+.brumas-acervo--letter .brumas-acervo-chip {
+    border-color: #b9433e;
+    color: #8a2f2b;
+}
+
+.brumas-acervo--letter .brumas-acervo-content {
+    font-style: italic;
+}
+
+.brumas-acervo--dossier {
+    border: 1px solid #4d4634;
+    border-top: 6px solid var(--brumas-acervo-accent);
+    border-radius: 2px 2px 8px 8px;
+    background: linear-gradient(180deg, #1c1913, #0f0d0a);
+    color: #e6dcc4;
+}
+
+.brumas-acervo--dossier .brumas-acervo-head {
+    border-bottom: 1px dashed rgba(226, 189, 108, 0.28);
+}
+
+.brumas-acervo--dossier .brumas-acervo-title {
+    font-size: 0.98rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.brumas-acervo--dossier .brumas-acervo-meta {
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.brumas-acervo--newspaper {
+    border: 1px solid #b5ad9b;
+    border-top: 3px double #1c1a16;
+    border-radius: 2px;
+    background: #e9e4d8;
+    color: #1c1a16;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.brumas-acervo--newspaper .brumas-acervo-head {
+    justify-content: center;
+    border-bottom: 2px solid #1c1a16;
+    text-align: center;
+}
+
+.brumas-acervo--newspaper .brumas-acervo-title {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.brumas-acervo--newspaper .brumas-acervo-chip {
+    border-color: #1c1a16;
+    color: #1c1a16;
+}
+
+.brumas-acervo--newspaper .brumas-acervo-tag {
+    background: rgba(28, 26, 22, 0.12);
+}
+
+.brumas-acervo--gallery {
+    padding: 1.2rem;
+    border: 1px solid #3b3b42;
+    border-radius: 4px;
+    background: #0b0b0d;
+    color: #e4e2dc;
+}
+
+.brumas-acervo--gallery .brumas-acervo-figure {
+    padding: 0.5rem;
+    border-color: #55555e;
+    background: #151518;
+}
+
+.brumas-acervo--gallery .brumas-acervo-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.brumas-acervo--gallery .brumas-acervo-chip {
+    border-color: #6b6b74;
+    color: #c8c6c0;
+}
+
+.brumas-acervo--timeline {
+    padding-left: 1.5rem;
+    border: none;
+    border-left: 2px solid var(--brumas-acervo-accent);
+    border-radius: 0;
+    background: linear-gradient(90deg, rgba(226, 189, 108, 0.1), transparent 45%);
+}
+
+.brumas-acervo--timeline .brumas-acervo-head {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.brumas-acervo--timeline .brumas-acervo-head-icon {
+    border-radius: 3px;
+}
+
+.brumas-acervo--timeline .brumas-acervo-content {
+    padding-left: 0.8rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brumas-acervo--panel {
+    border: 1px solid #2b6f8f;
+    border-radius: 6px;
+    background:
+        linear-gradient(rgba(43, 111, 143, 0.1) 1px, transparent 1px) 0 0 / 100% 1.2rem,
+        linear-gradient(90deg, rgba(43, 111, 143, 0.1) 1px, transparent 1px) 0 0 / 1.2rem 100%,
+        linear-gradient(180deg, #08131c, #050b12);
+    box-shadow: inset 0 0 34px rgba(43, 111, 143, 0.22);
+    color: #cfe9f5;
+}
+
+.brumas-acervo--panel .brumas-acervo-head {
+    border-bottom-color: rgba(127, 217, 230, 0.28);
+}
+
+.brumas-acervo--panel .brumas-acervo-head-icon {
+    border-radius: 6px;
+}
+
+.brumas-acervo--panel .brumas-acervo-hint {
+    color: #8fb8c9;
+}
+
+.brumas-acervo--device {
+    padding: 1.1rem 1.2rem;
+    border: 2px solid #3a3f47;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #1b1e22, #0b0c0f);
+    box-shadow: inset 0 0 0 4px #101216, 0 8px 22px rgba(0, 0, 0, 0.5);
+    color: #dfe6ea;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.brumas-acervo--device .brumas-acervo-head {
+    border-bottom: 1px solid #2a2f36;
+}
+
+.brumas-acervo--device .brumas-acervo-head-icon {
+    border-radius: 40%;
+    box-shadow: 0 0 10px var(--brumas-acervo-accent);
+}
+
+.brumas-acervo--device .brumas-acervo-title {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1rem;
+}
+
+.brumas-acervo--device .brumas-acervo-chip {
+    font-family: inherit;
+}
+
+/* Modelos claros: puzzle e dicas com contraste próprio */
+.brumas-acervo--parchment .brumas-acervo-prompt,
+.brumas-acervo--letter .brumas-acervo-prompt,
+.brumas-acervo--newspaper .brumas-acervo-prompt {
+    color: inherit;
+}
+
+.brumas-acervo--parchment .brumas-acervo-hint,
+.brumas-acervo--letter .brumas-acervo-hint,
+.brumas-acervo--newspaper .brumas-acervo-hint {
+    color: #5c5245;
+}
+
+.brumas-acervo--parchment .brumas-acervo-status,
+.brumas-acervo--letter .brumas-acervo-status,
+.brumas-acervo--newspaper .brumas-acervo-status {
+    color: #1f5c3f;
+}
+
+.brumas-acervo--parchment .brumas-acervo-puzzle,
+.brumas-acervo--letter .brumas-acervo-puzzle,
+.brumas-acervo--newspaper .brumas-acervo-puzzle {
+    border-color: rgba(90, 62, 26, 0.3);
+    background: rgba(90, 62, 26, 0.08);
+}
+
+/* Editor: fieldsets, linhas, grade de ícones e jogadores */
+.brumas-acervo-edit-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0.65rem 0.75rem 0.75rem;
+    border: 1px solid rgba(226, 189, 108, 0.24);
+    border-radius: 8px;
+}
+
+.brumas-acervo-edit-group > legend {
+    padding: 0 0.35rem;
+}
+
+.brumas-acervo-edit-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.brumas-acervo-label {
+    color: var(--br-gold-light);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.brumas-acervo-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2rem, 1fr));
+    gap: 0.3rem;
+}
+
+.brumas-acervo-edit .brumas-acervo-icon-option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--br-text-dim);
+    cursor: pointer;
+}
+
+.brumas-acervo-edit .brumas-acervo-icon-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.brumas-acervo-edit .brumas-acervo-icon-option:has(input:checked) {
+    border-color: var(--br-gold);
+    background: rgba(226, 189, 108, 0.2);
+    color: var(--br-gold-light);
+}
+
+.brumas-acervo-edit .brumas-acervo-icon-option:has(input:focus-visible) {
+    outline: 2px solid var(--br-focus);
+    outline-offset: 1px;
+}
+
+.brumas-acervo-players {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.brumas-acervo-edit .brumas-acervo-player {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.18rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    color: var(--br-text);
+    font-size: 0.78rem;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.brumas-acervo-edit .brumas-acervo-player input {
+    margin: 0;
+}
+
+@media (max-width: 560px) {
+    .brumas-acervo-edit-row {
+        grid-template-columns: 1fr;
+    }
 }

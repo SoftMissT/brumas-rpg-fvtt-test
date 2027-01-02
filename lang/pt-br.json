@@ -459,6 +459,8 @@
       "talent": "Talento",
       "play": "Usar",
       "discard": "Descartar",
+      "previousCard": "Carta anterior",
+      "nextCard": "Próxima carta",
       "pbRecovered": "Pontos de Bônus atualizados: {value}/{max}.",
       "List": {
         "desestabilizar": {
@@ -764,7 +766,8 @@
         "shop": "Loja",
         "vault": "Acervo & Baralho",
         "lore": "Lore",
-        "difficulty": "Dificuldade"
+        "difficulty": "Dificuldade",
+        "acervo": "Acervo"
       },
       "Group": {
         "consult": "Consulta",
@@ -776,7 +779,8 @@
       "readTime": "{minutes} min de leitura",
       "searchDossier": "Buscar no Dossiê...",
       "searchLore": "Buscar no Lore...",
-      "searchUnavailable": "A busca funciona em Regras, Dossiê e Lore"
+      "searchUnavailable": "A busca funciona em Regras, Dossiê e Lore",
+      "searchAcervo": "Buscar no Acervo..."
     },
     "Missions": {
       "settingName": "Quadro de Missões do Brumas RPG",
@@ -960,6 +964,100 @@
       "back": "Voltar",
       "next": "Avançar",
       "confirm": "Confirmar e abrir ficha"
+    },
+    "Acervo": {
+      "title": "Acervo Narrativo",
+      "create": "Novo acervo",
+      "empty": "Nenhuma página de Acervo Narrativo visível ainda.",
+      "nameRequired": "Informe um nome para o acervo.",
+      "Field": {
+        "presentation": "Modelo de apresentação",
+        "theme": "Tema visual",
+        "animation": "Animação",
+        "framing": "Enquadramento",
+        "image": "Imagem (caminho ou URL, opcional)",
+        "markerColor": "Cor da marcação (#RRGGBB)",
+        "content": "Conteúdo",
+        "prompt": "Enigma ou instrução do jogo",
+        "pairs": "Pares para conectar (um por linha: A | B)",
+        "pairsHint": "Cada linha liga dois símbolos. O conteúdo só aparece depois que o jogador conectar todos os pares certos.",
+        "visibility": "Visibilidade",
+        "contentType": "Tipo de conteúdo",
+        "players": "Jogadores selecionados",
+        "playersHint": "Usado quando a visibilidade é \"Jogadores selecionados\".",
+        "noPlayers": "Nenhum jogador cadastrado neste mundo.",
+        "systemName": "Nome do sistema",
+        "tags": "Tags",
+        "icon": "Ícone",
+        "commands": "Comandos personalizados",
+        "commandsHint": "Um comando por linha (ex.: scan, unlock). Aparecem no leitor."
+      },
+      "Presentation": {
+        "standard": "Padrão",
+        "book": "Livro",
+        "card": "Cartão",
+        "parchment": "Pergaminho",
+        "letter": "Correspondência",
+        "terminal": "Terminal",
+        "dossier": "Dossiê",
+        "newspaper": "Jornal",
+        "gallery": "Galeria",
+        "timeline": "Cronologia",
+        "panel": "Painel espacial",
+        "device": "Dispositivo"
+      },
+      "Theme": {
+        "default": "Padrão",
+        "ember": "Brasa",
+        "gold": "Ouro",
+        "ice": "Gelo",
+        "violet": "Violeta"
+      },
+      "Animation": {
+        "none": "Nenhuma",
+        "fade": "Surgir",
+        "typewriter": "Máquina de escrever"
+      },
+      "Framing": {
+        "cover": "Preencher",
+        "contain": "Conter"
+      },
+      "Puzzle": {
+        "title": "Jogo de decifrar",
+        "reset": "Limpar",
+        "solved": "Decifrado. O conteúdo foi revelado.",
+        "hint": "Clique em dois símbolos para ligá-los. Clique de novo no par para desfazer."
+      },
+      "settingName": "Acervo Narrativo do Brumas RPG",
+      "edit": "Editar",
+      "close": "Fechar",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "delete": "Excluir",
+      "deleteTitle": "Excluir acervo",
+      "deleteConfirm": "\"{name}\" será excluído e não pode ser recuperado.",
+      "missing": "Este acervo não existe mais.",
+      "Section": {
+        "identity": "Identidade",
+        "appearance": "Aparência",
+        "commands": "Comandos personalizados"
+      },
+      "ContentType": {
+        "document": "Documento",
+        "clue": "Pista",
+        "log": "Registro",
+        "transmission": "Transmissão",
+        "map": "Mapa"
+      },
+      "Visibility": {
+        "hidden": "Oculto",
+        "gmOnly": "Somente Mestre",
+        "public": "Visível aos Jogadores",
+        "selected": "Jogadores selecionados"
+      },
+      "Icon": {
+        "auto": "Automático (ícone do modelo)"
+      }
     }
   }
 }

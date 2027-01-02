@@ -1,6 +1,7 @@
 # Local AI / tooling indexes
 /.claude
 /.gitnexus
+/.tang-rou
 .ai-memory.toml
 AGENTS.md
 CLAUDE.md

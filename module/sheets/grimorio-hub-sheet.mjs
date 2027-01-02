@@ -53,6 +53,17 @@ import {
     toLoreRow,
     visibilityFromOwnership,
 } from '../rules/lore.mjs';
+import {
+    ACERVO_CONTENT_TYPE_LABELS,
+    ACERVO_PRESENTATION_ICONS,
+    ACERVO_PRESENTATION_LABELS,
+    ACERVO_SETTING,
+    ACERVO_VISIBILITY_LABELS,
+    filterAcervoEntries,
+    filterAcervoForUser,
+    upsertAcervoEntry,
+} from '../rules/acervo.mjs';
+import { openAcervoPanel } from './acervo-panel.mjs';
 import { isWelcomeSplashOpen, showWelcomeSplash } from '../fx/welcome-splash.mjs';
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MISSIONS_SETTING = 'missions';
@@ -64,6 +75,7 @@ const HUB_TAB_KEYS = Object.freeze([
     'difficulty',
     'diary',
     'lore',
+    'acervo',
     'missions',
     'dossier',
     'shop',
@@ -75,6 +87,7 @@ const HUB_NAV_GROUPS = Object.freeze({
     difficulty: 'consult',
     diary: 'table',
     lore: 'table',
+    acervo: 'table',
     missions: 'table',
     dossier: 'table',
     shop: 'character',
@@ -86,6 +99,7 @@ const SEARCH_PLACEHOLDERS = Object.freeze({
     rules: 'BRUMAS.Hub.searchPlaceholder',
     dossier: 'BRUMAS.Hub.searchDossier',
     lore: 'BRUMAS.Hub.searchLore',
+    acervo: 'BRUMAS.Hub.searchAcervo',
 });
 /**
  * DialogV2 devolve a string da ação ('cancel') quando o callback do Cancelar retorna `null`.
@@ -269,10 +283,12 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             selectChapter: BrumasGrimorioHubSheet.#onSelectChapter,
             jumpCodexSection: BrumasGrimorioHubSheet.#onJumpCodexSection,
             openJournal: BrumasGrimorioHubSheet.#onOpenJournal,
+            openAcervo: BrumasGrimorioHubSheet.#onOpenAcervo,
             createJournal: BrumasGrimorioHubSheet.#onCreateJournal,
             createLoreEntry: BrumasGrimorioHubSheet.#onCreateLoreEntry,
             toggleLoreVisibility: BrumasGrimorioHubSheet.#onToggleLoreVisibility,
             deleteLoreEntry: BrumasGrimorioHubSheet.#onDeleteLoreEntry,
+            createAcervoEntry: BrumasGrimorioHubSheet.#onCreateAcervoEntry,
             editDifficultyLevels: BrumasGrimorioHubSheet.#onEditDifficultyLevels,
             showWelcome: BrumasGrimorioHubSheet.#onShowWelcome,
             openActorSheet: BrumasGrimorioHubSheet.#onOpenActorSheet,
@@ -464,6 +480,23 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
                 pagesLabel: i18n.format('BRUMAS.Lore.pages', { count: row.pagesCount }),
             })
         );
+        // 2b-bis. Acervo Narrativo: entradas do setting de mundo `acervo` visíveis a este usuário.
+        const acervoAll = filterAcervoForUser(game.settings?.get?.(SYSTEM_ID, ACERVO_SETTING) ?? [], {
+            isGM,
+            userId: game.user?.id ?? '',
+        });
+        const acervoRows = filterAcervoEntries(acervoAll, activeTab === 'acervo' ? this._query : '').map(
+            (entry) => ({
+                id: entry.id,
+                name: entry.name,
+                imageUrl: entry.imageUrl,
+                icon: entry.icon || ACERVO_PRESENTATION_ICONS[entry.presentation],
+                presentationLabel: ACERVO_PRESENTATION_LABELS[entry.presentation],
+                contentTypeLabel: ACERVO_CONTENT_TYPE_LABELS[entry.contentType],
+                visibilityLabel: ACERVO_VISIBILITY_LABELS[entry.visibility],
+                isPrivate: entry.visibility === 'gmOnly' || entry.visibility === 'hidden',
+            })
+        );
         // 2c. Difficulty calculator and table (state on the instance; GM texts from the world setting).
         const difficulty = buildDifficultyContext(
             this._difficulty,
@@ -495,6 +528,13 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
                 label: 'BRUMAS.Hub.Tab.lore',
                 active: activeTab === 'lore',
                 badge: loreAll.length || null,
+            },
+            {
+                key: 'acervo',
+                icon: 'fa-box-archive',
+                label: 'BRUMAS.Hub.Tab.acervo',
+                active: activeTab === 'acervo',
+                badge: acervoAll.length || null,
             },
             {
                 key: 'missions',
@@ -548,6 +588,9 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             isLore: activeTab === 'lore',
             loreRows,
             loreTotal: loreAll.length,
+            isAcervo: activeTab === 'acervo',
+            acervoRows,
+            acervoTotal: acervoAll.length,
             difficulty,
             isMissions: activeTab === 'missions',
             isDossier: activeTab === 'dossier',
@@ -602,6 +645,7 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         this.#bindSearch();
         this.#applyChapterScroll();
         this.#bindDifficulty();
+        this.#bindCardDecks();
         this.#bindEscape();
     }
     /** @override */
@@ -614,6 +658,40 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
             this._escHandler = null;
         }
         return super._onClose?.(options);
+    }
+    /**
+     * Card rules deck: prev/next cycle the 5 cards of a suit, moving the offsets so CSS lets the old top card fall
+     * behind the stack as the next card comes forward.
+     */
+    #bindCardDecks() {
+        const decks = this.element?.querySelectorAll('[data-card-deck]') ?? [];
+        for (const deck of decks) {
+            const cards = [...deck.querySelectorAll('[data-card-deck-card]')];
+            if (!cards.length) continue;
+            const pos = deck.querySelector('[data-card-deck-pos]');
+            let index = 0;
+            const paint = (next) => {
+                index = ((next % cards.length) + cards.length) % cards.length;
+                cards.forEach((card, cardIndex) => {
+                    const offset = (cardIndex - index + cards.length) % cards.length;
+                    card.dataset.cardDeckOffset = String(offset);
+                    card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
+                });
+                if (pos) pos.textContent = `${index + 1} / ${cards.length}`;
+            };
+            deck.querySelector('[data-card-deck-prev]')?.addEventListener('click', (event) => {
+                event.stopPropagation();
+                paint(index - 1);
+            });
+            deck.querySelector('[data-card-deck-next]')?.addEventListener('click', (event) => {
+                event.stopPropagation();
+                paint(index + 1);
+            });
+            deck.querySelector('.brumas-card-deck-viewport')?.addEventListener('click', () => {
+                paint(index + 1);
+            });
+            paint(0);
+        }
     }
     /**
      * Search input: `_query` follows every keystroke, but the re-render waits until typing pauses (200 ms), so the
@@ -756,6 +834,11 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
     static #onOpenJournal(event, target) {
         const entry = game.journal?.get(target.dataset.journalId);
         entry?.sheet?.render(true);
+    }
+    /** @this {BrumasGrimorioHubSheet} */
+    static #onOpenAcervo(event, target) {
+        const id = target.dataset.entryId;
+        if (id) openAcervoPanel(id);
     }
     /** @this {BrumasGrimorioHubSheet} */
     static async #onCreateJournal() {
@@ -1204,6 +1287,64 @@ export class BrumasGrimorioHubSheet extends HandlebarsApplicationMixin(Applicati
         });
         if (confirmed !== true) return;
         await entry.delete();
+    }
+    /** @this {BrumasGrimorioHubSheet} */
+    static async #onCreateAcervoEntry() {
+        if (!game.user?.isGM) return;
+        const i18n = game.i18n;
+        const data = await foundry.applications.api.DialogV2.wait({
+            classes: ['brumas', 'brumas-dialog'],
+            window: { title: i18n.localize('BRUMAS.Acervo.create') },
+            position: { width: 460 },
+            content: `
+              <div class="brumas-mission-form">
+                <label class="brumas-field">
+                  <span class="brumas-label">${escapeHtml(i18n.localize('BRUMAS.Field.name'))}</span>
+                  <input type="text" name="name" maxlength="80" required>
+                </label>
+                <label class="brumas-field">
+                  <span class="brumas-label">${escapeHtml(i18n.localize('BRUMAS.Missions.Field.visibility'))}</span>
+                  <select name="visibility">
+                    <option value="gmOnly" selected>${escapeHtml(i18n.localize('BRUMAS.Missions.Visibility.gmOnly'))}</option>
+                    <option value="public">${escapeHtml(i18n.localize('BRUMAS.Missions.Visibility.public'))}</option>
+                  </select>
+                </label>
+              </div>
+            `,
+            buttons: [
+                {
+                    action: 'create',
+                    icon: 'fa-solid fa-box-archive',
+                    label: i18n.localize('BRUMAS.Macro.create'),
+                    default: true,
+                    callback: (event, button) =>
+                        new foundry.applications.ux.FormDataExtended(button.form).object,
+                },
+                {
+                    action: 'cancel',
+                    type: 'button',
+                    icon: 'fa-solid fa-xmark',
+                    label: i18n.localize('BRUMAS.Missions.cancel'),
+                    callback: () => false,
+                },
+            ],
+            rejectClose: false,
+        });
+        if (!data || typeof data !== 'object') return;
+        const parsed = normalizeLoreDraft(data);
+        if (!parsed.ok) {
+            ui.notifications.warn(
+                i18n.localize(parsed.error === 'name' ? 'BRUMAS.Acervo.nameRequired' : 'BRUMAS.Lore.invalidImage')
+            );
+            return;
+        }
+        const next = upsertAcervoEntry(game.settings.get(SYSTEM_ID, ACERVO_SETTING) ?? [], {
+            name: parsed.draft.name,
+            visibility: parsed.draft.visibility,
+        });
+        await game.settings.set(SYSTEM_ID, ACERVO_SETTING, next);
+        // O onChange do setting atualiza o hub; o painel abre já em edição para o Mestre preencher o conteúdo.
+        openAcervoPanel(next[0].id, { edit: true });
     }
     /** @this {BrumasGrimorioHubSheet} */
     static async #onEditDifficultyLevels() {

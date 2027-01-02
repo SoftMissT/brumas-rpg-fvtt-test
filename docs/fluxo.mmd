@@ -1,0 +1,50 @@
+flowchart TD
+  classDef gm fill:#3b2760,stroke:#a174e0,color:#fff
+  classDef pl fill:#12405a,stroke:#4ea3ff,color:#fff
+  classDef sys fill:#1f2233,stroke:#7c809b,color:#fff
+  classDef warn fill:#5a3a12,stroke:#e8c560,color:#fff
+
+  subgraph P["1 · Preparo (Narrador)"]
+    A["Aba Conteúdo: lista, busca, filtro por nome, tipo, tag"]:::gm --> B["+ Novo: nome e texto obrigatórios"]:::gm
+    B --> C["Modelo, tema, tipo, ícone, cor"]:::gm
+    C --> D["Editor: títulos, imagens, páginas, cards"]:::gm
+    D --> E{"Tem puzzle?"}:::sys
+    E -- sim --> F["Tipo, enunciado, resposta, trecho protegido, tentativas, dica"]:::gm
+    E -- não --> G
+    F --> G["Prévias: Narrador, Jogador, OBS"]:::gm
+    G --> H[("Salvar Conteúdo")]:::sys
+  end
+
+  subgraph M["2 · Mesa"]
+    H --> V{"Visibilidade"}:::sys
+    V --> V1["Oculto para todos"]:::sys
+    V --> V2["Só narrador (recomendado ao criar)"]:::sys
+    V --> V3["Todos"]:::sys
+    V --> V4["Jogadores selecionados"]:::sys
+    V3 & V4 --> X{"Como entregar?"}:::gm
+    X -- Enviar para cena --> I["Ícone no Palco"]:::sys
+    X -- Abrir agora --> J["Leitura abre na tela"]:::pl
+    X -- Fixar --> K["Menu do personagem"]:::sys
+    I --> J2["Jogador toca no ícone"]:::pl
+    K --> J3["Jogador abre pelo menu"]:::pl
+    J2 & J3 --> J
+    V -.->|chave separada| O["Mostrar no OBS e Espectadores"]:::sys
+  end
+
+  subgraph R["3 · Leitura e puzzle"]
+    J --> L{"Há trava?"}:::sys
+    L -- não --> Z["Ler, virar página, zoom"]:::pl
+    L -- sim --> T["Jogador responde"]:::pl
+    T --> ON{"Narrador online?"}:::sys
+    ON -- não --> OFF["Aviso: puzzle indisponível"]:::warn
+    ON -- sim --> U{"Narrador valida"}:::gm
+    U -- certo --> W["Revela o trecho: só para ele ou para a mesa"]:::pl
+    U -- errado --> Y{"Restam tentativas?"}:::sys
+    Y -- sim --> T
+    Y -- não --> Q["Espera ou Narrador libera / reinicia"]:::warn
+    Q --> T
+    W --> Z
+  end
+
+  Z -.-> EDIT["Botão direito no ícone: editar, mover, visibilidade, fixar, tirar da cena"]:::gm
+  EDIT -.->|tirar da cena não apaga| A

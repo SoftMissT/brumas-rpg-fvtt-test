@@ -296,6 +296,53 @@
       </section>
       {{/if}}
 
+      {{!-- TAB: ACERVO NARRATIVO (páginas de Diário do subtipo acervo; leitor com puzzle de decifrar) --}}
+      {{#if isAcervo}}
+      <section class="brumas-hub-lore brumas-hub-acervo">
+        <header class="brumas-hub-panel-head">
+          <h2>{{localize "BRUMAS.Acervo.title"}} <span class="brumas-chip">{{acervoTotal}}</span></h2>
+          {{#if isGM}}
+          <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--xs" data-action="createAcervoEntry">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>{{localize "BRUMAS.Acervo.create"}}</span>
+          </button>
+          {{/if}}
+        </header>
+
+        {{#if acervoRows.length}}
+        <ul class="brumas-lore-list">
+          {{#each acervoRows as |row|}}
+          <li class="brumas-lore-row">
+            <div class="brumas-lore-thumb">
+              {{#if row.imageUrl}}
+              <img src="{{row.imageUrl}}" alt="" loading="lazy" referrerpolicy="no-referrer">
+              {{else}}
+              <i class="fa-solid {{row.icon}}" aria-hidden="true"></i>
+              {{/if}}
+            </div>
+            <div class="brumas-lore-info">
+              <strong class="brumas-lore-name">{{row.name}}</strong>
+              <span class="brumas-lore-meta">{{localize row.contentTypeLabel}} · {{localize row.presentationLabel}}</span>
+            </div>
+            {{#if ../isGM}}
+            <span class="brumas-chip{{#if row.isPrivate}} brumas-chip--danger{{else}} brumas-chip--gold{{/if}}">{{localize row.visibilityLabel}}</span>
+            {{/if}}
+            <div class="brumas-lore-actions">
+              <button type="button" class="brumas-btn brumas-btn--primary brumas-btn--xs" data-action="openAcervo" data-entry-id="{{row.id}}"
+                      aria-label="{{localize 'BRUMAS.Lore.open'}}: {{row.name}}">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                <span>{{localize "BRUMAS.Lore.open"}}</span>
+              </button>
+            </div>
+          </li>
+          {{/each}}
+        </ul>
+        {{else}}
+        <p class="brumas-empty">{{localize "BRUMAS.Acervo.empty"}}</p>
+        {{/if}}
+      </section>
+      {{/if}}
+
       {{!-- TAB 3: MISSÕES --}}
       {{#if isMissions}}
       <section class="brumas-hub-missions">
@@ -592,7 +639,7 @@
             <h2>{{localize "BRUMAS.Deck.rulesTitle"}}</h2>
           </header>
           <p class="brumas-hub-reader-summary">{{localize "BRUMAS.Deck.rulesHint"}}</p>
-          {{> "systems/brumas-rpg/templates/shared/card-rules.hbs" groups=cardRuleGroups}}
+          {{> "systems/brumas-rpg/templates/shared/card-rules.hbs" groups=cardRuleGroups deck=true}}
         </div>
 
         {{!-- Players only: the world deck status and their own pending draw. The GM has no deck panel at all. --}}

@@ -459,6 +459,8 @@
       "talent": "才能",
       "play": "使用",
       "discard": "捨てる",
+      "previousCard": "前のカード",
+      "nextCard": "次のカード",
       "pbRecovered": "ボーナス点更新: {value}/{max}。",
       "List": {
         "desestabilizar": {
@@ -764,7 +766,8 @@
         "shop": "ショップ",
         "vault": "保管庫＆山札",
         "lore": "ロア",
-        "difficulty": "難易度"
+        "difficulty": "難易度",
+        "acervo": "アーカイブ"
       },
       "Group": {
         "consult": "参照",
@@ -776,7 +779,8 @@
       "readTime": "読了目安 {minutes}分",
       "searchDossier": "資料を検索...",
       "searchLore": "設定を検索...",
-      "searchUnavailable": "検索はルール、資料、設定で使えます"
+      "searchUnavailable": "検索はルール、資料、設定で使えます",
+      "searchAcervo": "アーカイブを検索..."
     },
     "Missions": {
       "settingName": "Brumas RPG ミッションボード",
@@ -960,6 +964,100 @@
       "back": "戻る",
       "next": "次へ",
       "confirm": "確定してシートを開く"
+    },
+    "Acervo": {
+      "title": "ナラティブ・アーカイブ",
+      "create": "新規アーカイブ",
+      "empty": "表示できるアーカイブページはまだありません。",
+      "nameRequired": "アーカイブの名前を入力してください。",
+      "Field": {
+        "presentation": "表示モデル",
+        "theme": "テーマ",
+        "animation": "アニメーション",
+        "framing": "フレーミング",
+        "image": "画像（パスまたはURL、任意）",
+        "markerColor": "マーカー色（#RRGGBB）",
+        "content": "内容",
+        "prompt": "謎解きの指示",
+        "pairs": "つなぐペア（1行に1つ: A | B）",
+        "pairsHint": "各行が2つの記号をつなぎます。正しいペアをすべてつなぐと内容が表示されます。",
+        "visibility": "公開範囲",
+        "contentType": "コンテンツの種類",
+        "players": "選択したプレイヤー",
+        "playersHint": "公開範囲が「選択したプレイヤー」のときに使います。",
+        "noPlayers": "このワールドにプレイヤーはいません。",
+        "systemName": "システム名",
+        "tags": "タグ",
+        "icon": "アイコン",
+        "commands": "カスタムコマンド",
+        "commandsHint": "1行に1つ（例: scan、unlock）。リーダーに表示されます。"
+      },
+      "Presentation": {
+        "standard": "標準",
+        "book": "書物",
+        "card": "カード",
+        "parchment": "羊皮紙",
+        "letter": "書簡",
+        "terminal": "ターミナル",
+        "dossier": "調査書",
+        "newspaper": "新聞",
+        "gallery": "ギャラリー",
+        "timeline": "年表",
+        "panel": "空間パネル",
+        "device": "装置"
+      },
+      "Theme": {
+        "default": "標準",
+        "ember": "残り火",
+        "gold": "黄金",
+        "ice": "氷",
+        "violet": "紫"
+      },
+      "Animation": {
+        "none": "なし",
+        "fade": "フェード",
+        "typewriter": "タイプライター"
+      },
+      "Framing": {
+        "cover": "切り抜き",
+        "contain": "全体"
+      },
+      "Puzzle": {
+        "title": "解読ゲーム",
+        "reset": "クリア",
+        "solved": "解読完了。内容が表示されました。",
+        "hint": "2つの記号をクリックしてつなぎます。もう一度クリックすると解除されます。"
+      },
+      "settingName": "Brumas RPG ナラティブ・アーカイブ",
+      "edit": "編集",
+      "close": "閉じる",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "delete": "削除",
+      "deleteTitle": "アーカイブを削除",
+      "deleteConfirm": "「{name}」は削除され、復元できません。",
+      "missing": "このアーカイブはもう存在しません。",
+      "Section": {
+        "identity": "識別情報",
+        "appearance": "外観",
+        "commands": "カスタムコマンド"
+      },
+      "ContentType": {
+        "document": "文書",
+        "clue": "手がかり",
+        "log": "記録",
+        "transmission": "通信",
+        "map": "地図"
+      },
+      "Visibility": {
+        "hidden": "非表示",
+        "gmOnly": "GM のみ",
+        "public": "プレイヤーに公開",
+        "selected": "選択したプレイヤー"
+      },
+      "Icon": {
+        "auto": "自動（表示モデルのアイコン）"
+      }
     }
   }
 }

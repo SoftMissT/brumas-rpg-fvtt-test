@@ -275,7 +275,10 @@ renderTest('hub vault: the GM sees the catalog and no deck status, whatever the 
         assert.ok(!gmLoaded.includes(`data-action="${action}"`), `GM has no ${action}`);
     }
     assert.match(gmLoaded, /brumas-card-rules/, 'the GM reads the rules catalog');
-    assert.match(gmLoaded, /class="brumas-card-rules-face" src="systems\/brumas-rpg\/assets\/cards\/faces\//);
+    assert.match(gmLoaded, /class="brumas-card-deck-face" src="systems\/brumas-rpg\/assets\/cards\/faces\//);
+    assert.match(gmLoaded, /data-card-deck-next/);
+    assert.match(gmLoaded, /data-card-deck-prev/);
+    assert.match(gmLoaded, /data-card-deck-pos/);
     for (const group of catalog) {
         assert.ok(gmLoaded.includes(`[${group.label}]`), `suit ${group.talentKey} listed`);
         for (const card of group.cards) assert.ok(gmLoaded.includes(`[${card.name}]`), `card ${card.name} listed`);

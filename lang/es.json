@@ -459,6 +459,8 @@
       "talent": "Talento",
       "play": "Jugar",
       "discard": "Descartar",
+      "previousCard": "Carta anterior",
+      "nextCard": "Carta siguiente",
       "pbRecovered": "Puntos de Bonificación actualizados: {value}/{max}.",
       "List": {
         "desestabilizar": {
@@ -764,7 +766,8 @@
         "shop": "Tienda",
         "vault": "Archivo y Baraja",
         "lore": "Lore",
-        "difficulty": "Dificultad"
+        "difficulty": "Dificultad",
+        "acervo": "Acervo"
       },
       "Group": {
         "consult": "Consulta",
@@ -776,7 +779,8 @@
       "readTime": "{minutes} min de lectura",
       "searchDossier": "Buscar en el Dosier...",
       "searchLore": "Buscar en el Lore...",
-      "searchUnavailable": "La búsqueda funciona en Reglas, Dosier y Lore"
+      "searchUnavailable": "La búsqueda funciona en Reglas, Dosier y Lore",
+      "searchAcervo": "Buscar en el Acervo..."
     },
     "Missions": {
       "settingName": "Tablero de Misiones de Brumas RPG",
@@ -960,6 +964,100 @@
       "back": "Volver",
       "next": "Siguiente",
       "confirm": "Confirmar y abrir ficha"
+    },
+    "Acervo": {
+      "title": "Acervo Narrativo",
+      "create": "Nuevo acervo",
+      "empty": "Todavía no hay ninguna página del Acervo Narrativo visible.",
+      "nameRequired": "Indica un nombre para el acervo.",
+      "Field": {
+        "presentation": "Modelo de presentación",
+        "theme": "Tema visual",
+        "animation": "Animación",
+        "framing": "Encuadre",
+        "image": "Imagen (ruta o URL, opcional)",
+        "markerColor": "Color de marca (#RRGGBB)",
+        "content": "Contenido",
+        "prompt": "Acertijo o instrucción del juego",
+        "pairs": "Pares para conectar (uno por línea: A | B)",
+        "pairsHint": "Cada línea une dos símbolos. El contenido solo aparece después de que el jugador conecte todos los pares correctos.",
+        "visibility": "Visibilidad",
+        "contentType": "Tipo de contenido",
+        "players": "Jugadores seleccionados",
+        "playersHint": "Se usa cuando la visibilidad es \"Jugadores seleccionados\".",
+        "noPlayers": "No hay jugadores en este mundo.",
+        "systemName": "Nombre del sistema",
+        "tags": "Etiquetas",
+        "icon": "Icono",
+        "commands": "Comandos personalizados",
+        "commandsHint": "Un comando por línea (ej.: scan, unlock). Aparecen en el lector."
+      },
+      "Presentation": {
+        "standard": "Estándar",
+        "book": "Libro",
+        "card": "Carta",
+        "parchment": "Pergamino",
+        "letter": "Correspondencia",
+        "terminal": "Terminal",
+        "dossier": "Dosier",
+        "newspaper": "Periódico",
+        "gallery": "Galería",
+        "timeline": "Cronología",
+        "panel": "Panel espacial",
+        "device": "Dispositivo"
+      },
+      "Theme": {
+        "default": "Estándar",
+        "ember": "Brasa",
+        "gold": "Oro",
+        "ice": "Hielo",
+        "violet": "Violeta"
+      },
+      "Animation": {
+        "none": "Ninguna",
+        "fade": "Aparecer",
+        "typewriter": "Máquina de escribir"
+      },
+      "Framing": {
+        "cover": "Cubrir",
+        "contain": "Contener"
+      },
+      "Puzzle": {
+        "title": "Juego de descifrar",
+        "reset": "Limpiar",
+        "solved": "Descifrado. Se ha revelado el contenido.",
+        "hint": "Haz clic en dos símbolos para unirlos. Haz clic otra vez en el par para deshacerlo."
+      },
+      "settingName": "Acervo Narrativo de Brumas RPG",
+      "edit": "Editar",
+      "close": "Cerrar",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "delete": "Eliminar",
+      "deleteTitle": "Eliminar acervo",
+      "deleteConfirm": "\"{name}\" se eliminará y no se podrá recuperar.",
+      "missing": "Este acervo ya no existe.",
+      "Section": {
+        "identity": "Identidad",
+        "appearance": "Apariencia",
+        "commands": "Comandos personalizados"
+      },
+      "ContentType": {
+        "document": "Documento",
+        "clue": "Pista",
+        "log": "Registro",
+        "transmission": "Transmisión",
+        "map": "Mapa"
+      },
+      "Visibility": {
+        "hidden": "Oculto",
+        "gmOnly": "Solo Director",
+        "public": "Visible para los jugadores",
+        "selected": "Jugadores seleccionados"
+      },
+      "Icon": {
+        "auto": "Automático (icono del modelo)"
+      }
     }
   }
 }
