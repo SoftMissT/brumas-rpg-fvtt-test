@@ -14,7 +14,9 @@ Hooks.once('init', () => {
     if (ConteudoModel && globalThis.CONFIG?.JournalEntryPage?.dataModels) {
         CONFIG.JournalEntryPage.dataModels[ACERVO_SUBTYPE] = ConteudoModel;
     }
+});
 
+Hooks.once('setup', () => {
     globalThis.game.brumas = globalThis.game.brumas ?? {};
     globalThis.game.brumas.acervo = {
         subtype: ACERVO_SUBTYPE,
