@@ -309,7 +309,27 @@
     </section>
     {{/if}}
     <section class="brumas-acervo-content" data-acervo-content{{#if acervo.contentHidden}} hidden{{/if}}>
+      {{#if acervo.hasMultiplePages}}
+      <div class="brumas-acervo-pager" data-acervo-pager>
+        {{#if acervo.isDossierTabs}}
+        <div class="brumas-acervo-dossier-tabs" role="tablist">
+          {{#each acervo.pages as |pg|}}
+          <button type="button" class="brumas-btn brumas-btn--xs" data-acervo-page-tab="{{pg.index}}">{{pg.title}}</button>
+          {{/each}}
+        </div>
+        {{/if}}
+        {{#each acervo.pages as |pg|}}
+        <div class="brumas-acervo-page" data-acervo-page="{{pg.index}}">{{{pg.html}}}</div>
+        {{/each}}
+        <div class="brumas-acervo-pager-bar">
+          <button type="button" class="brumas-btn brumas-btn--xs" data-acervo-page-prev>◀ Anterior</button>
+          <span class="brumas-acervo-page-indicator" data-acervo-page-indicator>1 / {{acervo.pages.length}}</span>
+          <button type="button" class="brumas-btn brumas-btn--xs" data-acervo-page-next>{{#if acervo.isFlipCard}}Virar Face ↻{{else}}Próxima ▶{{/if}}</button>
+        </div>
+      </div>
+      {{else}}
       {{{acervo.enriched}}}
+      {{/if}}
     </section>
   </div>
   {{/if}}

@@ -486,3 +486,34 @@
     cursor: pointer;
     box-shadow: 0 0 14px rgba(253, 224, 71, 0.45);
 }
+
+/* Interactive <page> Pager & Dossier Tabs */
+.brumas-acervo-dossier-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(226, 189, 108, 0.28);
+}
+
+.brumas-acervo-dossier-tabs .is-active {
+    background: rgba(139, 92, 246, 0.38);
+    border-color: #c4b5fd;
+    color: #fff;
+}
+
+.brumas-acervo-pager-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.85rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(226, 189, 108, 0.22);
+}
+
+.brumas-acervo-page-indicator {
+    font-size: 0.82rem;
+    color: var(--br-gold-light, #f3d999);
+    font-variant-numeric: tabular-nums;
+}

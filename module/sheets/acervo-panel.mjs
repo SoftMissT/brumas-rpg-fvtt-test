@@ -31,14 +31,9 @@ import {
     parseDeviceControls,
     parseInlinePuzzles,
 } from '../rules/acervo-puzzles.mjs';
-import {
-    mountAcervoPuzzle,
-    mountDeviceControls,
-    mountInlinePuzzles,
-} from './acervo-puzzle.mjs';
-
+import { splitAcervoPages } from '../rules/acervo-models.mjs';
+import { mountAcervoPuzzle, mountDeviceControls, mountInlinePuzzles } from './acervo-puzzle.mjs';
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-
 /** Select options for the edit form. */
 function optionsFor(labels, current) {
     return Object.entries(labels).map(([key, label]) => ({
@@ -52,7 +47,6 @@ function storedEntries() {
     const raw = game.settings?.get?.(SYSTEM_ID, ACERVO_SETTING);
     return Array.isArray(raw) ? raw : [];
 }
-
 /** Normalized entry visible to the current user, or null. */
 function visibleEntry(entryId) {
     const entry = filterAcervoForUser(storedEntries(), {
@@ -61,27 +55,30 @@ function visibleEntry(entryId) {
     }).find((item) => item.id === entryId);
     return entry ?? null;
 }
-
 let acervoPanel = null;
-
 /** Opens (or reuses) the Acervo panel. `edit` is honored for the GM only. */
 export function openAcervoPanel(entryId, { edit = false } = {}) {
     const editable = Boolean(edit) && Boolean(game.user?.isGM);
     if (acervoPanel?.rendered) {
         acervoPanel._entryId = entryId;
         acervoPanel._edit = editable;
-        return acervoPanel.render({ force: true });
+        return acervoPanel.render({
+            force: true,
+        });
     }
-    acervoPanel = new BrumasAcervoPanelSheet({ entryId, edit: editable });
+    acervoPanel = new BrumasAcervoPanelSheet({
+        entryId,
+        edit: editable,
+    });
     return acervoPanel.render(true);
 }
-
 /** Keeps an open panel in sync with setting updates (view mode only, never clobbers an edit in progress). */
 export function refreshOpenAcervoPanel() {
     if (!acervoPanel?.rendered || acervoPanel._edit) return;
-    acervoPanel.render({ force: false });
+    acervoPanel.render({
+        force: false,
+    });
 }
-
 export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     constructor(options = {}) {
         super(options);
@@ -89,14 +86,19 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         this._edit = Boolean(options.edit) && Boolean(game.user?.isGM);
         this._previewMode = 'gm'; // 'gm' | 'player' | 'obs'
     }
-
     static DEFAULT_OPTIONS = {
         id: 'brumas-acervo-panel',
         tag: 'form',
         classes: ['brumas', 'brumas-dialog', 'brumas-acervo-panel'],
-        window: { icon: 'fa-solid fa-box-archive', resizable: true },
+        window: {
+            icon: 'fa-solid fa-box-archive',
+            resizable: true,
+        },
         // Altura fixa (redimensionável): o .window-content do ApplicationV2 tem overflow hidden; quem rola é a part.
-        position: { width: 640, height: 720 },
+        position: {
+            width: 640,
+            height: 720,
+        },
         form: {
             // Nome sem `#on...` de propósito: o teste de templates lê `#on*` como action de botão.
             handler: BrumasAcervoPanelSheet.#submitAcervoForm,
@@ -115,7 +117,6 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             releasePuzzle: BrumasAcervoPanelSheet.#onReleasePuzzle,
         },
     };
-
     static PARTS = {
         main: {
             template: 'systems/brumas-rpg/templates/app/acervo-panel.hbs',
@@ -123,11 +124,9 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             scrollable: [''],
         },
     };
-
     get title() {
         return visibleEntry(this._entryId)?.name || game.i18n.localize('BRUMAS.Acervo.title');
     }
-
     /** @override */
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
@@ -136,7 +135,6 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         context.isGM = isGM;
         context.missing = !entry;
         if (!entry) return context;
-
         if (this._edit && isGM) {
             context.isEdit = true;
             context.entry = entry;
@@ -168,20 +166,22 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             context.commandsText = entry.commands.join('\n');
             return context;
         }
-
         const puzzleType = entry.puzzle.type ?? 'symbols';
         const active = isAcervoPuzzleActive(entry.puzzle);
         const accent = acervoAccentColor(entry.markerColor);
-        const effectiveAsPlayer = !isGM || this._previewMode === 'player' || this._previewMode === 'obs';
+        const effectiveAsPlayer =
+            !isGM || this._previewMode === 'player' || this._previewMode === 'obs';
         const obsBlocked = this._previewMode === 'obs' && !entry.obsVisible;
         const enrichedRaw = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
             entry.content,
-            { secrets: !effectiveAsPlayer }
+            {
+                secrets: !effectiveAsPlayer,
+            }
         );
         const inlineParsed = parseInlinePuzzles(enrichedRaw);
+        const pages = splitAcervoPages(inlineParsed.html, entry.presentation);
         const deviceHotspots =
             entry.presentation === 'device' ? parseDeviceControls(entry.deviceControls) : [];
-
         context.name = entry.name;
         context.canEdit = isGM;
         context.previewMode = isGM ? this._previewMode : 'player';
@@ -217,13 +217,16 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
                     ? acervoPuzzleLayout(parseAcervoPairs(entry.puzzle.pairs).nodes)
                     : [],
             deviceHotspots,
+            pages,
+            hasMultiplePages: pages.length > 1,
+            isDossierTabs: entry.presentation === 'dossier' && pages.length > 1,
+            isFlipCard: entry.presentation === 'card' && pages.length > 1,
             // O Mestre (em modo Narrador) vê o conteúdo sempre; em modo Jogador/OBS precisa resolver antes.
             contentHidden: active && effectiveAsPlayer,
             enriched: inlineParsed.html,
         };
         return context;
     }
-
     /** @override */
     async _onRender(context, options) {
         await super._onRender?.(context, options);
@@ -231,8 +234,25 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         if (puzzle) mountAcervoPuzzle(puzzle);
         mountInlinePuzzles(this.element);
         mountDeviceControls(this.element);
+        const pager = this.element?.querySelector('[data-acervo-pager]');
+        if (pager && !pager.dataset.pagerMounted) {
+            pager.dataset.pagerMounted = 'true';
+            const slides = [...pager.querySelectorAll('[data-acervo-page]')];
+            const tabs = [...pager.querySelectorAll('[data-acervo-page-tab]')];
+            const indicator = pager.querySelector('[data-acervo-page-indicator]');
+            let cur = 0;
+            const show = (idx) => {
+                cur = ((idx % slides.length) + slides.length) % slides.length;
+                slides.forEach((s, i) => s.toggleAttribute('hidden', i !== cur));
+                tabs.forEach((t, i) => t.classList.toggle('is-active', i === cur));
+                if (indicator) indicator.textContent = `${cur + 1} / ${slides.length}`;
+            };
+            pager.querySelector('[data-acervo-page-prev]')?.addEventListener('click', () => show(cur - 1));
+            pager.querySelector('[data-acervo-page-next]')?.addEventListener('click', () => show(cur + 1));
+            tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+            show(0);
+        }
     }
-
     /** @this {BrumasAcervoPanelSheet} */
     static async #onOpenForTable() {
         if (!game.user?.isGM || !this._entryId) return;
@@ -242,7 +262,6 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         });
         ui.notifications?.info('Conteúdo enviado para abrir na tela dos jogadores com permissão.');
     }
-
     /** @this {BrumasAcervoPanelSheet} */
     static async #onSendToScene() {
         if (!game.user?.isGM || !this._entryId) return;
@@ -255,7 +274,6 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         }
         ui.notifications?.info(`"${entry.name}" enviado para a cena ativa.`);
     }
-
     /** @this {BrumasAcervoPanelSheet} */
     static async #onTogglePin() {
         if (!game.user?.isGM || !this._entryId) return;
@@ -264,19 +282,24 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         await game.settings.set(
             SYSTEM_ID,
             ACERVO_SETTING,
-            upsertAcervoEntry(storedEntries(), { id: entry.id, pinned: !entry.pinned })
+            upsertAcervoEntry(storedEntries(), {
+                id: entry.id,
+                pinned: !entry.pinned,
+            })
         );
-        await this.render({ force: true });
+        await this.render({
+            force: true,
+        });
     }
-
     /** @this {BrumasAcervoPanelSheet} */
     static async #onSetPreview(event, target) {
         if (!game.user?.isGM) return;
         const mode = target?.dataset?.preview || 'gm';
         this._previewMode = mode;
-        await this.render({ force: true });
+        await this.render({
+            force: true,
+        });
     }
-
     /** @this {BrumasAcervoPanelSheet} */
     static async #onReleasePuzzle() {
         if (!game.user?.isGM) return;
@@ -287,25 +310,25 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         }
         ui.notifications?.info('Trechos protegidos liberados nesta leitura.');
     }
-
     /** @this {BrumasAcervoPanelSheet} */
     static async #onEditEntry() {
         if (!game.user?.isGM || this._edit) return;
         this._edit = true;
-        await this.render({ force: true });
+        await this.render({
+            force: true,
+        });
     }
-
     /** @this {BrumasAcervoPanelSheet} */
     static async #onCancelEdit() {
         this._edit = false;
-        await this.render({ force: true });
+        await this.render({
+            force: true,
+        });
     }
-
     /** @this {BrumasAcervoPanelSheet} */
     static async #onClosePanel() {
         await this.close();
     }
-
     /** @this {BrumasAcervoPanelSheet} */
     static async #onDeleteEntry() {
         if (!game.user?.isGM) return;
@@ -314,12 +337,20 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         const i18n = game.i18n;
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             classes: ['brumas', 'brumas-dialog'],
-            window: { title: i18n.localize('BRUMAS.Acervo.deleteTitle') },
+            window: {
+                title: i18n.localize('BRUMAS.Acervo.deleteTitle'),
+            },
             content: `<p>${foundry.utils.escapeHTML(
                 i18n.format('BRUMAS.Acervo.deleteConfirm', { name: entry.name })
             )}</p>`,
-            yes: { label: i18n.localize('BRUMAS.Acervo.delete'), icon: 'fa-solid fa-trash' },
-            no: { label: i18n.localize('BRUMAS.Acervo.cancel'), icon: 'fa-solid fa-xmark' },
+            yes: {
+                label: i18n.localize('BRUMAS.Acervo.delete'),
+                icon: 'fa-solid fa-trash',
+            },
+            no: {
+                label: i18n.localize('BRUMAS.Acervo.cancel'),
+                icon: 'fa-solid fa-xmark',
+            },
             rejectClose: false,
         });
         if (confirmed !== true) return;
@@ -330,7 +361,6 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
         );
         await this.close();
     }
-
     /** @this {BrumasAcervoPanelSheet} */
     static async #submitAcervoForm(event, form, formData) {
         if (!game.user?.isGM) return;
@@ -373,6 +403,8 @@ export class BrumasAcervoPanelSheet extends HandlebarsApplicationMixin(Applicati
             })
         );
         this._edit = false;
-        await this.render({ force: true });
+        await this.render({
+            force: true,
+        });
     }
 }

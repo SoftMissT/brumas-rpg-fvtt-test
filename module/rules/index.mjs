@@ -26,4 +26,5 @@ export * from './difficulty.mjs';
 export * from './lore.mjs';
 export * from './acervo.mjs';
 export * from './acervo-puzzles.mjs';
+export * from './acervo-models.mjs';
 export * from './character-creation.mjs';
